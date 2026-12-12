@@ -1241,7 +1241,8 @@ def _comuns(p):
 
 
 def construir_parser():
-    ap = argparse.ArgumentParser(prog="piano", description="Tutor de piano — exercícios com captura MIDI")
+    ap = argparse.ArgumentParser(prog="piano", description="Tutor de piano — exercícios com captura MIDI",
+                                 epilog="Também: ./piano progresso {hoje,registrar,estado,iniciar,aula,item,adicionar,md} (estado das habilidades; ./piano progresso -h).")
     sp = ap.add_subparsers(dest="cmd")
 
     p = sp.add_parser("portas", help="lista portas MIDI (e testa o piano com --teste 10)")

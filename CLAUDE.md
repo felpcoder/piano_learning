@@ -32,7 +32,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 | `../musicas/<nível>/` | **Fonte dos exercícios**: MIDIs (+ PDF da partitura) do aluno, por nível: `0_iniciante 1_facil 2_medio 3_dificil 4_especialista` |
 | `catalogo/catalogo.json` · `catalogo/pecas/<id>.json` | Catálogo gerado por `./piano catalogo` (resumo e versão limpa de cada peça) |
 | `config.json` | Python do Windows, portas MIDI, metrônomo padrão, latência calibrada |
-| `piano` | Atalho de todos os comandos (`./piano -h`) |
+| `piano` | Atalho de todos os comandos (`./piano -h`; `./piano progresso …` roda `scripts/progresso.py`) |
+| `planos/<id>.json` | Planos de sessão da página (`./piano planos --validar`) |
+| `gravacoes/_testes/` | Gravações de teste do sistema (fora de `resumo`/`ultimo`; não são aula) |
+| `prompts/` | Prompts de manutenção (ex.: `auditoria.md`, `gravacao-da-aula.md`) |
+| `auditoria/AAAA-MM-DD.html` | Relatórios de auditoria (arquivo local) |
 
 ## Como os exercícios rodam
 - O WSL não enxerga o MIDI: o atalho `./piano` chama o Python do Anaconda no Windows para os comandos com

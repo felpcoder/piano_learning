@@ -3,7 +3,8 @@
 table{border-collapse:collapse;width:100%;margin-bottom:1.5em;font-size:.92em}td,th{border:1px solid #bbb;padding:.4em;vertical-align:top}
 th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color:#c60}.g{color:#070}</style></head><body>
 <h1>Auditoria de conformidade — tutor de piano — 2026-12-12</h1>
-<p><b>Resumo:</b> <span class="r">🔴 Urgente: 7</span> · <span class="o">🟠 Importante: 6</span> · <span class="g">🟢 Melhoria: 6</span></p>
+<p><b>Resumo:</b> <span class="r">🔴 Urgente: 8</span> · <span class="o">🟠 Importante: 8</span> · <span class="g">🟢 Melhoria: 6</span></p>
+<p><b>Situação final:</b> todos os urgentes corrigidos; importantes I2–I8 corrigidos, I1 (calibrar) combinado para a 1ª aula; melhorias M2, M3, M4, M6 feitas, M1 e M5 conformes/sem ação. Pendente só o que precisa do piano ligado (ver "Não verificado").</p>
 <p>Testes antes: <code>python3 scripts/testes.py</code> → 28/28 · <code>./piano planos --validar</code> → 2 planos válidos (válido só porque o catálogo está velho; ver U4).</p>
 <p><b>Correções:</b> commit <code>5a9c612</code> "correções urgentes da auditoria" (estado anterior: <code>2061572</code>, repositório só local, sem remoto). Depois das correções: <code>testes.py</code> → <b>28/28</b>; <code>./piano planos --validar</code> → <b>2/2 ✓ válido</b>; <code>./piano catalogo</code> → 65 peças, 0 erros, 1º nível = iniciante; <code>progresso.md</code> regenerado. Memória <code>fonte-exercicios.md</code> corrigida (fora do repositório; índice MEMORY.md não mudou).</p>
 
@@ -38,6 +39,14 @@ I1 precisa do aluno tocando (<code>./piano calibrar</code>); I3 e I4 são em <co
 </table>
 
 <p><b>Atualização 2 (aluno liberou <code>musicas/</code>):</b> <b>I3 ✔</b> <code>_fontes.tsv</code> e <code>LEIAME.md</code> com os nomes reais (Countess sem apóstrofo, "Sonata ao Luar (Op 27 n2)", "Pathetique (2o mov Adagio)") e linha nova para "Popular - Parabens pra voce". Conferido: 0 linhas sem arquivo, 0 arquivos sem linha. <b>I4 ✔ (mantido em 1_facil)</b>: a melodia vai de Sol4 a Sol5 e a mão esquerda tem acordes, o que não cabe na regra de <code>0_iniciante</code> (Dó4–Sol4, só baixo); o LEIAME já declara "sem partitura". <b>I1</b>: calibração combinada para o começo da 1ª aula. Backup de <code>musicas/</code> antes da edição numa cópia temporária. Catálogo inalterado (nenhum MIDI mudou); testes 28/28; planos 2/2 ✓.</p>
+<h3>Achados da 2ª passada (mesmo dia)</h3>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Ação</th></tr>
+<tr><td>🔴 U8</td><td>Ementa tinha "Rotina diária" com dia curto (20 min) e dia mínimo (5 min) — lógica de prática em casa, contradiz o processo (aula diária ~1 h, tudo dentro da aula).</td><td>"Dia curto (20 min) … Dia mínimo (5 min) … Manter o hábito vale mais que a duração."</td><td>ementa.md:45-62 (antes)</td><td>Seção trocada por remissão a <code>processo-aula.md</code>; mantido "Como subir o andamento" (bate com o processo).</td></tr>
+<tr><td>🟠 I7</td><td>"Dominado" da ementa (4 dias, repetição espaçada) × "habilidade fechada" do processo (D4 + D5 a frio) sem explicação da diferença.</td><td>ementa.md:16 × processo-aula.md:140; <code>_recalcular_estado</code> em scripts/progresso.py:77.</td><td>ementa.md:16</td><td>Frase acrescentada: dominado é o estado do <code>progresso.py</code>; para avançar vale "fechada" (D4 + D5).</td></tr>
+<tr><td>🟠 I8</td><td>Página <code>./piano web</code> aberta (por sessão anterior, <code>--sem-abrir</code>) sem piano, e o Windows não mostra o piano agora.</td><td><code>/api/info</code> → <code>"piano": null</code>, "Nenhuma porta MIDI de entrada"; <code>./piano portas</code> → entrada "(nenhuma…)"; saída só "Microsoft GS Wavetable Synth".</td><td>config.json:3-4 ("Digital Piano")</td><td>Ligar o piano/USB, encerrar a página e abrir de novo (o Windows só mostra o piano a processos abertos depois). Não encerrei a página porque não fui eu que a abri.</td></tr>
+</table>
+<p><b>Melhorias aplicadas:</b> M2 (<code>./piano -h</code> cita <code>./piano progresso</code>), M3 (IDs <code>REP-01…06</code> nas semanas certas da ementa; agora toda habilidade aparece na semana do <code>habilidades.json</code>), M6 (mapa da pasta no CLAUDE.md com <code>planos/</code>, <code>gravacoes/_testes/</code>, <code>prompts/</code>, <code>auditoria/</code>). M4 já estava no .gitignore. Endpoints citados nos docs (<code>/api/sair</code>, <code>/api/terminal/eventos</code>) existem em scripts/web.py. Peças citadas na ementa (<code>ode-alegria-md/mj</code>, <code>minueto-sol-petzold-md</code>) existem.</p>
+<!--FIM-->
 <h2 class="g">🟢 Melhoria</h2>
 <table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Sugestão</th></tr>
 <tr><td>M1</td><td>Plano <code>primeira-leitura-do-sol</code> sem aula ("aula -").</td><td><code>"aula": null</code> — o formato permite (null = sem aula) e o plano não foi executado: <b>conforme</b>.</td><td>planos/primeira-leitura-do-sol.json:3</td><td>Ligar à aula quando usado (planos novos com <code>id</code> começando pela data).</td></tr>
@@ -50,10 +59,10 @@ I1 precisa do aluno tocando (<code>./piano calibrar</code>); I3 e I4 são em <co
 
 <h2>Não verificado</h2>
 <ul>
-<li><b><code>./piano portas</code> / <code>--teste 5</code></b>: a página (<code>./piano web</code>) já estava aberta e segurando a porta (respondeu em 127.0.0.1:8765); não rodei comando concorrente. Caminho do Python do Windows em config.json <b>existe</b>.</li>
-<li>ementa × habilidades.json: comparei só os IDs (todos batem; nenhuma habilidade usada falta). Semanas e critérios numéricos item a item não foram comparados.</li>
-<li>Opções de cada subcomando × docs: conferi só os subcomandos (todos existem). Endpoints da página (<code>web/*</code>) × docs não foram conferidos.</li>
-<li>LEIAME × pastas por nível: conferido para 0_iniciante e via _fontes.tsv; tabelas dos níveis 1–4 do LEIAME não conferidas linha a linha.</li>
-<li>MIDIs: os 65 abrem sem erro (catálogo recriado numa cópia, <code>erros: []</code>).</li>
+<li><b><code>./piano portas --teste 5</code></b>: o piano não aparece no Windows agora (nenhuma porta de entrada), então o teste de tocar não deu para fazer. <code>./piano portas</code> rodou e só listou a saída "Microsoft GS Wavetable Synth". Caminho do Python do Windows em config.json <b>existe</b>.</li>
+<li>Latência: fica para <code>./piano calibrar</code> no começo da 1ª aula (combinado).</li>
+<li>Critérios numéricos de cada habilidade × texto da ementa: IDs e semanas batem; os números item a item não foram comparados.</li>
+<li>Endpoints da página que não aparecem nos docs (ex.: <code>/api/plano/*</code>, <code>/api/sessao/*</code>) são internos da página; não documentados por não serem usados pelo professor.</li>
+<li>MIDIs: os 65 abrem sem erro (catálogo recriado, <code>erros: []</code>).</li>
 </ul>
 </body></html>

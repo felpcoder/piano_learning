@@ -13,7 +13,9 @@
   critérios numéricos que o avaliador confere, está em `exercicios/habilidades.json`
   (`./piano ver ESC-01` mostra um item). O estado de cada uma está em `progresso.md`.
 - **Estados:** novo → em estudo → revisão → **dominado**. *Dominado* = critério cumprido em 4 dias
-  diferentes ao longo de pelo menos uma semana (repetição espaçada: revisões em 1, 2, 4, 7, 14 e 30 dias).
+  diferentes ao longo de pelo menos uma semana (repetição espaçada: revisões em 1, 2, 4, 7, 14 e 30 dias) — é o
+  estado que `progresso.py` calcula. A habilidade só conta como **fechada** para avançar quando também cumpre
+  D4 + D5 a frio (`processo-aula.md`).
 - **Medições** (feitas pelo `./piano`, a partir do MIDI):
   - *notas*: certas, erradas (com compasso/tempo), faltando, extras;
   - *tempo*: BPM real × alvo, desvio de cada nota em relação ao pulso (ms), desvio máximo, regularidade,
@@ -44,16 +46,8 @@
 
 ## Rotina diária
 
-**Dia normal (~60 min)**
-1. Aquecimento (5 min): pentacordes lentos, legato, ouvindo o som igual em todos os dedos.
-2. Escalas/arpejos/acordes (12 min): o item da semana + 1 revisão. Metrônomo sempre.
-3. Leitura (8 min): `./piano notas …` (1 rodada) + `./piano leitura …` (5 partituras novas, a partir da semana 3).
-4. Ritmo (5 min): `./piano ritmo …` (6 padrões), contando em voz alta.
-5. Repertório (25 min): trecho difícil isolado → mãos separadas → juntas lento → andamento. Gravar 1 vez.
-6. Fechamento (5 min): tocar algo de que gosta, do começo ao fim, sem parar.
-
-**Dia curto (20 min):** 3 min aquecimento · 5 min escala da semana · 4 min leitura · 8 min o trecho mais difícil da peça.
-**Dia mínimo (5 min):** uma rodada de `./piano notas` **ou** a escala da semana 3 vezes. Manter o hábito vale mais que a duração.
+A aula é **diária, ~1 h, e tudo acontece dentro dela** (não existe dever de casa). A divisão dos blocos, a escada
+de saturação D1–D5 e o aproveitamento mínimo estão em `processo-aula.md` — onde esta ementa divergir, vale ele.
 
 **Como subir o andamento:** comece a 60–70% do alvo. Três tentativas limpas seguidas → +4 a +6 BPM.
 Duas falhas seguidas → volte 4–6 BPM. Nunca "atropele" um erro: pare, isole, conserte devagar.
@@ -73,7 +67,7 @@ escala de Dó mãos juntas; tocar a Ode à Alegria mãos juntas.
 | Ritmo | Semibreve, mínima, semínima; pulso interno | `treino RIT-01`, `treino RIT-00` | ≥ 85% a ±80 ms, 0 faltas |
 | Técnica | Pentacordes de Dó e Sol, legato, peso igual nos dedos | `treino TEC-01` | 0 erros, desvio ≤ 40 ms, legato ≥ 80%, CV ≤ 20% |
 | Escalas | Dó maior 1 oitava, mãos separadas; passagem do polegar; tom/semitom (T T S T T T S) | `treino ESC-01` | ♩=60 colcheias, 0 erros, desvio ≤ 40 ms, máx ≤ 100 ms |
-| Repertório | Concluir as últimas peças do Livro 1 | `capturar` / JSON da peça | Sem parar, ≤ 1 nota errada |
+| Repertório | Concluir as últimas peças do Livro 1 (`REP-01`) | `capturar` / JSON da peça | Sem parar, ≤ 1 nota errada |
 
 ### Semana 2 — Clave de Fá e pausas
 | Área | Conteúdo | Treino | Critério |
@@ -83,7 +77,7 @@ escala de Dó mãos juntas; tocar a Ode à Alegria mãos juntas.
 | Acordes | Tríade maior/menor (4+3 / 3+4 semitons); tríades da escala de Dó em bloco | `treino ACO-01` | 0 erros, notas juntas (≤ 40 ms) |
 | Técnica | Legato × staccato numa mão (pentacorde) | `escala --tipo pentacorde --articulacao staccato` | staccato ≥ 80% |
 | Escalas | Dó maior: consolidar ♩=60 | `treino ESC-01` | idem S1 |
-| Repertório | Ode à Alegria — MD (posição de Dó; semínima pontuada + colcheia) | `tocar ode-alegria-md` | ♩=80, 100% notas, desvio ≤ 50 ms |
+| Repertório | Ode à Alegria — MD (posição de Dó; semínima pontuada + colcheia) (`REP-02`) | `tocar ode-alegria-md` | ♩=80, 100% notas, desvio ≤ 50 ms |
 
 ### Semana 3 — Pauta dupla e compasso ternário
 | Área | Conteúdo | Treino | Critério |
@@ -122,7 +116,7 @@ cadência I–IV–V–I; dinâmica e equilíbrio entre as mãos; começar o Liv
 | Escalas | Ré maior (Fá#, Dó#) e Fá maior (Sib; MD 1-2-3-4) mãos separadas | `treino ESC-04` | ♩=60, 0 erros, ≤ 40 ms |
 | Técnica | Pentacordes de Fá, Ré e Lá m mãos juntas | `treino TEC-02` | assincronia ≤ 30 ms |
 | Acordes | Inversões (fundamental, 1ª, 2ª) de Dó, Fá e Sol | `treino ACO-02` | 0 erros, espalhamento ≤ 35 ms |
-| Repertório | Livro 2 — 1ª peça (escolhida em aula; vira JSON em `exercicios/pecas/`) | `tocar <peça>` | ≥ 97% notas, ≤ 60 ms |
+| Repertório | Livro 2 — 1ª peça (escolhida em aula; vira JSON em `exercicios/pecas/`) (`REP-03`) | `tocar <peça>` | ≥ 97% notas, ≤ 60 ms |
 
 ### Semana 6 — Acidentes, armaduras e a primeira cadência
 | Área | Conteúdo | Treino | Critério |
@@ -141,7 +135,7 @@ cadência I–IV–V–I; dinâmica e equilíbrio entre as mãos; começar o Liv
 | Ritmo | Pausa de colcheia, contratempo, síncope simples | `treino RIT-06` | ≥ 80% das rodadas |
 | Escalas | Sol maior mãos juntas; arpejos de Dó e Sol 1 oitava | `treino ESC-06`, `treino ARP-01` | ♩=66 / ♩=60, 0 erros |
 | Independência | Melodia forte (MD) × acompanhamento suave (ME) | `treino IND-04` | MD ≥ 8–10 acima da ME |
-| Repertório | Peça com anacruse (sugestão: *When the Saints*, tradicional) | `tocar <peça>` | anacruse no lugar, ≥ 97% |
+| Repertório | Peça com anacruse (sugestão: *When the Saints*, tradicional) (`REP-04`) | `tocar <peça>` | anacruse no lugar, ≥ 97% |
 
 ### Semana 8 — Duas oitavas e ritmos diferentes (fechamento do mês 2)
 | Área | Conteúdo | Treino | Critério |
@@ -166,14 +160,14 @@ acorde quebrado; semicolcheias; Minueto em Sol mãos juntas.
 | Acordes | Cadência I–IV–V7–I em Dó, Sol, Fá | `treino ACO-04` | ♩=72, assincronia ≤ 30 ms |
 | Arpejos | Fá maior e Lá menor 1 oitava | `treino ARP-02` | ♩=60, 0 erros |
 | Ritmo | Semicolcheias | `treino RIT-07` | ≥ 80% das rodadas a ♩=60 |
-| Repertório | Minueto em Sol (Petzold), c. 1–8 MD | `tocar minueto-sol-petzold-md` | ♩=80, 100% notas, ≤ 45 ms |
+| Repertório | Minueto em Sol (Petzold), c. 1–8 MD (`REP-05`) | `tocar minueto-sol-petzold-md` | ♩=80, 100% notas, ≤ 45 ms |
 
 ### Semana 10
 | Área | Conteúdo | Treino | Critério |
 |---|---|---|---|
 | Escalas | Dó e Sol 2 oitavas mãos juntas | `treino ESC-08` | ♩=72, assincronia ≤ 30 ms |
 | Acordes | Acompanhamento quebrado na ME (I–IV–V7–I) | `treino ACO-05` | ♩=72, CV ≤ 20% |
-| Repertório | Minueto c. 1–8 mãos juntas (ME conferida com a partitura); peça livre | `tocar …` | 0 hesitações |
+| Repertório | Minueto c. 1–8 mãos juntas (ME conferida com a partitura); peça livre (`REP-06`) | `tocar …` | 0 hesitações |
 
 ### Semana 11
 | Área | Conteúdo | Treino | Critério |
