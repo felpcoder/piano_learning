@@ -27,7 +27,7 @@ I1 precisa do aluno tocando (<code>./piano calibrar</code>); I3 e I4 são em <co
 <li><b>I5 ✔</b> <code>progresso.json</code> <code>aluno.meta_pratica</code> = "aula diária de ~1 h, tudo dentro da aula (processo-aula.md; sem dever de casa)"; <code>progresso.md</code> regenerado.</li>
 <li><b>I6 ✔ (parcial)</b> <code>scripts/musicas.py</code>: quando o prefixo do nome é o próprio nível ("Iniciante - …"), o compositor fica vazio. Ids <b>mantidos</b> (<code>iniciante-NN-…</code>) para não quebrar planos e manter a ordem didática 01–10.</li>
 </ul>
-<!--IMP-->
+<p>Commit <code>b74faf6</code> "correções importantes da auditoria". Depois: testes.py 28/28; planos --validar 2/2 ✓; catálogo 65 peças, 0 erros.</p>
 <table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
 <tr><td>I1</td><td>Latência nunca calibrada.</td><td><code>"latencia_ms": {"som":0,"piano":0,"visual":0}</code>; nenhuma gravação de calibração.</td><td>config.json:7-11</td><td>Rodar <code>./piano calibrar</code> (som e piano) no começo da 1ª aula; o modelo do histórico já pede "Latência calibrada".</td></tr>
 <tr><td>I2</td><td>Gravações de teste (2026-12-12) aparecem como tentativas reais.</td><td><code>./piano resumo</code> → "3 registro(s); 0 aprovado(s)" (pentacorde, ritmo-web, notas-web); <code>gravacoes/ultimo.txt</code> aponta para elas.</td><td>gravacoes/2026-12-12/, gravacoes/ultimo.txt</td><td>Você move para <code>gravacoes/_testes/</code> (ou o código ganha marca "teste" ignorada pelo resumo). Não apaguei nada.</td></tr>
