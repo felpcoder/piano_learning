@@ -1,0 +1,16 @@
+{
+  "id": "minueto-sol-petzold-md",
+  "titulo": "Minueto em Sol (C. Petzold, BWV Anh. 114) — c. 1–8, mão direita",
+  "tipo": "peca",
+  "habilidade": "REP-05",
+  "compasso": "3/4",
+  "bpm": 80,
+  "anacruse": 0,
+  "texto": ["  Meta do 3º mês. Só a mão direita dos 8 primeiros compassos (a ME entra depois, conferindo com a partitura).",
+            "  Dedilhado: use o da sua edição e anote no arquivo (sufixo @dedo) quando combinarmos em aula.",
+            "  Colcheias iguais e leves; o 1º tempo de cada compasso um pouco mais apoiado."],
+  "maos": {
+    "MD": "mf D5/q G4/e A4/e B4/e C5/e | D5/q G4/q G4/q | E5/q C5/e D5/e E5/e F#5/e | G5/q G4/q G4/q | C5/q D5/e C5/e B4/e A4/e | B4/q C5/e B4/e A4/e G4/e | F#4/q G4/e A4/e B4/e G4/e | A4/h. |"
+  },
+  "criterios": {"precisao_min_pct": 100, "desvio_medio_max_ms": 45, "hesitacoes_max": 0, "bpm_tolerancia_pct": 8}
+}

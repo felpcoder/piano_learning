@@ -1,0 +1,16 @@
+{
+  "id": "ritmos-diferentes-C",
+  "titulo": "Independência: colcheias na MD contra mínimas/semínimas na ME (Dó)",
+  "tipo": "tecnica",
+  "habilidade": "IND-05",
+  "compasso": "4/4",
+  "bpm": 60,
+  "anacruse": 0,
+  "texto": ["  MD em colcheias contínuas, ME segura as notas longas. Conte '1 e 2 e' em voz alta.",
+            "  Primeiro mãos separadas, depois juntas devagar."],
+  "maos": {
+    "MD": "( C4/e@1 D4/e@2 E4/e@3 F4/e@4 G4/e@5 F4/e@4 E4/e@3 D4/e@2 | C4/e@1 E4/e@3 G4/e@5 E4/e@3 C4/h@1 ) | ( E4/q@3 D4/q@2 C4/q@1 D4/q@2 | C4/w@1 ) |",
+    "ME": "C3/h@5 G3/h@1 | C3/h@5 G3/h@1 | C3/q@5 E3/q@3 G3/q@1 E3/q@3 | C3/w@5 |"
+  },
+  "criterios": {"erros_max": 0, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "bpm_tolerancia_pct": 8, "assincronia_media_max_ms": 40}
+}

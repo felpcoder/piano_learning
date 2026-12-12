@@ -1,0 +1,16 @@
+{
+  "id": "ode-alegria-md",
+  "titulo": "Ode à Alegria (Beethoven) — melodia, mão direita (posição de Dó)",
+  "tipo": "peca",
+  "habilidade": "REP-02",
+  "compasso": "4/4",
+  "bpm": 80,
+  "anacruse": 0,
+  "articulacao_padrao": "legato",
+  "texto": ["  Posição de Dó: polegar no Dó central (C4). Legato, frases de 4 compassos.",
+            "  Atenção ao ritmo dos compassos 4 e 8: semínima pontuada + colcheia."],
+  "maos": {
+    "MD": "mf E4/q@3 E4/q@3 F4/q@4 G4/q@5 | G4/q@5 F4/q@4 E4/q@3 D4/q@2 | C4/q@1 C4/q@1 D4/q@2 E4/q@3 | E4/q.@3 D4/e@2 D4/h@2 | E4/q@3 E4/q@3 F4/q@4 G4/q@5 | G4/q@5 F4/q@4 E4/q@3 D4/q@2 | C4/q@1 C4/q@1 D4/q@2 E4/q@3 | D4/q.@2 C4/e@1 C4/h@1 |"
+  },
+  "criterios": {"precisao_min_pct": 100, "desvio_medio_max_ms": 50, "desvio_max_ms": 130, "hesitacoes_max": 0, "bpm_tolerancia_pct": 8}
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+gravacoes/**/*.mid
+gravacoes/**/*.jsonl
+.servidor.json

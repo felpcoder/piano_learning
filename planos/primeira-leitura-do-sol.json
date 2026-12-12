@@ -1,0 +1,31 @@
+{
+  "titulo": "Primeira leitura: Dó a Sol (mão direita)",
+  "aula": null,
+  "habilidade": "LEI-PV1",
+  "comentario": "Posição de Dó: polegar no Dó central, um dedo por tecla até o Sol. Olhe para a partitura, não para as mãos. Errar é normal; parar não. Se perder o lugar, entre de novo no próximo tempo.",
+  "etapas": [
+    {
+      "titulo": "Aquecimento: achar as notas",
+      "comentario": "Sem metrônomo. Diga o nome da nota em voz alta antes de tocar.",
+      "exercicio": {"modo": "notas", "de": "C4", "ate": "G4", "n": 8, "saltos": 2},
+      "rodadas": 2,
+      "min_aprovadas": 1
+    },
+    {
+      "titulo": "Leitura: semínimas e mínimas",
+      "comentario": "Na contagem, leia o primeiro compasso inteiro antes de tocar. Mínima = segure 2 tempos inteiros.",
+      "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 1, "saltos": 2, "compassos": 2, "bpm": 60},
+      "rodadas": 5,
+      "min_aprovadas": 4
+    },
+    {
+      "titulo": "Até passar 2: com pausas",
+      "comentario": "Pausa também se conta: tire a mão da tecla e continue contando em voz alta.",
+      "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "saltos": 2, "compassos": 2, "bpm": 60},
+      "ate_aprovar": true,
+      "min_aprovadas": 2,
+      "max_rodadas": 8
+    }
+  ],
+  "aceite": {"todas_etapas": true}
+}

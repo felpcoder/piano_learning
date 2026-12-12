@@ -1,0 +1,72 @@
+{
+ "versao": 1,
+ "quando": "2026-12-12T18:07:55",
+ "comando": "web --sem-abrir",
+ "tipo": "leitura-sessao",
+ "origem": "web",
+ "modo": "ritmo",
+ "habilidade": null,
+ "nivel": "4",
+ "faixa": [],
+ "bpm": "60",
+ "inicio": "2026-12-12T18:06:01",
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 0.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": null,
+  "aprovado": false
+ },
+ "rodadas": [
+  {
+   "partitura": "x/h. x/e x/e | x/e x/e r/q x/h",
+   "compasso": "4/4",
+   "bpm": 60.0,
+   "arquivo": "gravacoes/2026-12-12/180702_ritmo-web.json",
+   "aprovado": false,
+   "notas_certas": 0,
+   "notas_total": 6,
+   "erros": 6,
+   "pct_bom": 0.0,
+   "desvio_medio_ms": null,
+   "params": {
+    "modo": "ritmo",
+    "faixa": "sol-ampla",
+    "nivel": "4",
+    "saltos": "2",
+    "compasso": "",
+    "compassos": "2",
+    "n": "1",
+    "bpm": "60",
+    "click": "som",
+    "contagem": "1"
+   }
+  },
+  {
+   "partitura": "x/h. x/e x/e | x/e x/e r/q x/h",
+   "compasso": "4/4",
+   "bpm": 60.0,
+   "arquivo": "gravacoes/2026-12-12/180719_ritmo-web.json",
+   "aprovado": false,
+   "notas_certas": 0,
+   "notas_total": 6,
+   "erros": 6,
+   "pct_bom": 0.0,
+   "desvio_medio_ms": null,
+   "params": {
+    "modo": "ritmo",
+    "faixa": "sol-ampla",
+    "nivel": "4",
+    "saltos": "2",
+    "compasso": "",
+    "compassos": "2",
+    "n": "1",
+    "bpm": "60",
+    "click": "som",
+    "contagem": "1"
+   }
+  }
+ ]
+}

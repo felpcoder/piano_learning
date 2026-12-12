@@ -1,0 +1,13 @@
+{
+  "python_windows": "C:\\Users\\felp\\AppData\\Local\\anaconda3\\python.exe",
+  "porta_entrada": "Digital Piano",
+  "porta_saida": "Digital Piano",
+  "click_padrao": "som",
+  "contagem_padrao": 1,
+  "latencia_ms": {
+    "som": 0,
+    "piano": 0,
+    "visual": 0
+  },
+  "silencio_s": 3.0
+}

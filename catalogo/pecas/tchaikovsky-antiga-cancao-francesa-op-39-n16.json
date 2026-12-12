@@ -1,0 +1,2057 @@
+{
+ "id": "tchaikovsky-antiga-cancao-francesa-op-39-n16",
+ "titulo": "Tchaikovsky - Antiga cancao francesa (Op 39 n16)",
+ "compositor": "Tchaikovsky",
+ "nivel": "fácil",
+ "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Tchaikovsky - Antiga cancao francesa (Op 39 n16).mid",
+ "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Tchaikovsky - Antiga cancao francesa (Op 39 n16) - partitura.pdf",
+ "bpm": 70.0,
+ "compasso": "2/4",
+ "faixas": [
+  "upper:",
+  "lower:"
+ ],
+ "ajustes": {
+  "brutas": 188,
+  "emendas": 0,
+  "movidas_mais_de_um_quarto": 0,
+  "grade": "semicolcheia",
+  "origem": "partitura",
+  "duplicadas_removidas": 0
+ },
+ "tonalidade": {
+  "armadura": "Bb",
+  "nome": "Sol menor",
+  "relativa": "Si♭ maior / Sol menor",
+  "acidentes_armadura": 2,
+  "tipo": "b",
+  "pct_na_escala": 97.3
+ },
+ "notas": [
+  {
+   "b": 0.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 0.5,
+   "d": 3.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 0.5,
+   "d": 0.5,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 0.5,
+   "d": 0.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 1.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 1.0,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 1.5,
+   "d": 0.5,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 1.5,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 2.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 2.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 2.5,
+   "d": 2.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 2.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 3.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 4.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 4.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 4.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 5.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 5.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 5.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 6.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 6.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 6.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 7.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 8.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 8.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 8.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 9.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 9.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 9.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 10.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 10.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 10.5,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 11.0,
+   "d": 0.25,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 11.25,
+   "d": 0.25,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 11.5,
+   "d": 1.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 11.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 12.0,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 12.5,
+   "d": 1.0,
+   "p": 54,
+   "mao": "ME",
+   "nome": "F#3"
+  },
+  {
+   "b": 12.5,
+   "d": 2.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 12.5,
+   "d": 1.75,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 13.5,
+   "d": 1.0,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 14.25,
+   "d": 0.25,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 14.5,
+   "d": 1.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 14.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 14.5,
+   "d": 1.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 15.5,
+   "d": 1.0,
+   "p": 43,
+   "mao": "ME",
+   "nome": "G2"
+  },
+  {
+   "b": 16.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 16.5,
+   "d": 3.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 16.5,
+   "d": 0.5,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 16.5,
+   "d": 0.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 17.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 17.0,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 17.5,
+   "d": 0.5,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 17.5,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 18.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 18.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 18.5,
+   "d": 2.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 18.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 19.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 20.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 20.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 20.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 21.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 21.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 21.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 22.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 22.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 22.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 23.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 24.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 24.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 24.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 25.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 25.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 25.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 26.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 26.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 26.5,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 27.0,
+   "d": 0.25,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 27.25,
+   "d": 0.25,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 27.5,
+   "d": 1.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 27.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 28.0,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 28.5,
+   "d": 1.0,
+   "p": 54,
+   "mao": "ME",
+   "nome": "F#3"
+  },
+  {
+   "b": 28.5,
+   "d": 2.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 28.5,
+   "d": 1.75,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 29.5,
+   "d": 1.0,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 30.25,
+   "d": 0.25,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 30.5,
+   "d": 2.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 30.5,
+   "d": 2.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 30.5,
+   "d": 2.0,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 32.5,
+   "d": 0.5,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 32.5,
+   "d": 1.0,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 33.0,
+   "d": 0.5,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 33.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 33.5,
+   "d": 0.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 34.0,
+   "d": 0.5,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 34.0,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 34.5,
+   "d": 0.5,
+   "p": 43,
+   "mao": "ME",
+   "nome": "G2"
+  },
+  {
+   "b": 34.5,
+   "d": 1.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 35.0,
+   "d": 0.5,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 35.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 36.0,
+   "d": 0.5,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 36.0,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 36.5,
+   "d": 0.5,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 36.5,
+   "d": 1.0,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 37.0,
+   "d": 0.5,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 37.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 37.5,
+   "d": 1.0,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 38.0,
+   "d": 0.5,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 38.5,
+   "d": 0.5,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 38.5,
+   "d": 1.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 39.0,
+   "d": 0.5,
+   "p": 57,
+   "mao": "ME",
+   "nome": "A3"
+  },
+  {
+   "b": 39.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 40.0,
+   "d": 0.5,
+   "p": 66,
+   "mao": "ME",
+   "nome": "F#4"
+  },
+  {
+   "b": 40.0,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 40.5,
+   "d": 0.5,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 40.5,
+   "d": 0.5,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 40.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 41.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 41.5,
+   "d": 0.5,
+   "p": 67,
+   "mao": "ME",
+   "nome": "G4"
+  },
+  {
+   "b": 42.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 42.5,
+   "d": 2.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 42.5,
+   "d": 2.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 42.5,
+   "d": 2.0,
+   "p": 67,
+   "mao": "ME",
+   "nome": "G4"
+  },
+  {
+   "b": 42.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 43.0,
+   "d": 0.25,
+   "p": 77,
+   "mao": "MD",
+   "nome": "F5"
+  },
+  {
+   "b": 43.25,
+   "d": 0.25,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 43.5,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 44.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 44.5,
+   "d": 1.0,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 44.5,
+   "d": 1.0,
+   "p": 67,
+   "mao": "ME",
+   "nome": "G4"
+  },
+  {
+   "b": 44.5,
+   "d": 1.0,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 45.5,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 46.0,
+   "d": 0.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 46.5,
+   "d": 1.0,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 46.5,
+   "d": 1.5,
+   "p": 66,
+   "mao": "MD",
+   "nome": "F#4"
+  },
+  {
+   "b": 46.5,
+   "d": 1.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 47.5,
+   "d": 1.0,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 48.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 48.5,
+   "d": 3.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 48.5,
+   "d": 0.5,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 48.5,
+   "d": 0.5,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 49.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 49.0,
+   "d": 0.5,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 49.5,
+   "d": 0.5,
+   "p": 62,
+   "mao": "ME",
+   "nome": "D4"
+  },
+  {
+   "b": 49.5,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 50.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 50.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 50.5,
+   "d": 2.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 50.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 51.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 52.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 52.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 52.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 53.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 53.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 53.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 54.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 54.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 54.5,
+   "d": 1.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 55.5,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 56.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 56.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "ME",
+   "nome": "Eb4"
+  },
+  {
+   "b": 56.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 57.0,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 57.5,
+   "d": 1.0,
+   "p": 60,
+   "mao": "ME",
+   "nome": "C4"
+  },
+  {
+   "b": 57.5,
+   "d": 0.5,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 58.0,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 58.5,
+   "d": 1.0,
+   "p": 58,
+   "mao": "ME",
+   "nome": "Bb3"
+  },
+  {
+   "b": 58.5,
+   "d": 0.5,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 59.0,
+   "d": 0.25,
+   "p": 75,
+   "mao": "MD",
+   "nome": "Eb5"
+  },
+  {
+   "b": 59.25,
+   "d": 0.25,
+   "p": 74,
+   "mao": "MD",
+   "nome": "D5"
+  },
+  {
+   "b": 59.5,
+   "d": 1.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 59.5,
+   "d": 0.5,
+   "p": 72,
+   "mao": "MD",
+   "nome": "C5"
+  },
+  {
+   "b": 60.0,
+   "d": 0.5,
+   "p": 70,
+   "mao": "MD",
+   "nome": "Bb4"
+  },
+  {
+   "b": 60.5,
+   "d": 1.0,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 60.5,
+   "d": 1.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 60.5,
+   "d": 1.0,
+   "p": 63,
+   "mao": "MD",
+   "nome": "Eb4"
+  },
+  {
+   "b": 60.5,
+   "d": 1.75,
+   "p": 69,
+   "mao": "MD",
+   "nome": "A4"
+  },
+  {
+   "b": 61.5,
+   "d": 1.0,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 61.5,
+   "d": 1.0,
+   "p": 54,
+   "mao": "ME",
+   "nome": "F#3"
+  },
+  {
+   "b": 61.5,
+   "d": 1.0,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 62.25,
+   "d": 0.25,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  },
+  {
+   "b": 62.5,
+   "d": 2.0,
+   "p": 43,
+   "mao": "ME",
+   "nome": "G2"
+  },
+  {
+   "b": 62.5,
+   "d": 2.0,
+   "p": 50,
+   "mao": "ME",
+   "nome": "D3"
+  },
+  {
+   "b": 62.5,
+   "d": 2.0,
+   "p": 58,
+   "mao": "MD",
+   "nome": "Bb3"
+  },
+  {
+   "b": 62.5,
+   "d": 2.0,
+   "p": 67,
+   "mao": "MD",
+   "nome": "G4"
+  }
+ ],
+ "analise": {
+  "n_compassos": 33,
+  "geral": {
+   "melodia": {
+    "notas": 96,
+    "de": 62,
+    "ate": 77,
+    "extensao_semitons": 15,
+    "teclas_pretas": 20,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.45,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 11,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 7
+   },
+   "baixo": {
+    "notas": 75,
+    "de": 43,
+    "ate": 67,
+    "extensao_semitons": 24,
+    "teclas_pretas": 21,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.14,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "MD": {
+    "notas": 99,
+    "de": 58,
+    "ate": 77,
+    "extensao_semitons": 19,
+    "teclas_pretas": 23,
+    "sem_acidentes": false,
+    "polifonia_max": 2,
+    "notas_por_tempo": 1.45,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 11,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 7
+   },
+   "ME": {
+    "notas": 89,
+    "de": 43,
+    "ate": 67,
+    "extensao_semitons": 24,
+    "teclas_pretas": 29,
+    "sem_acidentes": false,
+    "polifonia_max": 3,
+    "notas_por_tempo": 1.14,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   }
+  },
+  "trechos": [
+   {
+    "compassos": "1-4",
+    "melodia": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "baixo": {
+     "notas": 10,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.3
+    },
+    "MD": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "ME": {
+     "notas": 11,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.8
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "5-8",
+    "melodia": {
+     "notas": 13,
+     "de": 67,
+     "ate": 75,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.62,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 3.1
+    },
+    "baixo": {
+     "notas": 8,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.6
+    },
+    "MD": {
+     "notas": 13,
+     "de": 67,
+     "ate": 75,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.62,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 3.1
+    },
+    "ME": {
+     "notas": 10,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 3.0
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "9-12",
+    "melodia": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "baixo": {
+     "notas": 10,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.3
+    },
+    "MD": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "ME": {
+     "notas": 11,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.8
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "13-16",
+    "melodia": {
+     "notas": 13,
+     "de": 67,
+     "ate": 75,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.62,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 3.1
+    },
+    "baixo": {
+     "notas": 7,
+     "de": 50,
+     "ate": 63,
+     "extensao_semitons": 13,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 0.88,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.5
+    },
+    "MD": {
+     "notas": 13,
+     "de": 67,
+     "ate": 75,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.62,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 3.1
+    },
+    "ME": {
+     "notas": 9,
+     "de": 50,
+     "ate": 63,
+     "extensao_semitons": 13,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 0.88,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 3.0
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "17-20",
+    "melodia": {
+     "notas": 8,
+     "de": 67,
+     "ate": 72,
+     "extensao_semitons": 5,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.0
+    },
+    "baixo": {
+     "notas": 15,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.88,
+     "figuras": [
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 3.2
+    },
+    "MD": {
+     "notas": 8,
+     "de": 67,
+     "ate": 72,
+     "extensao_semitons": 5,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.0
+    },
+    "ME": {
+     "notas": 15,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.88,
+     "figuras": [
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 3.2
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "21-24",
+    "melodia": {
+     "notas": 12,
+     "de": 67,
+     "ate": 77,
+     "extensao_semitons": 10,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 2,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 1,
+     "dificuldade": 3.0
+    },
+    "baixo": {
+     "notas": 8,
+     "de": 50,
+     "ate": 67,
+     "extensao_semitons": 17,
+     "teclas_pretas": 1,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.2
+    },
+    "MD": {
+     "notas": 13,
+     "de": 66,
+     "ate": 77,
+     "extensao_semitons": 11,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 2,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 1,
+     "dificuldade": 3.5
+    },
+    "ME": {
+     "notas": 12,
+     "de": 50,
+     "ate": 67,
+     "extensao_semitons": 17,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 3,
+     "notas_por_tempo": 1.0,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 3.2
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "25-28",
+    "melodia": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "baixo": {
+     "notas": 10,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.3
+    },
+    "MD": {
+     "notas": 12,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.5,
+     "figuras": [
+      "semínima pontuada",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.7
+    },
+    "ME": {
+     "notas": 11,
+     "de": 55,
+     "ate": 63,
+     "extensao_semitons": 8,
+     "teclas_pretas": 4,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.25,
+     "figuras": [
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.8
+    },
+    "MJ_sem_acidentes": false
+   },
+   {
+    "compassos": "29-32",
+    "melodia": {
+     "notas": 14,
+     "de": 62,
+     "ate": 75,
+     "extensao_semitons": 13,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.75,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 3.6
+    },
+    "baixo": {
+     "notas": 7,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 2,
+     "sem_acidentes": false,
+     "polifonia_max": 1,
+     "notas_por_tempo": 0.88,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.3
+    },
+    "MD": {
+     "notas": 16,
+     "de": 58,
+     "ate": 75,
+     "extensao_semitons": 17,
+     "teclas_pretas": 5,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 1.75,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia",
+      "semicolcheia"
+     ],
+     "semicolcheias": 3,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 2,
+     "dificuldade": 4.2
+    },
+    "ME": {
+     "notas": 10,
+     "de": 43,
+     "ate": 63,
+     "extensao_semitons": 20,
+     "teclas_pretas": 3,
+     "sem_acidentes": false,
+     "polifonia_max": 2,
+     "notas_por_tempo": 0.88,
+     "figuras": [
+      "semínima pontuada",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 2.8
+    },
+    "MJ_sem_acidentes": false
+   }
+  ],
+  "trechos_faceis_melodia": []
+ },
+ "duracao_s": 57
+}

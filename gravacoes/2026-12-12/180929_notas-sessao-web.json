@@ -1,0 +1,52 @@
+{
+ "versao": 1,
+ "quando": "2026-12-12T18:09:29",
+ "comando": "web --sem-abrir",
+ "tipo": "leitura-sessao",
+ "origem": "web",
+ "modo": "notas",
+ "habilidade": null,
+ "nivel": "4",
+ "faixa": [
+  "Lá3",
+  "Dó6"
+ ],
+ "bpm": "60",
+ "inicio": "2026-12-12T18:07:55",
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 0.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 16.29,
+  "aprovado": false
+ },
+ "rodadas": [
+  {
+   "partitura": "G5/q",
+   "compasso": "4/4",
+   "bpm": null,
+   "arquivo": "gravacoes/2026-12-12/180921_notas-web.json",
+   "aprovado": false,
+   "notas_certas": 0,
+   "notas_total": 1,
+   "erros": 1,
+   "pct_bom": null,
+   "desvio_medio_ms": null,
+   "tempo_medio_s": 16.29,
+   "params": {
+    "modo": "notas",
+    "faixa": "sol-ampla",
+    "nivel": "4",
+    "saltos": "2",
+    "compasso": "",
+    "compassos": "5",
+    "n": "1",
+    "bpm": "60",
+    "click": "som",
+    "contagem": "1"
+   }
+  }
+ ]
+}

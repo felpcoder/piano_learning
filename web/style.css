@@ -1,0 +1,131 @@
+[hidden] { display: none !important; }
+:root {
+  --fundo: #f6f5f2; --cartao: #fff; --texto: #1d1d1f; --suave: #6b6b70; --borda: #e2e0da;
+  --azul: #1c6fd6; --verde: #1b9e4b; --vermelho: #d62828; --laranja: #e8590c; --amarelo: #e9a100;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+header { display: flex; align-items: center; gap: 18px; padding: 10px 22px; background: var(--cartao); border-bottom: 1px solid var(--borda); }
+header h1 { font-size: 18px; margin: 0; }
+nav { display: flex; gap: 4px; }
+.aba { background: none; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; color: var(--suave); }
+.aba.ativa { background: #ecebe6; color: var(--texto); font-weight: 600; }
+.piano-status { margin-left: auto; font-size: 13px; color: var(--suave); }
+.piano-status.ok::before { content: "● "; color: var(--verde); }
+.piano-status.erro { color: var(--vermelho); }
+main { padding: 16px 22px 40px; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; background: var(--cartao); padding: 12px 14px; border: 1px solid var(--borda); border-radius: 10px; }
+.controles label { display: flex; flex-direction: column; font-size: 12px; color: var(--suave); gap: 3px; }
+.controles select, .controles input { font: inherit; font-size: 14px; padding: 4px 6px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: var(--texto); }
+.controles input[type=number] { width: 64px; }
+.escondido { display: none !important; }
+
+.acoes { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+.acoes .espaco { flex: 1; }
+button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button.primario { background: var(--azul); color: #fff; border-color: var(--azul); font-weight: 600; }
+button.verde { background: var(--verde); border-color: var(--verde); }
+button.discreto { border: none; color: var(--suave); background: none; }
+kbd { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.25); border: 1px solid rgba(0,0,0,.15); margin-left: 4px; }
+
+.palco { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.partitura-box, .resultado, .sessao, .visor, .lista-sessoes .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; }
+.partitura-box { padding: 14px 16px; position: relative; min-height: 260px; }
+.titulo-ex { font-weight: 600; margin-bottom: 6px; }
+.partitura-area { overflow-x: auto; }
+svg.partitura text { font-family: "Segoe UI", system-ui, sans-serif; }
+svg.partitura .clave { font-family: "Segoe UI Symbol", "Noto Music", "Bravura Text", "Bravura", serif; fill: #1d1d1f; }
+svg.partitura .formula { font: 700 21px Georgia, "Times New Roman", serif; fill: #1d1d1f; }
+svg.partitura .acid { font: 600 22px "Segoe UI Symbol", "Segoe UI", sans-serif; fill: #1d1d1f; }
+svg.partitura .tercina { font: italic 600 12px Georgia, serif; fill: #1d1d1f; }
+svg.partitura .rotulo { font-size: 11px; font-weight: 600; }
+svg.partitura .rotulo.erro { fill: var(--vermelho); }
+svg.partitura .cursor { stroke: var(--azul); stroke-width: 2; opacity: .55; }
+svg.partitura .tocada { fill: var(--azul); opacity: .45; }
+
+.batidas { display: flex; gap: 8px; height: 18px; margin: 2px 0 8px; }
+.batidas span { width: 16px; height: 16px; border-radius: 50%; background: #e3e1db; transition: background .06s; }
+.batidas span.forte { width: 18px; height: 18px; }
+.batidas span.ligada { background: var(--azul); }
+.batidas span.ligada.forte { background: var(--laranja); }
+.contagem-grande { position: absolute; right: 22px; top: 10px; font: 700 54px/1 Georgia, serif; color: var(--laranja); }
+
+.legenda { font-size: 12px; color: var(--suave); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+
+.resultado { padding: 12px 14px; margin-bottom: 14px; }
+.resultado.vazio { color: var(--suave); }
+.resultado .veredito { font-size: 20px; font-weight: 700; }
+.resultado .veredito.ok { color: var(--verde); }
+.resultado .veredito.nao { color: var(--vermelho); }
+.resultado .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+.resultado .nums div { background: #f3f2ee; border-radius: 8px; padding: 6px 8px; }
+.resultado .nums b { display: block; font-size: 18px; }
+.resultado .nums small { color: var(--suave); }
+.resultado ul { margin: 6px 0 0; padding-left: 18px; }
+.resultado li { margin-bottom: 4px; }
+.resultado .arq { font-size: 11px; color: var(--suave); word-break: break-all; margin-top: 8px; }
+
+.sessao { padding: 12px 14px; }
+.sessao h3 { margin: 0 0 6px; font-size: 14px; }
+.sessao-resumo { font-size: 13px; color: var(--suave); }
+.rodadas { margin: 8px 0 0; padding-left: 22px; font-size: 13px; max-height: 340px; overflow: auto; }
+.rodadas li { margin-bottom: 3px; }
+.sim { color: var(--verde); font-weight: 700; }
+.nao { color: var(--vermelho); font-weight: 700; }
+
+.sessoes-layout { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 16px; align-items: start; }
+.lista-sessoes { display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 150px); overflow: auto; }
+.lista-sessoes .cartao { padding: 10px 12px; }
+.lista-sessoes .cab { display: flex; justify-content: space-between; gap: 8px; }
+.lista-sessoes .cab b { font-size: 14px; }
+.lista-sessoes .meta { font-size: 12px; color: var(--suave); }
+.lista-sessoes .rod { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.lista-sessoes .rod button { padding: 2px 8px; font-size: 12px; border-radius: 6px; }
+.lista-sessoes .rod button.ok { border-color: var(--verde); color: var(--verde); }
+.lista-sessoes .rod button.nao { border-color: var(--vermelho); color: var(--vermelho); font-weight: 400; }
+.visor { padding: 14px 16px; min-height: 200px; }
+.visor .resultado { border: none; padding: 8px 0 0; }
+
+.aviso { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; max-width: 80vw; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.aviso.erro { background: var(--vermelho); }
+.planos-barra { display: flex; align-items: center; gap: 10px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+.planos-barra .espaco { flex: 1; }
+.planos-barra select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid #ccc; max-width: 460px; }
+.aula-label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--suave); }
+.plano-info { background: #fffaf0; border: 1px solid #f1e2bf; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; }
+.plano-info ul { margin: 4px 0 0; padding-left: 18px; }
+.plano-painel { background: #f0f6ff; border: 1px solid #c9dcf5; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
+.plano-cab { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.plano-titulo { font-size: 17px; font-weight: 700; }
+.plano-meta { font-size: 12px; color: var(--suave); }
+.plano-comentario { margin: 8px 0; white-space: pre-wrap; }
+.plano-comentario:empty, .plano-etapa-coment:empty { display: none; }
+.plano-comentario::before { content: "Professor: "; font-weight: 600; }
+.plano-etapas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0; }
+.plano-etapas li { background: #fff; border: 1px solid #d5e2f3; border-radius: 8px; padding: 6px 10px; font-size: 13px; min-width: 170px; }
+.plano-etapas li.atual { border-color: var(--azul); box-shadow: 0 0 0 2px rgba(28,111,214,.18); }
+.plano-etapas li.passou { border-color: var(--verde); }
+.plano-etapas li.falhou { border-color: var(--vermelho); }
+.plano-etapas .bolinhas { margin-top: 3px; letter-spacing: 2px; }
+.plano-etapas .bolinhas .s { color: var(--verde); } .plano-etapas .bolinhas .n { color: var(--vermelho); } .plano-etapas .bolinhas .p { color: #b9c3cf; }
+.plano-etapa-coment { background: #fff; border-left: 3px solid var(--azul); padding: 6px 10px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
+.final { border: 2px solid; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.final.ok { border-color: var(--verde); background: #effaf2; } .final.nao { border-color: var(--vermelho); background: #fdf1f1; }
+.final h3 { margin: 0 0 4px; }
+.tag-aula { font-size: 11px; background: #ecebe6; border-radius: 5px; padding: 1px 6px; margin-left: 4px; }
+.coment-prof { margin-top: 6px; font-size: 13px; background: #fffaf0; border-left: 3px solid #e9a100; padding: 4px 8px; white-space: pre-wrap; }
+.coment-prof::before { content: "Professor: "; font-weight: 600; }
+.retorno { margin: 8px 0; background: #fffaf0; border: 1px solid #f1e2bf; border-left: 4px solid #e9a100; border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; }
+.retorno:empty { display: none; }
+.retorno::before { content: "Retorno do professor (última vez): "; font-weight: 700; }
+.relogio { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--texto); }
+.relogio.passou { color: var(--laranja); }
+.lista-sessoes .aula-sel { font-size: 12px; padding: 1px 4px; border-radius: 5px; border: 1px solid #ccc; }
+.lista-sessoes .etapa-linha { font-size: 12px; margin-top: 4px; }
+@media (max-width: 1000px) { .palco, .sessoes-layout { grid-template-columns: 1fr; } }
+
+.aula-rec { font-size: 13px; color: #b3261e; font-weight: 600; white-space: nowrap; }
+.aula-rec.terminal { color: #8a5a00; }

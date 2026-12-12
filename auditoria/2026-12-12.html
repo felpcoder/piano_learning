@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Auditoria do tutor — 2026-12-12</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;line-height:1.4}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5em;font-size:.92em}td,th{border:1px solid #bbb;padding:.4em;vertical-align:top}
+th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color:#c60}.g{color:#070}</style></head><body>
+<h1>Auditoria de conformidade — tutor de piano — 2026-12-12</h1>
+<p><b>Resumo:</b> <span class="r">🔴 Urgente: 7</span> · <span class="o">🟠 Importante: 6</span> · <span class="g">🟢 Melhoria: 6</span></p>
+<p>Testes antes: <code>python3 scripts/testes.py</code> → 28/28 · <code>./piano planos --validar</code> → 2 planos válidos (válido só porque o catálogo está velho; ver U4).</p>
+<!--RESULTADO-->
+
+<h2 class="r">🔴 Urgente (corrigido nesta auditoria)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Ação</th></tr>
+<tr><td>U1</td><td>Modelo do histórico tem "Dever de casa" e "Revisão / prática em casa" — contradiz o processo (aula diária, tudo dentro da aula).</td><td><code>## Dever de casa</code> com plano dia normal/curto/mínimo; processo-aula.md:9 "não existe dever de casa separado".</td><td>historico/_modelo.md:3,7,23-29</td><td>Modelo reescrito segundo processo-aula.md: testes a frio, blocos, objetivos micro/macro, gravação da aula, testes a frio de amanhã.</td></tr>
+<tr><td>U2</td><td>README manda "medir o que você tocou em casa" e usa gatilho que não está no processo.</td><td>"estou aqui para uma aula de piano" × processo-aula.md: "estou pronto pra aula".</td><td>README.md:5-6</td><td>Texto alinhado ao processo.</td></tr>
+<tr><td>U3</td><td>Catálogo velho: 9 entradas apontam para arquivos que não existem (peças mudaram de pasta), níveis errados (Spagnoletti "fácil" e Gnossienne "difícil"; hoje estão em <code>2_medio</code>; 5 "Popular" como fácil mas estão em <code>0_iniciante</code>) e faltam 5 peças de <code>0_iniciante</code> (Hot Cross Buns, Au Clair, Lightly Row, London Bridge, Frei Martinho). 60 peças no catálogo × 65 MIDIs.</td><td>Checagem dos caminhos de <code>catalogo.json</code>: 10 "FALTA" (9 peças). Recriado numa cópia: 65 peças, 0 erros.</td><td>catalogo/catalogo.json</td><td>Catálogo recriado com <code>./piano catalogo</code>.</td></tr>
+<tr><td>U3b</td><td>Código não conhece o nível <code>iniciante</code>: fica fora de <code>ORDEM_NIVEL</code> (vai para o fim da lista) e a ajuda de <code>--nivel</code> e o docstring só citam 4 níveis.</td><td><code>NIVEIS</code>/<code>ORDEM_NIVEL</code> sem iniciante; <code>./piano catalogo -h</code>: "(facil, medio, dificil, especialista)".</td><td>scripts/musicas.py:4,40-41; scripts/piano.py (ajuda do --nivel)</td><td>Incluído <code>iniciante</code> como primeiro nível.</td></tr>
+<tr><td>U4</td><td>O plano <code>ode-alegria-escadinha-1</code> usa a música <code>popular-ode-a-alegria-beethoven-tema</code>, que some quando se roda <code>./piano catalogo</code> (o próprio CLAUDE.md e a memória mandam rodar a cada aula) → o plano quebra na aula.</td><td>Na cópia, depois do catálogo: "✗ etapa 1..5: música 'popular-ode-a-alegria-beethoven-tema' não está no catálogo". Plano nunca executado (nenhuma gravação <code>plano-sessao</code>).</td><td>planos/ode-alegria-escadinha-1.json</td><td>Fonte trocada para <code>iniciante-05-ode-a-alegria-beethoven-tema</code> (plano não executado, então editável).</td></tr>
+<tr><td>U5</td><td><code>progresso.md</code> não é o que o script gera: diz 49 habilidades e não tem LEI-PV1/PV2/PV3 (usadas nos planos).</td><td><code>progresso.py md</code> numa cópia → diff: "49 novas" × "52 novas", +3 linhas LEI-PV*.</td><td>progresso.md:8</td><td>Regenerado com <code>./piano progresso md</code>.</td></tr>
+<tr><td>U6</td><td>Docs e memória listam só 4 níveis e mandam começar pelo "fácil" — a escadinha tem de começar pelo <code>0_iniciante</code>.</td><td>"por nível: <code>1_facil 2_medio 3_dificil 4_especialista</code>"; "agora: <code>fácil</code>"; memória: "escolher peça do nível atual (fácil)".</td><td>CLAUDE.md:32,79,82,89; README.md:78; memory/fonte-exercicios.md</td><td>Listas e escadinha corrigidas (começa em iniciante).</td></tr>
+<tr><td>U7</td><td>CLAUDE.md fala em "prática em casa" nas gravações (contradiz o processo).</td><td>"Capturas brutas e avaliações (de aula e de prática em casa)".</td><td>CLAUDE.md:29</td><td>Texto corrigido.</td></tr>
+</table>
+
+<h2 class="o">🟠 Importante (só reportado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
+<tr><td>I1</td><td>Latência nunca calibrada.</td><td><code>"latencia_ms": {"som":0,"piano":0,"visual":0}</code>; nenhuma gravação de calibração.</td><td>config.json:7-11</td><td>Rodar <code>./piano calibrar</code> (som e piano) no começo da 1ª aula; o modelo do histórico já pede "Latência calibrada".</td></tr>
+<tr><td>I2</td><td>Gravações de teste (2026-12-12) aparecem como tentativas reais.</td><td><code>./piano resumo</code> → "3 registro(s); 0 aprovado(s)" (pentacorde, ritmo-web, notas-web); <code>gravacoes/ultimo.txt</code> aponta para elas.</td><td>gravacoes/2026-12-12/, gravacoes/ultimo.txt</td><td>Você move para <code>gravacoes/_testes/</code> (ou o código ganha marca "teste" ignorada pelo resumo). Não apaguei nada.</td></tr>
+<tr><td>I3</td><td><code>_fontes.tsv</code> não bate com os nomes reais em 3 casos e falta 1 peça.</td><td>Sem arquivo: "Spagnoletti - Countess of Farnham's Waltz" (arquivo sem apóstrofo), "Beethoven - Sonata ao Luar (1o e 2o mov)" (pasta é "Sonata ao Luar (Op 27 n2)"), "Pathetique (2o mov, Adagio)" (arquivo sem vírgula). "Popular - Parabens pra voce" sem linha.</td><td>musicas/_fontes.tsv</td><td>Você corrige os nomes no TSV (musicas/ é só leitura para mim).</td></tr>
+<tr><td>I4</td><td>"Parabéns pra você" sem PDF, em <code>1_facil</code>, enquanto as outras populares foram para <code>0_iniciante</code>.</td><td>Único MIDI de 1–4 sem <code>- partitura.pdf</code>.</td><td>musicas/1_facil/Popular - Parabens pra voce.mid</td><td>Mover para <code>0_iniciante</code> (nome "Iniciante - 11 …") ou acrescentar PDF e citar no LEIAME.</td></tr>
+<tr><td>I5</td><td><code>progresso.json</code> descreve prática com "dias curtos de 20 min ou mínimos de 5 min" — lógica de prática em casa, não de aula diária de 1 h.</td><td><code>"meta_pratica": "~60 min/dia, com flexibilidade (dias curtos…)"</code></td><td>progresso.json (aluno.meta_pratica)</td><td>Trocar para "aula diária de ~1 h (processo-aula.md)" — mexe em dado do aluno, por isso deixei para você aprovar.</td></tr>
+<tr><td>I6</td><td>Peças de <code>0_iniciante</code> saem com compositor "Iniciante" e id com número (<code>iniciante-05-…</code>).</td><td>Convenção "&lt;Compositor&gt; - &lt;Título&gt;" × nomes "Iniciante - 05 Ode…".</td><td>scripts/musicas.py:424; musicas/0_iniciante/</td><td>Ou renomear para "Popular - …" (seus arquivos), ou o código tratar "Iniciante - NN" como título sem compositor. Mudar ids agora quebraria planos.</td></tr>
+</table>
+
+<h2 class="g">🟢 Melhoria</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Sugestão</th></tr>
+<tr><td>M1</td><td>Plano <code>primeira-leitura-do-sol</code> sem aula ("aula -").</td><td><code>"aula": null</code> — o formato permite (null = sem aula) e o plano não foi executado: <b>conforme</b>.</td><td>planos/primeira-leitura-do-sol.json:3</td><td>Ligar à aula quando usado (planos novos com <code>id</code> começando pela data).</td></tr>
+<tr><td>M2</td><td><code>./piano progresso</code> funciona e está documentado, mas não aparece em <code>./piano -h</code>.</td><td>Lista de subcomandos do -h sem "progresso".</td><td>piano; scripts/piano.py</td><td>Citar no epílogo do -h.</td></tr>
+<tr><td>M3</td><td>REP-02…06 só aparecem como faixa "REP-01…06" na ementa.</td><td>ementa.md:39</td><td>ementa.md:39</td><td>Listar os IDs por extenso para buscas.</td></tr>
+<tr><td>M4</td><td><code>scripts/__pycache__</code> dentro do projeto.</td><td>ls scripts</td><td>scripts/__pycache__</td><td>No .gitignore (feito).</td></tr>
+<tr><td>M5</td><td><code>0_iniciante</code> sem partitura (LEIAME avisa).</td><td>0 PDFs em 0_iniciante</td><td>musicas/LEIAME.md</td><td>A página já desenha a partitura; ok por enquanto.</td></tr>
+<tr><td>M6</td><td><code>prompts/auditoria.md</code> dentro do tutor.</td><td>prompts/</td><td>prompts/auditoria.md</td><td>Ok; citar no mapa da pasta do CLAUDE.md.</td></tr>
+</table>
+
+<h2>Não verificado</h2>
+<ul>
+<li><b><code>./piano portas</code> / <code>--teste 5</code></b>: a página (<code>./piano web</code>) já estava aberta e segurando a porta (respondeu em 127.0.0.1:8765); não rodei comando concorrente. Caminho do Python do Windows em config.json <b>existe</b>.</li>
+<li>ementa × habilidades.json: comparei só os IDs (todos batem; nenhuma habilidade usada falta). Semanas e critérios numéricos item a item não foram comparados.</li>
+<li>Opções de cada subcomando × docs: conferi só os subcomandos (todos existem). Endpoints da página (<code>web/*</code>) × docs não foram conferidos.</li>
+<li>LEIAME × pastas por nível: conferido para 0_iniciante e via _fontes.tsv; tabelas dos níveis 1–4 do LEIAME não conferidas linha a linha.</li>
+<li>MIDIs: os 65 abrem sem erro (catálogo recriado numa cópia, <code>erros: []</code>).</li>
+</ul>
+</body></html>

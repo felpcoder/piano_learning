@@ -1,0 +1,17 @@
+{
+ "aluno": {
+  "nivel_inicial": "Iniciante: quase concluiu o Livro 1 do Piano Course de Leila Fletcher",
+  "meta_pratica": "~60 min/dia, com flexibilidade (dias curtos de 20 min ou mínimos de 5 min contam)",
+  "objetivos_3_meses": [
+   "ler partitura nas claves de Sol e Fá",
+   "tocar músicas",
+   "técnica e ritmo (escalas, independência das mãos, tempo)"
+  ],
+  "instrumento": "piano digital via USB (Windows)",
+  "metronomo_proprio": "metrônomo no celular",
+  "preferencias": "a definir na 1ª aula: clique do PC, do piano ou do celular; usa fone no piano?"
+ },
+ "inicio_curso": null,
+ "aulas": [],
+ "habilidades": {}
+}

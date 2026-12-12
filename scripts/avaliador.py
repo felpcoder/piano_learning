@@ -1,0 +1,865 @@
+# -*- coding: utf-8 -*-
+"""Avaliador: compara o que foi tocado (eventos MIDI) com o exercício esperado.
+
+Puro Python (roda no Windows e no WSL). Usado pelos exercícios ao vivo e pelo
+comando `./piano avaliar`.
+
+Como funciona
+1. Extrai as notas tocadas (início, fim, velocidade, pedal) dos eventos MIDI.
+2. Separa por mão (quando o exercício tem MD e ME sem sobreposição de registro).
+3. Alinha esperado × tocado (Needleman-Wunsch): por altura nos exercícios de notas,
+   por tempo nos exercícios de ritmo. Resultado: certas, erradas, faltando, extras.
+4. Ajusta uma grade de pulso às notas certas (mínimos quadrados, com um deslocamento
+   novo a cada hesitação). Daí saem o BPM real, o desvio de cada nota (ms) e as hesitações.
+   Com metrônomo do script, mede também o desvio em relação ao clique (descontando a latência).
+5. Mede dinâmica (velocity), articulação (legato/staccato pela duração), sincronia das
+   mãos, simultaneidade dos acordes e possíveis problemas de dedilhado (passagens do polegar).
+6. Confere os critérios do exercício e gera observações curtas.
+"""
+from __future__ import annotations
+
+import math
+import statistics as st
+
+from teoria import DINAMICAS, ler_nota, localizar, nome_pt
+
+JANELAS_MS = {"perfeito": 40, "bom": 80, "ok": 120}
+
+CRITERIOS_PADRAO = {
+    "escala": {"erros_max": 0, "desvio_medio_max_ms": 50, "desvio_max_ms": 120, "hesitacoes_max": 0,
+               "bpm_tolerancia_pct": 6},
+    "acordes": {"erros_max": 0, "desvio_medio_max_ms": 60, "hesitacoes_max": 0, "espalhamento_max_ms": 40,
+                "bpm_tolerancia_pct": 8},
+    "peca": {"precisao_min_pct": 95, "extras_max": 0, "desvio_medio_max_ms": 60, "hesitacoes_max": 0,
+             "bpm_tolerancia_pct": 8},
+    "tecnica": {"erros_max": 0, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "bpm_tolerancia_pct": 6},
+    "ritmo": {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85},
+}
+
+
+# ----------------------------------------------------------------- utilidades
+def _media(x):
+    return sum(x) / len(x) if x else None
+
+
+def _r(x, n=1):
+    return None if x is None else round(x, n)
+
+
+def _stats(valores):
+    if not valores:
+        return None
+    ab = [abs(v) for v in valores]
+    n = len(valores)
+    return {
+        "n": n,
+        "medio_abs": _r(_media(ab)),
+        "max_abs": _r(max(ab)),
+        "dp": _r(st.pstdev(valores)) if n > 1 else 0.0,
+        "media_com_sinal": _r(_media(valores)),
+        "pct_ate_40ms": _r(100 * sum(a <= 40 for a in ab) / n),
+        "pct_ate_80ms": _r(100 * sum(a <= 80 for a in ab) / n),
+        "pct_ate_120ms": _r(100 * sum(a <= 120 for a in ab) / n),
+    }
+
+
+def _nome(n):
+    if n.get("nome"):
+        try:
+            return ler_nota(n["nome"]).pt()
+        except ValueError:
+            pass
+    return nome_pt(n["p"]) if n.get("p") is not None else "x"
+
+
+def _bemol(n):
+    return bool(n.get("nome")) and "b" in n["nome"][1:]
+
+
+def classificar_ms(dev):
+    a = abs(dev)
+    for nome, lim in JANELAS_MS.items():
+        if a <= lim:
+            return nome
+    return "fora"
+
+
+# ----------------------------------------------------------------- notas tocadas
+def extrair_notas(eventos):
+    """Eventos {t, tipo: on|off|cc, nota, vel, cc, valor, canal} → notas {p, t, vel, off, pedal}."""
+    evs = sorted(eventos, key=lambda e: e["t"])
+    notas, ativos = [], {}
+    pedal, ini, trechos = False, None, []
+    t_fim = evs[-1]["t"] if evs else 0.0
+    for e in evs:
+        if e.get("canal") == 9:      # canal 10 = cliques do metrônomo enviados ao piano
+            continue
+        tp = e["tipo"]
+        if tp == "on":
+            if e["nota"] in ativos:
+                notas[ativos[e["nota"]]]["off"] = e["t"]
+            ativos[e["nota"]] = len(notas)
+            notas.append({"p": e["nota"], "t": e["t"], "vel": e.get("vel", 64), "off": None})
+        elif tp == "off":
+            i = ativos.pop(e["nota"], None)
+            if i is not None:
+                notas[i]["off"] = e["t"]
+        elif tp == "cc" and e.get("cc") == 64:
+            baixo = e.get("valor", 0) >= 64
+            if baixo and not pedal:
+                pedal, ini = True, e["t"]
+            elif not baixo and pedal:
+                pedal = False
+                trechos.append((ini, e["t"]))
+    if pedal:
+        trechos.append((ini, t_fim))
+    for i in ativos.values():
+        notas[i]["off"] = max(t_fim, notas[i]["t"])
+    for n in notas:
+        n["pedal"] = any(a < n["off"] and b > n["t"] for a, b in trechos)
+    return notas, trechos
+
+
+# ----------------------------------------------------------------- alinhamento
+def _nw(n, m, sc, gap=-1.5):
+    S = [[0.0] * (m + 1) for _ in range(n + 1)]
+    P = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        S[i][0], P[i][0] = i * gap, 2
+    for j in range(1, m + 1):
+        S[0][j], P[0][j] = j * gap, 3
+    for i in range(1, n + 1):
+        Si, Sp, Pi = S[i], S[i - 1], P[i]
+        for j in range(1, m + 1):
+            best, p = Sp[j] + gap, 2
+            v = Si[j - 1] + gap
+            if v > best:
+                best, p = v, 3
+            s = sc(i - 1, j - 1)
+            if s is not None:
+                v = Sp[j - 1] + s
+                if v >= best:
+                    best, p = v, 1
+            Si[j], Pi[j] = best, p
+    pares, i, j = [], n, m
+    while i > 0 or j > 0:
+        p = P[i][j] if (i > 0 and j > 0) else (2 if i > 0 else 3)
+        if p == 1:
+            pares.append((i - 1, j - 1))
+            i, j = i - 1, j - 1
+        elif p == 2:
+            pares.append((i - 1, None))
+            i -= 1
+        else:
+            pares.append((None, j - 1))
+            j -= 1
+    return pares[::-1]
+
+
+def _ordenar_tocadas(idx, toc):
+    idx = sorted(idx, key=lambda j: toc[j]["t"])
+    grupos, atual = [], []
+    for j in idx:
+        if atual and toc[j]["t"] - toc[atual[-1]]["t"] > 0.035:
+            grupos.append(atual)
+            atual = []
+        atual.append(j)
+    if atual:
+        grupos.append(atual)
+    return [j for g in grupos for j in sorted(g, key=lambda j: toc[j]["p"])]
+
+
+def _fluxos(esp, toc, modo):
+    maos = {n.get("mao") for n in esp}
+    if modo == "altura" and {"MD", "ME"} <= maos:
+        pmd = [n["p"] for n in esp if n.get("mao") == "MD"]
+        pme = [n["p"] for n in esp if n.get("mao") == "ME"]
+        if max(pme) < min(pmd):
+            corte = (max(pme) + min(pmd)) / 2
+            return [([i for i, n in enumerate(esp) if n.get("mao") == "ME"],
+                     [j for j, x in enumerate(toc) if x["p"] < corte]),
+                    ([i for i, n in enumerate(esp) if n.get("mao") == "MD"],
+                     [j for j, x in enumerate(toc) if x["p"] > corte])]
+    return [(list(range(len(esp))), list(range(len(toc))))]
+
+
+def _alinhar(esp, toc, ie, it, modo, mapa):
+    ie = sorted(ie, key=lambda i: (esp[i]["b"], esp[i]["p"] or 0))
+    it = _ordenar_tocadas(it, toc)
+    bt = {j: mapa(toc[j]["t"]) for j in it} if mapa else None
+
+    def sc(a, c):
+        e, x = esp[ie[a]], toc[it[c]]
+        certo = e["p"] is None or e["p"] == x["p"]
+        if modo == "ritmo":
+            db = abs(bt[it[c]] - e["b"])
+            return None if db > 0.5 else 4.0 - 8.0 * db
+        s = 4.0 if certo else -1.0
+        if bt is not None:
+            db = abs(bt[it[c]] - e["b"])
+            if not certo and db > 0.5:
+                return None
+            s -= min(db, 2.0)
+        return s
+
+    if modo == "ritmo" and bt is None:
+        return [(i, None) for i in ie] + [(None, j) for j in it]
+    return [(ie[a] if a is not None else None, it[c] if c is not None else None)
+            for a, c in _nw(len(ie), len(it), sc)]
+
+
+def _alinhar_todos(esp, toc, fluxos, modo, mapa):
+    pares = []
+    for ie, it in fluxos:
+        pares += _alinhar(esp, toc, ie, it, modo, mapa)
+    return pares
+
+
+def _reparar(pares, esp, toc, mapa, janela=0.5):
+    """Casa 'faltou' + 'extra' da mesma altura e próximos no tempo (ex.: acorde tocado em outra ordem)."""
+    faltas = [i for i, j in pares if j is None and i is not None]
+    extras = [j for i, j in pares if i is None and j is not None]
+    if not faltas or not extras:
+        return pares
+    bt = {j: mapa(toc[j]["t"]) for j in extras}
+    usados, novos = set(), {}
+    for i in sorted(faltas, key=lambda i: esp[i]["b"]):
+        cand = [j for j in extras if j not in usados and toc[j]["p"] == esp[i]["p"]
+                and abs(bt[j] - esp[i]["b"]) <= janela]
+        if cand:
+            j = min(cand, key=lambda j: abs(bt[j] - esp[i]["b"]))
+            usados.add(j)
+            novos[i] = j
+    if not novos:
+        return pares
+    out = [(i, j) for i, j in pares if not (j is None and i in novos) and not (i is None and j in usados)]
+    return out + list(novos.items())
+
+
+def _pontos(pares, esp, toc, modo):
+    return sorted((esp[i]["b"], toc[j]["t"], (i, j)) for i, j in pares
+                  if i is not None and j is not None and (modo == "ritmo" or esp[i]["p"] == toc[j]["p"]))
+
+
+# ----------------------------------------------------------------- ajuste de tempo
+def ajustar_tempo(pontos, spb_alvo):
+    """Ajusta t = deslocamento_segmento + spb·b. Um segmento novo começa a cada hesitação."""
+    if len(pontos) < 2:
+        return None
+    pts = sorted(pontos)
+    razoes = []
+    for a, c in zip(pts, pts[1:]):
+        if c[0] - a[0] >= 0.2:
+            razoes.append((c[1] - a[1]) / (c[0] - a[0]))
+    spb0 = st.median(razoes) if razoes else spb_alvo
+    spb0 = min(max(spb0, 0.4 * spb_alvo), 2.5 * spb_alvo)
+    segs, hes = [[pts[0]]], []
+    for a, c in zip(pts, pts[1:]):
+        extra = (c[1] - a[1]) - (c[0] - a[0]) * spb0
+        if extra > max(0.75 * spb0, 0.35):
+            hes.append({"b": c[0], "pausa_s": round(extra, 2), "t_antes": round(a[1], 4), "t_depois": round(c[1], 4)})
+            segs.append([])
+        segs[-1].append(c)
+    num = den = 0.0
+    for s in segs:
+        mb = _media([p[0] for p in s])
+        mt = _media([p[1] for p in s])
+        num += sum((p[0] - mb) * (p[1] - mt) for p in s)
+        den += sum((p[0] - mb) ** 2 for p in s)
+    spb = num / den if den > 1e-9 else spb0
+    if spb <= 0.2 * spb_alvo or spb > 5 * spb_alvo:
+        spb = spb0
+    info, residuos = [], {}
+    for s in segs:
+        off = _media([p[1] - spb * p[0] for p in s])
+        info.append((min(p[1] for p in s), off))
+        for p in s:
+            residuos[p[2]] = p[1] - (off + spb * p[0])
+
+    def mapa(t):
+        off = info[0][1]
+        for t_ini, o in info:
+            if t >= t_ini - 0.5 * spb:
+                off = o
+        return (t - off) / spb
+
+    return {"spb": spb, "hesitacoes": hes, "residuos": residuos, "mapa": mapa, "n_segmentos": len(segs)}
+
+
+# ----------------------------------------------------------------- avaliação principal
+def avaliar(ex, eventos, grade=None):
+    """Compara. `grade` (opcional): {t0, spb, latencia_s} quando o metrônomo do script tocou."""
+    esp = ex["notas"]
+    modo = ex.get("modo") or ("ritmo" if all(n["p"] is None for n in esp) else "altura")
+    toc, pedal = extrair_notas(eventos)
+    bpm_alvo = float(ex["bpm"])
+    spb_alvo = 60.0 / bpm_alvo
+    comp, anac = ex.get("compasso", "4/4"), ex.get("anacruse", 0.0)
+
+    mapa_g = None
+    if grade and grade.get("t0") is not None:
+        t0, spbg, lat = grade["t0"], grade.get("spb", spb_alvo), grade.get("latencia_s") or 0.0
+
+        def mapa_g(t):
+            return (t - lat - t0) / spbg
+
+    fluxos = _fluxos(esp, toc, modo)
+    mapa = mapa_g
+    if modo == "ritmo" and mapa is None and toc and esp:
+        t1 = min(x["t"] for x in toc)
+        b1 = min(n["b"] for n in esp)
+
+        def mapa(t):
+            return b1 + (t - t1) / spb_alvo
+
+    pares = _alinhar_todos(esp, toc, fluxos, modo, mapa)
+    aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo)
+    if aj:
+        pares = _alinhar_todos(esp, toc, fluxos, modo, aj["mapa"])
+        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
+
+    mapa_final = aj["mapa"] if aj else mapa_g
+    if modo == "altura" and mapa_final:
+        pares = _reparar(pares, esp, toc, mapa_final)
+        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
+
+    par_de = {i: j for i, j in pares if i is not None}
+    extras = sorted(j for i, j in pares if i is None and j is not None)
+    spb_real = aj["spb"] if aj else spb_alvo
+
+    # --- detalhe por nota esperada
+    det, n_ok, n_err, n_falta = [], 0, 0, 0
+    dev_int, dev_met = [], []
+    for i, n in enumerate(esp):
+        j = par_de.get(i)
+        item = {"i": i, "comp": n.get("comp"), "tempo": n.get("tempo"), "mao": n.get("mao"),
+                "esperada": _nome(n), "dedo": n.get("dedo")}
+        if j is None:
+            item["status"] = "faltou"
+            n_falta += 1
+        else:
+            x = toc[j]
+            certo = n["p"] is None or n["p"] == x["p"]
+            item.update(status="ok" if certo else "errada",
+                        tocada=nome_pt(x["p"], _bemol(n)), vel=x["vel"], t=round(x["t"], 4))
+            if certo:
+                n_ok += 1
+                if aj and (i, j) in aj["residuos"]:
+                    r = aj["residuos"][(i, j)] * 1000
+                    item["desvio_ms"] = round(r, 1)
+                    dev_int.append(r)
+                if mapa_g:
+                    d = (x["t"] - (grade.get("latencia_s") or 0.0) - (grade["t0"] + n["b"] * grade.get("spb", spb_alvo))) * 1000
+                    item["vs_metronomo_ms"] = round(d, 1)
+                    dev_met.append(d)
+            else:
+                n_err += 1
+            if x["off"] is not None and n.get("d"):
+                item["dur_razao"] = round((x["off"] - x["t"]) / (n["d"] * spb_real), 2)
+                item["pedal"] = x["pedal"]
+        det.append(item)
+
+    total = len(esp)
+    res = {"modo": modo, "titulo": ex.get("titulo"), "tipo": ex.get("tipo"), "habilidade": ex.get("habilidade"),
+           "notas": {"esperadas": total, "corretas": n_ok, "erradas": n_err, "faltando": n_falta,
+                     "extras": len(extras), "tocadas": len(toc),
+                     "precisao_pct": _r(100 * n_ok / total) if total else None}}
+
+    # --- tempo
+    d_tipica = st.median([n["d"] for n in esp]) if esp else 1.0
+    hes, insercoes = [], []
+    for h in (aj["hesitacoes"] if aj else []):
+        dentro = [j for j in extras if h["t_antes"] < toc[j]["t"] < h["t_depois"]]
+        explicado = len(dentro) * spb_real * d_tipica
+        if dentro:
+            h = dict(h, notas=[nome_pt(toc[j]["p"]) for j in dentro])
+        if dentro and h["pausa_s"] - explicado <= max(0.75 * spb_real, 0.35):
+            insercoes.append(h)          # não parou: tocou nota(s) a mais e isso deslocou o resto
+        else:
+            hes.append(h)
+    t_int, t_met = _stats(dev_int), _stats(dev_met)
+    bpm_real = 60 / spb_real if aj else None
+    deriva = None
+    pts = _pontos(pares, esp, toc, modo)
+    if len(pts) >= 8:
+        meio = len(pts) // 2
+        a1, a2 = ajustar_tempo(pts[:meio], spb_alvo), ajustar_tempo(pts[meio:], spb_alvo)
+        if a1 and a2:
+            deriva = {"bpm_inicio": _r(60 / a1["spb"]), "bpm_fim": _r(60 / a2["spb"]),
+                      "variacao_pct": _r(100 * (a1["spb"] / a2["spb"] - 1))}
+    pelo_clique = (modo == "ritmo" or ex.get("tipo") == "leitura") and bool(t_met)
+    primario = t_met if pelo_clique else t_int
+    res["tempo"] = {
+        "bpm_alvo": bpm_alvo, "bpm_real": _r(bpm_real),
+        "bpm_dif_pct": _r(100 * (bpm_real - bpm_alvo) / bpm_alvo) if bpm_real else None,
+        "desvio_medio_ms": primario["medio_abs"] if primario else None,
+        "desvio_max_ms": primario["max_abs"] if primario else None,
+        "regularidade_dp_ms": t_int["dp"] if t_int else None,
+        "interno": t_int, "metronomo": t_met,
+        "tendencia_vs_metronomo_ms": t_met["media_com_sinal"] if t_met else None,
+        "hesitacoes": len(hes),
+        "hesitacoes_onde": [dict(h, **dict(zip(("comp", "tempo"), localizar(h["b"], comp, anac)))) for h in hes],
+        "insercoes": len(insercoes),
+        "insercoes_onde": [dict(h, **dict(zip(("comp", "tempo"), localizar(h["b"], comp, anac)))) for h in insercoes],
+        "deriva": deriva,
+        "referencia": "metronomo" if pelo_clique else "pulso_proprio",
+    }
+    if modo == "ritmo" or ex.get("tipo") == "leitura":
+        devs = [d.get("vs_metronomo_ms", d.get("desvio_ms")) for d in det if d["status"] == "ok"]
+        devs = [d for d in devs if d is not None]
+        cl = [classificar_ms(d) for d in devs]
+        res["ritmo"] = {k: cl.count(k) for k in ("perfeito", "bom", "ok", "fora")}
+        res["ritmo"]["pct_bom"] = _r(100 * sum(c in ("perfeito", "bom") for c in cl) / total) if total else None
+        for d in det:
+            v = d.get("vs_metronomo_ms", d.get("desvio_ms"))
+            if d["status"] == "ok" and v is not None:
+                d["classe"] = classificar_ms(v)
+
+    # --- dinâmica
+    tocadas_casadas = [(esp[i], toc[j]) for i, j in pares if i is not None and j is not None]
+    vels = [x["vel"] for _, x in tocadas_casadas]
+    din = {}
+    if vels:
+        m = _media(vels)
+        din = {"vel_media": _r(m), "vel_min": min(vels), "vel_max": max(vels),
+               "vel_dp": _r(st.pstdev(vels)), "cv_pct": _r(100 * st.pstdev(vels) / m) if m else None}
+        for mao in ("MD", "ME"):
+            v = [x["vel"] for e, x in tocadas_casadas if e.get("mao") == mao]
+            if v:
+                din[f"vel_media_{mao}"] = _r(_media(v))
+        pol = [x["vel"] for e, x in tocadas_casadas if e.get("dedo") == 1]
+        outros = [x["vel"] for e, x in tocadas_casadas if e.get("dedo") not in (None, 1)]
+        if len(pol) >= 2 and len(outros) >= 2:
+            din["polegar_vs_outros"] = _r(_media(pol) - _media(outros))
+        din["checagens"] = _checar_dinamica(ex, tocadas_casadas)
+        eq = ex.get("equilibrio")
+        if eq and f"vel_media_{eq['mais_forte']}" in din:
+            outro = "ME" if eq["mais_forte"] == "MD" else "MD"
+            if f"vel_media_{outro}" in din:
+                dif = din[f"vel_media_{eq['mais_forte']}"] - din[f"vel_media_{outro}"]
+                din["equilibrio"] = {"mais_forte": eq["mais_forte"], "diferenca": _r(dif),
+                                     "minimo": eq.get("dif_min", 8), "ok": dif >= eq.get("dif_min", 8)}
+    res["dinamica"] = din
+
+    # --- articulação
+    art = {}
+    for tipo, nome in (("leg", "legato"), ("st", "staccato")):
+        alvo = [d for d, n in zip(det, esp) if (n.get("art") or ex.get("art_padrao")) == tipo
+                and d.get("dur_razao") is not None and not d.get("pedal")]
+        if alvo:
+            rz = [d["dur_razao"] for d in alvo]
+            ok = [r >= 0.85 for r in rz] if tipo == "leg" else [r <= 0.6 for r in rz]
+            art[nome] = {"n": len(rz), "razao_media": _r(_media(rz), 2), "pct_ok": _r(100 * sum(ok) / len(ok))}
+            if tipo == "leg":
+                art[nome]["pct_encavaladas"] = _r(100 * sum(r > 1.35 for r in rz) / len(rz))
+    art["pedal_usado"] = bool(pedal)
+    res["articulacao"] = art
+
+    # --- mãos e acordes
+    por_b = {}
+    for i, j in pares:
+        if i is not None and j is not None and esp[i]["p"] == toc[j]["p"]:
+            por_b.setdefault(esp[i]["b"], {}).setdefault(esp[i].get("mao"), []).append(toc[j]["t"])
+    assinc, espalh = [], []
+    for b, maos in por_b.items():
+        if "MD" in maos and "ME" in maos:
+            assinc.append((_media(maos["MD"]) - _media(maos["ME"])) * 1000)
+        for ts in maos.values():
+            if len(ts) >= 2:
+                espalh.append((max(ts) - min(ts)) * 1000)
+    if assinc:
+        res["maos"] = {"assincronia_media_ms": _r(_media([abs(a) for a in assinc])),
+                       "assincronia_max_ms": _r(max(abs(a) for a in assinc)),
+                       "md_menos_me_ms": _r(_media(assinc)), "n": len(assinc)}
+    if espalh:
+        res["acordes"] = {"espalhamento_medio_ms": _r(_media(espalh)), "espalhamento_max_ms": _r(max(espalh)),
+                          "n": len(espalh)}
+
+    # --- dedilhado (passagens do polegar)
+    res["dedilhado"] = _passagens(esp, det)
+
+    # --- extras
+    res["extras"] = []
+    casados_t = sorted((toc[j]["t"], toc[j]["p"]) for i, j in pares if i is not None and j is not None)
+    alturas_esp = {n["p"] for n in esp if n["p"] is not None}
+    for j in extras:
+        x = toc[j]
+        b = aj["mapa"](x["t"]) if aj else None
+        anteriores = [p for t, p in casados_t if t < x["t"]]
+        e = {"tocada": nome_pt(x["p"]), "t": round(x["t"], 3), "vel": x["vel"],
+             "repetida": bool(anteriores) and anteriores[-1] == x["p"],
+             "fora_do_exercicio": modo == "altura" and x["p"] not in alturas_esp}
+        if b is not None:
+            e["b"] = round(b, 2)
+            e["comp"], e["tempo"] = localizar(b, comp, anac)
+        res["extras"].append(e)
+    res["detalhe"] = det
+    if modo == "altura":
+        seq = {}
+        for mao in sorted({n.get("mao") or "-" for n in esp}):
+            grupos = {}
+            for n in esp:
+                if (n.get("mao") or "-") == mao:
+                    grupos.setdefault(n["b"], []).append(_nome(n))
+            nomes = ["+".join(v) for _, v in sorted(grupos.items())]
+            seq[mao] = " ".join(nomes[:24]) + (" …" if len(nomes) > 24 else "")
+        res["sequencia_esperada"] = seq
+
+    # --- pontuação, critérios, observações
+    res["pontuacao"] = _pontuacao(res)
+    crit = dict(CRITERIOS_PADRAO.get(ex.get("tipo"), {}))
+    crit.update(ex.get("criterios") or {})
+    res["criterios"] = _checar(crit, res)
+    res["aprovado"] = bool(res["criterios"]) and all(c["ok"] for c in res["criterios"].values())
+    res["observacoes"] = _observacoes(res)
+    return res
+
+
+def _checar_dinamica(ex, casadas):
+    out = []
+    spans = ex.get("dinamicas") or []
+    anterior = {}
+    for s in spans:
+        v = [(e["b"], x["vel"]) for e, x in casadas
+             if s["de_b"] <= e["b"] < s["ate_b"] and (s.get("mao") in (None, e.get("mao")))]
+        if len(v) < 2:
+            continue
+        media = _media([a[1] for a in v])
+        item = {"tipo": s["tipo"], "mao": s.get("mao"), "de_b": s["de_b"], "ate_b": s["ate_b"], "vel_media": _r(media)}
+        if s["tipo"] in ("cresc", "dim"):
+            xs = [a[0] for a in v]
+            ys = [a[1] for a in v]
+            mx, my = _media(xs), _media(ys)
+            den = sum((x - mx) ** 2 for x in xs)
+            incl = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / den if den else 0
+            delta = incl * (max(xs) - min(xs))
+            item["variacao"] = _r(delta)
+            item["ok"] = delta >= 10 if s["tipo"] == "cresc" else delta <= -10
+        else:
+            prev = anterior.get(s.get("mao"))
+            if prev:
+                dif = media - prev[1]
+                r_atual, r_prev = DINAMICAS.index(s["tipo"]), DINAMICAS.index(prev[0])
+                item["comparado_com"] = prev[0]
+                item["diferenca"] = _r(dif)
+                if r_atual > r_prev:
+                    item["ok"] = dif >= 8
+                elif r_atual < r_prev:
+                    item["ok"] = dif <= -8
+            anterior[s.get("mao")] = (s["tipo"], media)
+        out.append(item)
+    return out
+
+
+def _sinal(x):
+    return (x > 0) - (x < 0)
+
+
+def _passagens(esp, det):
+    """Passagens do polegar/cruzamentos esperados pelo dedilhado e o que aconteceu nelas."""
+    out = []
+    for mao in ("MD", "ME"):
+        seq = [(n, d) for n, d in zip(esp, det) if n.get("mao") == mao and n.get("dedo") and n.get("p") is not None]
+        contagem = {}
+        for n, _ in seq:
+            contagem[n["b"]] = contagem.get(n["b"], 0) + 1
+        seq = [(n, d) for n, d in seq if contagem[n["b"]] == 1]       # ignora acordes
+        seq.sort(key=lambda a: a[0]["b"])
+        for k in range(1, len(seq)):
+            (n1, d1), (n2, d2) = seq[k - 1], seq[k]
+            dp, dd = _sinal(n2["p"] - n1["p"]), _sinal(n2["dedo"] - n1["dedo"])
+            if not dp or not dd:
+                continue
+            cruza = (dp != dd) if mao == "MD" else (dp == dd)
+            if not cruza:
+                continue
+            item = {"mao": mao, "nota": d2["esperada"], "comp": n2.get("comp"), "tempo": n2.get("tempo"),
+                    "direcao": "sobe" if dp > 0 else "desce", "dedos": f"{n1['dedo']}→{n2['dedo']}"}
+            if d1.get("desvio_ms") is not None and d2.get("desvio_ms") is not None:
+                item["atraso_ms"] = round(d2["desvio_ms"] - d1["desvio_ms"], 1)
+            if d1.get("vel") is not None and d2.get("vel") is not None:
+                item["salto_vel"] = d2["vel"] - d1["vel"]
+            item["suspeita"] = bool(item.get("atraso_ms", 0) > 40 or abs(item.get("salto_vel", 0)) > 15
+                                    or d2["status"] != "ok")
+            out.append(item)
+    return {"passagens": out,
+            "obs": "O MIDI não registra qual dedo foi usado; as passagens com atraso ou salto de volume "
+                   "indicam possível dedilhado errado ou passagem do polegar mal preparada."} if out else {}
+
+
+def _pontuacao(r):
+    n = r["notas"]
+    if not n["esperadas"]:
+        return None
+    prec = n["corretas"] / n["esperadas"]
+    prec = max(0.0, prec - min(0.3, n["extras"] / n["esperadas"]))
+    t = r["tempo"]
+    s_t = max(0.0, 1 - t["desvio_medio_ms"] / 100) if t["desvio_medio_ms"] is not None else 0.0
+    s_b = max(0.0, 1 - abs(t["bpm_dif_pct"] or 0) / 20) if t["bpm_dif_pct"] is not None else 0.0
+    p = 100 * (0.6 * prec + 0.3 * s_t + 0.1 * s_b) - 5 * t["hesitacoes"]
+    return int(round(max(0, min(100, p))))
+
+
+def _checar(crit, r):
+    out = {}
+    n, t, d = r["notas"], r["tempo"], r.get("dinamica", {})
+
+    def add(k, valor, alvo, ok, desc):
+        out[k] = {"valor": valor, "alvo": alvo, "ok": bool(ok) if valor is not None else False, "desc": desc}
+
+    for k, alvo in crit.items():
+        if k == "precisao_min_pct":
+            add(k, n["precisao_pct"], alvo, (n["precisao_pct"] or 0) >= alvo, f"notas certas ≥ {alvo}%")
+        elif k == "erros_max":
+            v = n["erradas"] + n["faltando"] + n["extras"]
+            add(k, v, alvo, v <= alvo, f"erros (erradas+faltando+extras) ≤ {alvo}")
+        elif k == "faltas_max":
+            add(k, n["faltando"], alvo, n["faltando"] <= alvo, f"notas faltando ≤ {alvo}")
+        elif k == "extras_max":
+            add(k, n["extras"], alvo, n["extras"] <= alvo, f"notas extras ≤ {alvo}")
+        elif k == "desvio_medio_max_ms":
+            v = t["desvio_medio_ms"]
+            add(k, v, alvo, v is not None and v <= alvo, f"desvio médio ≤ {alvo} ms")
+        elif k == "desvio_max_ms":
+            v = t["desvio_max_ms"]
+            add(k, v, alvo, v is not None and v <= alvo, f"desvio máximo ≤ {alvo} ms")
+        elif k == "metronomo_desvio_medio_max_ms":
+            v = t["metronomo"]["medio_abs"] if t["metronomo"] else None
+            add(k, v, alvo, v is not None and v <= alvo, f"desvio vs metrônomo ≤ {alvo} ms")
+        elif k == "bpm_tolerancia_pct":
+            v = abs(t["bpm_dif_pct"]) if t["bpm_dif_pct"] is not None else None
+            add(k, v, alvo, v is not None and v <= alvo, f"BPM real a ±{alvo}% do alvo")
+        elif k == "bpm_min":
+            v = t["bpm_real"]
+            add(k, v, alvo, v is not None and v >= alvo, f"BPM real ≥ {alvo}")
+        elif k == "hesitacoes_max":
+            add(k, t["hesitacoes"], alvo, t["hesitacoes"] <= alvo, f"hesitações ≤ {alvo}")
+        elif k == "vel_cv_max_pct":
+            v = d.get("cv_pct")
+            add(k, v, alvo, v is not None and v <= alvo, f"irregularidade de volume (CV) ≤ {alvo}%")
+        elif k == "assincronia_media_max_ms":
+            v = r.get("maos", {}).get("assincronia_media_ms")
+            add(k, v, alvo, v is not None and v <= alvo, f"assincronia média entre as mãos ≤ {alvo} ms")
+        elif k == "espalhamento_max_ms":
+            v = r.get("acordes", {}).get("espalhamento_medio_ms")
+            add(k, v, alvo, v is None or v <= alvo, f"notas do acorde juntas (espalhamento médio ≤ {alvo} ms)")
+            if v is None:
+                out[k]["ok"] = True
+        elif k == "pct_bom_min":
+            v = r.get("ritmo", {}).get("pct_bom")
+            add(k, v, alvo, v is not None and v >= alvo, f"ataques a ±80 ms ≥ {alvo}%")
+        elif k in ("legato_min_pct", "staccato_min_pct"):
+            nome = "legato" if k.startswith("legato") else "staccato"
+            v = r["articulacao"].get(nome, {}).get("pct_ok")
+            add(k, v, alvo, v is not None and v >= alvo, f"{nome} correto ≥ {alvo}%")
+        elif k == "dinamica_ok":
+            ch = [c for c in d.get("checagens", []) if "ok" in c]
+            v = sum(c["ok"] for c in ch)
+            add(k, v, len(ch), ch and all(c["ok"] for c in ch), "todas as dinâmicas pedidas audíveis")
+        elif k == "equilibrio_ok":
+            e = d.get("equilibrio")
+            add(k, e["diferenca"] if e else None, e["minimo"] if e else None, e and e["ok"],
+                "mão da melodia mais forte que a do acompanhamento")
+    return out
+
+
+def _onde(d):
+    m = f" ({d['mao']})" if d.get("mao") else ""
+    return f"c.{d['comp']} t.{d['tempo']:g}{m}"
+
+
+def _t(x):
+    return f"{round(x, 1):g}"
+
+
+def _observacoes(r):
+    obs = []
+    det = r["detalhe"]
+    ext = r["extras"]
+    fora = [e for e in ext if e.get("fora_do_exercicio")]
+    n_esp = r["notas"]["esperadas"]
+    outro_exercicio = r["modo"] == "altura" and (len(fora) >= 3 or (n_esp and len(ext) >= 0.5 * n_esp))
+    if outro_exercicio:
+        seq = "; ".join(f"{m}: {s}" if m != "-" else s for m, s in r.get("sequencia_esperada", {}).items())
+        txt = f"NÃO foi o exercício pedido: {len(ext)} nota(s) a mais"
+        if fora:
+            txt += f", {len(fora)} delas fora do exercício ({', '.join(sorted({e['tocada'] for e in fora}))})"
+        obs.append(txt + f". O exercício é: {seq}. Refaça tocando exatamente isso.")
+    err = [d for d in det if d["status"] == "errada"]
+    falt = [d for d in det if d["status"] == "faltou"]
+    if err:
+        obs.append(f"{len(err)} nota(s) errada(s): " + "; ".join(
+            f"{_onde(d)} tocou {d['tocada']} em vez de {d['esperada']}" for d in err[:4]) + ("…" if len(err) > 4 else ""))
+    if falt:
+        obs.append(f"Faltaram {len(falt)} nota(s): " + ", ".join(f"{d['esperada']} {_onde(d)}" for d in falt[:5])
+                   + ("…" if len(falt) > 5 else ""))
+    rep = [e for e in ext if e.get("repetida")]
+    if rep and not outro_exercicio:
+        obs.append("Repetiu nota que o exercício não repete: " + ", ".join(
+            e["tocada"] + (f" (c.{e['comp']} t.{_t(e['tempo'])})" if "comp" in e else "") for e in rep[:4]) + ".")
+    outros = [e for e in ext if not e.get("repetida")]
+    if outros and not outro_exercicio:
+        onde = ", ".join(e["tocada"] + (f" (c.{e['comp']} t.{_t(e['tempo'])})" if "comp" in e else "") for e in outros[:4])
+        obs.append(f"{len(outros)} nota(s) a mais: {onde}" + ("…" if len(outros) > 4 else ""))
+    t = r["tempo"]
+    for h in t.get("insercoes_onde", [])[:2]:
+        tempos = h["pausa_s"] / (60 / t["bpm_alvo"])
+        obs.append(f"No c.{h['comp']} a(s) nota(s) a mais ({', '.join(h['notas'])}) empurraram o resto ~{tempos:.0f} "
+                   "tempo(s) para depois do clique: daí em diante você tocou fora do lugar.")
+    if t["hesitacoes"]:
+        onde = ", ".join(f"c.{h['comp']}" for h in t["hesitacoes_onde"][:4])
+        obs.append(f"Hesitou/parou {t['hesitacoes']} vez(es) ({onde}). Isole o trecho e toque mais lento até sair sem parar.")
+    if t["bpm_dif_pct"] is not None and abs(t["bpm_dif_pct"]) > 5:
+        sentido = "acima (correndo)" if t["bpm_dif_pct"] > 0 else "abaixo (arrastando)"
+        obs.append(f"Andamento {t['bpm_real']:g} BPM, {abs(t['bpm_dif_pct']):g}% {sentido} do alvo {t['bpm_alvo']:g}.")
+    dv = t.get("deriva")
+    if dv and abs(dv["variacao_pct"]) >= 6:
+        verbo = "Acelerou" if dv["variacao_pct"] > 0 else "Desacelerou"
+        obs.append(f"{verbo} ao longo do exercício: {dv['bpm_inicio']:g} → {dv['bpm_fim']:g} BPM.")
+    tm = t.get("tendencia_vs_metronomo_ms")
+    if tm is not None and (t["hesitacoes"] or t.get("insercoes")) and abs(tm) > 150:
+        if t["hesitacoes"]:
+            obs.append("Depois da parada você seguiu fora do clique. Com metrônomo, se errar, não pare: "
+                       "entre de novo no próximo tempo forte.")
+    elif tm is not None and abs(tm) >= 30:
+        obs.append(f"Em média {abs(tm):g} ms {'atrasado' if tm > 0 else 'adiantado'} em relação ao clique"
+                   " (se for sempre igual em tudo, rode `./piano calibrar`).")
+    if t["desvio_max_ms"] and t["desvio_max_ms"] > 100:
+        pior = max((d for d in det if d.get("desvio_ms") is not None), key=lambda d: abs(d["desvio_ms"]), default=None)
+        if pior:
+            obs.append(f"Nota mais fora do pulso: {pior['esperada']} em {_onde(pior)} ({pior['desvio_ms']:+g} ms).")
+    for p in r.get("dedilhado", {}).get("passagens", []):
+        if p["suspeita"] and len([o for o in obs if o.startswith("Passagem")]) < 2:
+            extra = []
+            if p.get("atraso_ms") is not None and p["atraso_ms"] > 40:
+                extra.append(f"+{p['atraso_ms']:g} ms")
+            if p.get("salto_vel") is not None and abs(p["salto_vel"]) > 15:
+                extra.append(f"volume {p['salto_vel']:+d}")
+            if extra:
+                obs.append(f"Passagem {p['dedos']} em {p['nota']} ({p['mao']}, {p['direcao']}): " + ", ".join(extra)
+                           + ". Prepare o polegar antes (ele já viaja por baixo enquanto os outros dedos tocam).")
+    d = r.get("dinamica", {})
+    if d.get("cv_pct") and d["cv_pct"] > 20:
+        obs.append(f"Volume irregular (variação {d['cv_pct']:g}%). Busque toque uniforme, todas as notas com o mesmo peso.")
+    if d.get("polegar_vs_outros") is not None and d["polegar_vs_outros"] > 10:
+        obs.append(f"Polegar mais pesado que os outros dedos (+{d['polegar_vs_outros']:g} de velocity).")
+    for c in d.get("checagens", []):
+        if c.get("ok") is False:
+            if c["tipo"] in ("cresc", "dim"):
+                obs.append(f"{c['tipo']} pouco perceptível (variação {c['variacao']:+g}).")
+            else:
+                obs.append(f"'{c['tipo']}' não contrastou com '{c['comparado_com']}' (diferença {c['diferenca']:+g}).")
+    eq = d.get("equilibrio")
+    if eq and not eq["ok"]:
+        obs.append(f"Equilíbrio: a {eq['mais_forte']} devia soar mais forte (diferença {eq['diferenca']:+g}, mínimo {eq['minimo']}).")
+    a = r.get("articulacao", {})
+    if a.get("legato") and a["legato"]["pct_ok"] < 80:
+        obs.append(f"Legato com buracos: só {a['legato']['pct_ok']:g}% das notas emendam na seguinte.")
+    if a.get("legato") and a["legato"].get("pct_encavaladas", 0) > 30:
+        obs.append("Notas encavaladas (dedo solta tarde): solte cada tecla quando a próxima descer.")
+    if a.get("staccato") and a["staccato"]["pct_ok"] < 80:
+        obs.append(f"Staccato longo demais: {a['staccato']['pct_ok']:g}% curtos o suficiente.")
+    m = r.get("maos")
+    if m and m["assincronia_media_ms"] > 30:
+        quem = "MD atrasada" if m["md_menos_me_ms"] > 0 else "ME atrasada"
+        obs.append(f"Mãos desencontradas: {m['assincronia_media_ms']:g} ms em média ({quem}).")
+    ac = r.get("acordes")
+    if ac and ac["espalhamento_medio_ms"] > 40:
+        obs.append(f"Acordes 'arpejados' sem querer: notas chegam com {ac['espalhamento_medio_ms']:g} ms de diferença.")
+    return obs
+
+
+# ----------------------------------------------------------------- relatório em texto
+def _ok(b):
+    return "✓" if b else "✗"
+
+
+def relatorio_texto(r, cabecalho: str | None = None) -> str:
+    L = []
+    titulo = cabecalho or r.get("titulo") or "Exercício"
+    L.append(f"══ {titulo} ══")
+    n, t = r["notas"], r["tempo"]
+    L.append(f" Notas: {n['corretas']}/{n['esperadas']} certas ({n['precisao_pct']}%) · erradas {n['erradas']}"
+             f" · faltaram {n['faltando']} · extras {n['extras']}")
+    if t["bpm_real"] is not None:
+        dif = f"{t['bpm_dif_pct']:+g}%" if t["bpm_dif_pct"] is not None else ""
+        L.append(f" Tempo: BPM real {t['bpm_real']:g} (alvo {t['bpm_alvo']:g}, {dif}) · desvio médio "
+                 f"{t['desvio_medio_ms']} ms · máx {t['desvio_max_ms']} ms · regularidade (dp) {t['regularidade_dp_ms']} ms")
+        extra = []
+        if t.get("deriva"):
+            extra.append(f"início {t['deriva']['bpm_inicio']:g} → fim {t['deriva']['bpm_fim']:g} BPM")
+        extra.append(f"hesitações {t['hesitacoes']}")
+        if t.get("insercoes"):
+            extra.append(f"deslocamentos por notas a mais {t['insercoes']}")
+        if t.get("tendencia_vs_metronomo_ms") is not None:
+            tm = t["tendencia_vs_metronomo_ms"]
+            sent = "no tempo" if abs(tm) < 5 else ("atrasado" if tm > 0 else "adiantado")
+            extra.append(f"vs clique: {tm:+.0f} ms ({sent}), {t['metronomo']['pct_ate_80ms']:g}% a ±80 ms")
+        L.append("        " + " · ".join(extra))
+    if r.get("ritmo"):
+        rt = r["ritmo"]
+        L.append(f" Ritmo: perfeito {rt['perfeito']} · bom {rt['bom']} · ok {rt['ok']} · fora {rt['fora']}"
+                 f" · {rt['pct_bom']}% a ±80 ms")
+    d = r.get("dinamica", {})
+    if d.get("vel_media") is not None:
+        s = f" Dinâmica: velocity média {d['vel_media']:g} (mín {d['vel_min']}, máx {d['vel_max']}) · irregularidade (CV) {d['cv_pct']:g}%"
+        if "vel_media_MD" in d and "vel_media_ME" in d:
+            s += f" · MD {d['vel_media_MD']:g} / ME {d['vel_media_ME']:g}"
+        L.append(s)
+    a = r.get("articulacao", {})
+    partes = []
+    for nome in ("legato", "staccato"):
+        if a.get(nome):
+            partes.append(f"{nome} {a[nome]['pct_ok']:g}% ok (duração média {a[nome]['razao_media']:g}× o valor)")
+    if a.get("pedal_usado"):
+        partes.append("pedal usado (articulação não medida nas notas com pedal)")
+    if partes:
+        L.append(" Articulação: " + " · ".join(partes))
+    if r.get("maos"):
+        m = r["maos"]
+        L.append(f" Mãos juntas: assincronia média {m['assincronia_media_ms']:g} ms (máx {m['assincronia_max_ms']:g})")
+    if r.get("acordes"):
+        L.append(f" Acordes: notas espalhadas em média {r['acordes']['espalhamento_medio_ms']:g} ms")
+    ps = r.get("dedilhado", {}).get("passagens", [])
+    if ps:
+        itens = []
+        for p in ps[:6]:
+            at = f"{p['atraso_ms']:+g} ms" if p.get("atraso_ms") is not None else "?"
+            itens.append(f"{p['nota']}{'↑' if p['direcao'] == 'sobe' else '↓'}({p['mao']}) {at} {'⚠' if p['suspeita'] else '✓'}")
+        L.append(" Passagens do polegar: " + " · ".join(itens))
+    if r.get("criterios"):
+        L.append(" Critérios: " + " · ".join(f"{_ok(c['ok'])} {c['desc']} [{c['valor']}]" for c in r["criterios"].values()))
+    status = "APROVADO ✓" if r["aprovado"] else "ainda não ✗"
+    L.append(f" RESULTADO: {status}   (pontuação {r['pontuacao']}/100)")
+    if r.get("observacoes"):
+        L.append(" Observações:")
+        L += [f"  - {o}" for o in r["observacoes"]]
+    return "\n".join(L)
+
+
+# ----------------------------------------------------------------- captura livre
+def analise_livre(eventos, grade=None, subdivisao: int = 2):
+    """Resumo de uma captura sem exercício definido (tocar livre, peça nova etc.)."""
+    toc, pedal = extrair_notas(eventos)
+    out = {"tocadas": len(toc)}
+    if not toc:
+        return out
+    out["duracao_s"] = round(toc[-1]["t"] - toc[0]["t"], 2)
+    out["extensao"] = f"{nome_pt(min(x['p'] for x in toc))} a {nome_pt(max(x['p'] for x in toc))}"
+    v = [x["vel"] for x in toc]
+    out["vel_media"], out["vel_min"], out["vel_max"] = _r(_media(v)), min(v), max(v)
+    out["pedal_usado"] = bool(pedal)
+    onsets = sorted({round(x["t"], 3) for x in toc})
+    iois = [b - a for a, b in zip(onsets, onsets[1:]) if b - a > 0.12]
+    if iois:
+        out["ioi_mediano_s"] = round(st.median(iois), 3)
+    if grade and grade.get("t0") is not None:
+        spb, lat = grade["spb"], grade.get("latencia_s") or 0.0
+        passo = spb / subdivisao
+        devs = []
+        for t in onsets:
+            k = round((t - lat - grade["t0"]) / passo)
+            devs.append((t - lat - grade["t0"] - k * passo) * 1000)
+        out["vs_grade"] = _stats(devs)
+        out["vs_grade"]["subdivisao"] = subdivisao
+    return out

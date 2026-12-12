@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Atalho do tutor de piano.  Uso: ./piano <comando> [opções]     (./piano -h  ou  ./piano <comando> -h)
+#
+# O WSL não enxerga o MIDI USB, então os comandos que usam o piano rodam no Python do
+# Windows (Anaconda, que tem mido + python-rtmidi). Os demais rodam no python3 do WSL.
+set -euo pipefail
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+SCRIPT="$DIR/scripts/piano.py"
+CMD="${1:-}"
+
+case "$CMD" in
+  portas|calibrar|capturar|notas|ritmo|leitura|web|escala|acordes|tocar|treino|aula)
+    PYWIN="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["python_windows"])' "$DIR/config.json")"
+    PYEXE="$(wslpath -u "$PYWIN")"
+    if [ ! -x "$PYEXE" ]; then
+      echo "Python do Windows não encontrado em $PYWIN (ajuste python_windows em config.json)" >&2
+      exit 1
+    fi
+    exec "$PYEXE" -X utf8 -u "$(wslpath -w "$SCRIPT")" "$@"
+    ;;
+  progresso)
+    shift
+    exec python3 "$DIR/scripts/progresso.py" "$@"
+    ;;
+  *)
+    exec python3 "$SCRIPT" "$@"
+    ;;
+esac

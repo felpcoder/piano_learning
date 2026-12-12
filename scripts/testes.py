@@ -1,0 +1,589 @@
+# -*- coding: utf-8 -*-
+"""Testes do avaliador com performances simuladas.  Rode: python3 scripts/testes.py [-v]"""
+from __future__ import annotations
+
+import io
+import os
+import sys
+import traceback
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from avaliador import avaliar, relatorio_texto  # noqa: E402
+from exercicios import carregar_peca, construir_acordes, construir_escala, construir_ritmo, gerar_ritmo  # noqa: E402
+from notacao import grade_ritmo, pauta, teclado  # noqa: E402
+from simular import simular  # noqa: E402
+from teoria import ler_nota, parse_linha  # noqa: E402
+
+VERBOSO = "-v" in sys.argv
+TESTES = []
+
+
+def teste(fn):
+    TESTES.append(fn)
+    return fn
+
+
+def mostra(av):
+    if VERBOSO:
+        print(relatorio_texto(av))
+
+
+# ---------------------------------------------------------------- teoria
+@teste
+def t_teoria_escalas_e_dedos():
+    ex = construir_escala("D", maos="MD")
+    nomes = [n["nome"] for n in ex["notas"]][:8]
+    assert nomes == ["D4", "E4", "F#4", "G4", "A4", "B4", "C#5", "D5"], nomes
+    ex = construir_escala("F", maos="MD")
+    assert [n["nome"] for n in ex["notas"]][3] == "Bb4"
+    assert [n["dedo"] for n in ex["notas"]][:8] == [1, 2, 3, 4, 1, 2, 3, 4]
+    ex = construir_escala("C", maos="ME", oitavas=2)
+    assert [n["dedo"] for n in ex["notas"]][:15] == [5, 4, 3, 2, 1, 3, 2, 1, 4, 3, 2, 1, 3, 2, 1]
+    ex = construir_escala("A", modo="menor-harmonica", maos="MD")
+    assert [n["nome"] for n in ex["notas"]][6] == "G#5"
+    assert ler_nota("Sib3").midi == 58 and ler_nota("Dó4").midi == 60 and ler_nota("F#2").midi == 42
+
+
+@teste
+def t_dsl_ligadura_anacruse_barras():
+    notas, din, avisos, fim = parse_linha("x/q | C4/h~ C4/q D4/q | E4/w |", "MD", "4/4", anacruse=1)
+    assert not avisos, avisos
+    c4 = [n for n in notas if n["p"] == 60][0]
+    assert c4["d"] == 3.0 and c4["comp"] == 1 and c4["tempo"] == 1
+    assert notas[0]["comp"] == 0          # anacruse
+    _, _, avisos, _ = parse_linha("C4/q D4/q | E4/q |", "MD", "4/4")
+    assert avisos                         # barra fora do lugar
+
+
+@teste
+def t_pecas_carregam():
+    for nome in ("ode-alegria-md", "ode-alegria-mj", "minueto-sol-petzold-md", "ritmos-diferentes-C", "legato-staccato-C"):
+        ex = carregar_peca(nome)
+        assert ex["notas"] and not ex.get("avisos"), (nome, ex.get("avisos"))
+    ex = carregar_peca("ode-alegria-md", "5-8")
+    assert len(ex["notas"]) == 15 and ex["notas"][0]["comp"] == 5, (len(ex["notas"]), ex["notas"][0])
+
+
+# ---------------------------------------------------------------- avaliação de notas
+@teste
+def t_escala_perfeita():
+    ex = construir_escala("C", maos="MD", bpm=60)
+    ev, gr = simular(ex, jitter_ms=10)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["notas"]["corretas"] == 15 and av["aprovado"], av["criterios"]
+    assert abs(av["tempo"]["bpm_real"] - 60) < 2
+    assert av["tempo"]["desvio_medio_ms"] < 20
+
+
+@teste
+def t_nota_errada_e_faltando_e_extra():
+    ex = construir_escala("G", maos="MD", bpm=60)
+    ev, gr = simular(ex, erradas={6: 77}, faltando={10}, extras=[(3.25, 50)])   # Fá5 em vez de Fá#5
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    n = av["notas"]
+    assert (n["erradas"], n["faltando"], n["extras"]) == (1, 1, 1), n
+    err = [d for d in av["detalhe"] if d["status"] == "errada"][0]
+    assert err["esperada"] == "Fá#5" and err["tocada"] == "Fá5", err
+    assert not av["aprovado"]
+    assert any("errada" in o for o in av["observacoes"])
+
+
+@teste
+def t_hesitacao_nao_estraga_alinhamento():
+    ex = construir_escala("C", maos="MD", bpm=60, oitavas=2)
+    ev, gr = simular(ex, hesitacao=(9, 1.3))
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["notas"]["corretas"] == len(ex["notas"])
+    assert av["tempo"]["hesitacoes"] == 1, av["tempo"]
+    assert av["tempo"]["desvio_medio_ms"] < 25          # o desvio é medido por trecho
+    assert not av["aprovado"]
+
+
+@teste
+def t_correndo_e_acelerando():
+    ex = construir_escala("C", maos="MD", bpm=60, oitavas=2)
+    ev, gr = simular(ex, bpm_real=70, com_grade=False)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert 68 < av["tempo"]["bpm_real"] < 72
+    assert not av["criterios"]["bpm_tolerancia_pct"]["ok"]
+
+
+@teste
+def t_metronomo_celular_sem_grade():
+    ex = construir_escala("F", maos="ME", bpm=60)
+    ev, _ = simular(ex, atraso_ms=37, jitter_ms=10)
+    av = avaliar(ex, ev, None)
+    mostra(av)
+    assert av["aprovado"] and av["tempo"]["metronomo"] is None
+
+
+@teste
+def t_maos_juntas_assincronia():
+    ex = construir_escala("C", maos="MJ", bpm=60)
+    ev, gr = simular(ex, assinc_me_ms=55)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["notas"]["corretas"] == 30
+    assert 45 < av["maos"]["assincronia_media_ms"] < 65, av["maos"]
+    assert not av["criterios"]["assincronia_media_max_ms"]["ok"]
+
+
+@teste
+def t_passagem_do_polegar():
+    ex = construir_escala("C", maos="MD", bpm=60)
+    ev, gr = simular(ex, jitter_ms=5, atrasos_nota={3: 90})     # Fá4 (polegar por baixo) atrasado
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    ps = av["dedilhado"]["passagens"]
+    fa = [p for p in ps if p["nota"] == "Fá4" and p["direcao"] == "sobe"][0]
+    assert fa["suspeita"] and fa["atraso_ms"] > 50, fa
+    assert len(ps) == 2       # subida (3→1 em Fá) e descida (1→3 em Mi)
+
+
+@teste
+def t_legato_staccato():
+    ex = carregar_peca("legato-staccato-C")
+    ev, gr = simular(ex, legato=1.0, staccato=0.35)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["articulacao"]["legato"]["pct_ok"] == 100 and av["articulacao"]["staccato"]["pct_ok"] == 100
+    ev, gr = simular(ex, legato=0.6, staccato=0.9)
+    av = avaliar(ex, ev, gr)
+    assert av["articulacao"]["legato"]["pct_ok"] < 50 and av["articulacao"]["staccato"]["pct_ok"] < 50
+    assert not av["aprovado"]
+
+
+@teste
+def t_dinamica_e_equilibrio():
+    ex = construir_escala("C", tipo="pentacorde", maos="MD", figura="q", bpm=72, dinamica="p-f")
+    ev, gr = simular(ex)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["criterios"]["dinamica_ok"]["ok"], av["dinamica"]
+    ex = carregar_peca("ode-alegria-mj")
+    ev, gr = simular(ex, vel_por_mao={"MD": 60, "ME": 75})
+    av = avaliar(ex, ev, gr)
+    assert av["dinamica"]["equilibrio"]["ok"] is False
+    ex = construir_escala("C", maos="MD", figura="q", bpm=72, dinamica="cresc-dim")
+    ev, gr = simular(ex)
+    av = avaliar(ex, ev, gr)
+    assert all(c["ok"] for c in av["dinamica"]["checagens"]), av["dinamica"]["checagens"]
+
+
+@teste
+def t_acordes_e_cadencia():
+    ex = construir_acordes("C", tipo="cadencia", progressao="I IV V7 I", maos="MJ")
+    nomes = [n["nome"] for n in ex["notas"] if n["mao"] == "MD"]
+    assert nomes[:9] == ["C4", "E4", "G4", "C4", "F4", "A4", "B3", "F4", "G4"], nomes
+    ev, gr = simular(ex, espalhamento_ms=15)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["notas"]["corretas"] == len(ex["notas"]) and av["aprovado"], av["criterios"]
+    ev, gr = simular(ex, espalhamento_ms=120)
+    av = avaliar(ex, ev, gr)
+    assert av["acordes"]["espalhamento_medio_ms"] > 40 and not av["aprovado"]
+
+
+@teste
+def t_peca_mao_juntas():
+    ex = carregar_peca("ode-alegria-mj")
+    ev, gr = simular(ex, vel_por_mao={"MD": 75, "ME": 55}, jitter_ms=12)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["aprovado"], av["criterios"]
+
+
+@teste
+def t_dó_repetido_no_topo_reprova_e_diz_por_que():
+    ex = construir_escala("C", maos="MD", figura="q", bpm=72)
+    spb = 60 / 72
+    ev, gr = simular(ex, jitter_ms=8, extras=[(8, 72)], hesitacao=(8, spb))   # Dó5 de novo, descida 1 tempo depois
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert not av["aprovado"]
+    assert av["notas"]["extras"] == 1 and av["extras"][0]["repetida"]
+    assert av["tempo"]["hesitacoes"] == 0 and av["tempo"]["insercoes"] == 1, av["tempo"]
+    assert any(o.startswith("Repetiu") for o in av["observacoes"]), av["observacoes"]
+    assert any("empurraram" in o for o in av["observacoes"])
+    assert not any("parada" in o or "Hesitou" in o for o in av["observacoes"])
+
+
+@teste
+def t_tocou_outro_exercicio():
+    pedido = construir_escala("C", tipo="pentacorde", maos="MD", figura="q", bpm=72)
+    tocado = construir_escala("C", maos="MD", figura="q", bpm=72)              # escala inteira
+    ev, gr = simular(tocado)
+    av = avaliar(pedido, ev, gr)
+    mostra(av)
+    assert not av["aprovado"]
+    assert av["observacoes"][0].startswith("NÃO foi o exercício pedido"), av["observacoes"]
+    assert "Dó4 Ré4 Mi4 Fá4 Sol4 Fá4 Mi4 Ré4 Dó4" in av["observacoes"][0]
+
+
+@teste
+def t_nota_a_mais_reprova_peca():
+    ex = carregar_peca("ode-alegria-md")
+    ev, gr = simular(ex, extras=[(4.5, 65)])
+    av = avaliar(ex, ev, gr)
+    assert av["notas"]["corretas"] == len(ex["notas"]) and not av["aprovado"]
+    assert not av["criterios"]["extras_max"]["ok"]
+
+
+# ---------------------------------------------------------------- ritmo
+@teste
+def t_ritmo_com_metronomo():
+    ex = construir_ritmo("x/q x/q x/e x/e x/q | x/h. r/q", "4/4", 70)
+    ev, gr = simular(ex, jitter_ms=15, latencia_ms=40)
+    gr["latencia_s"] = 0.040          # calibrado
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["notas"]["corretas"] == 6 and av["aprovado"], av
+    assert abs(av["tempo"]["tendencia_vs_metronomo_ms"]) < 20
+    ev, gr = simular(ex, faltando={2}, extras=[(6.5, 60)], jitter_ms=10)
+    av = avaliar(ex, ev, gr)
+    assert av["notas"]["faltando"] == 1 and av["notas"]["extras"] == 1, av["notas"]
+    assert av["detalhe"][2]["status"] == "faltou"
+
+
+@teste
+def t_ritmo_atrasado_detectado():
+    ex = construir_ritmo("x/q x/q x/q x/q | x/q x/q x/q x/q", "4/4", 60)
+    ev, gr = simular(ex, atraso_ms=110, jitter_ms=5)
+    av = avaliar(ex, ev, gr)
+    mostra(av)
+    assert av["tempo"]["tendencia_vs_metronomo_ms"] > 90 and not av["aprovado"]
+
+
+@teste
+def t_gerador_ritmo_niveis():
+    import random
+    rng = random.Random(3)
+    for nivel in range(1, 9):
+        for _ in range(15):
+            padrao, comp = gerar_ritmo(nivel, rng=rng)
+            ex = construir_ritmo(padrao, comp, 70, nivel=nivel)
+            assert not ex["avisos"], (nivel, padrao, ex["avisos"])
+            grade_ritmo(ex["notas"], comp)
+
+
+# ---------------------------------------------------------------- desenho
+@teste
+def t_desenho():
+    s = pauta([ler_nota("C4")], "sol")
+    assert "o" in s and "─o─" in s           # Dó central com linha suplementar
+    s = pauta([ler_nota("F#5")], "sol")
+    assert "#o" in s
+    k = teclado(60, 72, {61: "▲"})
+    assert "▲" in k
+
+
+@teste
+def t_leitura_primeira_vista():
+    import random
+    from exercicios import construir_leitura, gerar_leitura
+    from notacao import partitura
+    for nv in range(1, 9):                       # todo nível gera partitura válida dentro da faixa
+        lin, comp = gerar_leitura(nv, 60, 67, rng=random.Random(nv))
+        ex = construir_leitura(lin, comp, 60)
+        assert not ex["avisos"], (lin, ex["avisos"])
+        assert all(60 <= n["p"] <= 67 for n in ex["notas"] if n["p"] is not None)
+        assert "Contagem" in partitura(ex["notas"], comp)
+    ex = construir_leitura("E4/q F4/q G4/h | G4/e F4/e E4/q D4/h |", "4/4", 60)
+    av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=10, com_grade=True, semente=1))
+    assert av["aprovado"] and av["tempo"]["referencia"] == "metronomo"
+    av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=10, com_grade=True, semente=1, erradas={2: 69}))
+    assert not av["aprovado"]                    # nota errada reprova, mesmo com ritmo perfeito
+    av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=10, com_grade=True, semente=1,
+                              atrasos_nota={1: 250, 3: 250, 5: 250}))
+    assert not av["aprovado"]                    # notas certas fora do tempo reprovam
+
+
+@teste
+def t_leitura_acidentes_e_armadura():
+    import random
+    from exercicios import ARMADURAS, construir_leitura, gerar_leitura, sortear_nomes
+    rng = random.Random(5)
+    for arm, sinais in (("G", {"F": "#"}), ("D", {"F": "#", "C": "#"}), ("F", {"B": "b"})):
+        nomes, a = sortear_nomes(40, 60, 76, 2, arm, rng)
+        assert a == arm and ARMADURAS[arm] == sinais
+        for nm in nomes:                         # toda nota da escala respeita a armadura
+            letra = nm[0]
+            assert (nm[1] if nm[1] in "#b" else "") == sinais.get(letra, ""), (arm, nm)
+        lin, comp = gerar_leitura(3, 60, 72, rng=rng, acidentes=arm)
+        assert gerar_leitura.ultima_armadura == arm and not construir_leitura(lin, comp, 60, armadura=arm)["avisos"]
+    nomes, a = sortear_nomes(200, 60, 72, 2, "alguns", rng)
+    alt = [n for n in nomes if n[1] in "#b"]
+    assert a == "C" and 10 < len(alt) < 90
+    assert not any(n[:2] in ("E#", "B#", "Cb", "Fb") for n in alt)
+    ex = construir_leitura("F#4/q F4/q G4/h |", "4/4", 60)
+    av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=5, com_grade=True, semente=1, erradas={0: 65}))
+    assert not av["aprovado"] and "Fá#4" in av["observacoes"][0]   # tocou Fá natural no lugar de Fá♯
+
+
+def _smf(faixas, tpb=480, bpm=100):
+    """MIDI mínimo: faixas = [(nome, [(inicio_tempos, nota, dur_tempos), ...])]."""
+    import struct
+
+    def vlq(v):
+        out = [v & 0x7F]
+        v >>= 7
+        while v:
+            out.insert(0, (v & 0x7F) | 0x80)
+            v >>= 7
+        return bytes(out)
+    trks = []
+    tempo = int(60_000_000 / bpm)
+    meta = vlq(0) + b"\xff\x51\x03" + tempo.to_bytes(3, "big") + vlq(0) + b"\xff\x58\x04\x04\x02\x18\x08"
+    trks.append(meta + vlq(0) + b"\xff\x2f\x00")
+    for nome, notas in faixas:
+        ev = []
+        for b, p, d in notas:
+            ev.append((round(b * tpb), 0x90, p, 80))
+            ev.append((round((b + d) * tpb), 0x80, p, 0))
+        ev.sort()
+        dados, t = vlq(0) + b"\xff\x03" + vlq(len(nome)) + nome.encode(), 0
+        for tt, st_, p, v in ev:
+            dados += vlq(tt - t) + bytes([st_, p, v])
+            t = tt
+        trks.append(dados + vlq(0) + b"\xff\x2f\x00")
+    out = b"MThd" + struct.pack(">IHHH", 6, 1, len(trks), tpb)
+    for t in trks:
+        out += b"MTrk" + struct.pack(">I", len(t)) + t
+    return out
+
+
+@teste
+def t_catalogo_de_musicas():
+    import tempfile
+    from pathlib import Path
+    import musicas as MU
+    from exercicios import exercicio_da_musica
+    with tempfile.TemporaryDirectory() as d:
+        base = Path(d)
+        MU.MUS, MU.CATALOGO = base / "pecas", base / "catalogo.json"
+        fonte = base / "src"
+        (fonte / "1_facil").mkdir(parents=True)
+        # melodia em Sol maior com atrasos de extração (±0.04 tempo) e uma nota "picada"
+        md = [(0.03, 67, 1), (1.02, 71, 1), (2.0, 74, 0.08), (2.15, 74, 0.85), (3.0, 72, 1),
+              (4.0, 71, 2), (6.01, 66, 2)]
+        me = [(0.0, 43, 4), (4.0, 50, 2), (6.0, 50, 2)]
+        (fonte / "1_facil" / "Teste - Banda.mid").write_bytes(_smf([("upper", md), ("lower", me)]))
+        # MIDI "de partitura" (na grade), com notas repetidas de verdade: não pode emendar
+        (fonte / "1_facil" / "Teste - Repetidas.mid").write_bytes(_smf([("", [(0, 64, 0.25), (0.25, 64, 0.25), (0.5, 64, 0.5)]), ("", [(0, 48, 1)])]))
+        itens = MU.atualizar_catalogo(fonte)
+        assert [m["id"] for m in itens] == ["teste-banda", "teste-repetidas"] and itens[0]["nivel"] == "fácil", itens
+        rep = MU.carregar_musica("teste-repetidas")
+        assert len([n for n in rep["notas"] if n["mao"] == "MD"]) == 3 and rep["ajustes"]["emendas"] == 0
+        assert MU.soletrar_na_tonalidade(66, "Bb") == "F#4" and MU.soletrar_na_tonalidade(64, "Bb") == "E4"
+        m = MU.carregar_musica("teste-banda")
+        assert m["tonalidade"]["armadura"] == "G" and m["bpm"] == 100 and m["compasso"] == "4/4"
+        assert m["ajustes"]["emendas"] == 1                               # Ré picado virou uma nota só
+        mel = [n for n in m["notas"] if n["mao"] == "MD"]
+        assert [n["b"] for n in mel] == [0.0, 1.0, 2.0, 3.0, 4.0, 6.0]   # alinhado à grade
+        assert "F#4" in [n["nome"] for n in mel]                          # grafia com ♯ em Sol maior
+        t = MU.trecho({"musica": "teste-banda", "voz": "melodia+baixo", "compassos": "1-2"})
+        assert {n["mao"] for n in t["notas"]} == {"MD", "ME"} and t["armadura"] == "G"
+        for modo in ("notas", "ritmo", "leitura"):
+            ex = exercicio_da_musica({"musica": "teste-banda", "voz": "melodia", "compassos": "1-2"}, modo, 60)
+            assert ex["notas"], modo
+        ex = exercicio_da_musica({"musica": "teste-banda", "voz": "melodia+baixo", "compassos": "1-2"}, "leitura", 60)
+        av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=8, com_grade=True, semente=2))
+        assert av["aprovado"], av["observacoes"]
+        av = avaliar(ex, *simular(ex, bpm_real=60, jitter_ms=8, com_grade=True, semente=2, erradas={0: 60}))
+        assert not av["aprovado"]
+
+
+# ---------------------------------------------------------------- gravação da aula (piano simulado)
+import contextlib as _ctx  # noqa: E402
+import json as _json  # noqa: E402
+import tempfile as _tmp  # noqa: E402
+from pathlib import Path  # noqa: E402
+import threading as _th  # noqa: E402
+import time as _time  # noqa: E402
+
+
+@_ctx.contextmanager
+def _raiz_temporaria():
+    """Aponta piano.RAIZ/GRAV para uma pasta temporária (não suja gravacoes/ de verdade)."""
+    import piano as P
+    antigo = (P.RAIZ, P.GRAV, list(P.AO_SALVAR))
+    with _tmp.TemporaryDirectory() as d:
+        P.RAIZ, P.GRAV = Path(d), Path(d) / "gravacoes"
+        P.GRAV.mkdir()
+        try:
+            yield P
+        finally:
+            P.RAIZ, P.GRAV = antigo[0], antigo[1]
+            P.AO_SALVAR[:] = antigo[2]
+
+
+def _esperar(cond, s=3.0):
+    fim = _time.time() + s
+    while _time.time() < fim:
+        if cond():
+            return True
+        _time.sleep(0.02)
+    return False
+
+
+def _notas_sim(ent, base, notas, passo=0.25, dur=0.2, vel=60):
+    ev = []
+    for i, n in enumerate(notas):
+        ev.append({"t": base + i * passo, "tipo": "on", "nota": n, "vel": vel + i, "canal": 0})
+        ev.append({"t": base + i * passo + dur, "tipo": "off", "nota": n, "vel": 0, "canal": 0})
+    ent.agendar(ev)
+
+
+@teste
+def t_aula_grava_tudo_e_le_trecho():
+    import aula as A
+    from web import EntradaSimulada
+    with _raiz_temporaria() as P:
+        ent, hub = EntradaSimulada(), A.Hub()
+        ent.ouvintes.append(hub.receber)
+        _notas_sim(ent, ent.agora(), [60])                     # antes da aula: não entra
+        _time.sleep(0.4)
+        hub.iniciar_aula(ent.nome)
+        base = ent.agora() + 0.05
+        _notas_sim(ent, base, [60, 62, 64])                    # entre exercícios
+        ent.agendar([{"t": base + 1.0 + k * 0.01, "tipo": "on", "nota": n, "vel": 70, "canal": 0}
+                     for k, n in enumerate((60, 64, 67))]      # acorde, 20 ms de espalhamento
+                    + [{"t": base + 1.6, "tipo": "off", "nota": n, "vel": 0, "canal": 0} for n in (60, 64, 67)]
+                    + [{"t": base + 1.1, "tipo": "cc", "cc": 64, "valor": 127, "canal": 0}])
+        assert _esperar(lambda: len(hub.aula.eventos) >= 13)
+        hub.marcar("exercicio_inicio", rotulo="escala", origem="terminal")
+        P.salvar_gravacao({"tipo": "escala", "eventos": [{"t": 0, "tipo": "on", "nota": 60, "vel": 1, "canal": 0}],
+                           "avaliacao": {"aprovado": True}}, "teste")
+        hub.ao_salvar("gravacoes/x.json", {"tipo": "escala", "eventos": [1], "avaliacao": {"aprovado": True}})
+        r = hub.aula.recente(s=10)
+        assert r["resumo"]["notas"] == 6 and r["resumo"]["ataques"] == 4, r["resumo"]
+        acorde = r["ataques"][-1]
+        assert [n["nome"] for n in acorde["notas"]] == ["Dó4", "Mi4", "Sol4"] and acorde["espalhamento_ms"] == 20
+        assert [a["delta_ms"] for a in r["ataques"]] == [None, 250, 250, 500]
+        assert r["ataques"][0]["notas"][0]["dur_s"] == 0.2 and r["resumo"]["pedal_baixou"] == 1
+        assert any(m["tipo"] == "exercicio_fim" and m["arquivo"] == "gravacoes/x.json" and m["aprovado"] for m in r["marcas"])
+        texto = A.texto_trecho(r)
+        assert "Dó4 (70, 0.60) + Mi4" in texto and "acorde espalhado 20 ms" in texto and "pedal ↓" in texto, texto
+        so_ultimo = hub.aula.recente(desde=r["ataques"][-1]["hora"])         # HH:MM:SS.cc
+        assert so_ultimo["resumo"]["ataques"] == 1, so_ultimo["resumo"]
+        base_arq = hub.aula.base
+        fim = hub.encerrar_aula()
+        d = _json.loads(base_arq.with_suffix(".json").read_text(encoding="utf-8"))
+        assert fim["estado"] == d["estado"] == "encerrada" and not base_arq.with_suffix(".jsonl").exists()
+        assert d["resumo"]["notas"] == 6 and [m["tipo"] for m in d["marcas"]][0] == "aula_inicio"
+        assert d["marcas"][-1]["tipo"] == "aula_fim" and d["eventos"][0]["t"] > 0
+        assert A.ultima_aula() == base_arq.with_suffix(".json")
+        r2 = A.trecho(A.carregar_aula(base_arq.with_suffix(".json")), s=60)     # lida do disco, depois da aula
+        assert r2["resumo"]["notas"] == 6
+
+
+@teste
+def t_aula_que_caiu_vira_interrompida():
+    import aula as A
+    with _raiz_temporaria():
+        g = A.GravacaoAula("piano simulado")
+        for k in range(5):
+            g.evento({"t": 0, "tipo": "on", "nota": 60 + k, "vel": 50, "canal": 0}, g.perf0 + 0.1 * k + 0.01)
+        g.marcar("exercicio_inicio", rotulo="x")
+        g._parar.set()
+        g._thread.join()
+        g._escrever_jsonl()                    # o que estava no disco quando o processo "morreu"
+        g._jsonl.close()
+        js = g.base.with_suffix(".json")
+        assert _json.loads(js.read_text(encoding="utf-8"))["estado"] == "gravando"
+        assert len(A.carregar_aula(js)["eventos"]) == 5          # o .jsonl é mais novo que o .json
+        rec = A.recuperar_interrompidas()
+        d = _json.loads(js.read_text(encoding="utf-8"))
+        assert rec == [js.relative_to(A.P.RAIZ).as_posix()] and d["estado"] == "interrompida", (rec, d["estado"])
+        assert len(d["eventos"]) == 5 and not g.base.with_suffix(".jsonl").exists()
+        assert A.recuperar_interrompidas() == []
+
+
+@teste
+def t_aula_relogio_com_ajuste_de_hora():
+    import aula as A
+    from datetime import datetime
+    ini = datetime(2026, 12, 12, 14, 0, 0)
+    rel = A.Relogio([(0.0, ini), (100.0, "2026-12-12T14:01:43")])      # relógio do sistema pulou +3 s
+    assert rel.hora(50) == "14:00:50.00" and rel.hora(101) == "14:01:44.00"
+    assert abs(rel.t_de(datetime(2026, 12, 12, 14, 1, 44)) - 101) < 1e-6
+    ev = [{"t": 99.0, "tipo": "on", "nota": 60, "vel": 60, "canal": 0},
+          {"t": 101.0, "tipo": "on", "nota": 62, "vel": 60, "canal": 0}]
+    d = A.montar_dados(ini, None, ev, [], "encerrada", duracao_s=120, ancoras=[[0.0, ini.isoformat()], [100.0, "2026-12-12T14:01:43"]])
+    r = A.trecho(d, desde="14:01:43")
+    assert [a["hora"] for a in r["ataques"]] == ["14:01:44.00"], r["ataques"]
+
+
+@teste
+def t_aula_terminal_usa_piano_da_pagina():
+    """Servidor da página (simulado) + comando de terminal (EntradaRemota) no mesmo processo."""
+    import aula as A
+    import web as W
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+        srv, url = W.criar_servidor({"click_padrao": "visual"}, porta=18765, simular=True)
+        url = url.rstrip("/")
+        _th.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
+        try:
+            assert A.servidor_url() == url
+            assert A._req(url + "/api/aula/iniciar", {})["ok"]
+            r = A.EntradaRemota(url, "escala --tom C")
+            try:
+                assert "pela página" in r.nome and r.aula
+                try:
+                    A.EntradaRemota(url, "outro")
+                    raise AssertionError("dois comandos de terminal ao mesmo tempo")
+                except A.Ocupado:
+                    pass
+                A._req(url + "/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 90, "compassos": 1})
+                assert A._req(url + "/api/tocar", {}).get("_http") == 409      # a página não rouba o piano
+                r.zerar()
+                A._req(url + "/api/simular/tocar", {"eventos": [{"dt": 0.3 * i, "tipo": "on", "nota": 60 + i}
+                                                              for i in range(4)]})
+                assert _esperar(lambda: r.n_ataques() == 4)
+                ts = [e["t"] for e in r.copiar_eventos()]
+                assert all(abs((b - a) - 0.3) < 0.002 for a, b in zip(ts, ts[1:])), ts   # tempos exatos
+                assert r.proxima_nota(timeout=1)["nota"] == 60
+                P.salvar_gravacao({"tipo": "escala", "eventos": r.copiar_eventos(), "avaliacao": {"aprovado": False}},
+                                  "escala-terminal")
+            finally:
+                r.fechar()
+            st = A._req(url + "/api/aula")
+            assert st["terminal"] is None and st["aula"]["notas"] == 4, st
+            rec = A._req(url + "/api/aula/recente?s=20")
+            tipos = [m["tipo"] for m in rec["marcas"]]
+            assert tipos[:3] == ["aula_inicio", "terminal_abriu", "exercicio_inicio"] and "terminal_fechou" in tipos, tipos
+            assert any(m["tipo"] == "exercicio_fim" and m["arquivo"].endswith("escala-terminal.json")
+                       and m["aprovado"] is False for m in rec["marcas"])
+            assert A._req(url + "/api/tocar", {}).get("ok")                    # liberou: a página toca de novo
+            assert _esperar(lambda: A._req(url + "/api/status")["fase"] == "resultado", 15)
+            st = A._req(url + "/api/aula")["aula"]
+            assert st["exercicios"] >= 2 and st["notas"] > 4, st               # rodada da página também na aula
+        finally:
+            srv.shutdown()
+            W.encerrar_servidor(srv)
+        d = _json.loads(next(P.GRAV.glob("*/aula-*.json")).read_text(encoding="utf-8"))
+        assert d["estado"] == "interrompida" and "encerrada" in d["motivo"]      # página fechou com a aula aberta
+        assert not A.estado_servidor().exists() and A.servidor_url() is None
+
+
+def main():
+    falhas = 0
+    for fn in TESTES:
+        try:
+            fn()
+            print(f"ok    {fn.__name__}")
+        except Exception:
+            falhas += 1
+            print(f"FALHA {fn.__name__}")
+            traceback.print_exc()
+    print(f"\n{len(TESTES) - falhas}/{len(TESTES)} testes passaram.")
+    sys.exit(1 if falhas else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,784 @@
+{
+ "LEI-01": {
+  "nome": "Leitura — clave de Sol, Dó4 a Sol5",
+  "area": "leitura",
+  "semana": 1,
+  "criterio": "25 notas: ≥ 95% de acerto e tempo médio ≤ 2,0 s por nota",
+  "treino": [
+   "notas --faixa sol-basica --n 25"
+  ],
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  }
+ },
+ "LEI-NOMES": {
+  "nome": "Teclas pelo nome (qualquer oitava), sem olhar o desenho do teclado",
+  "area": "leitura",
+  "semana": 1,
+  "criterio": "20 nomes: 100% de acerto e tempo médio ≤ 1,5 s",
+  "treino": [
+   "notas --modo nome --de C3 --ate C6 --n 20"
+  ],
+  "criterios": {
+   "acerto_min_pct": 100,
+   "tempo_medio_max_s": 1.5
+  }
+ },
+ "LEI-02": {
+  "nome": "Leitura — clave de Fá, Fá2 a Dó4",
+  "area": "leitura",
+  "semana": 2,
+  "criterio": "25 notas: ≥ 95% de acerto e tempo médio ≤ 2,0 s",
+  "treino": [
+   "notas --faixa fa-basica --n 25"
+  ],
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  }
+ },
+ "LEI-03": {
+  "nome": "Leitura — pauta dupla (Fá2 a Sol5) e notas-guia",
+  "area": "leitura",
+  "semana": 3,
+  "criterio": "30 notas misturando as claves: ≥ 95% e tempo médio ≤ 2,0 s",
+  "treino": [
+   "notas --faixa dupla-basica --n 30"
+  ],
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  }
+ },
+ "LEI-07": {
+  "nome": "Leitura por intervalos (2ª a 5ª): ler o desenho, não nota a nota",
+  "area": "leitura",
+  "semana": 4,
+  "criterio": "15 pares de notas: ≥ 90% e tempo médio ≤ 1,8 s por nota",
+  "treino": [
+   "notas --modo sequencia --seq 2 --faixa dupla-basica --n 15"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 1.8
+  }
+ },
+ "LEI-04": {
+  "nome": "Linhas suplementares — Lá3 a Dó6 (Sol) e Dó2 a Mi4 (Fá)",
+  "area": "leitura",
+  "semana": 5,
+  "criterio": "20 notas em cada clave: ≥ 90% e tempo médio ≤ 2,5 s",
+  "treino": [
+   "notas --faixa sol-ampla --n 20",
+   "notas --faixa fa-ampla --n 20"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 2.5
+  }
+ },
+ "LEI-05": {
+  "nome": "Acidentes (# e b) e armaduras de Sol, Ré e Fá maior",
+  "area": "leitura",
+  "semana": 6,
+  "criterio": "25 notas com acidentes na pauta dupla: ≥ 90% e tempo médio ≤ 2,5 s; nomear as armaduras sem erro",
+  "treino": [
+   "notas --faixa dupla-basica --acidentes --n 25"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 2.5
+  }
+ },
+ "LEI-06": {
+  "nome": "Leitura de sequências (4 notas por vez, à primeira vista)",
+  "area": "leitura",
+  "semana": 7,
+  "criterio": "10 sequências de 4 notas na pauta dupla: ≥ 90% e tempo médio ≤ 1,5 s por nota",
+  "treino": [
+   "notas --modo sequencia --seq 4 --faixa dupla-basica --n 10"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 1.5
+  }
+ },
+ "LEI-PV1": {
+  "nome": "Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas)",
+  "area": "leitura",
+  "semana": 3,
+  "criterio": "6 partituras de 2 compassos a ♩=60, nunca vistas: ≥ 80% das rodadas com 0 notas erradas e ≥ 85% das notas a ±80 ms do clique",
+  "treino": [
+   "leitura --de C4 --ate G4 --nivel 2 --saltos 2 --bpm 60 --rodadas 6"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "pct_bom_min": 85
+  }
+ },
+ "LEI-PV2": {
+  "nome": "Leitura à primeira vista com ritmo — clave de Fá (Dó3–Sol3) e Sol (Dó4–Dó5), com colcheias",
+  "area": "leitura",
+  "semana": 5,
+  "criterio": "6 partituras por clave a ♩=60: ≥ 80% das rodadas com 0 notas erradas e ≥ 85% a ±80 ms",
+  "treino": [
+   "leitura --de C3 --ate G3 --nivel 4 --saltos 2 --bpm 60 --rodadas 6",
+   "leitura --de C4 --ate C5 --nivel 4 --saltos 3 --bpm 60 --rodadas 6"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "pct_bom_min": 85
+  }
+ },
+ "LEI-PV3": {
+  "nome": "Leitura à primeira vista com ritmo — 4 compassos, pontuadas e saltos até 5ª",
+  "area": "leitura",
+  "semana": 7,
+  "criterio": "6 partituras de 4 compassos a ♩=66 (Sol: Dó4–Sol5; Fá: Fá2–Dó4): ≥ 80% das rodadas com 0 notas erradas e ≥ 85% a ±80 ms",
+  "treino": [
+   "leitura --faixa sol-basica --nivel 5 --saltos 4 --compassos 4 --bpm 66 --rodadas 6",
+   "leitura --faixa fa-basica --nivel 5 --saltos 4 --compassos 4 --bpm 66 --rodadas 6"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "pct_bom_min": 85
+  }
+ },
+ "RIT-00": {
+  "nome": "Pulso interno: manter o andamento depois que o metrônomo para",
+  "area": "ritmo",
+  "semana": 1,
+  "criterio": "4 compassos de semínimas a ♩=72 só com a contagem: ≥ 85% dos ataques a ±80 ms do pulso original, 0 faltas",
+  "treino": [
+   "ritmo --padrao 'x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q' --bpm 72 --rodadas 3 --so-contagem"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-01": {
+  "nome": "Ritmo nível 1 — semibreve, mínima, semínima (4/4)",
+  "area": "ritmo",
+  "semana": 1,
+  "criterio": "6 padrões de 2 compassos a ♩=70: ≥ 80% das rodadas aprovadas (cada uma: ≥ 85% dos ataques a ±80 ms, 0 faltas/extras)",
+  "treino": [
+   "ritmo --nivel 1 --bpm 70 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-02": {
+  "nome": "Ritmo nível 2 — pausas de semínima e mínima",
+  "area": "ritmo",
+  "semana": 2,
+  "criterio": "6 padrões a ♩=70: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 2 --bpm 70 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-03": {
+  "nome": "Ritmo nível 3 — mínima pontuada; 3/4 e 2/4",
+  "area": "ritmo",
+  "semana": 3,
+  "criterio": "6 padrões a ♩=72: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 3 --bpm 72 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-04": {
+  "nome": "Ritmo nível 4 — colcheias",
+  "area": "ritmo",
+  "semana": 4,
+  "criterio": "6 padrões a ♩=72: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 4 --bpm 72 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-05": {
+  "nome": "Ritmo nível 5 — semínima pontuada + colcheia",
+  "area": "ritmo",
+  "semana": 5,
+  "criterio": "6 padrões a ♩=72: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 5 --bpm 72 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-06": {
+  "nome": "Ritmo nível 6 — pausa de colcheia, contratempo e síncope",
+  "area": "ritmo",
+  "semana": 7,
+  "criterio": "6 padrões a ♩=72: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 6 --bpm 72 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-ECO": {
+  "nome": "Ditado rítmico (eco): ouvir 1 compasso e repetir",
+  "area": "ritmo",
+  "semana": 8,
+  "criterio": "6 padrões de nível 4 a ♩=72: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --modo eco --nivel 4 --compassos 1 --bpm 72 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-07": {
+  "nome": "Ritmo nível 7 — semicolcheias",
+  "area": "ritmo",
+  "semana": 9,
+  "criterio": "6 padrões a ♩=60: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 7 --bpm 60 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "RIT-08": {
+  "nome": "Ritmo nível 8 — colcheia pontuada + semicolcheia; tercinas",
+  "area": "ritmo",
+  "semana": 11,
+  "criterio": "6 padrões a ♩=60: ≥ 80% das rodadas aprovadas",
+  "treino": [
+   "ritmo --nivel 8 --bpm 60 --rodadas 6"
+  ],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  }
+ },
+ "TEC-01": {
+  "nome": "Pentacordes (5 dedos) de Dó e Sol, legato, mãos separadas",
+  "area": "tecnica",
+  "semana": 1,
+  "criterio": "♩=60 em colcheias, cada mão: 0 erros, desvio médio ≤ 40 ms, legato ≥ 80%, irregularidade de volume ≤ 20%",
+  "treino": [
+   "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+   "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato",
+   "escala --tipo pentacorde --tom G --maos MD --figura e --bpm 60 --articulacao legato",
+   "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "hesitacoes_max": 0,
+   "legato_min_pct": 80,
+   "vel_cv_max_pct": 20,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "TEC-02": {
+  "nome": "Pentacordes de Fá, Ré e Lá menor, mãos juntas",
+  "area": "tecnica",
+  "semana": 5,
+  "criterio": "♩=66 em colcheias: 0 erros, desvio médio ≤ 40 ms, assincronia ≤ 30 ms",
+  "treino": [
+   "escala --tipo pentacorde --tom F --maos MJ --figura e --bpm 66 --articulacao legato",
+   "escala --tipo pentacorde --tom D --maos MJ --figura e --bpm 66 --articulacao legato",
+   "escala --tipo pentacorde --tom A --modo menor --maos MJ --figura e --bpm 66 --articulacao legato"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "hesitacoes_max": 0,
+   "assincronia_media_max_ms": 30,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ESC-01": {
+  "nome": "Escala de Dó maior, 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 1,
+  "criterio": "♩=60 em colcheias, MD e ME: 0 erros, desvio médio ≤ 40 ms, máx ≤ 100 ms, 0 hesitações, BPM ±6%, legato ≥ 80%, volume (CV) ≤ 20%",
+  "treino": [
+   "escala --tom C --maos MD --figura e --bpm 60",
+   "escala --tom C --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "legato_min_pct": 80,
+   "vel_cv_max_pct": 20
+  }
+ },
+ "ESC-02": {
+  "nome": "Escala de Sol maior, 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 3,
+  "criterio": "♩=60 em colcheias, MD e ME: mesmos critérios da ESC-01",
+  "treino": [
+   "escala --tom G --maos MD --figura e --bpm 60",
+   "escala --tom G --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "legato_min_pct": 80,
+   "vel_cv_max_pct": 20
+  }
+ },
+ "ESC-03": {
+  "nome": "Escala de Dó maior, 1 oitava, mãos juntas",
+  "area": "escalas",
+  "semana": 4,
+  "criterio": "♩=60 em colcheias: 0 erros, desvio médio ≤ 45 ms, assincronia média ≤ 30 ms, 0 hesitações",
+  "treino": [
+   "escala --tom C --maos MJ --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "desvio_max_ms": 110,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "assincronia_media_max_ms": 30
+  }
+ },
+ "ESC-04": {
+  "nome": "Escalas de Ré e Fá maior, 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 5,
+  "criterio": "♩=60 em colcheias, cada mão: 0 erros, desvio médio ≤ 40 ms (atenção ao Fá# e Dó# de Ré; ao Sib e dedo 4 da MD em Fá)",
+  "treino": [
+   "escala --tom D --maos MD --figura e --bpm 60",
+   "escala --tom D --maos ME --figura e --bpm 60",
+   "escala --tom F --maos MD --figura e --bpm 60",
+   "escala --tom F --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "legato_min_pct": 80
+  }
+ },
+ "ESC-05": {
+  "nome": "Lá menor (natural e harmônica), 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 6,
+  "criterio": "♩=60 em colcheias, cada mão e cada forma: 0 erros, desvio médio ≤ 40 ms",
+  "treino": [
+   "escala --tom A --modo menor --maos MD --figura e --bpm 60",
+   "escala --tom A --modo menor --maos ME --figura e --bpm 60",
+   "escala --tom A --modo menor-harmonica --maos MD --figura e --bpm 60",
+   "escala --tom A --modo menor-harmonica --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ESC-06": {
+  "nome": "Escala de Sol maior, 1 oitava, mãos juntas",
+  "area": "escalas",
+  "semana": 7,
+  "criterio": "♩=66 em colcheias: 0 erros, desvio médio ≤ 40 ms, assincronia ≤ 30 ms",
+  "treino": [
+   "escala --tom G --maos MJ --figura e --bpm 66"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "assincronia_media_max_ms": 30
+  }
+ },
+ "ESC-07": {
+  "nome": "Dó e Sol maior, 2 oitavas, mãos separadas",
+  "area": "escalas",
+  "semana": 8,
+  "criterio": "♩=72 em colcheias, cada mão: 0 erros, desvio médio ≤ 40 ms, passagens do polegar sem atraso > 40 ms",
+  "treino": [
+   "escala --tom C --oitavas 2 --maos MD --figura e --bpm 72",
+   "escala --tom C --oitavas 2 --maos ME --figura e --bpm 72",
+   "escala --tom G --oitavas 2 --maos MD --figura e --bpm 72",
+   "escala --tom G --oitavas 2 --maos ME --figura e --bpm 72"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ESC-08": {
+  "nome": "Dó e Sol maior, 2 oitavas, mãos juntas",
+  "area": "escalas",
+  "semana": 10,
+  "criterio": "♩=72 em colcheias: 0 erros, desvio médio ≤ 40 ms, assincronia ≤ 30 ms",
+  "treino": [
+   "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72",
+   "escala --tom G --oitavas 2 --maos MJ --figura e --bpm 72"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "assincronia_media_max_ms": 30
+  }
+ },
+ "ESC-09": {
+  "nome": "Ré e Fá maior e Lá menor harmônica, 1 oitava, mãos juntas",
+  "area": "escalas",
+  "semana": 11,
+  "criterio": "♩=66 em colcheias: 0 erros, desvio médio ≤ 40 ms, assincronia ≤ 30 ms",
+  "treino": [
+   "escala --tom D --maos MJ --figura e --bpm 66",
+   "escala --tom F --maos MJ --figura e --bpm 66",
+   "escala --tom A --modo menor-harmonica --maos MJ --figura e --bpm 66"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "assincronia_media_max_ms": 30
+  }
+ },
+ "ESC-META": {
+  "nome": "META DO TRIMESTRE — Dó maior, 2 oitavas, mãos juntas, ♩=80 em colcheias",
+  "area": "escalas",
+  "semana": 12,
+  "criterio": "0 erros, desvio médio ≤ 35 ms, máx ≤ 90 ms, assincronia ≤ 25 ms, volume (CV) ≤ 15%, BPM ±5%, 0 hesitações — em 3 dias diferentes",
+  "treino": [
+   "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 80"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 35,
+   "desvio_max_ms": 90,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 5,
+   "assincronia_media_max_ms": 25,
+   "vel_cv_max_pct": 15
+  }
+ },
+ "ARP-01": {
+  "nome": "Arpejos de Dó e Sol maior, 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 7,
+  "criterio": "♩=60 em colcheias, cada mão: 0 erros, desvio médio ≤ 45 ms",
+  "treino": [
+   "escala --tipo arpejo --tom C --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom C --maos ME --figura e --bpm 60",
+   "escala --tipo arpejo --tom G --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom G --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ARP-02": {
+  "nome": "Arpejos de Fá maior e Lá menor, 1 oitava, mãos separadas",
+  "area": "escalas",
+  "semana": 9,
+  "criterio": "♩=60 em colcheias, cada mão: 0 erros, desvio médio ≤ 45 ms",
+  "treino": [
+   "escala --tipo arpejo --tom F --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom F --maos ME --figura e --bpm 60",
+   "escala --tipo arpejo --tom A --modo menor --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom A --modo menor --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ARP-03": {
+  "nome": "Arpejos de Dó e Sol maior, 2 oitavas, mãos separadas",
+  "area": "escalas",
+  "semana": 11,
+  "criterio": "♩=60 em colcheias, cada mão: 0 erros, desvio médio ≤ 45 ms, passagem do polegar sem atraso > 40 ms",
+  "treino": [
+   "escala --tipo arpejo --tom C --oitavas 2 --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom C --oitavas 2 --maos ME --figura e --bpm 60",
+   "escala --tipo arpejo --tom G --oitavas 2 --maos MD --figura e --bpm 60",
+   "escala --tipo arpejo --tom G --oitavas 2 --maos ME --figura e --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6
+  }
+ },
+ "ACO-01": {
+  "nome": "Tríades da escala de Dó (I, ii, iii, IV, V, vi) em bloco",
+  "area": "acordes",
+  "semana": 2,
+  "criterio": "♩=60 em mínimas, MD e ME: 0 erros, notas do acorde juntas (espalhamento ≤ 40 ms), desvio ≤ 50 ms",
+  "treino": [
+   "acordes --tipo triades --maos MD --bpm 60",
+   "acordes --tipo triades --maos ME --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 50,
+   "espalhamento_max_ms": 40,
+   "hesitacoes_max": 0
+  }
+ },
+ "ACO-02": {
+  "nome": "Inversões das tríades de Dó, Fá e Sol (MD)",
+  "area": "acordes",
+  "semana": 5,
+  "criterio": "♩=60 em mínimas: 0 erros, espalhamento ≤ 35 ms, 0 hesitações; saber nomear cada inversão",
+  "treino": [
+   "acordes --tipo inversoes --tom C --maos MD --bpm 60",
+   "acordes --tipo inversoes --tom F --maos MD --bpm 60",
+   "acordes --tipo inversoes --tom G --maos MD --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 50,
+   "espalhamento_max_ms": 35,
+   "hesitacoes_max": 0
+  }
+ },
+ "ACO-03": {
+  "nome": "Cadência I–IV–V–I em Dó (MD com inversões + baixo na ME)",
+  "area": "acordes",
+  "semana": 6,
+  "criterio": "♩=60 em mínimas, 2 vezes seguidas: 0 erros, assincronia ≤ 35 ms, espalhamento ≤ 35 ms",
+  "treino": [
+   "acordes --tipo cadencia --progressao 'I IV V I' --tom C --maos MJ --bpm 60"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 50,
+   "espalhamento_max_ms": 35,
+   "assincronia_media_max_ms": 35,
+   "hesitacoes_max": 0
+  }
+ },
+ "ACO-04": {
+  "nome": "Cadência I–IV–V7–I em Dó, Sol e Fá (mãos juntas)",
+  "area": "acordes",
+  "semana": 9,
+  "criterio": "♩=72 em mínimas, nos três tons: 0 erros, assincronia ≤ 30 ms, espalhamento ≤ 30 ms",
+  "treino": [
+   "acordes --tipo cadencia --progressao 'I IV V7 I' --tom C --maos MJ --bpm 72",
+   "acordes --tipo cadencia --progressao 'I IV V7 I' --tom G --maos MJ --bpm 72",
+   "acordes --tipo cadencia --progressao 'I IV V7 I' --tom F --maos MJ --bpm 72"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "espalhamento_max_ms": 30,
+   "assincronia_media_max_ms": 30,
+   "hesitacoes_max": 0
+  }
+ },
+ "ACO-05": {
+  "nome": "Acompanhamento em acorde quebrado na ME (I–IV–V7–I)",
+  "area": "acordes",
+  "semana": 10,
+  "criterio": "♩=72 em colcheias, Dó e Sol: 0 erros, desvio médio ≤ 40 ms, volume uniforme (CV ≤ 20%)",
+  "treino": [
+   "acordes --tipo cadencia --progressao 'I IV V7 I' --tom C --maos ME --estilo quebrado --bpm 72",
+   "acordes --tipo cadencia --progressao 'I IV V7 I' --tom G --maos ME --estilo quebrado --bpm 72"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "hesitacoes_max": 0,
+   "vel_cv_max_pct": 20
+  }
+ },
+ "IND-01": {
+  "nome": "Independência: legato numa mão, staccato na outra",
+  "area": "independencia",
+  "semana": 3,
+  "criterio": "♩=72: 0 erros, legato ≥ 80% e staccato ≥ 80% corretos, assincronia ≤ 40 ms",
+  "treino": [
+   "tocar legato-staccato-C"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 50,
+   "legato_min_pct": 80,
+   "staccato_min_pct": 80,
+   "assincronia_media_max_ms": 40
+  }
+ },
+ "IND-02": {
+  "nome": "Movimento contrário (pentacordes de Dó e Sol)",
+  "area": "independencia",
+  "semana": 4,
+  "criterio": "♩=66 em colcheias: 0 erros, assincronia ≤ 30 ms, desvio médio ≤ 45 ms",
+  "treino": [
+   "escala --tipo pentacorde --tom C --maos MJ --movimento contrario --figura e --bpm 66",
+   "escala --tipo pentacorde --tom G --maos MJ --movimento contrario --figura e --bpm 66"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 45,
+   "assincronia_media_max_ms": 30,
+   "hesitacoes_max": 0
+  }
+ },
+ "IND-03": {
+  "nome": "Dinâmica: p × f e crescendo/diminuendo audíveis",
+  "area": "independencia",
+  "semana": 6,
+  "criterio": "Pentacorde de Dó: subida p / descida f com diferença ≥ 8 de velocity; cresc e dim com variação ≥ 10",
+  "treino": [
+   "escala --tipo pentacorde --tom C --maos MD --figura q --bpm 72 --dinamica p-f",
+   "escala --tipo pentacorde --tom C --maos ME --figura q --bpm 72 --dinamica f-p",
+   "escala --tom C --maos MD --figura q --bpm 72 --dinamica cresc-dim"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "dinamica_ok": true
+  }
+ },
+ "IND-04": {
+  "nome": "Equilíbrio: melodia (MD) forte, acompanhamento (ME) suave",
+  "area": "independencia",
+  "semana": 7,
+  "criterio": "Pentacorde mãos juntas e Ode à Alegria: MD ≥ 8–10 de velocity acima da ME, sem perder o tempo",
+  "treino": [
+   "escala --tipo pentacorde --tom C --maos MJ --figura q --bpm 72 --dinamica md-forte",
+   "tocar ode-alegria-mj"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "equilibrio_ok": true,
+   "assincronia_media_max_ms": 40
+  }
+ },
+ "IND-05": {
+  "nome": "Ritmos diferentes entre as mãos (colcheias × notas longas)",
+  "area": "independencia",
+  "semana": 8,
+  "criterio": "♩=60: 0 erros, desvio médio ≤ 50 ms, assincronia ≤ 40 ms, 0 hesitações",
+  "treino": [
+   "tocar ritmos-diferentes-C"
+  ],
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 50,
+   "hesitacoes_max": 0,
+   "assincronia_media_max_ms": 40
+  }
+ },
+ "REP-01": {
+  "nome": "Leila Fletcher, Livro 1 — concluir as últimas peças",
+  "area": "repertorio",
+  "semana": 1,
+  "criterio": "Cada peça restante do início ao fim, no andamento indicado, sem parar e com ≤ 1 nota errada (avaliada em aula com ./piano capturar ou um JSON da peça)",
+  "treino": []
+ },
+ "REP-02": {
+  "nome": "Ode à Alegria (Beethoven) — MD, depois mãos juntas",
+  "area": "repertorio",
+  "semana": 2,
+  "criterio": "♩=80: 100% das notas, desvio médio ≤ 50 ms, 0 hesitações; mãos juntas com melodia mais forte",
+  "treino": [
+   "tocar ode-alegria-md",
+   "tocar ode-alegria-mj"
+  ],
+  "criterios": {
+   "precisao_min_pct": 100,
+   "desvio_medio_max_ms": 50,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 8
+  }
+ },
+ "REP-03": {
+  "nome": "Leila Fletcher, Livro 2 — primeiras peças (escolhidas em aula)",
+  "area": "repertorio",
+  "semana": 5,
+  "criterio": "Peça do início ao fim no andamento combinado: ≥ 97% das notas, desvio médio ≤ 60 ms, 0 hesitações, dinâmicas audíveis",
+  "treino": []
+ },
+ "REP-04": {
+  "nome": "Peça com anacruse e síncope simples (sugestão: 'When the Saints', tradicional)",
+  "area": "repertorio",
+  "semana": 7,
+  "criterio": "♩=90: ≥ 97% das notas, desvio médio ≤ 60 ms, entrada da anacruse no lugar certo",
+  "treino": []
+ },
+ "REP-05": {
+  "nome": "Minueto em Sol (Petzold) — c. 1–8 MD → mãos juntas c. 1–16 (meta do trimestre)",
+  "area": "repertorio",
+  "semana": 9,
+  "criterio": "♩=80: c. 1–16 mãos juntas, 100% das notas, desvio médio ≤ 45 ms, 0 hesitações, em 3 dias diferentes",
+  "treino": [
+   "tocar minueto-sol-petzold-md"
+  ],
+  "criterios": {
+   "precisao_min_pct": 100,
+   "desvio_medio_max_ms": 45,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 8
+  }
+ },
+ "REP-06": {
+  "nome": "Peça livre escolhida pelo aluno (motivação)",
+  "area": "repertorio",
+  "semana": 10,
+  "criterio": "Definido em aula conforme a peça",
+  "treino": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "legato-staccato-C",
+  "titulo": "Independência: MD legato × ME staccato, depois invertido (pentacorde de Dó)",
+  "tipo": "tecnica",
+  "habilidade": "IND-01",
+  "compasso": "4/4",
+  "bpm": 72,
+  "anacruse": 0,
+  "texto": ["  c.1–3: MD ligada (legato), ME curta (staccato).  c.4–6: troca — MD staccato, ME legato.",
+            "  Staccato = solte a tecla na metade do tempo, com o pulso leve. Legato = só solte quando a próxima descer."],
+  "maos": {
+    "MD": "( C4/q@1 D4/q@2 E4/q@3 F4/q@4 | G4/q@5 F4/q@4 E4/q@3 D4/q@2 | C4/h@1 ) r/h | C4/q'@1 D4/q'@2 E4/q'@3 F4/q'@4 | G4/q'@5 F4/q'@4 E4/q'@3 D4/q'@2 | C4/q'@1 r/q r/h |",
+    "ME": "C3/q'@5 D3/q'@4 E3/q'@3 F3/q'@2 | G3/q'@1 F3/q'@2 E3/q'@3 D3/q'@4 | C3/q'@5 r/q r/h | ( C3/q@5 D3/q@4 E3/q@3 F3/q@2 | G3/q@1 F3/q@2 E3/q@3 D3/q@4 | C3/h@5 ) r/h |"
+  },
+  "criterios": {"erros_max": 0, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "legato_min_pct": 80, "staccato_min_pct": 80, "assincronia_media_max_ms": 40}
+}

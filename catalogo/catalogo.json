@@ -1,0 +1,3924 @@
+{
+ "fonte": "/home/user_poc/piano_learning/musicas",
+ "musicas": [
+  {
+   "id": "bach-minueto-em-sol-bwv-anh-114",
+   "titulo": "Bach - Minueto em Sol (BWV Anh 114)",
+   "compositor": "Bach",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol (BWV Anh 114).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol (BWV Anh 114) - partitura.pdf",
+   "bpm": 140.0,
+   "compasso": "3/4",
+   "compassos": 32,
+   "duracao_s": 41,
+   "tonalidade": "Sol maior",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 126,
+    "de": 62,
+    "ate": 83,
+    "extensao_semitons": 21,
+    "teclas_pretas": 18,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.31,
+    "figuras": [
+     "mínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 73,
+    "de": 43,
+    "ate": 64,
+    "extensao_semitons": 21,
+    "teclas_pretas": 6,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.76,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 204,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 1,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-minueto-em-sol-bwv-anh-116",
+   "titulo": "Bach - Minueto em Sol (BWV Anh 116)",
+   "compositor": "Bach",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol (BWV Anh 116).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol (BWV Anh 116) - partitura.pdf",
+   "bpm": 125.0,
+   "compasso": "3/4",
+   "compassos": 40,
+   "duracao_s": 58,
+   "tonalidade": "Sol maior",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 166,
+    "de": 62,
+    "ate": 81,
+    "extensao_semitons": 19,
+    "teclas_pretas": 22,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.38,
+    "figuras": [
+     "mínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 4,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 4
+   },
+   "baixo": {
+    "notas": 144,
+    "de": 38,
+    "ate": 59,
+    "extensao_semitons": 21,
+    "teclas_pretas": 14,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.2,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "5-8",
+    "29-32"
+   ],
+   "ajustes": {
+    "brutas": 310,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 4,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-minueto-em-sol-menor-bwv-anh-115",
+   "titulo": "Bach - Minueto em Sol menor (BWV Anh 115)",
+   "compositor": "Bach",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol menor (BWV Anh 115).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Minueto em Sol menor (BWV Anh 115) - partitura.pdf",
+   "bpm": 140.0,
+   "compasso": "3/4",
+   "compassos": 32,
+   "duracao_s": 41,
+   "tonalidade": "Sol menor",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 114,
+    "de": 62,
+    "ate": 82,
+    "extensao_semitons": 20,
+    "teclas_pretas": 29,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.19,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 2,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 1
+   },
+   "baixo": {
+    "notas": 77,
+    "de": 43,
+    "ate": 62,
+    "extensao_semitons": 19,
+    "teclas_pretas": 18,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.8,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 199,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-musette-bwv-anh-126",
+   "titulo": "Bach - Musette (BWV Anh 126)",
+   "compositor": "Bach",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Musette (BWV Anh 126).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Bach - Musette (BWV Anh 126) - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "2/4",
+   "compassos": 20,
+   "duracao_s": 20,
+   "tonalidade": "Ré maior",
+   "armadura": "D",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 91,
+    "de": 57,
+    "ate": 81,
+    "extensao_semitons": 24,
+    "teclas_pretas": 27,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.27,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 40,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 20
+   },
+   "baixo": {
+    "notas": 80,
+    "de": 38,
+    "ate": 57,
+    "extensao_semitons": 19,
+    "teclas_pretas": 7,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.0,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 6,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 3
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 171,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "burgmuller-la-candeur-op-100-n1",
+   "titulo": "Burgmuller - La Candeur (Op 100 n1)",
+   "compositor": "Burgmuller",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Burgmuller - La Candeur (Op 100 n1).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Burgmuller - La Candeur (Op 100 n1) - partitura.pdf",
+   "bpm": 152.0,
+   "compasso": "4/4",
+   "compassos": 23,
+   "duracao_s": 36,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 139,
+    "de": 67,
+    "ate": 84,
+    "extensao_semitons": 17,
+    "teclas_pretas": 3,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.51,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 66,
+    "de": 47,
+    "ate": 67,
+    "extensao_semitons": 20,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.72,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "5-8",
+    "9-12",
+    "17-20",
+    "21-23"
+   ],
+   "ajustes": {
+    "brutas": 241,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-brilha-brilha-estrelinha",
+   "titulo": "Popular - Brilha brilha estrelinha",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Brilha brilha estrelinha.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "2/4",
+   "compassos": 24,
+   "duracao_s": 29,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 42,
+    "de": 60,
+    "ate": 69,
+    "extensao_semitons": 9,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.88,
+    "figuras": [
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 12,
+    "de": 41,
+    "ate": 48,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "mínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16",
+    "17-20",
+    "21-24"
+   ],
+   "ajustes": {
+    "brutas": 78,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-jingle-bells-refrao",
+   "titulo": "Popular - Jingle Bells (refrao)",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Jingle Bells (refrao).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 110.0,
+   "compasso": "4/4",
+   "compassos": 16,
+   "duracao_s": 35,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 51,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.8,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 16,
+    "de": 41,
+    "ate": 48,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16"
+   ],
+   "ajustes": {
+    "brutas": 99,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-mary-had-a-little-lamb",
+   "titulo": "Popular - Mary Had a Little Lamb",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Mary Had a Little Lamb.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 19,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 26,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.81,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 43,
+    "ate": 48,
+    "extensao_semitons": 5,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 50,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-ode-a-alegria-beethoven-tema",
+   "titulo": "Popular - Ode a Alegria (Beethoven, tema)",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Ode a Alegria (Beethoven, tema).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 96.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 20,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 30,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.94,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 43,
+    "ate": 48,
+    "extensao_semitons": 5,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 54,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-parabens-pra-voce",
+   "titulo": "Popular - Parabens pra voce",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Parabens pra voce.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "3/4",
+   "compassos": 9,
+   "duracao_s": 16,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 25,
+    "de": 67,
+    "ate": 79,
+    "extensao_semitons": 12,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.93,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "semicolcheia"
+    ],
+    "semicolcheias": 8,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 4
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 41,
+    "ate": 48,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.3,
+    "figuras": [
+     "mínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 49,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "popular-when-the-saints-go-marching-in",
+   "titulo": "Popular - When the Saints Go Marching In",
+   "compositor": "Popular",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - When the Saints Go Marching In.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "4/4",
+   "compassos": 16,
+   "duracao_s": 32,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 32,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.5,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 15,
+    "de": 41,
+    "ate": 48,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.23,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16"
+   ],
+   "ajustes": {
+    "brutas": 77,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schumann-marcha-militar-op-68-n2",
+   "titulo": "Schumann - Marcha militar (Op 68 n2)",
+   "compositor": "Schumann",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Marcha militar (Op 68 n2).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Marcha militar (Op 68 n2) - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "2/4",
+   "compassos": 48,
+   "duracao_s": 48,
+   "tonalidade": "Sol maior",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 106,
+    "de": 60,
+    "ate": 79,
+    "extensao_semitons": 19,
+    "teclas_pretas": 8,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.1,
+    "figuras": [
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 24,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 12
+   },
+   "baixo": {
+    "notas": 106,
+    "de": 48,
+    "ate": 62,
+    "extensao_semitons": 14,
+    "teclas_pretas": 10,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.1,
+    "figuras": [
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 24,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 12
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "9-12",
+    "25-28",
+    "41-44"
+   ],
+   "ajustes": {
+    "brutas": 312,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schumann-melodia-op-68-n1",
+   "titulo": "Schumann - Melodia (Op 68 n1)",
+   "compositor": "Schumann",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 24,
+   "duracao_s": 96,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 108,
+    "de": 67,
+    "ate": 81,
+    "extensao_semitons": 14,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.12,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 185,
+    "de": 55,
+    "ate": 72,
+    "extensao_semitons": 17,
+    "teclas_pretas": 6,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.93,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16",
+    "17-20",
+    "21-24"
+   ],
+   "ajustes": {
+    "brutas": 303,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "spagnoletti-countess-of-farnhams-waltz",
+   "titulo": "Spagnoletti - Countess of Farnhams Waltz",
+   "compositor": "Spagnoletti",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Spagnoletti - Countess of Farnhams Waltz.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Spagnoletti - Countess of Farnhams Waltz - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "3/8",
+   "compassos": 40,
+   "duracao_s": 60,
+   "tonalidade": "Si♭ maior",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 132,
+    "de": 63,
+    "ate": 82,
+    "extensao_semitons": 19,
+    "teclas_pretas": 52,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.2,
+    "figuras": [
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 46,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 20
+   },
+   "baixo": {
+    "notas": 82,
+    "de": 38,
+    "ate": 58,
+    "extensao_semitons": 20,
+    "teclas_pretas": 45,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.37,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 334,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 9,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 2
+   }
+  },
+  {
+   "id": "strauss-danubio-azul-tema",
+   "titulo": "Strauss - Danubio Azul (tema)",
+   "compositor": "Strauss",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Strauss - Danubio Azul (tema).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Strauss - Danubio Azul (tema) - partitura.pdf",
+   "bpm": 150.0,
+   "compasso": "3/4",
+   "compassos": 33,
+   "duracao_s": 40,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 72,
+    "de": 59,
+    "ate": 84,
+    "extensao_semitons": 25,
+    "teclas_pretas": 1,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.73,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 87,
+    "de": 47,
+    "ate": 57,
+    "extensao_semitons": 10,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.88,
+    "figuras": [
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16",
+    "17-20",
+    "21-24",
+    "29-32",
+    "33-33"
+   ],
+   "ajustes": {
+    "brutas": 247,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "tchaikovsky-antiga-cancao-francesa-op-39-n16",
+   "titulo": "Tchaikovsky - Antiga cancao francesa (Op 39 n16)",
+   "compositor": "Tchaikovsky",
+   "nivel": "fácil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Tchaikovsky - Antiga cancao francesa (Op 39 n16).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Tchaikovsky - Antiga cancao francesa (Op 39 n16) - partitura.pdf",
+   "bpm": 70.0,
+   "compasso": "2/4",
+   "compassos": 33,
+   "duracao_s": 57,
+   "tonalidade": "Sol menor",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 96,
+    "de": 62,
+    "ate": 77,
+    "extensao_semitons": 15,
+    "teclas_pretas": 20,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.45,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 11,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 7
+   },
+   "baixo": {
+    "notas": 75,
+    "de": 43,
+    "ate": 67,
+    "extensao_semitons": 24,
+    "teclas_pretas": 21,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.14,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 188,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-invencao-n1-bwv-772",
+   "titulo": "Bach - Invencao n1 (BWV 772)",
+   "compositor": "Bach",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Bach - Invencao n1 (BWV 772).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Bach - Invencao n1 (BWV 772) - partitura.pdf",
+   "bpm": 80.0,
+   "compasso": "4/4",
+   "compassos": 22,
+   "duracao_s": 66,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 237,
+    "de": 60,
+    "ate": 84,
+    "extensao_semitons": 24,
+    "teclas_pretas": 17,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.69,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 198,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 104
+   },
+   "baixo": {
+    "notas": 217,
+    "de": 36,
+    "ate": 70,
+    "extensao_semitons": 34,
+    "teclas_pretas": 17,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.47,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 144,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 76
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 458,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 1,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-preludio-em-do-bwv-846",
+   "titulo": "Bach - Preludio em Do (BWV 846)",
+   "compositor": "Bach",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Bach - Preludio em Do (BWV 846).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Bach - Preludio em Do (BWV 846) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 35,
+   "duracao_s": 140,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 413,
+    "de": 50,
+    "ate": 81,
+    "extensao_semitons": 31,
+    "teclas_pretas": 28,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.95,
+    "figuras": [
+     "semibreve",
+     "semicolcheia"
+    ],
+    "semicolcheias": 412,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 206
+   },
+   "baixo": {
+    "notas": 133,
+    "de": 36,
+    "ate": 64,
+    "extensao_semitons": 28,
+    "teclas_pretas": 10,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.95,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "semínima pontuada",
+     "semicolcheia"
+    ],
+    "semicolcheias": 66,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 66
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 549,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-fur-elise",
+   "titulo": "Beethoven - Fur Elise",
+   "compositor": "Beethoven",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Beethoven - Fur Elise.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Beethoven - Fur Elise - partitura.pdf",
+   "bpm": 72.0,
+   "compasso": "3/8",
+   "compassos": 105,
+   "duracao_s": 131,
+   "tonalidade": "Lá menor",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 464,
+    "de": 57,
+    "ate": 100,
+    "extensao_semitons": 43,
+    "teclas_pretas": 61,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.95,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 388,
+    "tercinas": 3,
+    "fora_do_tempo_e_contratempo": 239
+   },
+   "baixo": {
+    "notas": 328,
+    "de": 33,
+    "ate": 76,
+    "extensao_semitons": 43,
+    "teclas_pretas": 47,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.08,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 309,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 132
+   },
+   "trechos_faceis_melodia": [
+    "65-68",
+    "105-105"
+   ],
+   "ajustes": {
+    "brutas": 905,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "burgmuller-arabesque-op-100-n2",
+   "titulo": "Burgmuller - Arabesque (Op 100 n2)",
+   "compositor": "Burgmuller",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Burgmuller - Arabesque (Op 100 n2).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Burgmuller - Arabesque (Op 100 n2) - partitura.pdf",
+   "bpm": 152.0,
+   "compasso": "2/4",
+   "compassos": 33,
+   "duracao_s": 26,
+   "tonalidade": "Lá menor",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 105,
+    "de": 57,
+    "ate": 93,
+    "extensao_semitons": 36,
+    "teclas_pretas": 1,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.59,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 52,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 26
+   },
+   "baixo": {
+    "notas": 90,
+    "de": 45,
+    "ate": 69,
+    "extensao_semitons": 24,
+    "teclas_pretas": 7,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.36,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 28,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 14
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "9-12",
+    "13-16",
+    "25-28",
+    "33-33"
+   ],
+   "ajustes": {
+    "brutas": 283,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "burgmuller-la-pastorale-op-100-n3",
+   "titulo": "Burgmuller - La Pastorale (Op 100 n3)",
+   "compositor": "Burgmuller",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Burgmuller - La Pastorale (Op 100 n3).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Burgmuller - La Pastorale (Op 100 n3) - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "6/8",
+   "compassos": 29,
+   "duracao_s": 52,
+   "tonalidade": "Sol maior",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 119,
+    "de": 64,
+    "ate": 91,
+    "extensao_semitons": 27,
+    "teclas_pretas": 13,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.37,
+    "figuras": [
+     "mínima pontuada",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 5,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 101,
+    "de": 43,
+    "ate": 70,
+    "extensao_semitons": 27,
+    "teclas_pretas": 9,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.16,
+    "figuras": [
+     "mínima pontuada",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "21-24",
+    "29-29"
+   ],
+   "ajustes": {
+    "brutas": 355,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 7,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-preludio-op-28-n4",
+   "titulo": "Chopin - Preludio Op 28 n4",
+   "compositor": "Chopin",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Chopin - Preludio Op 28 n4.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Chopin - Preludio Op 28 n4 - partitura.pdf",
+   "bpm": 56.0,
+   "compasso": "2/2",
+   "compassos": 26,
+   "duracao_s": 111,
+   "tonalidade": "Mi menor",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 77,
+    "de": 59,
+    "ate": 84,
+    "extensao_semitons": 25,
+    "teclas_pretas": 19,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.74,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 15,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 9
+   },
+   "baixo": {
+    "notas": 173,
+    "de": 28,
+    "ate": 57,
+    "extensao_semitons": 29,
+    "teclas_pretas": 19,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.66,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "25-26"
+   ],
+   "ajustes": {
+    "brutas": 600,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 6,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-preludio-op-28-n7",
+   "titulo": "Chopin - Preludio Op 28 n7",
+   "compositor": "Chopin",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Chopin - Preludio Op 28 n7.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Chopin - Preludio Op 28 n7 - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "3/4",
+   "compassos": 16,
+   "duracao_s": 24,
+   "tonalidade": "Lá maior",
+   "armadura": "A",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 48,
+    "de": 64,
+    "ate": 85,
+    "extensao_semitons": 21,
+    "teclas_pretas": 22,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.0,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "semicolcheia"
+    ],
+    "semicolcheias": 16,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 8
+   },
+   "baixo": {
+    "notas": 32,
+    "de": 33,
+    "ate": 57,
+    "extensao_semitons": 24,
+    "teclas_pretas": 3,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.67,
+    "figuras": [
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 168,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 1,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 1
+   }
+  },
+  {
+   "id": "clementi-sonatina-op-36-n1-1-mov",
+   "titulo": "Clementi - Sonatina Op 36 n1 — 1º mov.",
+   "compositor": "Clementi",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/01 - sonatina-1-1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/Clementi - Sonatina Op 36 n1 - partitura.pdf",
+   "bpm": 92.0,
+   "compasso": "3/4",
+   "compassos": 26,
+   "duracao_s": 51,
+   "tonalidade": "Fá maior",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 150,
+    "de": 60,
+    "ate": 81,
+    "extensao_semitons": 21,
+    "teclas_pretas": 20,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.92,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 10,
+    "tercinas": 117,
+    "fora_do_tempo_e_contratempo": 83
+   },
+   "baixo": {
+    "notas": 141,
+    "de": 36,
+    "ate": 62,
+    "extensao_semitons": 26,
+    "teclas_pretas": 9,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.81,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 117,
+    "fora_do_tempo_e_contratempo": 78
+   },
+   "trechos_faceis_melodia": [
+    "1-4"
+   ],
+   "ajustes": {
+    "brutas": 332,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "clementi-sonatina-op-36-n1-2-mov",
+   "titulo": "Clementi - Sonatina Op 36 n1 — 2º mov.",
+   "compositor": "Clementi",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/02 - sonatina-1-2.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/Clementi - Sonatina Op 36 n1 - partitura.pdf",
+   "bpm": 80.0,
+   "compasso": "3/8",
+   "compassos": 70,
+   "duracao_s": 79,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 261,
+    "de": 59,
+    "ate": 86,
+    "extensao_semitons": 27,
+    "teclas_pretas": 4,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.49,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 174,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 87
+   },
+   "baixo": {
+    "notas": 182,
+    "de": 43,
+    "ate": 62,
+    "extensao_semitons": 19,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.73,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "69-70"
+   ],
+   "ajustes": {
+    "brutas": 473,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "clementi-sonatina-op-36-n1-3-mov",
+   "titulo": "Clementi - Sonatina Op 36 n1 — 3º mov.",
+   "compositor": "Clementi",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/03 - sonatina-1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Clementi - Sonatina Op 36 n1/Clementi - Sonatina Op 36 n1 - partitura.pdf",
+   "bpm": 156.0,
+   "compasso": "2/2",
+   "compassos": 38,
+   "duracao_s": 58,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 222,
+    "de": 55,
+    "ate": 86,
+    "extensao_semitons": 31,
+    "teclas_pretas": 10,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.46,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 106,
+    "de": 36,
+    "ate": 65,
+    "extensao_semitons": 29,
+    "teclas_pretas": 5,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.7,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "25-28",
+    "29-32",
+    "37-38"
+   ],
+   "ajustes": {
+    "brutas": 333,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "mozart-sonata-facile-k545-1o-mov",
+   "titulo": "Mozart - Sonata Facile K545 (1o mov)",
+   "compositor": "Mozart",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Mozart - Sonata Facile K545 (1o mov).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Mozart - Sonata Facile K545 (1o mov) - partitura.pdf",
+   "bpm": 132.0,
+   "compasso": "4/4",
+   "compassos": 73,
+   "duracao_s": 133,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 578,
+    "de": 55,
+    "ate": 89,
+    "extensao_semitons": 34,
+    "teclas_pretas": 47,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.98,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 437,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 231
+   },
+   "baixo": {
+    "notas": 593,
+    "de": 36,
+    "ate": 74,
+    "extensao_semitons": 38,
+    "teclas_pretas": 39,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.03,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 416,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 220
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "57-60",
+    "73-73"
+   ],
+   "ajustes": {
+    "brutas": 1288,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 17,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "satie-gymnopedie-n1",
+   "titulo": "Satie - Gymnopedie n1",
+   "compositor": "Satie",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Satie - Gymnopedie n1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Satie - Gymnopedie n1 - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "3/4",
+   "compassos": 47,
+   "duracao_s": 141,
+   "tonalidade": "Mi menor",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 92,
+    "de": 62,
+    "ate": 81,
+    "extensao_semitons": 19,
+    "teclas_pretas": 28,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.65,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 64,
+    "de": 33,
+    "ate": 59,
+    "extensao_semitons": 26,
+    "teclas_pretas": 2,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.45,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "21-24",
+    "25-28",
+    "29-32",
+    "41-44",
+    "45-47"
+   ],
+   "ajustes": {
+    "brutas": 282,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schumann-o-alegre-lavrador-op-68-n10",
+   "titulo": "Schumann - O alegre lavrador (Op 68 n10)",
+   "compositor": "Schumann",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - O alegre lavrador (Op 68 n10).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - O alegre lavrador (Op 68 n10) - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 20,
+   "duracao_s": 48,
+   "tonalidade": "Fá maior",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 114,
+    "de": 60,
+    "ate": 77,
+    "extensao_semitons": 17,
+    "teclas_pretas": 6,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.43,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 108,
+    "de": 46,
+    "ate": 65,
+    "extensao_semitons": 19,
+    "teclas_pretas": 14,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.35,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 352,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schumann-o-cavaleiro-selvagem-op-68-n8",
+   "titulo": "Schumann - O cavaleiro selvagem (Op 68 n8)",
+   "compositor": "Schumann",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - O cavaleiro selvagem (Op 68 n8).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - O cavaleiro selvagem (Op 68 n8) - partitura.pdf",
+   "bpm": 152.0,
+   "compasso": "6/8",
+   "compassos": 32,
+   "duracao_s": 38,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 161,
+    "de": 64,
+    "ate": 77,
+    "extensao_semitons": 13,
+    "teclas_pretas": 15,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.68,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 112,
+    "de": 48,
+    "ate": 62,
+    "extensao_semitons": 14,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.17,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "17-20",
+    "21-24"
+   ],
+   "ajustes": {
+    "brutas": 417,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schumann-traumerei-op-15-n7",
+   "titulo": "Schumann - Traumerei (Op 15 n7)",
+   "compositor": "Schumann",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - Traumerei (Op 15 n7).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Schumann - Traumerei (Op 15 n7) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 25,
+   "duracao_s": 100,
+   "tonalidade": "Ré menor",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 138,
+    "de": 58,
+    "ate": 82,
+    "extensao_semitons": 24,
+    "teclas_pretas": 17,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.38,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 4,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 2
+   },
+   "baixo": {
+    "notas": 103,
+    "de": 34,
+    "ate": 69,
+    "extensao_semitons": 35,
+    "teclas_pretas": 16,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.03,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 3,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 3
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 339,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 7,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "tchaikovsky-marcha-dos-soldados-de-madeira-op-39-n5",
+   "titulo": "Tchaikovsky - Marcha dos soldados de madeira (Op 39 n5)",
+   "compositor": "Tchaikovsky",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Tchaikovsky - Marcha dos soldados de madeira (Op 39 n5).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Tchaikovsky - Marcha dos soldados de madeira (Op 39 n5) - partitura.pdf",
+   "bpm": 140.0,
+   "compasso": "2/4",
+   "compassos": 48,
+   "duracao_s": 41,
+   "tonalidade": "Ré maior",
+   "armadura": "D",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 126,
+    "de": 68,
+    "ate": 79,
+    "extensao_semitons": 11,
+    "teclas_pretas": 49,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.31,
+    "figuras": [
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 48,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 36
+   },
+   "baixo": {
+    "notas": 102,
+    "de": 57,
+    "ate": 74,
+    "extensao_semitons": 17,
+    "teclas_pretas": 14,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.06,
+    "figuras": [
+     "mínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 34,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 23
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 318,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-pathetique-2o-mov-adagio",
+   "titulo": "Beethoven - Pathetique (2o mov Adagio)",
+   "compositor": "Beethoven",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Pathetique (2o mov Adagio).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Pathetique (2o mov Adagio) - partitura.pdf",
+   "bpm": 36.0,
+   "compasso": "2/4",
+   "compassos": 73,
+   "duracao_s": 243,
+   "tonalidade": "Lá♭ maior",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 658,
+    "de": 46,
+    "ate": 89,
+    "extensao_semitons": 43,
+    "teclas_pretas": 427,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 4.51,
+    "figuras": [
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 628,
+    "tercinas": 12,
+    "fora_do_tempo_e_contratempo": 392
+   },
+   "baixo": {
+    "notas": 365,
+    "de": 29,
+    "ate": 63,
+    "extensao_semitons": 34,
+    "teclas_pretas": 246,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.5,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "tercina de semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 276,
+    "tercinas": 3,
+    "fora_do_tempo_e_contratempo": 171
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1629,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 1
+   }
+  },
+  {
+   "id": "beethoven-sonata-ao-luar-op-27-n2-1-mov",
+   "titulo": "Beethoven - Sonata ao Luar (Op 27 n2) — 1º mov.",
+   "compositor": "Beethoven",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/01 - moonlight1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/Beethoven - Sonata ao Luar (Op 27 n2) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "2/2",
+   "compassos": 69,
+   "duracao_s": 276,
+   "tonalidade": "Dó♯ menor",
+   "armadura": "E",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 717,
+    "de": 48,
+    "ate": 87,
+    "extensao_semitons": 39,
+    "teclas_pretas": 404,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.6,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 20,
+    "tercinas": 678,
+    "fora_do_tempo_e_contratempo": 471
+   },
+   "baixo": {
+    "notas": 213,
+    "de": 29,
+    "ate": 64,
+    "extensao_semitons": 35,
+    "teclas_pretas": 136,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.77,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 12,
+    "tercinas": 110,
+    "fora_do_tempo_e_contratempo": 79
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1142,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-sonata-ao-luar-op-27-n2-2-mov",
+   "titulo": "Beethoven - Sonata ao Luar (Op 27 n2) — 2º mov.",
+   "compositor": "Beethoven",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/02 - moonlight2.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/Beethoven - Sonata ao Luar (Op 27 n2) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "3/4",
+   "compassos": 60,
+   "duracao_s": 180,
+   "tonalidade": "Ré♭ maior",
+   "armadura": "Db",
+   "acidentes_armadura": 5,
+   "melodia": {
+    "notas": 115,
+    "de": 60,
+    "ate": 82,
+    "extensao_semitons": 22,
+    "teclas_pretas": 80,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.64,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 100,
+    "de": 32,
+    "ate": 70,
+    "extensao_semitons": 38,
+    "teclas_pretas": 80,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.56,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 373,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-sonata-ao-luar-op-27-n2-3-mov",
+   "titulo": "Beethoven - Sonata ao Luar (Op 27 n2) — 3º mov.",
+   "compositor": "Beethoven",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/03 - moonlight3.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/Beethoven - Sonata ao Luar (Op 27 n2) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 201,
+   "duracao_s": 804,
+   "tonalidade": "Dó♯ menor",
+   "armadura": "E",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 1787,
+    "de": 44,
+    "ate": 88,
+    "extensao_semitons": 44,
+    "teclas_pretas": 1091,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.22,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1279,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 671
+   },
+   "baixo": {
+    "notas": 2032,
+    "de": 29,
+    "ate": 76,
+    "extensao_semitons": 47,
+    "teclas_pretas": 1488,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.53,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1345,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 674
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 4863,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 114,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 8
+   }
+  },
+  {
+   "id": "chopin-noturno-op-9-n2",
+   "titulo": "Chopin - Noturno Op 9 n2",
+   "compositor": "Chopin",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Chopin - Noturno Op 9 n2.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Chopin - Noturno Op 9 n2 - partitura.pdf",
+   "bpm": 66.0,
+   "compasso": "12/8",
+   "compassos": 38,
+   "duracao_s": 207,
+   "tonalidade": "Mi♭ maior",
+   "armadura": "Eb",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 386,
+    "de": 63,
+    "ate": 99,
+    "extensao_semitons": 36,
+    "teclas_pretas": 145,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.69,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 206,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 101
+   },
+   "baixo": {
+    "notas": 396,
+    "de": 32,
+    "ate": 74,
+    "extensao_semitons": 42,
+    "teclas_pretas": 195,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.74,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1242,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 39,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 6
+   }
+  },
+  {
+   "id": "debussy-clair-de-lune",
+   "titulo": "Debussy - Clair de Lune",
+   "compositor": "Debussy",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Debussy - Clair de Lune.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Debussy - Clair de Lune - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "9/8",
+   "compassos": 72,
+   "duracao_s": 324,
+   "tonalidade": "Ré♭ maior",
+   "armadura": "Db",
+   "acidentes_armadura": 5,
+   "melodia": {
+    "notas": 440,
+    "de": 56,
+    "ate": 97,
+    "extensao_semitons": 41,
+    "teclas_pretas": 318,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.36,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 198,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 111
+   },
+   "baixo": {
+    "notas": 537,
+    "de": 27,
+    "ate": 85,
+    "extensao_semitons": 58,
+    "teclas_pretas": 376,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.66,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 418,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 200
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1468,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 1,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "debussy-primeira-arabesque",
+   "titulo": "Debussy - Primeira Arabesque",
+   "compositor": "Debussy",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Debussy - Primeira Arabesque.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Debussy - Primeira Arabesque - partitura.pdf",
+   "bpm": 144.0,
+   "compasso": "4/4",
+   "compassos": 106,
+   "duracao_s": 177,
+   "tonalidade": "Lá maior",
+   "armadura": "A",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 646,
+    "de": 50,
+    "ate": 92,
+    "extensao_semitons": 42,
+    "teclas_pretas": 335,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.52,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 379,
+    "fora_do_tempo_e_contratempo": 264
+   },
+   "baixo": {
+    "notas": 633,
+    "de": 28,
+    "ate": 80,
+    "extensao_semitons": 52,
+    "teclas_pretas": 292,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.49,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 276,
+    "fora_do_tempo_e_contratempo": 187
+   },
+   "trechos_faceis_melodia": [
+    "65-68"
+   ],
+   "ajustes": {
+    "brutas": 1448,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "joplin-maple-leaf-rag",
+   "titulo": "Joplin - Maple Leaf Rag",
+   "compositor": "Joplin",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Joplin - Maple Leaf Rag.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Joplin - Maple Leaf Rag - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "2/4",
+   "compassos": 144,
+   "duracao_s": 144,
+   "tonalidade": "Lá♭ maior",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 762,
+    "de": 63,
+    "ate": 92,
+    "extensao_semitons": 29,
+    "teclas_pretas": 473,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.65,
+    "figuras": [
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 588,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 415
+   },
+   "baixo": {
+    "notas": 575,
+    "de": 32,
+    "ate": 68,
+    "extensao_semitons": 36,
+    "teclas_pretas": 428,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.0,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 36,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 20
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 2566,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "joplin-the-entertainer",
+   "titulo": "Joplin - The Entertainer",
+   "compositor": "Joplin",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Joplin - The Entertainer.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Joplin - The Entertainer - partitura.pdf",
+   "bpm": 72.0,
+   "compasso": "2/4",
+   "compassos": 152,
+   "duracao_s": 253,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 789,
+    "de": 60,
+    "ate": 90,
+    "extensao_semitons": 30,
+    "teclas_pretas": 78,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.6,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 561,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 373
+   },
+   "baixo": {
+    "notas": 583,
+    "de": 29,
+    "ate": 64,
+    "extensao_semitons": 35,
+    "teclas_pretas": 74,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.92,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 18,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 11
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 2621,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "liszt-consolation-n3",
+   "titulo": "Liszt - Consolation n3",
+   "compositor": "Liszt",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Liszt - Consolation n3.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Liszt - Consolation n3 - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 61,
+   "duracao_s": 244,
+   "tonalidade": "Ré♭ maior",
+   "armadura": "Db",
+   "acidentes_armadura": 5,
+   "melodia": {
+    "notas": 278,
+    "de": 56,
+    "ate": 101,
+    "extensao_semitons": 45,
+    "teclas_pretas": 146,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.14,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 69,
+    "tercinas": 18,
+    "fora_do_tempo_e_contratempo": 59
+   },
+   "baixo": {
+    "notas": 618,
+    "de": 36,
+    "ate": 82,
+    "extensao_semitons": 46,
+    "teclas_pretas": 322,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.53,
+    "figuras": [
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 618,
+    "fora_do_tempo_e_contratempo": 427
+   },
+   "trechos_faceis_melodia": [
+    "33-36"
+   ],
+   "ajustes": {
+    "brutas": 1029,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "mendelssohn-gondoleira-veneziana-op-19-n6",
+   "titulo": "Mendelssohn - Gondoleira veneziana (Op 19 n6)",
+   "compositor": "Mendelssohn",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Mendelssohn - Gondoleira veneziana (Op 19 n6).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Mendelssohn - Gondoleira veneziana (Op 19 n6) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "6/8",
+   "compassos": 46,
+   "duracao_s": 138,
+   "tonalidade": "Sol menor",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 168,
+    "de": 62,
+    "ate": 86,
+    "extensao_semitons": 24,
+    "teclas_pretas": 53,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.22,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 2,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 1
+   },
+   "baixo": {
+    "notas": 228,
+    "de": 29,
+    "ate": 67,
+    "extensao_semitons": 38,
+    "teclas_pretas": 32,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.65,
+    "figuras": [
+     "mínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "45-46"
+   ],
+   "ajustes": {
+    "brutas": 589,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "mozart-rondo-alla-turca-k331",
+   "titulo": "Mozart - Rondo Alla Turca (K331)",
+   "compositor": "Mozart",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Mozart - Rondo Alla Turca (K331).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Mozart - Rondo Alla Turca (K331) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "2/4",
+   "compassos": 128,
+   "duracao_s": 256,
+   "tonalidade": "Lá maior",
+   "armadura": "A",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 607,
+    "de": 64,
+    "ate": 88,
+    "extensao_semitons": 24,
+    "teclas_pretas": 190,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.37,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 404,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 192
+   },
+   "baixo": {
+    "notas": 482,
+    "de": 38,
+    "ate": 66,
+    "extensao_semitons": 28,
+    "teclas_pretas": 70,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.88,
+    "figuras": [
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 107,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 28
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1614,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 72,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 1
+   }
+  },
+  {
+   "id": "satie-gnossienne-n1",
+   "titulo": "Satie - Gnossienne n1",
+   "compositor": "Satie",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Satie - Gnossienne n1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Satie - Gnossienne n1 - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 82,
+   "duracao_s": 197,
+   "tonalidade": "Lá♭ maior",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 286,
+    "de": 61,
+    "ate": 83,
+    "extensao_semitons": 22,
+    "teclas_pretas": 94,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.87,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 74,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 246,
+    "de": 34,
+    "ate": 56,
+    "extensao_semitons": 22,
+    "teclas_pretas": 148,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.75,
+    "figuras": [
+     "semínima pontuada",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 832,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 100,
+    "grade": "semicolcheia",
+    "origem": "extraído (áudio/vídeo)",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "schubert-impromptu-op-90-n3-d899",
+   "titulo": "Schubert - Impromptu Op 90 n3 (D899)",
+   "compositor": "Schubert",
+   "nivel": "difícil",
+   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Schubert - Impromptu Op 90 n3 (D899).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Schubert - Impromptu Op 90 n3 (D899) - partitura.pdf",
+   "bpm": 120.0,
+   "compasso": "4/2",
+   "compassos": 86,
+   "duracao_s": 344,
+   "tonalidade": "Sol♭ maior",
+   "armadura": "Gb",
+   "acidentes_armadura": 6,
+   "melodia": {
+    "notas": 1726,
+    "de": 53,
+    "ate": 79,
+    "extensao_semitons": 26,
+    "teclas_pretas": 1230,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.51,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 1684,
+    "fora_do_tempo_e_contratempo": 1123
+   },
+   "baixo": {
+    "notas": 679,
+    "de": 29,
+    "ate": 62,
+    "extensao_semitons": 33,
+    "teclas_pretas": 424,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.99,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 74,
+    "tercinas": 394,
+    "fora_do_tempo_e_contratempo": 307
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 2730,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 149
+   }
+  },
+  {
+   "id": "bach-concerto-italiano-bwv-971-1-mov",
+   "titulo": "Bach - Concerto Italiano (BWV 971) — 1º mov.",
+   "compositor": "Bach",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/01 - piano-1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/Bach - Concerto Italiano (BWV 971) - partitura.pdf",
+   "bpm": 40.0,
+   "compasso": "3/4",
+   "compassos": 49,
+   "duracao_s": 220,
+   "tonalidade": "Ré menor",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 410,
+    "de": 60,
+    "ate": 84,
+    "extensao_semitons": 24,
+    "teclas_pretas": 84,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.79,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 362,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 211
+   },
+   "baixo": {
+    "notas": 293,
+    "de": 33,
+    "ate": 67,
+    "extensao_semitons": 34,
+    "teclas_pretas": 37,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.99,
+    "figuras": [
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 6,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 3
+   },
+   "trechos_faceis_melodia": [
+    "49-49"
+   ],
+   "ajustes": {
+    "brutas": 1084,
+    "emendas": 25,
+    "movidas_mais_de_um_quarto": 233,
+    "grade": "semicolcheia",
+    "origem": "extraído (áudio/vídeo)",
+    "duplicadas_removidas": 15
+   }
+  },
+  {
+   "id": "bach-concerto-italiano-bwv-971-2-mov",
+   "titulo": "Bach - Concerto Italiano (BWV 971) — 2º mov.",
+   "compositor": "Bach",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/02 - piano-2.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/Bach - Concerto Italiano (BWV 971) - partitura.pdf",
+   "bpm": 240.0,
+   "compasso": "2/2",
+   "compassos": 210,
+   "duracao_s": 210,
+   "tonalidade": "Fá maior",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 1339,
+    "de": 55,
+    "ate": 84,
+    "extensao_semitons": 29,
+    "teclas_pretas": 190,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.59,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 1168,
+    "de": 33,
+    "ate": 69,
+    "extensao_semitons": 36,
+    "teclas_pretas": 158,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.39,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "41-44",
+    "49-52",
+    "57-60",
+    "65-68",
+    "69-72",
+    "73-76",
+    "125-128",
+    "209-210"
+   ],
+   "ajustes": {
+    "brutas": 2723,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "bach-concerto-italiano-bwv-971-3-mov",
+   "titulo": "Bach - Concerto Italiano (BWV 971) — 3º mov.",
+   "compositor": "Bach",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/03 - piano.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Bach - Concerto Italiano (BWV 971)/Bach - Concerto Italiano (BWV 971) - partitura.pdf",
+   "bpm": 96.0,
+   "compasso": "2/4",
+   "compassos": 192,
+   "duracao_s": 240,
+   "tonalidade": "Fá maior",
+   "armadura": "F",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 1073,
+    "de": 55,
+    "ate": 84,
+    "extensao_semitons": 29,
+    "teclas_pretas": 194,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.79,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 851,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 438
+   },
+   "baixo": {
+    "notas": 926,
+    "de": 34,
+    "ate": 72,
+    "extensao_semitons": 38,
+    "teclas_pretas": 121,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.41,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 517,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 262
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 2309,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 31,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-appassionata-3o-mov",
+   "titulo": "Beethoven - Appassionata (3o mov)",
+   "compositor": "Beethoven",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Appassionata (3o mov).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Appassionata (3o mov) - partitura.pdf",
+   "bpm": 134.0,
+   "compasso": "2/4",
+   "compassos": 569,
+   "duracao_s": 510,
+   "tonalidade": "Fá menor",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 2876,
+    "de": 43,
+    "ate": 96,
+    "extensao_semitons": 53,
+    "teclas_pretas": 1272,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.53,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 2392,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 1316
+   },
+   "baixo": {
+    "notas": 2581,
+    "de": 29,
+    "ate": 85,
+    "extensao_semitons": 56,
+    "teclas_pretas": 909,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.27,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 2070,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 1076
+   },
+   "trechos_faceis_melodia": [
+    "105-108",
+    "169-172",
+    "173-176",
+    "205-208",
+    "297-300",
+    "357-360",
+    "393-396",
+    "397-400",
+    "485-488",
+    "565-568",
+    "569-569"
+   ],
+   "ajustes": {
+    "brutas": 7250,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 28,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "beethoven-pathetique-1o-mov",
+   "titulo": "Beethoven - Pathetique (1o mov)",
+   "compositor": "Beethoven",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Pathetique (1o mov).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Pathetique (1o mov) - partitura.pdf",
+   "bpm": 33.0,
+   "compasso": "4/4",
+   "compassos": 312,
+   "duracao_s": 2269,
+   "tonalidade": "Dó menor",
+   "armadura": "Eb",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 1421,
+    "de": 43,
+    "ate": 89,
+    "extensao_semitons": 46,
+    "teclas_pretas": 535,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.14,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 45,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 11
+   },
+   "baixo": {
+    "notas": 1694,
+    "de": 29,
+    "ate": 68,
+    "extensao_semitons": 39,
+    "teclas_pretas": 605,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.36,
+    "figuras": [
+     "semibreve",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 81,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 34
+   },
+   "trechos_faceis_melodia": [
+    "221-224"
+   ],
+   "ajustes": {
+    "brutas": 4285,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 176,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 77
+   }
+  },
+  {
+   "id": "chopin-balada-n1-op-23",
+   "titulo": "Chopin - Balada n1 (Op 23)",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Balada n1 (Op 23).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Balada n1 (Op 23) - partitura.pdf",
+   "bpm": 65.0,
+   "compasso": "4/4",
+   "compassos": 364,
+   "duracao_s": 1344,
+   "tonalidade": "Si♭ maior",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 2051,
+    "de": 46,
+    "ate": 101,
+    "extensao_semitons": 55,
+    "teclas_pretas": 803,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.41,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 156,
+    "tercinas": 180,
+    "fora_do_tempo_e_contratempo": 254
+   },
+   "baixo": {
+    "notas": 1437,
+    "de": 22,
+    "ate": 81,
+    "extensao_semitons": 59,
+    "teclas_pretas": 572,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.99,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 78,
+    "tercinas": 32,
+    "fora_do_tempo_e_contratempo": 94
+   },
+   "trechos_faceis_melodia": [
+    "93-96",
+    "337-340"
+   ],
+   "ajustes": {
+    "brutas": 5013,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-balada-n4-op-52",
+   "titulo": "Chopin - Balada n4 (Op 52)",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Balada n4 (Op 52).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Balada n4 (Op 52) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "6/8",
+   "compassos": 239,
+   "duracao_s": 717,
+   "tonalidade": "Lá♭ maior",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 2080,
+    "de": 38,
+    "ate": 101,
+    "extensao_semitons": 63,
+    "teclas_pretas": 949,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.9,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1590,
+    "tercinas": 11,
+    "fora_do_tempo_e_contratempo": 960
+   },
+   "baixo": {
+    "notas": 1981,
+    "de": 24,
+    "ate": 85,
+    "extensao_semitons": 61,
+    "teclas_pretas": 1047,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.76,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1251,
+    "tercinas": 17,
+    "fora_do_tempo_e_contratempo": 756
+   },
+   "trechos_faceis_melodia": [
+    "205-208"
+   ],
+   "ajustes": {
+    "brutas": 6050,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 8
+   }
+  },
+  {
+   "id": "chopin-estudo-op-10-n1",
+   "titulo": "Chopin - Estudo Op 10 n1",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Estudo Op 10 n1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Estudo Op 10 n1 - partitura.pdf",
+   "bpm": 176.0,
+   "compasso": "4/4",
+   "compassos": 79,
+   "duracao_s": 108,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 1026,
+    "de": 43,
+    "ate": 101,
+    "extensao_semitons": 58,
+    "teclas_pretas": 140,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 3.25,
+    "figuras": [
+     "semicolcheia"
+    ],
+    "semicolcheias": 1026,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 511
+   },
+   "baixo": {
+    "notas": 251,
+    "de": 24,
+    "ate": 62,
+    "extensao_semitons": 38,
+    "teclas_pretas": 33,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.79,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 207,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 109
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1337,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-estudo-revolucionario-op-10-n12",
+   "titulo": "Chopin - Estudo Revolucionario (Op 10 n12)",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Estudo Revolucionario (Op 10 n12).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Estudo Revolucionario (Op 10 n12) - partitura.pdf",
+   "bpm": 160.0,
+   "compasso": "4/4",
+   "compassos": 84,
+   "duracao_s": 126,
+   "tonalidade": "Dó menor",
+   "armadura": "Eb",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 275,
+    "de": 60,
+    "ate": 92,
+    "extensao_semitons": 32,
+    "teclas_pretas": 92,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.82,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 158,
+    "tercinas": 19,
+    "fora_do_tempo_e_contratempo": 103
+   },
+   "baixo": {
+    "notas": 1303,
+    "de": 24,
+    "ate": 80,
+    "extensao_semitons": 56,
+    "teclas_pretas": 401,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 3.88,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1287,
+    "tercinas": 1,
+    "fora_do_tempo_e_contratempo": 644
+   },
+   "trechos_faceis_melodia": [
+    "73-76"
+   ],
+   "ajustes": {
+    "brutas": 2082,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-fantaisie-impromptu-op-66",
+   "titulo": "Chopin - Fantaisie-Impromptu (Op 66)",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Fantaisie-Impromptu (Op 66).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Fantaisie-Impromptu (Op 66) - partitura.pdf",
+   "bpm": 168.0,
+   "compasso": "4/4",
+   "compassos": 138,
+   "duracao_s": 197,
+   "tonalidade": "Dó♯ menor",
+   "armadura": "E",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 1596,
+    "de": 53,
+    "ate": 100,
+    "extensao_semitons": 47,
+    "teclas_pretas": 1056,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.89,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1467,
+    "tercinas": 12,
+    "fora_do_tempo_e_contratempo": 763
+   },
+   "baixo": {
+    "notas": 1360,
+    "de": 31,
+    "ate": 71,
+    "extensao_semitons": 40,
+    "teclas_pretas": 986,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.46,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima",
+     "colcheia",
+     "tercina de colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 1244,
+    "fora_do_tempo_e_contratempo": 832
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 3014,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "chopin-valsa-do-minuto-op-64-n1",
+   "titulo": "Chopin - Valsa do Minuto (Op 64 n1)",
+   "compositor": "Chopin",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Valsa do Minuto (Op 64 n1).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Chopin - Valsa do Minuto (Op 64 n1) - partitura.pdf",
+   "bpm": 280.0,
+   "compasso": "3/4",
+   "compassos": 140,
+   "duracao_s": 90,
+   "tonalidade": "Ré♭ maior",
+   "armadura": "Db",
+   "acidentes_armadura": 5,
+   "melodia": {
+    "notas": 688,
+    "de": 60,
+    "ate": 101,
+    "extensao_semitons": 41,
+    "teclas_pretas": 410,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.64,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 23,
+    "tercinas": 72,
+    "fora_do_tempo_e_contratempo": 62
+   },
+   "baixo": {
+    "notas": 309,
+    "de": 36,
+    "ate": 61,
+    "extensao_semitons": 25,
+    "teclas_pretas": 234,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.74,
+    "figuras": [
+     "mínima pontuada",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1370,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "grieg-no-salao-do-rei-da-montanha",
+   "titulo": "Grieg - No salao do Rei da Montanha",
+   "compositor": "Grieg",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Grieg - No salao do Rei da Montanha.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Grieg - No salao do Rei da Montanha - partitura.pdf",
+   "bpm": 138.0,
+   "compasso": "4/4",
+   "compassos": 88,
+   "duracao_s": 153,
+   "tonalidade": "Fá♯ menor",
+   "armadura": "A",
+   "acidentes_armadura": 3,
+   "melodia": {
+    "notas": 531,
+    "de": 35,
+    "ate": 99,
+    "extensao_semitons": 64,
+    "teclas_pretas": 259,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.51,
+    "figuras": [
+     "mínima pontuada",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 418,
+    "tercinas": 30,
+    "fora_do_tempo_e_contratempo": 29
+   },
+   "baixo": {
+    "notas": 560,
+    "de": 23,
+    "ate": 54,
+    "extensao_semitons": 31,
+    "teclas_pretas": 226,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.59,
+    "figuras": [
+     "colcheia pontuada",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 299,
+    "tercinas": 149,
+    "fora_do_tempo_e_contratempo": 94
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 1453,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "liszt-segunda-balada",
+   "titulo": "Liszt - Segunda Balada",
+   "compositor": "Liszt",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Liszt - Segunda Balada.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Liszt - Segunda Balada - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "6/4",
+   "compassos": 233,
+   "duracao_s": 1398,
+   "tonalidade": "Si maior",
+   "armadura": "B",
+   "acidentes_armadura": 5,
+   "melodia": {
+    "notas": 1940,
+    "de": 37,
+    "ate": 104,
+    "extensao_semitons": 67,
+    "teclas_pretas": 1013,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.39,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 890,
+    "tercinas": 170,
+    "fora_do_tempo_e_contratempo": 707
+   },
+   "baixo": {
+    "notas": 2757,
+    "de": 25,
+    "ate": 86,
+    "extensao_semitons": 61,
+    "teclas_pretas": 1292,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.97,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "tercina de semínima",
+     "colcheia",
+     "tercina de colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1299,
+    "tercinas": 861,
+    "fora_do_tempo_e_contratempo": 1269
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 6954,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "tercinas",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "mendelssohn-scherzo-em-mi-menor-op-16",
+   "titulo": "Mendelssohn - Scherzo em Mi menor (Op 16)",
+   "compositor": "Mendelssohn",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Mendelssohn - Scherzo em Mi menor (Op 16).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Mendelssohn - Scherzo em Mi menor (Op 16) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 108,
+   "duracao_s": 432,
+   "tonalidade": "Mi menor",
+   "armadura": "G",
+   "acidentes_armadura": 1,
+   "melodia": {
+    "notas": 822,
+    "de": 52,
+    "ate": 95,
+    "extensao_semitons": 43,
+    "teclas_pretas": 218,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.9,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 294,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 134
+   },
+   "baixo": {
+    "notas": 485,
+    "de": 28,
+    "ate": 81,
+    "extensao_semitons": 53,
+    "teclas_pretas": 139,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.12,
+    "figuras": [
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 41,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 22
+   },
+   "trechos_faceis_melodia": [
+    "1-4"
+   ],
+   "ajustes": {
+    "brutas": 2097,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 2,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  }
+ ],
+ "erros": []
+}

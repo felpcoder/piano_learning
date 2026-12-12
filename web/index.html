@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Piano — leitura</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>🎹 Piano — leitura</h1>
+  <nav>
+    <button class="aba ativa" data-aba="praticar">Praticar</button>
+    <button class="aba" data-aba="sessoes">Sessões salvas</button>
+  </nav>
+  <div id="aula-rec" class="aula-rec escondido" title="Gravação da aula inteira (o professor liga e desliga)"></div>
+  <div id="piano" class="piano-status">…</div>
+  <button id="sair" class="discreto" title="Salva a sessão e desliga a página">Encerrar</button>
+</header>
+
+<main>
+<section id="aba-praticar">
+  <div class="planos-barra" id="planos-barra">
+    <b>Sessão do professor</b>
+    <select id="plano-sel"><option value="">— nenhum plano disponível —</option></select>
+    <button id="plano-comecar" class="primario">Começar sessão</button>
+    <span class="espaco"></span>
+    <label class="aula-label">Aula
+      <select id="aula"></select>
+    </label>
+  </div>
+  <div id="plano-info" class="plano-info" hidden></div>
+
+  <div id="plano-painel" class="plano-painel" hidden>
+    <div class="plano-cab">
+      <div><div class="plano-titulo" id="plano-titulo"></div><div class="plano-meta" id="plano-meta"></div></div>
+      <button id="plano-abandonar">Abandonar sessão</button>
+    </div>
+    <div class="retorno" id="plano-retorno"></div>
+    <div class="plano-comentario" id="plano-comentario"></div>
+    <ol class="plano-etapas" id="plano-etapas"></ol>
+    <div class="plano-etapa-coment" id="plano-etapa-coment"></div>
+  </div>
+
+  <div class="controles" id="controles">
+    <label>Exercício
+      <select id="modo">
+        <option value="leitura">Leitura: notas + ritmo</option>
+        <option value="notas">Só notas (sem tempo)</option>
+        <option value="ritmo">Só ritmo (qualquer tecla)</option>
+      </select>
+    </label>
+    <label class="so-notas">Notas
+      <select id="faixa"></select>
+    </label>
+    <label class="so-notas">De <input id="de" size="4" placeholder="C4"></label>
+    <label class="so-notas">Até <input id="ate" size="4" placeholder="G4"></label>
+    <label class="so-notas">Acidentes
+      <select id="acidentes">
+        <option value="nenhum">nenhum (só teclas brancas)</option>
+        <option value="alguns">alguns ♯ e ♭ soltos</option>
+        <option value="G">Sol maior (Fá♯ na armadura)</option>
+        <option value="D">Ré maior (Fá♯ e Dó♯)</option>
+        <option value="F">Fá maior (Si♭)</option>
+      </select>
+    </label>
+    <label class="so-ritmo">Ritmo
+      <select id="nivel"></select>
+    </label>
+    <label class="so-notas">Saltos
+      <select id="saltos">
+        <option value="1">só vizinhas</option>
+        <option value="2" selected>até 3ª</option>
+        <option value="3">até 4ª</option>
+        <option value="4">até 5ª</option>
+      </select>
+    </label>
+    <label class="so-ritmo">Compasso
+      <select id="compasso">
+        <option value="">sorteado</option>
+        <option>4/4</option><option>3/4</option><option>2/4</option>
+      </select>
+    </label>
+    <label class="so-ritmo">Compassos <input id="compassos" type="number" min="1" max="8" value="2"></label>
+    <label class="so-sem-tempo">Notas <input id="n" type="number" min="4" max="24" value="8"></label>
+    <label class="so-ritmo">♩ = <input id="bpm" type="number" min="30" max="160" value="60"></label>
+    <label class="so-ritmo">Metrônomo
+      <select id="click">
+        <option value="som">som do PC</option>
+        <option value="piano">no piano (fone)</option>
+        <option value="visual">só visual</option>
+      </select>
+    </label>
+    <label class="so-ritmo">Contagem
+      <select id="contagem"><option value="1">1 compasso</option><option value="2">2 compassos</option></select>
+    </label>
+  </div>
+
+  <div class="acoes">
+    <button id="nova" class="primario">Nova partitura <kbd>N</kbd></button>
+    <button id="tocar" class="primario verde" disabled>Tocar <kbd>Espaço</kbd></button>
+    <button id="ouvir" disabled title="Toca o trecho no andamento do exercício (não conta como rodada)">🔊 Ouvir <kbd>O</kbd></button>
+    <button id="parar" disabled>Parar <kbd>Esc</kbd></button>
+    <span class="espaco"></span>
+    <button id="fim-sessao">Encerrar sessão livre e salvar</button>
+  </div>
+
+  <div class="palco">
+    <div class="partitura-box">
+      <div class="titulo-ex" id="titulo-ex">Escolha o exercício e clique em <b>Nova partitura</b>.</div>
+      <div id="batidas" class="batidas"></div>
+      <div id="contagem-grande" class="contagem-grande"></div>
+      <div id="partitura" class="partitura-area"></div>
+      <div id="legenda" class="legenda"></div>
+    </div>
+    <aside class="lado">
+      <div id="resultado" class="resultado vazio">O resultado aparece aqui.</div>
+      <div class="sessao">
+        <h3>Sessão de agora</h3>
+        <div id="sessao-resumo" class="sessao-resumo">Nenhuma rodada ainda.</div>
+        <ol id="sessao-rodadas" class="rodadas"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="aba-sessoes" hidden>
+  <div class="sessoes-layout">
+    <div>
+      <div class="acoes"><button id="recarregar">Atualizar lista</button></div>
+      <div id="lista-sessoes" class="lista-sessoes"></div>
+    </div>
+    <div class="visor">
+      <div id="visor-titulo" class="titulo-ex">Clique numa rodada para ver a partitura com o resultado.</div>
+      <div id="visor-partitura" class="partitura-area"></div>
+      <div id="visor-resultado" class="resultado vazio"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="aviso" class="aviso" hidden></div>
+<script src="/web/partitura.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

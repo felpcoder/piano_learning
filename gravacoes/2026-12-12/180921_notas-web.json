@@ -1,0 +1,266 @@
+{
+ "versao": 1,
+ "quando": "2026-12-12T18:09:21",
+ "comando": "web --sem-abrir",
+ "tipo": "leitura-notas",
+ "origem": "web",
+ "habilidade": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Só notas — Lá3 a Dó6",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 1.0,
+    "p": 79,
+    "nome": "G5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   }
+  ],
+  "dinamicas": [],
+  "avisos": [
+   "MD: a linha não termina em fim de compasso (1 tempos)"
+  ],
+  "partitura": "G5/q",
+  "nivel": null,
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 2.0
+  },
+  "anacruse": 0.0,
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 4.0
+ },
+ "eventos": [
+  {
+   "t": 283.3224607000002,
+   "tipo": "on",
+   "nota": 83,
+   "vel": 12,
+   "canal": 0
+  },
+  {
+   "t": 287.2990428000003,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 31,
+   "canal": 0
+  },
+  {
+   "t": 287.8001438000001,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 28,
+   "canal": 0
+  },
+  {
+   "t": 288.30723880000005,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 288.71730560000015,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 54,
+   "canal": 0
+  },
+  {
+   "t": 289.17040629999974,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 289.61453710000023,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 52,
+   "canal": 0
+  },
+  {
+   "t": 290.01550680000037,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 48,
+   "canal": 0
+  },
+  {
+   "t": 290.3980236999996,
+   "tipo": "on",
+   "nota": 53,
+   "vel": 42,
+   "canal": 0
+  },
+  {
+   "t": 290.8726508,
+   "tipo": "on",
+   "nota": 52,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 291.5347267999996,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 291.54168670000035,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 34,
+   "canal": 0
+  },
+  {
+   "t": 291.9808211999998,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 292.2618312000004,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 36,
+   "canal": 0
+  },
+  {
+   "t": 292.2647887000003,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 11,
+   "canal": 0
+  },
+  {
+   "t": 292.4088816000003,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 292.8300201000002,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 293.13442959999975,
+   "tipo": "on",
+   "nota": 69,
+   "vel": 54,
+   "canal": 0
+  },
+  {
+   "t": 293.3631028,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 35,
+   "canal": 0
+  },
+  {
+   "t": 293.52104789999976,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 52,
+   "canal": 0
+  },
+  {
+   "t": 293.8845474999998,
+   "tipo": "on",
+   "nota": 72,
+   "vel": 57,
+   "canal": 0
+  },
+  {
+   "t": 294.25020479999966,
+   "tipo": "on",
+   "nota": 74,
+   "vel": 51,
+   "canal": 0
+  },
+  {
+   "t": 294.61824270000034,
+   "tipo": "on",
+   "nota": 76,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 295.0382846000002,
+   "tipo": "on",
+   "nota": 77,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 295.4321034000004,
+   "tipo": "on",
+   "nota": 79,
+   "vel": 52,
+   "canal": 0
+  }
+ ],
+ "respostas": [
+  {
+   "status": "corrigida",
+   "tentativas": [
+    "B5",
+    "G4",
+    "E4",
+    "D4",
+    "C4",
+    "B3",
+    "A3",
+    "G3",
+    "F3",
+    "E3",
+    "A3",
+    "G3",
+    "E4",
+    "C4",
+    "D4",
+    "F4",
+    "G4",
+    "A4",
+    "G4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "F5"
+   ],
+   "tempo_s": 16.29
+  }
+ ],
+ "avaliacao": {
+  "aprovado": false,
+  "acerto_pct": 0.0,
+  "tempo_medio_s": 16.29,
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 2.0
+  },
+  "observacoes": [
+   "Errou: Sol5 (tocou Si5, Sol4, Mi4, Ré4, Dó4, Si3, Lá3, Sol3, Fá3, Mi3, Lá3, Sol3, Mi4, Dó4, Ré4, Fá4, Sol4, Lá4, Sol4, Si4, Dó5, Ré5, Mi5, Fá5)",
+   "Demorou nas notas: Sol5"
+  ]
+ }
+}

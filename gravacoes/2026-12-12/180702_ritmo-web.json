@@ -1,0 +1,243 @@
+{
+ "versao": 1,
+ "quando": "2026-12-12T18:07:02",
+ "comando": "web --sem-abrir",
+ "tipo": "ritmo",
+ "origem": "web",
+ "habilidade": null,
+ "nivel": 4,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "ritmo",
+  "titulo": "Leitura rítmica — nível 4 — 4/4 — ♩=60",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 3.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 3.0,
+    "d": 0.5,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 3.5,
+    "d": 0.5,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.5
+   },
+   {
+    "b": 4.0,
+    "d": 0.5,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 4.5,
+    "d": 0.5,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.5
+   },
+   {
+    "b": 6.0,
+    "d": 2.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   }
+  ],
+  "padrao": "x/h. x/e x/e | x/e x/e r/q x/h",
+  "avisos": [],
+  "nivel": 4,
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0
+  },
+  "texto": [],
+  "modo": "ritmo",
+  "duracao_b": 8.0
+ },
+ "grade": {
+  "t0": 146.38055369999984,
+  "spb": 1.0,
+  "latencia_s": 0.0,
+  "contagem_b": 4.0,
+  "clique": "som"
+ },
+ "eventos": [],
+ "avaliacao": {
+  "modo": "ritmo",
+  "titulo": "Leitura rítmica — nível 4 — 4/4 — ♩=60",
+  "tipo": "ritmo",
+  "habilidade": null,
+  "notas": {
+   "esperadas": 6,
+   "corretas": 0,
+   "erradas": 0,
+   "faltando": 6,
+   "extras": 0,
+   "tocadas": 0,
+   "precisao_pct": 0.0
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": null,
+   "bpm_dif_pct": null,
+   "desvio_medio_ms": null,
+   "desvio_max_ms": null,
+   "regularidade_dp_ms": null,
+   "interno": null,
+   "metronomo": null,
+   "tendencia_vs_metronomo_ms": null,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "pulso_proprio"
+  },
+  "ritmo": {
+   "perfeito": 0,
+   "bom": 0,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 0.0
+  },
+  "dinamica": {},
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 4.5,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 3,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 4,
+    "comp": 2,
+    "tempo": 1.5,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 5,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   }
+  ],
+  "pontuacao": 0,
+  "criterios": {
+   "faltas_max": {
+    "valor": 6,
+    "alvo": 0,
+    "ok": false,
+    "desc": "notas faltando ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 0.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques a ±80 ms ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Faltaram 6 nota(s): x c.1 t.1, x c.1 t.4, x c.1 t.4.5, x c.2 t.1, x c.2 t.1.5…"
+  ]
+ }
+}

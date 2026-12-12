@@ -1,0 +1,17 @@
+{
+  "id": "ode-alegria-mj",
+  "titulo": "Ode à Alegria (Beethoven) — mãos juntas, versão simples",
+  "tipo": "peca",
+  "habilidade": "REP-02",
+  "compasso": "4/4",
+  "bpm": 80,
+  "anacruse": 0,
+  "texto": ["  MD: melodia em posição de Dó (polegar em C4). ME: Dó3 (5º dedo) e Sol3 (polegar), notas longas.",
+            "  A melodia deve soar mais forte que o acompanhamento (equilíbrio entre as mãos)."],
+  "maos": {
+    "MD": "mf E4/q@3 E4/q@3 F4/q@4 G4/q@5 | G4/q@5 F4/q@4 E4/q@3 D4/q@2 | C4/q@1 C4/q@1 D4/q@2 E4/q@3 | E4/q.@3 D4/e@2 D4/h@2 | E4/q@3 E4/q@3 F4/q@4 G4/q@5 | G4/q@5 F4/q@4 E4/q@3 D4/q@2 | C4/q@1 C4/q@1 D4/q@2 E4/q@3 | D4/q.@2 C4/e@1 C4/h@1 |",
+    "ME": "p C3/w@5 | G3/w@1 | C3/w@5 | G3/w@1 | C3/w@5 | G3/w@1 | C3/w@5 | G3/h@1 C3/h@5 |"
+  },
+  "equilibrio": {"mais_forte": "MD", "dif_min": 8},
+  "criterios": {"precisao_min_pct": 100, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "bpm_tolerancia_pct": 8, "assincronia_media_max_ms": 40}
+}
