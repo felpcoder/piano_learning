@@ -422,6 +422,8 @@ def importar(caminho: Path, base: Path | None = None) -> dict:
     rel = caminho.relative_to(base)
     nivel = nivel_da_pasta(rel.parts[0]) if len(rel.parts) > 1 else "sem nível"
     compositor = titulo.split(" - ")[0].strip() if " - " in titulo else ""
+    if compositor and nivel_da_pasta(compositor) == nivel:
+        compositor = ""                           # "Iniciante - 05 Ode…": prefixo é o nível, não o compositor
     mus = {"id": slug(titulo), "titulo": titulo, "compositor": compositor, "nivel": nivel, "arquivo": str(caminho),
            "partitura_pdf": _pdf_de(caminho), "bpm": midi["bpm"], "compasso": midi["compasso"],
            "faixas": [f["nome"] for f in midi["faixas"] if f["notas"]], "ajustes": limpo["ajustes"]}

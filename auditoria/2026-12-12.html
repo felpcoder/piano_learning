@@ -19,7 +19,15 @@ th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color
 <tr><td>U7</td><td>CLAUDE.md fala em "prática em casa" nas gravações (contradiz o processo).</td><td>"Capturas brutas e avaliações (de aula e de prática em casa)".</td><td>CLAUDE.md:29</td><td>Texto corrigido.</td></tr>
 </table>
 
-<h2 class="o">🟠 Importante (só reportado)</h2>
+<h2 class="o">🟠 Importante</h2>
+<p><b>Atualização (a pedido do aluno, mesmo dia):</b> I2, I5 e I6 corrigidos (commit no fim desta seção). I1, I3 e I4 ficam pendentes:
+I1 precisa do aluno tocando (<code>./piano calibrar</code>); I3 e I4 são em <code>musicas/</code> (só leitura).</p>
+<ul>
+<li><b>I2 ✔</b> <code>gravacoes/2026-12-12/</code> → <code>gravacoes/_testes/2026-12-12/</code> e <code>ultimo.txt</code> → <code>gravacoes/_testes/ultimo.txt</code> (nada apagado). Os comandos só leem <code>gravacoes/*/*.json</code>, então os testes saem do resumo: <code>./piano resumo</code> → "Nenhuma gravação no período"; <code>./piano ultimo</code> → "Nenhuma gravação ainda."</li>
+<li><b>I5 ✔</b> <code>progresso.json</code> <code>aluno.meta_pratica</code> = "aula diária de ~1 h, tudo dentro da aula (processo-aula.md; sem dever de casa)"; <code>progresso.md</code> regenerado.</li>
+<li><b>I6 ✔ (parcial)</b> <code>scripts/musicas.py</code>: quando o prefixo do nome é o próprio nível ("Iniciante - …"), o compositor fica vazio. Ids <b>mantidos</b> (<code>iniciante-NN-…</code>) para não quebrar planos e manter a ordem didática 01–10.</li>
+</ul>
+<!--IMP-->
 <table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
 <tr><td>I1</td><td>Latência nunca calibrada.</td><td><code>"latencia_ms": {"som":0,"piano":0,"visual":0}</code>; nenhuma gravação de calibração.</td><td>config.json:7-11</td><td>Rodar <code>./piano calibrar</code> (som e piano) no começo da 1ª aula; o modelo do histórico já pede "Latência calibrada".</td></tr>
 <tr><td>I2</td><td>Gravações de teste (2026-12-12) aparecem como tentativas reais.</td><td><code>./piano resumo</code> → "3 registro(s); 0 aprovado(s)" (pentacorde, ritmo-web, notas-web); <code>gravacoes/ultimo.txt</code> aponta para elas.</td><td>gravacoes/2026-12-12/, gravacoes/ultimo.txt</td><td>Você move para <code>gravacoes/_testes/</code> (ou o código ganha marca "teste" ignorada pelo resumo). Não apaguei nada.</td></tr>
