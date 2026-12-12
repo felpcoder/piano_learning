@@ -1,33 +1,32 @@
 # Aula de AAAA-MM-DD — semana N da ementa
 
-- Duração: NN min · Tempo disponível declarado: NN min
-- Prática desde a última aula: X dias (resumo: `./piano resumo --desde AAAA-MM-DD`)
+> Segue `processo-aula.md`: aula diária de ~1 h, tudo dentro da aula (não existe dever de casa).
+
+- Duração: NN min · Situação: concluída | interrompida
+- Gravação da aula: `gravacoes/AAAA-MM-DD/aula-HHMM.json` (+ `.mid`)
 - Clique usado: som | piano | visual | celular · Latência calibrada: NN ms
 
-## Revisão / prática em casa
-- (números do `resumo`: o que foi feito, o que melhorou, o que não foi feito)
+## Testes a frio (D5)
+| Habilidade | Exercício (comando) | Resultado (1 tentativa, sem aquecer) | Passou? |
+|---|---|---|---|
+| ... | ... | ... | sim/não |
 
-## O que fizemos
-| Bloco | Habilidade | Exercício (comando) | Melhor resultado | Registro |
+## O que fizemos (por bloco)
+| Bloco | Habilidade · degrau (D1–D4) | Exercício (comando/plano) | Melhor resultado | Registro |
 |---|---|---|---|---|
-| Aquecimento | TEC-01 | `escala --tipo pentacorde --tom C` | 0 erros, 31 ms, CV 11% | — |
-| Revisão | ESC-01 | `treino ESC-01` | MD 60 BPM 0 erros 28 ms; ME 59 BPM 1 erro | parcial |
-| Novo | ... | ... | ... | ... |
+| Aquecimento | TEC-01 · D1 | `escala --tipo pentacorde --tom C` | 0 erros, 31 ms, CV 11% | — |
+| Assunto do dia | ... | ... | ... | ... |
+
+## Objetivos
+- **Micro** (habilidades): o que fechou (D4 + D5 a frio), o que está em que degrau.
+- **Macro** (semana): `Semana N · X/Y objetivos centrais fechados` — o que falta e a previsão.
+- Ritmo na ementa: no ritmo | adiantado | atrasado 1 semana | atrasado ≥ 2 semanas (→ revisar o básico).
 
 ## Observações do professor
 - Pontos fortes (com número):
 - Prioridade 1:
-- Prioridade 2:
-- Decisões (ex.: manter a semana, subir BPM, trocar peça):
-
-## Dever de casa
-1. `./piano treino ...` — N min/dia — alvo: ...
-2. ...
-- Dia normal (60 min): ...
-- Dia curto (20 min): ...
-- Dia mínimo (5 min): ...
+- Decisões (ex.: manter a semana, subir ♩, trocar peça):
 
 ## Próxima aula
-- Data sugerida: AAAA-MM-DD
-- Revisões previstas: ...
-- Conteúdo novo previsto (se o núcleo atual for aprovado): ...
+- Testes a frio previstos (o que passou de D4 hoje + "dominado provisório"):
+- Assunto previsto (se o núcleo atual for aprovado):

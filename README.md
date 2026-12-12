@@ -2,8 +2,8 @@
 
 ## Começar uma aula
 1. Ligue o piano (cabo USB no Windows).
-2. Abra o Claude Code nesta pasta (`tutor/`) e diga: **"estou aqui para uma aula de piano"**.
-3. O professor revisa seu histórico, mede o que você tocou em casa, passa exercícios e registra tudo.
+2. Abra o Claude Code nesta pasta (`tutor/`) e diga: **"estou pronto pra aula"**.
+3. O professor revisa seu histórico, faz os testes a frio, conduz a aula (tudo acontece dentro dela, sem dever de casa) e registra tudo.
 
 Os exercícios de leitura (notas, ritmo, primeira vista) rodam numa **página no navegador**: `./piano web`.
 A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só existe nesta máquina
@@ -75,7 +75,7 @@ Nada sai deste computador.
 
 
 ## Músicas como fonte de exercícios
-- Os exercícios saem da sua pasta `../musicas/` (`1_facil`, `2_medio`, `3_dificil`, `4_especialista`). O tutor só lê.
-- `./piano catalogo` relê a pasta e monta `catalogo/catalogo.json`; `--nivel facil` filtra; `--mostrar <id>` mostra os trechos.
+- Os exercícios saem da sua pasta `../musicas/` (`0_iniciante`, `1_facil`, `2_medio`, `3_dificil`, `4_especialista`). O tutor só lê.
+- `./piano catalogo` relê a pasta e monta `catalogo/catalogo.json`; `--nivel iniciante` (ou facil, medio…) filtra; `--mostrar <id>` mostra os trechos.
 - O professor monta os planos com trechos (`"fonte": {"musica": ..., "voz": ..., "compassos": "1-4"}`), em escadinha.
 - Na página, **🔊 Ouvir (O)** toca o exercício antes de você tentar.

@@ -5,7 +5,7 @@
 - Atualizado em: 2026-12-12
 - Início do curso: —
 - Aulas registradas: 0
-- Habilidades: **0 dominadas** · 0 em revisão · 0 em estudo · 49 novas
+- Habilidades: **0 dominadas** · 0 em revisão · 0 em estudo · 52 novas
 
 ## Leitura de notas
 
@@ -15,10 +15,13 @@
 | LEI-NOMES | Teclas pelo nome (qualquer oitava), sem olhar o desenho do teclado | 1 | novo | 0 |  |  |  |
 | LEI-02 | Leitura — clave de Fá, Fá2 a Dó4 | 2 | novo | 0 |  |  |  |
 | LEI-03 | Leitura — pauta dupla (Fá2 a Sol5) e notas-guia | 3 | novo | 0 |  |  |  |
+| LEI-PV1 | Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas) | 3 | novo | 0 |  |  |  |
 | LEI-07 | Leitura por intervalos (2ª a 5ª): ler o desenho, não nota a nota | 4 | novo | 0 |  |  |  |
 | LEI-04 | Linhas suplementares — Lá3 a Dó6 (Sol) e Dó2 a Mi4 (Fá) | 5 | novo | 0 |  |  |  |
+| LEI-PV2 | Leitura à primeira vista com ritmo — clave de Fá (Dó3–Sol3) e Sol (Dó4–Dó5), com colcheias | 5 | novo | 0 |  |  |  |
 | LEI-05 | Acidentes (# e b) e armaduras de Sol, Ré e Fá maior | 6 | novo | 0 |  |  |  |
 | LEI-06 | Leitura de sequências (4 notas por vez, à primeira vista) | 7 | novo | 0 |  |  |  |
+| LEI-PV3 | Leitura à primeira vista com ritmo — 4 compassos, pontuadas e saltos até 5ª | 7 | novo | 0 |  |  |  |
 
 ## Ritmo
 

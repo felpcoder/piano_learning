@@ -1,10 +1,10 @@
 {
- "id": "popular-jingle-bells-refrao",
- "titulo": "Popular - Jingle Bells (refrao)",
- "compositor": "Popular",
- "nivel": "fácil",
- "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Jingle Bells (refrao).mid",
- "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
+ "id": "iniciante-06-jingle-bells-refrao",
+ "titulo": "Iniciante - 06 Jingle Bells (refrao)",
+ "compositor": "Iniciante",
+ "nivel": "iniciante",
+ "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 06 Jingle Bells (refrao).mid",
+ "partitura_pdf": null,
  "bpm": 110.0,
  "compasso": "4/4",
  "faixas": [
@@ -12,7 +12,7 @@
   "Mao esquerda"
  ],
  "ajustes": {
-  "brutas": 99,
+  "brutas": 67,
   "emendas": 0,
   "movidas_mais_de_um_quarto": 0,
   "grade": "semicolcheia",
@@ -25,7 +25,7 @@
   "relativa": "Dó maior / Lá menor",
   "acidentes_armadura": 0,
   "tipo": "",
-  "pct_na_escala": 99.0
+  "pct_na_escala": 100.0
  },
  "notas": [
   {
@@ -34,20 +34,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 0.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 0.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 0.0,
@@ -79,20 +65,6 @@
   },
   {
    "b": 4.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 4.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
-  },
-  {
-   "b": 4.0,
    "d": 1.0,
    "p": 64,
    "mao": "MD",
@@ -118,20 +90,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 8.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 8.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 8.0,
@@ -171,20 +129,6 @@
   {
    "b": 12.0,
    "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 12.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
-  },
-  {
-   "b": 12.0,
-   "d": 4.0,
    "p": 64,
    "mao": "MD",
    "nome": "E4"
@@ -192,23 +136,9 @@
   {
    "b": 16.0,
    "d": 4.0,
-   "p": 41,
+   "p": 53,
    "mao": "ME",
-   "nome": "F2"
-  },
-  {
-   "b": 16.0,
-   "d": 4.0,
-   "p": 45,
-   "mao": "ME",
-   "nome": "A2"
-  },
-  {
-   "b": 16.0,
-   "d": 4.0,
-   "p": 48,
-   "mao": "ME",
-   "nome": "C3"
+   "nome": "F3"
   },
   {
    "b": 16.0,
@@ -244,20 +174,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 20.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 20.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 20.0,
@@ -297,23 +213,9 @@
   {
    "b": 24.0,
    "d": 4.0,
-   "p": 48,
-   "mao": "ME",
-   "nome": "C3"
-  },
-  {
-   "b": 24.0,
-   "d": 4.0,
    "p": 50,
    "mao": "ME",
    "nome": "D3"
-  },
-  {
-   "b": 24.0,
-   "d": 4.0,
-   "p": 54,
-   "mao": "ME",
-   "nome": "F#3"
   },
   {
    "b": 24.0,
@@ -346,23 +248,9 @@
   {
    "b": 28.0,
    "d": 4.0,
-   "p": 43,
+   "p": 55,
    "mao": "ME",
-   "nome": "G2"
-  },
-  {
-   "b": 28.0,
-   "d": 4.0,
-   "p": 47,
-   "mao": "ME",
-   "nome": "B2"
-  },
-  {
-   "b": 28.0,
-   "d": 4.0,
-   "p": 53,
-   "mao": "ME",
-   "nome": "F3"
+   "nome": "G3"
   },
   {
    "b": 28.0,
@@ -384,20 +272,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 32.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 32.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 32.0,
@@ -429,20 +303,6 @@
   },
   {
    "b": 36.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 36.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
-  },
-  {
-   "b": 36.0,
    "d": 1.0,
    "p": 64,
    "mao": "MD",
@@ -468,20 +328,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 40.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 40.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 40.0,
@@ -521,20 +367,6 @@
   {
    "b": 44.0,
    "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 44.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
-  },
-  {
-   "b": 44.0,
-   "d": 4.0,
    "p": 64,
    "mao": "MD",
    "nome": "E4"
@@ -542,23 +374,9 @@
   {
    "b": 48.0,
    "d": 4.0,
-   "p": 41,
+   "p": 53,
    "mao": "ME",
-   "nome": "F2"
-  },
-  {
-   "b": 48.0,
-   "d": 4.0,
-   "p": 45,
-   "mao": "ME",
-   "nome": "A2"
-  },
-  {
-   "b": 48.0,
-   "d": 4.0,
-   "p": 48,
-   "mao": "ME",
-   "nome": "C3"
+   "nome": "F3"
   },
   {
    "b": 48.0,
@@ -594,20 +412,6 @@
    "p": 48,
    "mao": "ME",
    "nome": "C3"
-  },
-  {
-   "b": 52.0,
-   "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 52.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
   },
   {
    "b": 52.0,
@@ -647,23 +451,9 @@
   {
    "b": 56.0,
    "d": 4.0,
-   "p": 43,
+   "p": 55,
    "mao": "ME",
-   "nome": "G2"
-  },
-  {
-   "b": 56.0,
-   "d": 4.0,
-   "p": 47,
-   "mao": "ME",
-   "nome": "B2"
-  },
-  {
-   "b": 56.0,
-   "d": 4.0,
-   "p": 53,
-   "mao": "ME",
-   "nome": "F3"
+   "nome": "G3"
   },
   {
    "b": 56.0,
@@ -703,20 +493,6 @@
   {
    "b": 60.0,
    "d": 4.0,
-   "p": 52,
-   "mao": "ME",
-   "nome": "E3"
-  },
-  {
-   "b": 60.0,
-   "d": 4.0,
-   "p": 55,
-   "mao": "ME",
-   "nome": "G3"
-  },
-  {
-   "b": 60.0,
-   "d": 4.0,
    "p": 60,
    "mao": "MD",
    "nome": "C4"
@@ -747,8 +523,8 @@
    },
    "baixo": {
     "notas": 16,
-    "de": 41,
-    "ate": 48,
+    "de": 48,
+    "ate": 55,
     "extensao_semitons": 7,
     "teclas_pretas": 0,
     "sem_acidentes": true,
@@ -782,13 +558,13 @@
     "fora_do_tempo_e_contratempo": 0
    },
    "ME": {
-    "notas": 48,
-    "de": 41,
+    "notas": 16,
+    "de": 48,
     "ate": 55,
-    "extensao_semitons": 14,
-    "teclas_pretas": 1,
-    "sem_acidentes": false,
-    "polifonia_max": 3,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
     "notas_por_tempo": 0.25,
     "figuras": [
      "semibreve"
@@ -861,13 +637,13 @@
      "dificuldade": 1.5
     },
     "ME": {
-     "notas": 12,
+     "notas": 4,
      "de": 48,
-     "ate": 55,
-     "extensao_semitons": 7,
+     "ate": 48,
+     "extensao_semitons": 0,
      "teclas_pretas": 0,
      "sem_acidentes": true,
-     "polifonia_max": 3,
+     "polifonia_max": 1,
      "notas_por_tempo": 0.25,
      "figuras": [
       "semibreve"
@@ -875,7 +651,7 @@
      "semicolcheias": 0,
      "tercinas": 0,
      "fora_do_tempo_e_contratempo": 0,
-     "dificuldade": 1.8
+     "dificuldade": 1.2
     },
     "MJ_sem_acidentes": true
    },
@@ -903,8 +679,8 @@
     },
     "baixo": {
      "notas": 4,
-     "de": 41,
-     "ate": 48,
+     "de": 48,
+     "ate": 55,
      "extensao_semitons": 7,
      "teclas_pretas": 0,
      "sem_acidentes": true,
@@ -939,13 +715,13 @@
      "dificuldade": 1.6
     },
     "ME": {
-     "notas": 12,
-     "de": 41,
+     "notas": 4,
+     "de": 48,
      "ate": 55,
-     "extensao_semitons": 14,
-     "teclas_pretas": 1,
-     "sem_acidentes": false,
-     "polifonia_max": 3,
+     "extensao_semitons": 7,
+     "teclas_pretas": 0,
+     "sem_acidentes": true,
+     "polifonia_max": 1,
      "notas_por_tempo": 0.25,
      "figuras": [
       "semibreve"
@@ -953,9 +729,9 @@
      "semicolcheias": 0,
      "tercinas": 0,
      "fora_do_tempo_e_contratempo": 0,
-     "dificuldade": 2.3
+     "dificuldade": 1.2
     },
-    "MJ_sem_acidentes": false
+    "MJ_sem_acidentes": true
    },
    {
     "compassos": "9-12",
@@ -1019,13 +795,13 @@
      "dificuldade": 1.5
     },
     "ME": {
-     "notas": 12,
+     "notas": 4,
      "de": 48,
-     "ate": 55,
-     "extensao_semitons": 7,
+     "ate": 48,
+     "extensao_semitons": 0,
      "teclas_pretas": 0,
      "sem_acidentes": true,
-     "polifonia_max": 3,
+     "polifonia_max": 1,
      "notas_por_tempo": 0.25,
      "figuras": [
       "semibreve"
@@ -1033,7 +809,7 @@
      "semicolcheias": 0,
      "tercinas": 0,
      "fora_do_tempo_e_contratempo": 0,
-     "dificuldade": 1.8
+     "dificuldade": 1.2
     },
     "MJ_sem_acidentes": true
    },
@@ -1061,8 +837,8 @@
     },
     "baixo": {
      "notas": 4,
-     "de": 41,
-     "ate": 48,
+     "de": 48,
+     "ate": 55,
      "extensao_semitons": 7,
      "teclas_pretas": 0,
      "sem_acidentes": true,
@@ -1097,13 +873,13 @@
      "dificuldade": 1.6
     },
     "ME": {
-     "notas": 12,
-     "de": 41,
+     "notas": 4,
+     "de": 48,
      "ate": 55,
-     "extensao_semitons": 14,
+     "extensao_semitons": 7,
      "teclas_pretas": 0,
      "sem_acidentes": true,
-     "polifonia_max": 3,
+     "polifonia_max": 1,
      "notas_por_tempo": 0.25,
      "figuras": [
       "semibreve"
@@ -1111,7 +887,7 @@
      "semicolcheias": 0,
      "tercinas": 0,
      "fora_do_tempo_e_contratempo": 0,
-     "dificuldade": 2.2
+     "dificuldade": 1.2
     },
     "MJ_sem_acidentes": true
    }

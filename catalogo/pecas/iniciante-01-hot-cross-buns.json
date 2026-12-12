@@ -1,0 +1,334 @@
+{
+ "id": "iniciante-01-hot-cross-buns",
+ "titulo": "Iniciante - 01 Hot Cross Buns",
+ "compositor": "Iniciante",
+ "nivel": "iniciante",
+ "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 01 Hot Cross Buns.mid",
+ "partitura_pdf": null,
+ "bpm": 90.0,
+ "compasso": "4/4",
+ "faixas": [
+  "Mao direita",
+  "Mao esquerda"
+ ],
+ "ajustes": {
+  "brutas": 21,
+  "emendas": 0,
+  "movidas_mais_de_um_quarto": 0,
+  "grade": "semicolcheia",
+  "origem": "partitura",
+  "duplicadas_removidas": 0
+ },
+ "tonalidade": {
+  "armadura": "C",
+  "nome": "Dó maior",
+  "relativa": "Dó maior / Lá menor",
+  "acidentes_armadura": 0,
+  "tipo": "",
+  "pct_na_escala": 100.0
+ },
+ "notas": [
+  {
+   "b": 0.0,
+   "d": 4.0,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 0.0,
+   "d": 1.0,
+   "p": 64,
+   "mao": "MD",
+   "nome": "E4"
+  },
+  {
+   "b": 1.0,
+   "d": 1.0,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 2.0,
+   "d": 2.0,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 4.0,
+   "d": 4.0,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 4.0,
+   "d": 1.0,
+   "p": 64,
+   "mao": "MD",
+   "nome": "E4"
+  },
+  {
+   "b": 5.0,
+   "d": 1.0,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 6.0,
+   "d": 2.0,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 8.0,
+   "d": 4.0,
+   "p": 55,
+   "mao": "ME",
+   "nome": "G3"
+  },
+  {
+   "b": 8.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 8.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 9.0,
+   "d": 0.5,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 9.5,
+   "d": 0.5,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  },
+  {
+   "b": 10.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 10.5,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 11.0,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 11.5,
+   "d": 0.5,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 12.0,
+   "d": 4.0,
+   "p": 48,
+   "mao": "ME",
+   "nome": "C3"
+  },
+  {
+   "b": 12.0,
+   "d": 1.0,
+   "p": 64,
+   "mao": "MD",
+   "nome": "E4"
+  },
+  {
+   "b": 13.0,
+   "d": 1.0,
+   "p": 62,
+   "mao": "MD",
+   "nome": "D4"
+  },
+  {
+   "b": 14.0,
+   "d": 2.0,
+   "p": 60,
+   "mao": "MD",
+   "nome": "C4"
+  }
+ ],
+ "analise": {
+  "n_compassos": 4,
+  "geral": {
+   "melodia": {
+    "notas": 17,
+    "de": 60,
+    "ate": 64,
+    "extensao_semitons": 4,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.06,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 4,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "MD": {
+    "notas": 17,
+    "de": 60,
+    "ate": 64,
+    "extensao_semitons": 4,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.06,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "ME": {
+    "notas": 4,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   }
+  },
+  "trechos": [
+   {
+    "compassos": "1-4",
+    "melodia": {
+     "notas": 17,
+     "de": 60,
+     "ate": 64,
+     "extensao_semitons": 4,
+     "teclas_pretas": 0,
+     "sem_acidentes": true,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.06,
+     "figuras": [
+      "mínima",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 1.7
+    },
+    "baixo": {
+     "notas": 4,
+     "de": 48,
+     "ate": 55,
+     "extensao_semitons": 7,
+     "teclas_pretas": 0,
+     "sem_acidentes": true,
+     "polifonia_max": 1,
+     "notas_por_tempo": 0.25,
+     "figuras": [
+      "semibreve"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 1.2
+    },
+    "MD": {
+     "notas": 17,
+     "de": 60,
+     "ate": 64,
+     "extensao_semitons": 4,
+     "teclas_pretas": 0,
+     "sem_acidentes": true,
+     "polifonia_max": 1,
+     "notas_por_tempo": 1.06,
+     "figuras": [
+      "mínima",
+      "semínima",
+      "colcheia"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 1.7
+    },
+    "ME": {
+     "notas": 4,
+     "de": 48,
+     "ate": 55,
+     "extensao_semitons": 7,
+     "teclas_pretas": 0,
+     "sem_acidentes": true,
+     "polifonia_max": 1,
+     "notas_por_tempo": 0.25,
+     "figuras": [
+      "semibreve"
+     ],
+     "semicolcheias": 0,
+     "tercinas": 0,
+     "fora_do_tempo_e_contratempo": 0,
+     "dificuldade": 1.2
+    },
+    "MJ_sem_acidentes": true
+   }
+  ],
+  "trechos_faceis_melodia": [
+   "1-4"
+  ]
+ },
+ "duracao_s": 11
+}

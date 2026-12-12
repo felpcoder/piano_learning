@@ -1,10 +1,10 @@
 {
- "id": "beethoven-sonata-ao-luar-op-27-n2-3-mov",
- "titulo": "Beethoven - Sonata ao Luar (Op 27 n2) — 3º mov.",
+ "id": "beethoven-sonata-ao-luar-3o-mov-presto-agitato",
+ "titulo": "Beethoven - Sonata ao Luar (3o mov, Presto agitato)",
  "compositor": "Beethoven",
- "nivel": "difícil",
- "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/03 - moonlight3.mid",
- "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/Beethoven - Sonata ao Luar (Op 27 n2) - partitura.pdf",
+ "nivel": "especialista",
+ "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Sonata ao Luar (3o mov, Presto agitato).mid",
+ "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Sonata ao Luar (3o mov, Presto agitato) - partitura.pdf",
  "bpm": 60.0,
  "compasso": "4/4",
  "faixas": [

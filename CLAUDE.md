@@ -26,10 +26,10 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 | `exercicios/habilidades.json` | Catálogo das habilidades (ID, semana, critério, comandos de treino, critérios numéricos) |
 | `progresso.json` / `progresso.md` | Estado de cada habilidade (gerado por `scripts/progresso.py`; o .md não se edita à mão) |
 | `historico/AAAA-MM-DD.md` | Uma página por aula (modelo em `historico/_modelo.md`) |
-| `gravacoes/AAAA-MM-DD/*.json` (+ `.mid`) | Capturas brutas e avaliações (de aula e de prática em casa) |
+| `gravacoes/AAAA-MM-DD/*.json` (+ `.mid`) | Capturas brutas e avaliações (exercícios da aula) |
 | `gravacoes/AAAA-MM-DD/aula-HHMM.json` (+ `.mid`) | Gravação da aula inteira (`./piano aula …`) |
 | `exercicios/pecas/`, `exercicios/tecnica/` | Peças e exercícios na mini-linguagem (DSL) |
-| `../musicas/<nível>/` | **Fonte dos exercícios**: MIDIs (+ PDF da partitura) do aluno, por nível: `1_facil 2_medio 3_dificil 4_especialista` |
+| `../musicas/<nível>/` | **Fonte dos exercícios**: MIDIs (+ PDF da partitura) do aluno, por nível: `0_iniciante 1_facil 2_medio 3_dificil 4_especialista` |
 | `catalogo/catalogo.json` · `catalogo/pecas/<id>.json` | Catálogo gerado por `./piano catalogo` (resumo e versão limpa de cada peça) |
 | `config.json` | Python do Windows, portas MIDI, metrônomo padrão, latência calibrada |
 | `piano` | Atalho de todos os comandos (`./piano -h`) |
@@ -76,21 +76,21 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   Para fixar o tempo de um plano: `"tempo_estimado_min": 15`. O `--comentario` que você deixar aparece como
   "Retorno do professor (última vez)" quando o aluno abrir aquele plano de novo.
 - **Fonte dos exercícios = pasta de músicas do aluno** (`../musicas/`, organizada por ele em
-  `1_facil/ 2_medio/ 3_dificil/ 4_especialista/`; obra com movimentos numa subpasta; PDF da partitura ao lado).
+  `0_iniciante/ 1_facil/ 2_medio/ 3_dificil/ 4_especialista/`; obra com movimentos numa subpasta; PDF da partitura ao lado).
   Nesta fase, **todo exercício de leitura/ritmo/notas sai de lá** (os geradores aleatórios ficam para
   aquecimento/diagnóstico). O aluno vai acrescentando peças: **no começo de cada aula rode `./piano catalogo`**
-  (relê a pasta, só lê) e veja `./piano catalogo --nivel facil`. `./piano catalogo --mostrar <id>` lista os
+  (relê a pasta, só lê) e veja `./piano catalogo --nivel iniciante`. `./piano catalogo --mostrar <id>` lista os
   trechos de 4 compassos por voz (extensão, teclas pretas, polifonia, notas/tempo, figuras, dificuldade 1–5).
   Num exercício da página ou etapa de plano: `"fonte": {"musica": "<id>", "voz": "...", "compassos": "a-b"}`:
   vozes `melodia` (nota mais aguda da MD), `baixo` (mais grave da ME), `melodia+baixo` (mãos juntas simples,
   pauta dupla), `MD`, `ME`, `MJ` (a partitura completa, com acordes). Melodia/baixo vão para a oitava
   confortável (o título avisa "oitava ajustada"; `"oitava": false` mantém). `"grade": 0.5` simplifica para
   colcheias. O ♩ é o do exercício (comece em 50–60), não o da peça.
-  **Escadinha** (pedido do aluno): o professor escolhe a peça pelo nível do aluno (agora: `fácil`; o nível da
+  **Escadinha** (pedido do aluno): o professor escolhe a peça pelo nível do aluno (agora: `iniciante` — a escadinha começa por `0_iniciante`; o nível da
   pasta é do aluno, a dificuldade 1–5 do trecho é do catálogo) e sobe um degrau por etapa:
   notas da melodia (`notas`) → ritmo (`ritmo`) → notas + ritmo de meia frase (`leitura`) → frase inteira →
   mão esquerda (`baixo`/`ME`) → `melodia+baixo` → `MD`/`MJ` → ♩ mais perto do original. Primeiro peças/trechos
-  sem acidentes (as `Popular -` em Dó maior), depois Sol maior (Fá♯), etc. Exemplo pronto:
+  sem acidentes (as de `0_iniciante`, em Dó maior), depois Sol maior (Fá♯), etc. Exemplo pronto:
   `planos/ode-alegria-escadinha-1.json`. Os MIDIs são de partitura (limpos); mesmo assim, confira o trecho
   com `--mostrar`/Ouvir e com o PDF antes de cobrar; se algo estiver estranho, diga que é a fonte.
 - **Botão Ouvir (O)** na página: toca o exercício atual no ♩ dele (som do PC ou pelo piano, conforme o

@@ -1,7 +1,7 @@
 """Catálogo de músicas (MIDIs) → fonte de exercícios.
 
 Fonte: a pasta de músicas do aluno (padrão `../musicas`, ou `pasta_musicas` em config.json), organizada por nível:
-  1_facil/  2_medio/  3_dificil/  4_especialista/   (o prefixo numérico só ordena)
+  0_iniciante/  1_facil/  2_medio/  3_dificil/  4_especialista/   (o prefixo numérico só ordena)
   Cada peça: "<Compositor> - <Título>.mid" (+ "... - partitura.pdf"); obra com vários movimentos numa subpasta.
   O tutor só LÊ essa pasta. O que ele gera fica em `catalogo/` (dentro do tutor):
   catalogo/catalogo.json        resumo de todas (nível, tonalidade, andamento, extensão, trechos de 4 compassos)
@@ -37,8 +37,8 @@ def pasta_fonte() -> Path:
 
 
 MIDI_DIR = pasta_fonte()
-NIVEIS = {"facil": "fácil", "medio": "médio", "dificil": "difícil", "especialista": "especialista", "espec": "especialista"}
-ORDEM_NIVEL = ["fácil", "médio", "difícil", "especialista"]
+NIVEIS = {"iniciante": "iniciante", "facil": "fácil", "medio": "médio", "dificil": "difícil", "especialista": "especialista", "espec": "especialista"}
+ORDEM_NIVEL = ["iniciante", "fácil", "médio", "difícil", "especialista"]
 
 
 def nivel_da_pasta(nome: str) -> str:

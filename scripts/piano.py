@@ -1315,7 +1315,7 @@ def construir_parser():
 
     p = sp.add_parser("catalogo", help="analisa a pasta de músicas (por nível) e monta o catálogo de exercícios")
     p.add_argument("--pasta", help="outra pasta de MIDIs (padrão: ../musicas ou pasta_musicas no config.json)")
-    p.add_argument("--nivel", help="só lista um nível (facil, medio, dificil, especialista)")
+    p.add_argument("--nivel", help="só lista um nível (iniciante, facil, medio, dificil, especialista)")
     p.add_argument("--mostrar", help="detalha os trechos de uma peça (id)")
     p.add_argument("--voz", help="com --mostrar: vozes a listar, ex.: melodia,baixo")
     p.set_defaults(func=cmd_catalogo)

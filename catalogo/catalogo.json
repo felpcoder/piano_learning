@@ -2,6 +2,630 @@
  "fonte": "/home/user_poc/piano_learning/musicas",
  "musicas": [
   {
+   "id": "iniciante-01-hot-cross-buns",
+   "titulo": "Iniciante - 01 Hot Cross Buns",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 01 Hot Cross Buns.mid",
+   "partitura_pdf": null,
+   "bpm": 90.0,
+   "compasso": "4/4",
+   "compassos": 4,
+   "duracao_s": 11,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 17,
+    "de": 60,
+    "ate": 64,
+    "extensao_semitons": 4,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.06,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 4,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4"
+   ],
+   "ajustes": {
+    "brutas": 21,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-02-mary-had-a-little-lamb",
+   "titulo": "Iniciante - 02 Mary Had a Little Lamb",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 02 Mary Had a Little Lamb.mid",
+   "partitura_pdf": null,
+   "bpm": 90.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 21,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 26,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.81,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 34,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-03-au-clair-de-la-lune",
+   "titulo": "Iniciante - 03 Au Clair de la Lune",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 03 Au Clair de la Lune.mid",
+   "partitura_pdf": null,
+   "bpm": 90.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 21,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 22,
+    "de": 60,
+    "ate": 64,
+    "extensao_semitons": 4,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.69,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 30,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-04-lightly-row",
+   "titulo": "Iniciante - 04 Lightly Row",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 04 Lightly Row.mid",
+   "partitura_pdf": null,
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 16,
+   "duracao_s": 38,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 49,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.77,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 16,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16"
+   ],
+   "ajustes": {
+    "brutas": 65,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-05-ode-a-alegria-beethoven-tema",
+   "titulo": "Iniciante - 05 Ode a Alegria (Beethoven, tema)",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 05 Ode a Alegria (Beethoven, tema).mid",
+   "partitura_pdf": null,
+   "bpm": 96.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 20,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 30,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.94,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 38,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-06-jingle-bells-refrao",
+   "titulo": "Iniciante - 06 Jingle Bells (refrao)",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 06 Jingle Bells (refrao).mid",
+   "partitura_pdf": null,
+   "bpm": 110.0,
+   "compasso": "4/4",
+   "compassos": 16,
+   "duracao_s": 35,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 51,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.8,
+    "figuras": [
+     "semibreve",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 16,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16"
+   ],
+   "ajustes": {
+    "brutas": 67,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-07-when-the-saints-go-marching-in",
+   "titulo": "Iniciante - 07 When the Saints Go Marching In",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 07 When the Saints Go Marching In.mid",
+   "partitura_pdf": null,
+   "bpm": 120.0,
+   "compasso": "4/4",
+   "compassos": 16,
+   "duracao_s": 32,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 32,
+    "de": 60,
+    "ate": 67,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.5,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 15,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.23,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16"
+   ],
+   "ajustes": {
+    "brutas": 47,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-08-brilha-brilha-estrelinha",
+   "titulo": "Iniciante - 08 Brilha brilha estrelinha",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 08 Brilha brilha estrelinha.mid",
+   "partitura_pdf": null,
+   "bpm": 100.0,
+   "compasso": "2/4",
+   "compassos": 24,
+   "duracao_s": 29,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 42,
+    "de": 60,
+    "ate": 69,
+    "extensao_semitons": 9,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.88,
+    "figuras": [
+     "mínima",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 24,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.5,
+    "figuras": [
+     "mínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8",
+    "9-12",
+    "13-16",
+    "17-20",
+    "21-24"
+   ],
+   "ajustes": {
+    "brutas": 66,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-09-london-bridge",
+   "titulo": "Iniciante - 09 London Bridge",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 09 London Bridge.mid",
+   "partitura_pdf": null,
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 19,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 24,
+    "de": 60,
+    "ate": 69,
+    "extensao_semitons": 9,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.75,
+    "figuras": [
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 48,
+    "ate": 55,
+    "extensao_semitons": 7,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 32,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
+   "id": "iniciante-10-frei-martinho-frere-jacques",
+   "titulo": "Iniciante - 10 Frei Martinho (Frere Jacques)",
+   "compositor": "Iniciante",
+   "nivel": "iniciante",
+   "arquivo": "/home/user_poc/piano_learning/musicas/0_iniciante/Iniciante - 10 Frei Martinho (Frere Jacques).mid",
+   "partitura_pdf": null,
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 8,
+   "duracao_s": 19,
+   "tonalidade": "Dó maior",
+   "armadura": "C",
+   "acidentes_armadura": 0,
+   "melodia": {
+    "notas": 32,
+    "de": 55,
+    "ate": 69,
+    "extensao_semitons": 14,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.0,
+    "figuras": [
+     "mínima",
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 8,
+    "de": 48,
+    "ate": 48,
+    "extensao_semitons": 0,
+    "teclas_pretas": 0,
+    "sem_acidentes": true,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.25,
+    "figuras": [
+     "semibreve"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [
+    "1-4",
+    "5-8"
+   ],
+   "ajustes": {
+    "brutas": 40,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 0,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
    "id": "bach-minueto-em-sol-bwv-anh-114",
    "titulo": "Bach - Minueto em Sol (BWV Anh 114)",
    "compositor": "Bach",
@@ -321,258 +945,6 @@
    }
   },
   {
-   "id": "popular-brilha-brilha-estrelinha",
-   "titulo": "Popular - Brilha brilha estrelinha",
-   "compositor": "Popular",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Brilha brilha estrelinha.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
-   "bpm": 100.0,
-   "compasso": "2/4",
-   "compassos": 24,
-   "duracao_s": 29,
-   "tonalidade": "Dó maior",
-   "armadura": "C",
-   "acidentes_armadura": 0,
-   "melodia": {
-    "notas": 42,
-    "de": 60,
-    "ate": 69,
-    "extensao_semitons": 9,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.88,
-    "figuras": [
-     "mínima",
-     "semínima"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 12,
-    "de": 41,
-    "ate": 48,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.25,
-    "figuras": [
-     "mínima"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [
-    "1-4",
-    "5-8",
-    "9-12",
-    "13-16",
-    "17-20",
-    "21-24"
-   ],
-   "ajustes": {
-    "brutas": 78,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 0,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "popular-jingle-bells-refrao",
-   "titulo": "Popular - Jingle Bells (refrao)",
-   "compositor": "Popular",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Jingle Bells (refrao).mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
-   "bpm": 110.0,
-   "compasso": "4/4",
-   "compassos": 16,
-   "duracao_s": 35,
-   "tonalidade": "Dó maior",
-   "armadura": "C",
-   "acidentes_armadura": 0,
-   "melodia": {
-    "notas": 51,
-    "de": 60,
-    "ate": 67,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.8,
-    "figuras": [
-     "semibreve",
-     "mínima",
-     "semínima pontuada",
-     "semínima",
-     "colcheia"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 16,
-    "de": 41,
-    "ate": 48,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.25,
-    "figuras": [
-     "semibreve"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [
-    "1-4",
-    "5-8",
-    "9-12",
-    "13-16"
-   ],
-   "ajustes": {
-    "brutas": 99,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 0,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "popular-mary-had-a-little-lamb",
-   "titulo": "Popular - Mary Had a Little Lamb",
-   "compositor": "Popular",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Mary Had a Little Lamb.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
-   "bpm": 100.0,
-   "compasso": "4/4",
-   "compassos": 8,
-   "duracao_s": 19,
-   "tonalidade": "Dó maior",
-   "armadura": "C",
-   "acidentes_armadura": 0,
-   "melodia": {
-    "notas": 26,
-    "de": 60,
-    "ate": 67,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.81,
-    "figuras": [
-     "semibreve",
-     "mínima",
-     "semínima"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 8,
-    "de": 43,
-    "ate": 48,
-    "extensao_semitons": 5,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.25,
-    "figuras": [
-     "semibreve"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [
-    "1-4",
-    "5-8"
-   ],
-   "ajustes": {
-    "brutas": 50,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 0,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "popular-ode-a-alegria-beethoven-tema",
-   "titulo": "Popular - Ode a Alegria (Beethoven, tema)",
-   "compositor": "Popular",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - Ode a Alegria (Beethoven, tema).mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
-   "bpm": 96.0,
-   "compasso": "4/4",
-   "compassos": 8,
-   "duracao_s": 20,
-   "tonalidade": "Dó maior",
-   "armadura": "C",
-   "acidentes_armadura": 0,
-   "melodia": {
-    "notas": 30,
-    "de": 60,
-    "ate": 67,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.94,
-    "figuras": [
-     "mínima",
-     "semínima pontuada",
-     "semínima",
-     "colcheia"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 8,
-    "de": 43,
-    "ate": 48,
-    "extensao_semitons": 5,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.25,
-    "figuras": [
-     "semibreve"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [
-    "1-4",
-    "5-8"
-   ],
-   "ajustes": {
-    "brutas": 54,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 0,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
    "id": "popular-parabens-pra-voce",
    "titulo": "Popular - Parabens pra voce",
    "compositor": "Popular",
@@ -627,70 +999,6 @@
    ],
    "ajustes": {
     "brutas": 49,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 0,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "popular-when-the-saints-go-marching-in",
-   "titulo": "Popular - When the Saints Go Marching In",
-   "compositor": "Popular",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Popular - When the Saints Go Marching In.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Schumann - Melodia (Op 68 n1) - partitura.pdf",
-   "bpm": 120.0,
-   "compasso": "4/4",
-   "compassos": 16,
-   "duracao_s": 32,
-   "tonalidade": "Dó maior",
-   "armadura": "C",
-   "acidentes_armadura": 0,
-   "melodia": {
-    "notas": 32,
-    "de": 60,
-    "ate": 67,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.5,
-    "figuras": [
-     "semibreve",
-     "mínima pontuada",
-     "mínima",
-     "semínima"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 15,
-    "de": 41,
-    "ate": 48,
-    "extensao_semitons": 7,
-    "teclas_pretas": 0,
-    "sem_acidentes": true,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.23,
-    "figuras": [
-     "semibreve"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [
-    "1-4",
-    "5-8",
-    "9-12",
-    "13-16"
-   ],
-   "ajustes": {
-    "brutas": 77,
     "emendas": 0,
     "movidas_mais_de_um_quarto": 0,
     "grade": "semicolcheia",
@@ -828,66 +1136,6 @@
     "grade": "semicolcheia",
     "origem": "partitura",
     "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "spagnoletti-countess-of-farnhams-waltz",
-   "titulo": "Spagnoletti - Countess of Farnhams Waltz",
-   "compositor": "Spagnoletti",
-   "nivel": "fácil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/1_facil/Spagnoletti - Countess of Farnhams Waltz.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/1_facil/Spagnoletti - Countess of Farnhams Waltz - partitura.pdf",
-   "bpm": 60.0,
-   "compasso": "3/8",
-   "compassos": 40,
-   "duracao_s": 60,
-   "tonalidade": "Si♭ maior",
-   "armadura": "Bb",
-   "acidentes_armadura": 2,
-   "melodia": {
-    "notas": 132,
-    "de": 63,
-    "ate": 82,
-    "extensao_semitons": 19,
-    "teclas_pretas": 52,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 2.2,
-    "figuras": [
-     "semínima",
-     "colcheia pontuada",
-     "colcheia",
-     "semicolcheia"
-    ],
-    "semicolcheias": 46,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 20
-   },
-   "baixo": {
-    "notas": 82,
-    "de": 38,
-    "ate": 58,
-    "extensao_semitons": 20,
-    "teclas_pretas": 45,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 1.37,
-    "figuras": [
-     "semínima",
-     "colcheia"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [],
-   "ajustes": {
-    "brutas": 334,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 9,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 2
    }
   },
   {
@@ -1737,6 +1985,67 @@
    }
   },
   {
+   "id": "satie-gnossienne-n1",
+   "titulo": "Satie - Gnossienne n1",
+   "compositor": "Satie",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Satie - Gnossienne n1.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Satie - Gnossienne n1 - partitura.pdf",
+   "bpm": 100.0,
+   "compasso": "4/4",
+   "compassos": 82,
+   "duracao_s": 197,
+   "tonalidade": "Lá♭ maior",
+   "armadura": "Ab",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 286,
+    "de": 61,
+    "ate": 83,
+    "extensao_semitons": 22,
+    "teclas_pretas": 94,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.87,
+    "figuras": [
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 74,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "baixo": {
+    "notas": 246,
+    "de": 34,
+    "ate": 56,
+    "extensao_semitons": 22,
+    "teclas_pretas": 148,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 0.75,
+    "figuras": [
+     "semínima pontuada",
+     "semínima"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 832,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 100,
+    "grade": "semicolcheia",
+    "origem": "extraído (áudio/vídeo)",
+    "duplicadas_removidas": 0
+   }
+  },
+  {
    "id": "satie-gymnopedie-n1",
    "titulo": "Satie - Gymnopedie n1",
    "compositor": "Satie",
@@ -1991,6 +2300,66 @@
    }
   },
   {
+   "id": "spagnoletti-countess-of-farnhams-waltz",
+   "titulo": "Spagnoletti - Countess of Farnhams Waltz",
+   "compositor": "Spagnoletti",
+   "nivel": "médio",
+   "arquivo": "/home/user_poc/piano_learning/musicas/2_medio/Spagnoletti - Countess of Farnhams Waltz.mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/2_medio/Spagnoletti - Countess of Farnhams Waltz - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "3/8",
+   "compassos": 40,
+   "duracao_s": 60,
+   "tonalidade": "Si♭ maior",
+   "armadura": "Bb",
+   "acidentes_armadura": 2,
+   "melodia": {
+    "notas": 132,
+    "de": 63,
+    "ate": 82,
+    "extensao_semitons": 19,
+    "teclas_pretas": 52,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.2,
+    "figuras": [
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 46,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 20
+   },
+   "baixo": {
+    "notas": 82,
+    "de": 38,
+    "ate": 58,
+    "extensao_semitons": 20,
+    "teclas_pretas": 45,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 1.37,
+    "figuras": [
+     "semínima",
+     "colcheia"
+    ],
+    "semicolcheias": 0,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 0
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 334,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 9,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 2
+   }
+  },
+  {
    "id": "tchaikovsky-marcha-dos-soldados-de-madeira-op-39-n5",
    "titulo": "Tchaikovsky - Marcha dos soldados de madeira (Op 39 n5)",
    "compositor": "Tchaikovsky",
@@ -2241,76 +2610,6 @@
     "grade": "semicolcheia",
     "origem": "partitura",
     "duplicadas_removidas": 0
-   }
-  },
-  {
-   "id": "beethoven-sonata-ao-luar-op-27-n2-3-mov",
-   "titulo": "Beethoven - Sonata ao Luar (Op 27 n2) — 3º mov.",
-   "compositor": "Beethoven",
-   "nivel": "difícil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/03 - moonlight3.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Beethoven - Sonata ao Luar (Op 27 n2)/Beethoven - Sonata ao Luar (Op 27 n2) - partitura.pdf",
-   "bpm": 60.0,
-   "compasso": "4/4",
-   "compassos": 201,
-   "duracao_s": 804,
-   "tonalidade": "Dó♯ menor",
-   "armadura": "E",
-   "acidentes_armadura": 4,
-   "melodia": {
-    "notas": 1787,
-    "de": 44,
-    "ate": 88,
-    "extensao_semitons": 44,
-    "teclas_pretas": 1091,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 2.22,
-    "figuras": [
-     "semibreve",
-     "mínima pontuada",
-     "mínima",
-     "semínima pontuada",
-     "semínima",
-     "colcheia pontuada",
-     "colcheia",
-     "semicolcheia"
-    ],
-    "semicolcheias": 1279,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 671
-   },
-   "baixo": {
-    "notas": 2032,
-    "de": 29,
-    "ate": 76,
-    "extensao_semitons": 47,
-    "teclas_pretas": 1488,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 2.53,
-    "figuras": [
-     "semibreve",
-     "mínima pontuada",
-     "mínima",
-     "semínima pontuada",
-     "semínima",
-     "colcheia pontuada",
-     "colcheia",
-     "semicolcheia"
-    ],
-    "semicolcheias": 1345,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 674
-   },
-   "trechos_faceis_melodia": [],
-   "ajustes": {
-    "brutas": 4863,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 114,
-    "grade": "semicolcheia",
-    "origem": "partitura",
-    "duplicadas_removidas": 8
    }
   },
   {
@@ -2829,67 +3128,6 @@
    }
   },
   {
-   "id": "satie-gnossienne-n1",
-   "titulo": "Satie - Gnossienne n1",
-   "compositor": "Satie",
-   "nivel": "difícil",
-   "arquivo": "/home/user_poc/piano_learning/musicas/3_dificil/Satie - Gnossienne n1.mid",
-   "partitura_pdf": "/home/user_poc/piano_learning/musicas/3_dificil/Satie - Gnossienne n1 - partitura.pdf",
-   "bpm": 100.0,
-   "compasso": "4/4",
-   "compassos": 82,
-   "duracao_s": 197,
-   "tonalidade": "Lá♭ maior",
-   "armadura": "Ab",
-   "acidentes_armadura": 4,
-   "melodia": {
-    "notas": 286,
-    "de": 61,
-    "ate": 83,
-    "extensao_semitons": 22,
-    "teclas_pretas": 94,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.87,
-    "figuras": [
-     "mínima",
-     "semínima pontuada",
-     "semínima",
-     "colcheia",
-     "semicolcheia"
-    ],
-    "semicolcheias": 74,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "baixo": {
-    "notas": 246,
-    "de": 34,
-    "ate": 56,
-    "extensao_semitons": 22,
-    "teclas_pretas": 148,
-    "sem_acidentes": false,
-    "polifonia_max": 1,
-    "notas_por_tempo": 0.75,
-    "figuras": [
-     "semínima pontuada",
-     "semínima"
-    ],
-    "semicolcheias": 0,
-    "tercinas": 0,
-    "fora_do_tempo_e_contratempo": 0
-   },
-   "trechos_faceis_melodia": [],
-   "ajustes": {
-    "brutas": 832,
-    "emendas": 0,
-    "movidas_mais_de_um_quarto": 100,
-    "grade": "semicolcheia",
-    "origem": "extraído (áudio/vídeo)",
-    "duplicadas_removidas": 0
-   }
-  },
-  {
    "id": "schubert-impromptu-op-90-n3-d899",
    "titulo": "Schubert - Impromptu Op 90 n3 (D899)",
    "compositor": "Schubert",
@@ -3302,6 +3540,76 @@
     "grade": "semicolcheia",
     "origem": "partitura",
     "duplicadas_removidas": 77
+   }
+  },
+  {
+   "id": "beethoven-sonata-ao-luar-3o-mov-presto-agitato",
+   "titulo": "Beethoven - Sonata ao Luar (3o mov, Presto agitato)",
+   "compositor": "Beethoven",
+   "nivel": "especialista",
+   "arquivo": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Sonata ao Luar (3o mov, Presto agitato).mid",
+   "partitura_pdf": "/home/user_poc/piano_learning/musicas/4_especialista/Beethoven - Sonata ao Luar (3o mov, Presto agitato) - partitura.pdf",
+   "bpm": 60.0,
+   "compasso": "4/4",
+   "compassos": 201,
+   "duracao_s": 804,
+   "tonalidade": "Dó♯ menor",
+   "armadura": "E",
+   "acidentes_armadura": 4,
+   "melodia": {
+    "notas": 1787,
+    "de": 44,
+    "ate": 88,
+    "extensao_semitons": 44,
+    "teclas_pretas": 1091,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.22,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1279,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 671
+   },
+   "baixo": {
+    "notas": 2032,
+    "de": 29,
+    "ate": 76,
+    "extensao_semitons": 47,
+    "teclas_pretas": 1488,
+    "sem_acidentes": false,
+    "polifonia_max": 1,
+    "notas_por_tempo": 2.53,
+    "figuras": [
+     "semibreve",
+     "mínima pontuada",
+     "mínima",
+     "semínima pontuada",
+     "semínima",
+     "colcheia pontuada",
+     "colcheia",
+     "semicolcheia"
+    ],
+    "semicolcheias": 1345,
+    "tercinas": 0,
+    "fora_do_tempo_e_contratempo": 674
+   },
+   "trechos_faceis_melodia": [],
+   "ajustes": {
+    "brutas": 4863,
+    "emendas": 0,
+    "movidas_mais_de_um_quarto": 114,
+    "grade": "semicolcheia",
+    "origem": "partitura",
+    "duplicadas_removidas": 8
    }
   },
   {
