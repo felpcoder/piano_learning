@@ -905,6 +905,87 @@ def t_todos_os_planos_do_professor_validam():
     assert all(e["andamento"]["alvo"] == 60 and e["ate_aprovar"] for e in d["etapas"])
 
 
+# ---------------------------------------------------------------- teoria no piano (item 2a)
+def _toc(ps, t0=0.0, dt=0.0):
+    return [{"t": t0 + k * dt, "p": p} for k, p in enumerate(ps)]
+
+
+@teste
+def t_teoria_respostas_certas():
+    import teoria_quiz as Q
+    from teoria import ler_nota
+    casos = [("triade", "D4", {"qualidade": "m"}, "Ré–Fá–Lá", [62, 65, 69]),
+             ("triade", "B3", {"qualidade": "M"}, "Si–Ré♯–Fá♯", [59, 63, 66]),
+             ("passo", "E4", {"passo": 1}, "Fá4", [65]),
+             ("passo", "C4", {"passo": 1}, "Dó♯4/Ré♭4", [61]),
+             ("passo", "F4", {"passo": 2, "direcao": "abaixo"}, "Ré♯4/Mi♭4", [63]),
+             ("passo", "B4", {"passo": 1}, "Dó5", [72]),
+             ("intervalo", "Ab3", {"intervalo": "3M"}, "Dó4", [60]),
+             ("intervalo", "E4", {"intervalo": "5J"}, "Si4", [71]),
+             ("intervalo", "B3", {"intervalo": "2m"}, "Dó4", [60]),
+             ("escala", "D4", {}, "Ré Mi Fá♯ Sol Lá Si Dó♯ Ré", [62, 64, 66, 67, 69, 71, 73, 74]),
+             ("escala", "F4", {}, "Fá Sol Lá Si♭ Dó Ré Mi Fá", [65, 67, 69, 70, 72, 74, 76, 77])]
+    for tipo, raiz, k, resp, esperado in casos:
+        p = Q.pergunta(tipo, ler_nota(raiz), **k)
+        assert p["resposta"] == resp and p["esperado"] == esperado, (tipo, raiz, p["resposta"], p["esperado"])
+        dt = 0.01 if tipo == "triade" else 0.4
+        assert Q.corrigir(p, _toc(esperado, dt=dt))["status"] == "certo", (tipo, raiz)
+    p = Q.pergunta("triade", ler_nota("D4"), qualidade="m")
+    assert Q.corrigir(p, _toc([50, 53, 57], dt=0.01))["status"] == "certo"            # outra oitava vale
+    p = Q.pergunta("escala", ler_nota("D4"))
+    assert Q.corrigir(p, _toc([50, 52, 54, 55, 57, 59, 61, 62], dt=0.3))["status"] == "certo"
+    assert Q.corrigir(p, _toc([62, 64, 66], dt=0.3))["status"] == "esperando"
+    p = Q.pergunta("passo", ler_nota("C4"), passo=1)
+    assert Q.corrigir(p, _toc([61]))["status"] == "certo"                              # Dó♯ = Ré♭ pela tecla
+
+
+@teste
+def t_teoria_correcao_rigorosa():
+    import teoria_quiz as Q
+    from teoria import ler_nota
+    re_m = Q.pergunta("triade", ler_nota("D4"), qualidade="m")
+    r = Q.corrigir(re_m, _toc([62, 66, 69], dt=0.01))                                  # Ré maior no lugar de Ré menor
+    assert r["status"] == "errado" and "Fá♯" in r["motivo"] and "faltou Fá" in r["motivo"], r
+    r = Q.corrigir(re_m, _toc([62, 65, 69, 74], dt=0.01))                              # Ré dobrado
+    assert r["status"] == "errado" and "4 notas" in r["motivo"], r
+    r = Q.corrigir(re_m, _toc([65, 69, 74], dt=0.01))                                  # 1ª inversão
+    assert r["status"] == "errado" and "invertida" in r["motivo"] and "Ré embaixo" in r["motivo"], r
+    livre = Q.pergunta("triade", ler_nota("D4"), qualidade="m", fundamental=False)
+    assert Q.corrigir(livre, _toc([65, 69, 74], dt=0.01))["status"] == "certo"         # se o professor liberar
+    r = Q.corrigir(re_m, _toc([62, 65, 69], dt=0.5))                                    # arpejado
+    assert r["status"] == "errado" and "juntas" in r["motivo"], r
+    ok = Q.corrigir(re_m, _toc([62, 65, 69], dt=0.03))
+    assert ok["status"] == "certo" and ok["espalhamento_ms"] == 60
+    assert Q.corrigir(re_m, _toc([62, 65]), agora=0.1)["status"] == "esperando"         # janela ainda aberta
+    r = Q.corrigir(re_m, _toc([62, 65]), agora=0.5)
+    assert r["status"] == "errado" and "faltou Lá" in r["motivo"], r
+    p = Q.pergunta("escala", ler_nota("D4"))
+    r = Q.corrigir(p, _toc([62, 64, 66, 67, 69, 71, 72], dt=0.3))                      # Dó no lugar de Dó♯
+    assert r["status"] == "errado" and r["motivo"].startswith("7ª nota") and "Dó♯" in r["motivo"] \
+        and "um tom" in r["motivo"], r
+    r = Q.corrigir(p, _toc([64, 66], dt=0.3))
+    assert r["status"] == "errado" and "começou em Mi" in r["motivo"], r
+    p = Q.pergunta("passo", ler_nota("E4"), passo=1)
+    r = Q.corrigir(p, _toc([66]))
+    assert r["status"] == "errado" and "2 semitons acima" in r["motivo"] and "era Fá4" in r["motivo"], r
+
+
+@teste
+def t_teoria_sorteio():
+    import random
+    import teoria_quiz as Q
+    a = Q.gerar(["passo", "triade", "escala", "intervalo"], 30, random.Random(5))
+    b = Q.gerar(["passo", "triade", "escala", "intervalo"], 30, random.Random(5))
+    assert [x["texto"] for x in a] == [x["texto"] for x in b]                          # determinístico
+    assert all(x["texto"] != y["texto"] for x, y in zip(a, a[1:]))                    # nunca repete em seguida
+    assert {x["tipo"] for x in a} == set(Q.TIPOS)
+    so = Q.gerar(["triade"], 12, random.Random(1), qualidades=("m",))
+    assert all("menor" in x["texto"] for x in so)
+    for x in a:                                                                        # resposta certa passa sempre
+        dt = 0.01 if x["tipo"] == "triade" else 0.4
+        assert Q.corrigir(x, _toc(Q.resposta_certa(x), dt=dt))["status"] == "certo", x["texto"]
+
+
 def main():
     falhas = 0
     for fn in TESTES:
