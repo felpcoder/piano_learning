@@ -169,11 +169,39 @@ def _ordenar_tocadas(idx, toc):
     return [j for g in grupos for j in sorted(g, key=lambda j: toc[j]["p"])]
 
 
-def _fluxos(esp, toc, modo):
+def _fluxos(esp, toc, modo, mapa=None):
+    """Separa as mãos antes de alinhar (cada mão é comparada sozinha). Se as extensões se tocam (ex.: as duas
+    mãos tocam o Dó4), a nota que só uma mão toca vai para ela, e a altura comum vai para a mão que a espera mais
+    perto daquele tempo. Sem isso, a ME atrasada invertia a ordem 'ME antes da MD' do mesmo tempo e o
+    alinhamento escorregava uma nota (nota certa marcada como errada)."""
     maos = {n.get("mao") for n in esp}
     if modo == "altura" and {"MD", "ME"} <= maos:
         pmd = [n["p"] for n in esp if n.get("mao") == "MD"]
         pme = [n["p"] for n in esp if n.get("mao") == "ME"]
+        if max(pme) >= min(pmd) and toc:
+            if mapa is None:                      # sem clique: tempo → tempo da partitura, linear no trecho tocado
+                t1, t2 = min(x["t"] for x in toc), max(x["t"] for x in toc)
+                b1, b2 = min(n["b"] for n in esp), max(n["b"] for n in esp)
+                k = (b2 - b1) / (t2 - t1) if t2 > t1 else 0.0
+
+                def mapa(t):
+                    return b1 + (t - t1) * k
+            sme, smd = set(pme), set(pmd)
+            lado = {"ME": [], "MD": []}
+            for j, x in enumerate(toc):
+                p = x["p"]
+                if (p in sme and p not in smd) or (p not in smd and p < min(pmd)):
+                    lado["ME"].append(j)
+                elif (p in smd and p not in sme) or (p not in sme and p > max(pme)):
+                    lado["MD"].append(j)
+                else:                             # altura das duas mãos (ou no meio delas)
+                    bt = mapa(x["t"])
+                    dist = {m: min([abs(n["b"] - bt) for n in esp if n.get("mao") == m and n["p"] == p] or [1e9])
+                            for m in ("ME", "MD")}
+                    if dist["ME"] == dist["MD"] == 1e9:   # nenhuma mão espera essa altura: pela mais próxima
+                        dist = {"ME": abs(p - max(pme)), "MD": abs(p - min(pmd))}
+                    lado["ME" if dist["ME"] <= dist["MD"] else "MD"].append(j)
+            return [([i for i, n in enumerate(esp) if n.get("mao") == m], lado[m]) for m in ("ME", "MD")]
         if max(pme) < min(pmd):
             corte = (max(pme) + min(pmd)) / 2
             return [([i for i, n in enumerate(esp) if n.get("mao") == "ME"],
@@ -303,7 +331,7 @@ def avaliar(ex, eventos, grade=None):
         def mapa_g(t):
             return (t - lat - t0) / spbg
 
-    fluxos = _fluxos(esp, toc, modo)
+    fluxos = _fluxos(esp, toc, modo, mapa_g)
     mapa = mapa_g
     if modo == "ritmo" and mapa is None and toc and esp:
         t1 = min(x["t"] for x in toc)

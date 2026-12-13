@@ -1795,7 +1795,7 @@ def _gravar_em(P, quando, rotulo, dados):
 
 def _dias_de_treino(P, dias=5):
     from avaliador import avaliar
-    mj = construir_escala(tom="C", maos="MJ", figura="q", bpm=60)    # semínimas: ver defeito do avaliador em colcheias
+    mj = construir_escala(tom="C", maos="MJ", figura="q", bpm=60)
     for k in range(dias):
         for j in range(2):
             ex = dict(mj, bpm=60 + 4 * k)
@@ -2010,6 +2010,42 @@ def t_busca_offline_na_venv():
                        text=True, timeout=900, stdin=subprocess.DEVNULL)
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
     assert "testes da busca passaram" in r.stdout
+
+
+# ---------------------------------------------------------------- avaliador: mãos que dividem notas
+@teste
+def t_maos_juntas_dividindo_nota_me_atrasada_nao_vira_nota_errada():
+    """Defeito (achado em 2026-12-13, correção aprovada pelo aluno): escala de Dó MJ em colcheias (as duas mãos
+    tocam o Dó4) com a ME atrasada ≥ 30 ms → o alinhamento escorregava e marcava notas certas como erradas.
+    Agora as mãos são separadas antes de alinhar; o atraso aparece como assincronia, não como nota errada."""
+    for tom in ("C", "G"):
+        ex = construir_escala(tom=tom, maos="MJ", figura="e", bpm=60)
+        for atraso in (30, 50, 80):
+            for sem in range(6):
+                av = avaliar(ex, *simular(ex, jitter_ms=10, assinc_me_ms=-atraso, semente=sem))
+                n = av["notas"]
+                assert n["erradas"] == n["faltando"] == n["extras"] == 0, (tom, atraso, sem, av["observacoes"][:2])
+                assert av["maos"]["md_menos_me_ms"] < 0                       # quem atrasa é a ME
+        av = avaliar(ex, *simular(ex, jitter_ms=10, assinc_me_ms=-50, semente=1))
+        assert av["maos"]["assincronia_media_ms"] > 40 and not av["aprovado"]   # o atraso continua cobrado
+    # sem clique (pulso próprio): idem
+    ex = construir_escala(tom="C", maos="MJ", figura="e", bpm=60)
+    av = avaliar(ex, simular(ex, jitter_ms=10, assinc_me_ms=-50, semente=2)[0])
+    assert av["notas"]["erradas"] == av["notas"]["faltando"] == 0, av["observacoes"][:2]
+    # erros de verdade continuam aparecendo, no lugar e na mão certos
+    i_md = next(i for i, x in enumerate(ex["notas"]) if x["mao"] == "MD" and x["p"] == 62)       # Ré4 da MD
+    i_me = next(i for i, x in enumerate(ex["notas"]) if x["mao"] == "ME" and x["p"] == 55)       # Sol3 da ME
+    i_f = next(i for i, x in enumerate(ex["notas"]) if x["mao"] == "ME" and x["p"] == 52)        # Mi3 da ME
+    for atraso in (0, 50):
+        av = avaliar(ex, *simular(ex, jitter_ms=10, assinc_me_ms=-atraso, semente=3,
+                                  erradas={i_md: 66, i_me: 57}, faltando={i_f}))
+        errs = {(d["mao"], d["esperada"], d.get("tocada")) for d in av["detalhe"] if d["status"] == "errada"}
+        falt = {(d["mao"], d["esperada"]) for d in av["detalhe"] if d["status"] == "faltou"}
+        assert errs == {("MD", "Ré4", "Fá#4"), ("ME", "Sol3", "Lá3")}, (atraso, errs)
+        assert falt == {("ME", "Mi3")}, (atraso, falt)
+    # Dó4 tocado pela "outra mão" na hora da ME: conta para a ME (a altura comum vai para quem a espera ali)
+    evs, gr = simular(ex, jitter_ms=5, semente=4)
+    assert avaliar(ex, evs, gr)["notas"]["corretas"] == len(ex["notas"])
 
 
 def main():
