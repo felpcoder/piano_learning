@@ -3,3 +3,9 @@ __pycache__/
 gravacoes/**/*.mid
 gravacoes/**/*.jsonl
 .servidor.json
+memoria.db
+memoria.db-*
+backups/
+logs/
+modelos/
+.venv-busca/

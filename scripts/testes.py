@@ -1603,6 +1603,261 @@ def t_comparar_cli_e_api():
         assert _json.loads(out.getvalue())["melhorou"]
 
 
+# ---------------------------------------------------------------- memória estruturada (memória+RAG, passo a)
+FIXTURES_REAIS = Path(__file__).resolve().parent.parent / "gravacoes" / "_testes"
+
+
+def _hashes(pasta):
+    import hashlib
+    return {p.relative_to(pasta).as_posix(): hashlib.sha1(p.read_bytes()).hexdigest()
+            for p in sorted(Path(pasta).rglob("*")) if p.is_file()}
+
+
+@_ctx.contextmanager
+def _raiz_com_gravacoes(porta):
+    """Raiz temporária com gravações de todos os tipos, salvas pelos caminhos reais (página simulada + terminal):
+    uma aula gravada com rodadas de técnica/peça/leitura/ritmo/teoria e um plano com degrau; + as gravações
+    reais de _testes/ (notas-web etc.), uma captura livre, um JSON quebrado, uma rodada sem notas."""
+    import shutil
+    from avaliador import avaliar
+    with _pagina_com_planos(porta) as (P, url, req, PL):
+        (PL.PLANOS / "t-degrau.json").write_text(_json.dumps({
+            "titulo": "Degraus", "habilidade": "ESC-01", "degrau": "D3", "comentario": "teste",
+            "etapas": [{"titulo": "Escala", "degrau": "D2", "rodadas": 2, "min_aprovadas": 1,
+                        "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 240"}},
+                       {"titulo": "Ode", "rodadas": 1, "min_aprovadas": 1,
+                        "exercicio": {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2", "bpm": 240}}]},
+            ensure_ascii=False), encoding="utf-8")
+        assert req("/api/aula/iniciar", {})["ok"]
+        req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 240"})
+        _rodada(req, {"jitter_ms": 5})
+        _rodada(req, {"jitter_ms": 25, "erradas": {"3": 1}, "assinc_me_ms": 50})
+        req("/api/novo", {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2", "bpm": 240})
+        _rodada(req, {"jitter_ms": 8})
+        req("/api/novo", {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "bpm": 200, "compassos": 1})
+        _rodada(req, {"jitter_ms": 10})
+        req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 200, "compassos": 1})
+        _rodada(req, {"jitter_ms": 90})
+        req("/api/novo", {"modo": "teoria", "tipos": "passo", "n": 1, "raizes": "E"})
+        _tocar_teoria(req, ([64], "certa"))
+        req("/api/sessao/fim", {})
+        assert req("/api/plano/iniciar", {"id": "t-degrau"})["plano"]
+        for _ in range(3):
+            req("/api/novo", {})
+            _rodada(req, {"jitter_ms": 6})
+        assert req("/api/aula/encerrar", {}).get("ok")
+        # terminal (mesmo formato de ./piano escala)
+        ex = construir_escala(tom="G", maos="MD", figura="q", bpm=80)
+        evs, gr = simular(ex, jitter_ms=15, semente=2, faltando={4})
+        P.salvar_gravacao({"tipo": ex.get("tipo"), "exercicio": ex, "grade": gr, "eventos": evs,
+                           "avaliacao": avaliar(ex, evs, gr)}, ex["titulo"])
+        P.salvar_gravacao({"tipo": ex.get("tipo"), "exercicio": ex, "grade": gr, "eventos": [],
+                           "avaliacao": avaliar(ex, [], gr)}, "vazia")
+        P.salvar_gravacao({"tipo": "livre", "eventos": evs, "grade": gr}, "livre")
+        quebrado = P.GRAV / "2026-12-01"
+        quebrado.mkdir()
+        (quebrado / "120000_quebrado.json").write_text('{"tipo": "escala", "avaliacao": {', encoding="utf-8")
+        shutil.copytree(FIXTURES_REAIS / "2026-12-12", P.GRAV / "2026-12-12")      # formato real (página, 12/12)
+        shutil.copytree(FIXTURES_REAIS, P.GRAV / "_testes")                         # e a pasta de testes (ignorada)
+        yield P, url, req
+
+
+@teste
+def t_memoria_backfill_regressao_idempotente_reconstruir():
+    import memoria as M
+    with _raiz_com_gravacoes(18777) as (P, url, req):
+        antes = _hashes(P.GRAV)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        st = M.sincronizar(con, P.RAIZ)
+        # regressão: o avaliador atual reproduz tudo o que foi gravado hoje; a única divergência conhecida é a
+        # gravação real de 12/12 (avaliador anterior ao git: tocou a oitava inteira no lugar do pentacorde e o
+        # trecho a mais contou como hesitação). Vale o gravado; fica no relatório.
+        divs = [tuple(x) for x in con.execute("SELECT e.arquivo, d.campo FROM divergencia d JOIN execucao e "
+                                               "ON e.id=d.execucao_id")]
+        assert {c for a, c in divs} <= {"pontuacao", "tempo.hesitacoes"} and \
+            all(a.endswith("173939_pentacorde-5-dedos-de-do-maior-mao-direita-72-em.json") for a, c in divs), divs
+        assert "vale o gravado" in M.relatorio_sincronizacao(con, st)
+        assert st["novas"] > 15 and st["removidas"] == 0, st
+        rows = {r["arquivo"]: r for r in con.execute("SELECT * FROM execucao")}
+        assert not any("_testes" in a for a in rows)                                # pasta de teste ignorada
+        # inválidas com motivo (fora das estatísticas)
+        mot = {a.split("_", 1)[1]: r["motivo_invalida"] for a, r in rows.items() if not r["valida"]}
+        assert "JSON corrompido" in mot["quebrado.json"]
+        assert "não adivinho" in mot["livre.json"] and "nenhuma nota" in mot["vazia.json"]
+        assert "nenhuma nota" in mot["ritmo-web.json"]                              # gravação real sem eventos
+        # métricas = exatamente o que o avaliador gravou
+        n_ok = 0
+        for a, r in rows.items():
+            if not r["valida"]:
+                continue
+            d = _json.loads((P.RAIZ / a).read_text(encoding="utf-8"))
+            av = d["avaliacao"]
+            assert r["aprovado"] == int(av["aprovado"]), a
+            if isinstance(av.get("notas"), dict):
+                assert (r["corretas"], r["erradas"], r["faltando"], r["extras"]) == tuple(
+                    av["notas"][k] for k in ("corretas", "erradas", "faltando", "extras")), a
+                assert r["desvio_medio_ms"] == av["tempo"]["desvio_medio_ms"] and r["bpm_real"] == av["tempo"]["bpm_real"]
+                assert r["vel_cv_pct"] == av["dinamica"]["cv_pct"]
+                n_err = con.execute("SELECT COUNT(*) FROM erro WHERE execucao_id=? AND tipo IN ('errada','faltou')",
+                                    (r["id"],)).fetchone()[0]
+                assert n_err == av["notas"]["erradas"] + av["notas"]["faltando"], a
+                assert con.execute("SELECT COUNT(*) FROM nota WHERE execucao_id=?", (r["id"],)).fetchone()[0] == \
+                    av["notas"]["esperadas"]
+                n_ok += 1
+            else:
+                assert r["acerto_pct"] == av["acerto_pct"]
+        assert n_ok >= 8, n_ok
+        # tipos cobertos
+        tipos = {r["tipo"] for r in rows.values() if r["valida"]}
+        assert {"escala", "peca", "leitura", "teoria", "leitura-notas"} <= tipos, tipos
+        # ligações: plano/etapa/degrau (etapa herda o do plano) e aula
+        plano = con.execute("SELECT etapa, degrau, habilidade FROM execucao WHERE plano='t-degrau' ORDER BY quando, arquivo").fetchall()
+        assert [tuple(x) for x in plano] == [(1, "D2", "ESC-01"), (1, "D2", "ESC-01"), (2, "D3", "ESC-01")], [tuple(x) for x in plano]
+        sem = con.execute("SELECT COUNT(*) FROM execucao WHERE degrau IS NULL AND valida=1").fetchone()[0]
+        assert sem > 0                                                                # sem degrau = não informado
+        assert con.execute("SELECT COUNT(*) FROM aula").fetchone()[0] == 1
+        na_aula = con.execute("SELECT COUNT(*) FROM execucao WHERE aula_id IS NOT NULL").fetchone()[0]
+        assert na_aula == 9, na_aula                                                  # 6 avulsas + 3 do plano
+        erros_mj = con.execute("SELECT e.tipo, e.mao FROM erro e JOIN execucao x ON x.id=e.execucao_id "
+                               "WHERE x.exercicio LIKE 'Escala de Dó maior — mãos juntas%'").fetchall()
+        assert ("errada", "MD") in [tuple(x) for x in erros_mj] or ("errada", "ME") in [tuple(x) for x in erros_mj]
+        # idempotente
+        foto = M.instantaneo(con)
+        st2 = M.sincronizar(con, P.RAIZ)
+        assert st2["novas"] == 0 and st2["iguais"] == st["novas"] and M.instantaneo(con) == foto, st2
+        con.close()
+        # reconstruir: mesmo resultado, com backup
+        st3 = M.reconstruir(P.RAIZ)
+        assert st3["backup"] and (P.RAIZ / st3["backup"]).exists()
+        con = M.conectar(P.RAIZ / "memoria.db")
+        assert M.instantaneo(con) == foto
+        con.close()
+        assert _hashes(P.GRAV) == antes                                               # gravacoes/ intocada
+
+
+@teste
+def t_memoria_divergencia_e_migracao():
+    import memoria as M
+    from avaliador import avaliar
+    with _raiz_temporaria() as P:
+        ex = construir_escala(tom="C", maos="MD", figura="q", bpm=80)
+        evs, gr = simular(ex, jitter_ms=15, semente=1)
+        av = avaliar(ex, evs, gr)
+        av["tempo"]["desvio_medio_ms"] = 99.0                     # veredito gravado ≠ avaliador atual
+        arq = P.salvar_gravacao({"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs, "avaliacao": av}, "x")
+        con = M.conectar(P.RAIZ / "memoria.db")
+        st = M.sincronizar(con, P.RAIZ)
+        assert st["divergencias"] == 1
+        r = con.execute("SELECT desvio_medio_ms FROM execucao").fetchone()
+        assert r[0] == 99.0                                       # vale o gravado
+        txt = M.relatorio_sincronizacao(con, st)
+        assert "desvio_medio_ms gravado 99.0" in txt and "nada foi corrigido" in txt, txt
+        # arquivo apagado pelo aluno → some do banco (derivado)
+        con.close()
+        arq.unlink()
+        con = M.conectar(P.RAIZ / "memoria.db")
+        assert M.sincronizar(con, P.RAIZ)["removidas"] == 1
+        assert con.execute("SELECT COUNT(*) FROM divergencia").fetchone()[0] == 0    # cascata
+        con.close()
+        # migração nova → backup com carimbo antes de mexer no schema
+        mig = M.MIGRACOES + [(99, "CREATE TABLE teste_mig (x INTEGER);")]
+        antigo = M.BACKUPS
+        M.BACKUPS = P.RAIZ / "backups"
+        try:
+            con = M.conectar(P.RAIZ / "memoria.db", mig)
+            assert M.versao_schema(con) == 99
+            con.close()
+            bk = list((P.RAIZ / "backups").glob("memoria-*-antes-migracao-1-para-99.db"))
+            assert len(bk) == 1
+            con = M.conectar(bk[0])
+            assert M.versao_schema(con) == 1                      # o backup é o banco de antes
+            con.close()
+        finally:
+            M.BACKUPS = antigo
+        assert M.chave_exercicio("Escala de Dó maior — mãos juntas — 1 oitava — ♩=60 em colcheias") == \
+            "Escala de Dó maior — mãos juntas — 1 oitava — em colcheias"
+        assert M.chave_exercicio("Leitura rítmica — nível 4 — 4/4 — ♩=60") == "Leitura rítmica — nível 4 — 4/4"
+
+
+def _gravar_em(P, quando, rotulo, dados):
+    """Gravação no formato real, com data/hora escolhidas (para histórico de vários dias)."""
+    pasta = P.GRAV / quando[:10]
+    pasta.mkdir(parents=True, exist_ok=True)
+    f = pasta / f"{quando[11:19].replace(':', '')}_{rotulo}.json"
+    f.write_text(_json.dumps(dict(versao=1, quando=quando, **dados), ensure_ascii=False), encoding="utf-8")
+    return f
+
+
+def _dias_de_treino(P, dias=5):
+    from avaliador import avaliar
+    mj = construir_escala(tom="C", maos="MJ", figura="q", bpm=60)    # semínimas: ver defeito do avaliador em colcheias
+    for k in range(dias):
+        for j in range(2):
+            ex = dict(mj, bpm=60 + 4 * k)
+            ex["titulo"] = mj["titulo"].replace("♩=60", f"♩={60 + 4 * k}")
+            evs, gr = simular(ex, jitter_ms=35 - 5 * k, assinc_me_ms=-50, semente=10 * k + j)   # −50 = ME atrasada
+            _gravar_em(P, f"2026-12-{10 + k:02d}T10:0{j}:00", "escala-mj",
+                       {"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs, "avaliacao": avaliar(ex, evs, gr)})
+    sol = construir_escala(tom="G", maos="MD", figura="q", bpm=60)
+    for j in range(2):
+        evs, gr = simular(sol, jitter_ms=20, semente=j)
+        _gravar_em(P, f"2026-12-{10 + dias - 1:02d}T11:0{j}:00", "escala-sol",
+                   {"tipo": "escala", "exercicio": sol, "grade": gr, "eventos": evs, "avaliacao": avaliar(sol, evs, gr)})
+
+
+@teste
+def t_memoria_consultas():
+    import consultas as C
+    import memoria as M
+    with _raiz_temporaria() as P:
+        _dias_de_treino(P, 5)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        h = C.historico(con, exercicio="mãos juntas")
+        assert h["n"] == 10 and h["suficiente"], h
+        tend = {t["campo"]: t for t in h["tendencias"]}
+        assert tend["desvio_medio_ms"]["status"] == "melhorou" and tend["bpm_alvo"]["status"] == "melhorou", tend
+        txt = C.texto_historico(h)
+        assert "10 tentativa(s)" in txt and "desvio médio" in txt and "melhorou" in txt, txt
+        # mesmo exercício em ♩ diferentes = o mesmo exercício
+        assert len({t["exercicio"] for t in h["tentativas"]}) == 1
+        # poucas amostras: não vira tendência
+        h = C.historico(con, exercicio="Sol maior")
+        assert h["n"] == 2 and not h["suficiente"]
+        assert all(t["status"] == "dados insuficientes" for t in h["tendencias"])
+        assert "dados insuficientes" in C.texto_historico(h) and "→" not in C.texto_historico(h)
+        assert "ambiguo" in C.historico(con, exercicio="Escala")
+        assert "nenhuma" in C.historico(con, exercicio="Minueto")["erro"]
+        # perfil: mãos juntas desencontradas, ME atrasa, em todas as aulas
+        p = C.perfil_erros(con, 6)
+        textos = [a["texto"] for a in p["achados"]]
+        assert any("mãos juntas desencontradas" in t and "ME atrasa" in t and "em 5 das últimas 5 aulas" in t
+                   for t in textos), textos
+        assert any(t.startswith("ME atrasa ~") for t in textos), textos
+        assert not any(t.startswith("MD atrasa") for t in textos), textos
+        # com 2 aulas: tudo "dados insuficientes"
+        p2 = C.perfil_erros(con, 2)
+        assert not p2["achados"] and p2["insuficientes"] and "dados insuficientes" in C.texto_perfil(p2)
+        a = C.aulas(con, 3)
+        assert [x["data"] for x in a] == ["2026-12-14", "2026-12-13", "2026-12-12"] and a[0]["execucoes"] == 4
+        con.close()
+        # CLI
+        def cli(*argv, cfg=None):
+            args = P.construir_parser().parse_args(list(argv))
+            with _ctx.redirect_stdout(io.StringIO()) as out:
+                try:
+                    args.func(args, cfg or {})
+                except SystemExit as e:
+                    return f"SAIU: {e}"
+            return out.getvalue()
+        assert "mãos juntas desencontradas" in cli("perfil-erros")
+        assert "10 tentativa(s)" in cli("historico", "--exercicio", "mãos juntas")
+        assert _json.loads(cli("historico", "--exercicio", "mãos juntas", "--json"))["n"] == 10
+        assert "2026-12-14: 4 execuções" in cli("aulas")
+        assert "Memória: 12 execuções" in cli("memoria")
+        assert "desligada" in cli("perfil-erros", cfg={"memoria": False})
+
+
 def main():
     falhas = 0
     for fn in TESTES:

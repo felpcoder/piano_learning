@@ -1097,7 +1097,9 @@ def salvar_plano(completa):
                                      "comentario": d["comentario"], "aceite": PL.descrever_aceite(d),
                                      "status": "concluida" if completa else "interrompida", "inicio": pl["inicio"],
                                      "duracao_s": duracao, "estimado_s": estimado,
+                                     "degrau": d.get("degrau"),
                                      "etapas": [{"titulo": e["titulo"], "exercicio": e["exercicio"], "veredito": est,
+                                                 "degrau": e.get("degrau") or d.get("degrau"),
                                                  "rodadas": rs, "duracao_s": pl["dur_etapa"][k],
                                                  "estimado_s": pl["estimativa"]["etapas_s"][k],
                                                  "estimado_modelo_s": pl["estimativa"]["etapas_modelo_s"][k]}

@@ -9,5 +9,8 @@
     "piano": 0,
     "visual": 0
   },
-  "silencio_s": 3.0
+  "silencio_s": 3.0,
+  "memoria": true,
+  "resumo_aula": true,
+  "busca": true
 }

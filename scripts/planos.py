@@ -6,6 +6,8 @@ Arquivo `planos/<id>.json`:
   "titulo": "Leitura Dó–Sol com semínimas",
   "aula": "2026-12-15",                       (data da aula em historico/; null = sem aula)
   "habilidade": "LEI-PV1",                    (opcional)
+  "degrau": "D2",                             (opcional: D1–D5 da escada de saturação; vale para as etapas
+                                               que não tiverem o seu; sem ele fica "não informado")
   "comentario": "Texto do professor mostrado antes de começar.",
   "etapas": [
     {"titulo": "Aquecimento", "comentario": "...",
@@ -134,6 +136,9 @@ def carregar(ident: str) -> dict:
     return normalizar(json.loads(f.read_text(encoding="utf-8")), f.stem)
 
 
+DEGRAUS = ("D1", "D2", "D3", "D4", "D5")
+
+
 def validar(p: dict, construir) -> list[str]:
     """`construir(params)` deve montar o exercício (levanta erro se inválido)."""
     erros = []
@@ -141,6 +146,8 @@ def validar(p: dict, construir) -> list[str]:
         erros.append("sem etapas")
     if p.get("aula") and not _data_ok(p["aula"]):
         erros.append(f"aula '{p['aula']}' não é uma data AAAA-MM-DD")
+    if p.get("degrau") is not None and p["degrau"] not in DEGRAUS:
+        erros.append(f"degrau '{p['degrau']}' inválido (use {', '.join(DEGRAUS)})")
     for k, e in enumerate(p["etapas"]):
         if e["exercicio"].get("modo", "leitura") not in ("leitura", "notas", "ritmo", "tecnica", "peca", "teoria"):
             erros.append(f"etapa {k + 1}: modo inválido")
@@ -153,6 +160,8 @@ def validar(p: dict, construir) -> list[str]:
             if e["exercicio"].get("modo", "leitura") in ("notas", "teoria"):
                 erros.append(f"etapa {k + 1}: andamento não vale no modo '{e['exercicio'].get('modo')}' (não tem ♩)")
             erros += [f"etapa {k + 1}: {m}" for m in erros_andamento(e["andamento"])]
+        if e.get("degrau") is not None and e["degrau"] not in DEGRAUS:
+            erros.append(f"etapa {k + 1}: degrau '{e['degrau']}' inválido (use {', '.join(DEGRAUS)})")
         if e["min_aprovadas"] > e["max_rodadas"]:
             erros.append(f"etapa {k + 1}: min_aprovadas > rodadas")
     return erros

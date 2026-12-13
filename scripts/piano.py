@@ -41,6 +41,9 @@ CONFIG_PADRAO = {
     "contagem_padrao": 1,
     "latencia_ms": {"som": 0, "piano": 0, "visual": 0},
     "silencio_s": 3.0,
+    "memoria": True,          # métricas no banco memoria.db (historico, perfil-erros, aulas)
+    "resumo_aula": True,      # resumo automático no ./piano aula encerrar
+    "busca": True,            # índice local para ./piano buscar
 }
 LIMPA = "\033[2J\033[H"
 AO_SALVAR: list = []      # ganchos fn(rel, dados) chamados a cada gravação salva (gravação da aula: scripts/aula.py)
@@ -1018,6 +1021,60 @@ def cmd_aula(args, cfg):
     A.cmd_aula(args, cfg)
 
 
+# ----------------------------------------------------------------- memória (memoria.db)
+def _memoria(cfg, args=None):
+    import memoria as M
+    if not cfg.get("memoria", True):
+        sys.exit("✗ memória desligada em config.json (\"memoria\": false)")
+    con = M.conectar(RAIZ / "memoria.db")
+    st = M.sincronizar(con, RAIZ)
+    return M, con, st
+
+
+def cmd_memoria(args, cfg):
+    M, con, st = _memoria(cfg)
+    print(M.relatorio_sincronizacao(con, st))
+
+
+def cmd_reconstruir(args, cfg):
+    import memoria as M
+    if not cfg.get("memoria", True):
+        sys.exit("✗ memória desligada em config.json")
+    st = M.reconstruir(RAIZ)
+    con = M.conectar(RAIZ / "memoria.db")
+    print(f"Banco refeito a partir de gravacoes/ (backup do anterior: {st['backup'] or 'não havia'})")
+    print(M.relatorio_sincronizacao(con, st))
+    if not getattr(args, "sem_indice", False):
+        _reconstruir_indice(cfg)
+
+
+def _reconstruir_indice(cfg):
+    pass                                   # índice da busca: ver cmd_indexar
+
+
+def cmd_historico(args, cfg):
+    import consultas as C
+    _, con, _ = _memoria(cfg)
+    if not args.exercicio and not args.habilidade:
+        sys.exit("✗ use --exercicio <parte do título> ou --habilidade <ID>")
+    h = C.historico(con, exercicio=args.exercicio, habilidade=args.habilidade, n=args.n)
+    print(json.dumps(h, ensure_ascii=False, indent=1) if args.json else C.texto_historico(h))
+
+
+def cmd_perfil_erros(args, cfg):
+    import consultas as C
+    _, con, _ = _memoria(cfg)
+    p = C.perfil_erros(con, args.aulas)
+    print(json.dumps(p, ensure_ascii=False, indent=1) if args.json else C.texto_perfil(p))
+
+
+def cmd_aulas(args, cfg):
+    import consultas as C
+    _, con, _ = _memoria(cfg)
+    a = C.aulas(con, args.n)
+    print(json.dumps(a, ensure_ascii=False, indent=1) if args.json else C.texto_aulas(a))
+
+
 # ----------------------------------------------------------------- comparar duas gravações
 def cmd_comparar(args, cfg):
     import comparar as CP
@@ -1591,6 +1648,26 @@ def construir_parser():
     p.add_argument("--simular", action="store_true", help="piano simulado (para testar a página)")
     p.add_argument("--aula", action="store_true", help="já começa gravando a aula inteira")
     p.set_defaults(func=cmd_web)
+
+    p = sp.add_parser("memoria", help="atualiza o banco de métricas (memoria.db) e mostra inválidas/divergências")
+    p.set_defaults(func=cmd_memoria)
+    p = sp.add_parser("reconstruir", help="apaga e refaz o banco (e o índice da busca) a partir das gravações")
+    p.add_argument("--sem-indice", action="store_true")
+    p.set_defaults(func=cmd_reconstruir)
+    p = sp.add_parser("historico", help="tentativas de um exercício/habilidade: melhor, tendência, onde erra")
+    p.add_argument("--exercicio", help="parte do título (ex.: 'Escala de Sol')")
+    p.add_argument("--habilidade", help="ID (ex.: ESC-01)")
+    p.add_argument("--n", type=int, default=10)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_historico)
+    p = sp.add_parser("perfil-erros", help="o que se repete nas últimas aulas (para escolher o foco da aula)")
+    p.add_argument("--aulas", type=int, default=6)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_perfil_erros)
+    p = sp.add_parser("aulas", help="últimas aulas: execuções, aprovadas, resumo")
+    p.add_argument("--n", type=int, default=5)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_aulas)
 
     p = sp.add_parser("comparar", help="compara duas gravações (A antes, B depois): melhorou / piorou / igual")
     p.add_argument("a")
