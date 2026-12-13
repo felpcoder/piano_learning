@@ -1998,6 +1998,20 @@ def t_plano_habilidade_do_plano_vale_na_validacao_e_etapa_certa():
         assert d["exercicio"]["_plano_etapa"] == ["bom", 1]
 
 
+# ---------------------------------------------------------------- busca local (passo d): roda na .venv-busca
+@teste
+def t_busca_offline_na_venv():
+    import subprocess
+    py = Path(__file__).resolve().parent.parent / ".venv-busca" / "bin" / "python"
+    if not py.exists():
+        print("    (pulado: .venv-busca não instalada)")
+        return
+    r = subprocess.run([str(py), str(Path(__file__).resolve().parent / "testes_busca.py")], capture_output=True,
+                       text=True, timeout=900, stdin=subprocess.DEVNULL)
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-2000:]
+    assert "testes da busca passaram" in r.stdout
+
+
 def main():
     falhas = 0
     for fn in TESTES:

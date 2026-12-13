@@ -1049,7 +1049,18 @@ def cmd_reconstruir(args, cfg):
 
 
 def _reconstruir_indice(cfg):
-    pass                                   # índice da busca: ver cmd_indexar
+    """O índice da busca vive no mesmo memoria.db: refaz com o Python da .venv-busca (se instalada)."""
+    import subprocess
+    py = RAIZ / ".venv-busca" / "bin" / "python"
+    if not cfg.get("busca", True):
+        print("índice da busca: desligado em config.json")
+        return
+    if not py.exists():
+        print("índice da busca: .venv-busca não instalada (ver requirements-busca.txt)")
+        return
+    r = subprocess.run([str(py), str(RAIZ / "scripts" / "busca.py"), "indexar", "--raiz", str(RAIZ), "--do-zero"],
+                       capture_output=True, text=True)
+    print((r.stdout.strip().splitlines() or ["índice: ?"])[-1] if r.returncode == 0 else f"✗ índice: {r.stderr[-500:]}")
 
 
 def cmd_historico(args, cfg):

@@ -62,6 +62,9 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 | `./piano tocar ode-alegria-mj [--compassos 1-4] [--so-mao MD] [--bpm 60]` | Toca uma peça de `exercicios/` e avalia |
 | `./piano treino ESC-01` | Treino oficial de uma habilidade da ementa, com os critérios dela |
 | `./piano capturar [--bpm 80] --nome recital1` | Gravação livre (.json + .mid); o relatório mostra hesitações, recomeços, andamento ao longo, volume e mãos (estimadas) |
+| `./piano perfil-erros` · `./piano historico --exercicio "Escala de Sol"` · `./piano aulas` | Memória do desempenho (o que se repete, tentativas e tendência, últimas aulas) |
+| `./piano buscar "pergunta" [--tipo …] [--nivel …]` · `./piano indexar` | Busca local no material (offline), com a fonte `arquivo:seção` |
+| `./piano memoria` · `./piano reconstruir` · `./piano resumo-aula` | Atualizar/refazer o banco derivado; resumo da aula (o `aula encerrar` já gera) |
 | `./piano comparar <A.json> <B.json>` | Antes × depois: o que melhorou, piorou, ficou igual (também na página: Sessões salvas → ⇄ Comparar com…) |
 | `./piano transcrever <captura> --nome minha-peca --compasso 3/4` | Cria a peça a partir do que você tocou com clique (para conferir com o livro em `./piano ver`) |
 | `./piano ver ESC-01` / `./piano ver ode-alegria-mj` | Mostra a habilidade, ou a peça na pauta com dedilhado, sem tocar |

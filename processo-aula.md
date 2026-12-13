@@ -105,8 +105,9 @@ Divisão típica — o professor ajusta pelo próprio juízo e pela meta da sema
 **Prioridade entre as áreas:** juízo do professor, guiado pela meta da semana e pelo que está mais atrasado.
 
 ### 0. Preparação (silenciosa)
-`progresso hoje` · último `historico/` · `portas` · `catalogo` · ligar a gravação da aula
-(`./piano web --aula` com o piano ligado; `./piano aula status`).
+`progresso hoje` · último `historico/` · **`./piano perfil-erros`** (o que se repete nas últimas aulas: ajuda a
+escolher o foco da revisão de dificuldades; "dados insuficientes" não é tendência) · `./piano aulas` (últimos
+resumos) · `portas` · `catalogo` · ligar a gravação da aula (`./piano web --aula` com o piano ligado; `./piano aula status`).
 Monta: objetivos micro/macro do dia, **testes a frio** devidos, **dificuldades abertas**.
 
 ### 1. Abertura
@@ -157,15 +158,20 @@ O professor escolhe a peça (nesta fase). Um trecho de 2–4 compassos por vez; 
 ### 7. Fechamento
 1. **Feedback por objetivo** (formato abaixo).
 2. Registro no progresso: resultado, **degrau atingido**, dificuldades abertas.
-3. `historico/AAAA-MM-DD.md` com os objetivos micro/macro, os testes a frio de amanhã e a gravação da aula.
-4. `./piano aula encerrar` (o arquivo `aula-HHMM.json` vai para o histórico).
+3. `historico/AAAA-MM-DD.md` com os objetivos micro/macro, os testes a frio de amanhã e a gravação da aula
+   (escreva **antes** de encerrar: o resumo automático cita o que estiver aí como "[dito na aula]").
+4. `./piano aula encerrar` (o arquivo `aula-HHMM.json` vai para o histórico). Logo depois, sozinho: memória
+   atualizada, resumo em `historico/resumos/AAAA-MM-DD-HHMM.md` (≤ 15 linhas, tags) e índice da busca. Se algo
+   disso falhar, a aula já está encerrada; o motivo fica em `logs/pos-aula.log`.
 
 ---
 
 ## Feedback
 
 - **Por bloco**, alto nível: no fim de cada bloco, 2–4 linhas — passou ou não, o número que importa, a prioridade.
-  Nada de comentário a cada tentativa.
+  Nada de comentário a cada tentativa. Antes de falar, `./piano historico --exercicio "<parte do título>"` para
+  comparar com as tentativas anteriores ("desvio 62 → 38 ms desde terça"); com menos de 3 tentativas não há
+  tendência — diga só o de hoje.
 - **Detalhe só quando o aluno pedir** no meio da aula ("o que eu errei agora?"): o professor lê a gravação do
   exercício (`./piano ultimo --json`) e/ou o trecho da aula (`./piano aula recente`) e responde com a evidência exata.
 - **No fechamento, um feedback por objetivo**:

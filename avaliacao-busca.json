@@ -1,0 +1,406 @@
+{
+ "descricao": "Conjunto de avaliação da busca local (./piano buscar). 'esperado' = arquivo (e, se houver, parte da seção) que deve aparecer no top-3. 'negativa' = fora do material: a resposta certa é 'não encontrei'. As perguntas sobre aulas usam resumos/históricos SIMULADOS numa cópia (ainda não há aulas reais). Rodar: .venv-busca/bin/python scripts/avaliar_busca.py 1ª rodada (antes dos ajustes): top-3 híbrido 11/16, só palavras 13/16.",
+ "perguntas": [
+  {
+   "q": "em que semana começa a clave de fá?",
+   "esperado": [
+    [
+     "ementa.md",
+     "Semana 2"
+    ],
+    [
+     "exercicios/habilidades.json",
+     "LEI-02"
+    ]
+   ],
+   "obs": "resposta aceita ampliada depois da 1ª rodada: o trecho também responde certo (conferido)"
+  },
+  {
+   "q": "quando eu aprendo inversões de acordes?",
+   "esperado": [
+    [
+     "ementa.md",
+     "Semana 5"
+    ],
+    [
+     "exercicios/habilidades.json",
+     "ACO-02"
+    ]
+   ],
+   "obs": "resposta aceita ampliada depois da 1ª rodada: o trecho também responde certo (conferido)"
+  },
+  {
+   "q": "o que acontece se eu ficar duas semanas atrasado na programação?",
+   "esperado": [
+    [
+     "processo-aula.md",
+     "Ritmo da programação"
+    ]
+   ]
+  },
+  {
+   "q": "quanto tempo da aula vai para revisar as dificuldades?",
+   "esperado": [
+    [
+     "processo-aula.md",
+     "Revisão de dificuldades"
+    ]
+   ]
+  },
+  {
+   "q": "quais são os degraus da escada de saturação?",
+   "esperado": [
+    [
+     "processo-aula.md",
+     "escada de saturação"
+    ]
+   ]
+  },
+  {
+   "q": "metas que dá para medir no fim dos três meses",
+   "esperado": [
+    [
+     "ementa.md",
+     "Metas do trimestre"
+    ]
+   ]
+  },
+  {
+   "q": "critério para passar na escala de Sol com duas oitavas",
+   "esperado": [
+    [
+     "exercicios/habilidades.json",
+     "ESC-07"
+    ]
+   ]
+  },
+  {
+   "q": "músicas do nível iniciante que não têm partitura",
+   "esperado": [
+    [
+     "musicas/LEIAME.md",
+     "Iniciante"
+    ],
+    [
+     "catalogo/catalogo.json",
+     "Iniciante - "
+    ]
+   ],
+   "obs": "resposta aceita ampliada depois da 1ª rodada: o trecho também responde certo (conferido)"
+  },
+  {
+   "q": "minueto atribuído a Petzold",
+   "esperado": [
+    [
+     "musicas/1_facil/Bach - Minueto em Sol (BWV Anh 114) - partitura.pdf",
+     ""
+    ],
+    [
+     "exercicios/pecas/minueto-sol-petzold-md.json",
+     ""
+    ],
+    [
+     "catalogo/catalogo.json",
+     "Minueto em Sol (BWV Anh 114)"
+    ]
+   ]
+  },
+  {
+   "q": "como funciona a gravação da aula inteira?",
+   "esperado": [
+    [
+     "processo-aula.md",
+     "Gravação da aula"
+    ]
+   ]
+  },
+  {
+   "q": "o que se faz na primeira aula de diagnóstico?",
+   "esperado": [
+    [
+     "processo-aula.md",
+     "Aula 1"
+    ],
+    [
+     "ementa.md",
+     "Semana 1"
+    ]
+   ]
+  },
+  {
+   "q": "onde o polegar atrasou na escala de Sol?",
+   "esperado": [
+    [
+     "historico/resumos/2026-12-18-1000.md",
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "qual foi a prioridade combinada para a Ode à Alegria?",
+   "esperado": [
+    [
+     "historico/2026-12-19.md",
+     ""
+    ],
+    [
+     "historico/resumos/2026-12-19-1000.md",
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "em que aula a escala de Dó saturou?",
+   "esperado": [
+    [
+     "historico/resumos/2026-12-20-1000.md",
+     ""
+    ],
+    [
+     "historico/2026-12-20.md",
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "plano em escadinha para a Ode à Alegria",
+   "esperado": [
+    [
+     "planos/ode-alegria-escadinha-1.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "q": "leitura à primeira vista e equilíbrio entre as mãos",
+   "esperado": [
+    [
+     "ementa.md",
+     "Semana 7"
+    ]
+   ]
+  },
+  {
+   "q": "receita de bolo de cenoura com cobertura de chocolate",
+   "negativa": true
+  },
+  {
+   "q": "como trocar o óleo do motor do carro",
+   "negativa": true
+  },
+  {
+   "q": "qual é a capital da Austrália",
+   "negativa": true
+  },
+  {
+   "q": "previsão do tempo para o fim de semana",
+   "negativa": true
+  },
+  {
+   "q": "melhor tática de futebol para um time amador",
+   "negativa": true
+  }
+ ],
+ "resultado": {
+  "data": "2026-12-13",
+  "modelo": "intfloat/multilingual-e5-small (local)",
+  "top3_hibrido": "16/16",
+  "top3_so_palavras": "16/16",
+  "limiar": 0.851,
+  "positivos_acima_do_limiar": "16/16",
+  "negativas_abaixo_do_limiar": "5/5",
+  "so_palavras_negativas_sem_resultado": "3/5",
+  "detalhe": [
+   {
+    "q": "em que semana começa a clave de fá?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.865,
+    "palavras_achou_algo": true,
+    "top1": "exercicios/habilidades.json:LEI-02 — Leitura — clave de Fá, Fá2 a Dó4"
+   },
+   {
+    "q": "quando eu aprendo inversões de acordes?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.885,
+    "palavras_achou_algo": true,
+    "top1": "exercicios/habilidades.json:ACO-02 — Inversões das tríades de Dó, Fá e Sol (MD)"
+   },
+   {
+    "q": "o que acontece se eu ficar duas semanas atrasado na programação?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.872,
+    "palavras_achou_algo": true,
+    "top1": "processo-aula.md:Processo da aula — v1 > Ritmo da programação"
+   },
+   {
+    "q": "quanto tempo da aula vai para revisar as dificuldades?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.892,
+    "palavras_achou_algo": true,
+    "top1": "processo-aula.md:Processo da aula — v1 > Aula regular (~60 min) > 3. Revisão de dificuldades (até ~30% da aula)"
+   },
+   {
+    "q": "quais são os degraus da escada de saturação?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.858,
+    "palavras_achou_algo": true,
+    "top1": "processo-aula.md:Processo da aula — v1 > Aula regular (~60 min) > 4. Assunto do dia — escada de saturação"
+   },
+   {
+    "q": "metas que dá para medir no fim dos três meses",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.884,
+    "palavras_achou_algo": true,
+    "top1": "ementa.md:Ementa — 3 meses (12 semanas + 1 de folga) > Metas do trimestre (mensuráveis) (2)"
+   },
+   {
+    "q": "critério para passar na escala de Sol com duas oitavas",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.904,
+    "palavras_achou_algo": true,
+    "top1": "exercicios/habilidades.json:ESC-08 — Dó e Sol maior, 2 oitavas, mãos juntas"
+   },
+   {
+    "q": "músicas do nível iniciante que não têm partitura",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.881,
+    "palavras_achou_algo": true,
+    "top1": "catalogo/catalogo.json:Iniciante - 04 Lightly Row"
+   },
+   {
+    "q": "minueto atribuído a Petzold",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.885,
+    "palavras_achou_algo": true,
+    "top1": "exercicios/habilidades.json:REP-05 — Minueto em Sol (Petzold) — c. 1–8 MD → mãos juntas c. 1–16 (meta do trimestre)"
+   },
+   {
+    "q": "como funciona a gravação da aula inteira?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.915,
+    "palavras_achou_algo": true,
+    "top1": "processo-aula.md:Processo da aula — v1 > Gravação da aula"
+   },
+   {
+    "q": "o que se faz na primeira aula de diagnóstico?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.855,
+    "palavras_achou_algo": true,
+    "top1": "processo-aula.md:Processo da aula — v1 > Aula 1 — Investigação"
+   },
+   {
+    "q": "onde o polegar atrasou na escala de Sol?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.875,
+    "palavras_achou_algo": true,
+    "top1": "historico/resumos/2026-12-18-1000.md:Resumo da aula de 2026-12-18 (aula-1000)"
+   },
+   {
+    "q": "qual foi a prioridade combinada para a Ode à Alegria?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.873,
+    "palavras_achou_algo": true,
+    "top1": "exercicios/pecas/ode-alegria-md.json:Ode à Alegria (Beethoven) — melodia, mão direita (posição de Dó)"
+   },
+   {
+    "q": "em que aula a escala de Dó saturou?",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.883,
+    "palavras_achou_algo": true,
+    "top1": "historico/resumos/2026-12-20-1000.md:Resumo da aula de 2026-12-20 (aula-1000)"
+   },
+   {
+    "q": "plano em escadinha para a Ode à Alegria",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.871,
+    "palavras_achou_algo": true,
+    "top1": "planos/ode-alegria-escadinha-1.json:Ode à Alegria — escadinha 1"
+   },
+   {
+    "q": "leitura à primeira vista e equilíbrio entre as mãos",
+    "negativa": false,
+    "hibrido_top3": true,
+    "palavras_top3": true,
+    "confianca": 0.878,
+    "palavras_achou_algo": true,
+    "top1": "ementa.md:Ementa — 3 meses (12 semanas + 1 de folga) > Mês 2 — Mãos juntas e harmonia > Semana 7 — Leitura à primeira vista e equilíbrio"
+   },
+   {
+    "q": "receita de bolo de cenoura com cobertura de chocolate",
+    "negativa": true,
+    "hibrido_top3": null,
+    "palavras_top3": null,
+    "confianca": 0.84,
+    "palavras_achou_algo": false,
+    "top1": "musicas/4_especialista/Chopin - Valsa do Minuto (Op 64 n1) - partitura.pdf:partitura (texto do PDF)"
+   },
+   {
+    "q": "como trocar o óleo do motor do carro",
+    "negativa": true,
+    "hibrido_top3": null,
+    "palavras_top3": null,
+    "confianca": 0.824,
+    "palavras_achou_algo": false,
+    "top1": "ementa.md:Ementa — 3 meses (12 semanas + 1 de folga) > Mês 1 — Fundamentos: leitura nas duas claves, pulso estável, Dó e Sol"
+   },
+   {
+    "q": "qual é a capital da Austrália",
+    "negativa": true,
+    "hibrido_top3": null,
+    "palavras_top3": null,
+    "confianca": 0.801,
+    "palavras_achou_algo": false,
+    "top1": "musicas/4_especialista/Grieg - No salao do Rei da Montanha - partitura.pdf:partitura (texto do PDF)"
+   },
+   {
+    "q": "previsão do tempo para o fim de semana",
+    "negativa": true,
+    "hibrido_top3": null,
+    "palavras_top3": null,
+    "confianca": 0.848,
+    "palavras_achou_algo": true,
+    "top1": "ementa.md:Ementa — 3 meses (12 semanas + 1 de folga) > Como esta ementa funciona"
+   },
+   {
+    "q": "melhor tática de futebol para um time amador",
+    "negativa": true,
+    "hibrido_top3": null,
+    "palavras_top3": null,
+    "confianca": 0.835,
+    "palavras_achou_algo": true,
+    "top1": "historico/resumos/2026-12-20-1000.md:Resumo da aula de 2026-12-20 (aula-1000)"
+   }
+  ]
+ },
+ "limiar": 0.851
+}

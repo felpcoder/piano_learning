@@ -31,6 +31,15 @@ case "$CMD" in
     fi
     exec "$PYEXE" -X utf8 -u "$(wslpath -w "$SCRIPT")" "$@"
     ;;
+  indexar|buscar)
+    # busca local: só no Python da .venv-busca (WSL); o Python do Windows não é tocado
+    PYB="$DIR/.venv-busca/bin/python"
+    if [ ! -x "$PYB" ]; then
+      echo "Busca não instalada: python3 -m venv .venv-busca && .venv-busca/bin/pip install -r requirements-busca.txt --extra-index-url https://download.pytorch.org/whl/cpu" >&2
+      exit 1
+    fi
+    exec "$PYB" "$DIR/scripts/busca.py" "$@"
+    ;;
   progresso)
     shift
     exec python3 "$DIR/scripts/progresso.py" "$@"
