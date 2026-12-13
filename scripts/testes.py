@@ -757,6 +757,131 @@ def t_planos_aceitam_tecnica_e_peca():
     assert len(erros) == 2 and "etapa 1" in erros[0] and "etapa 2" in erros[1], erros
 
 
+@teste
+def t_pagina_todos_os_treinos_da_ementa_montam():
+    """Todo treino de escala/acordes de habilidades.json monta na página com os critérios da habilidade,
+    e critério de articulação sem notas para medir é recusado (não reprova o aluno por algo não medido)."""
+    import shlex
+    import web as W
+    from exercicios import carregar_habilidades
+    n = 0
+    for hid, item in carregar_habilidades().items():
+        for c in item.get("treino") or []:
+            if shlex.split(c)[0] in ("escala", "acordes"):
+                W.novo_exercicio({"modo": "tecnica", "comando": c, "habilidade": hid})
+                n += 1
+    assert n >= 30, n
+    try:
+        W.novo_exercicio({"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD",
+                          "habilidade": "TEC-01"})
+        raise AssertionError("legato_min_pct sem notas em legato deveria ser recusado")
+    except ValueError as e:
+        assert "legato" in str(e)
+
+
+# ---------------------------------------------------------------- regra de andamento nos planos (item 1b)
+def _rods(seq, bpms=None):
+    return [{"aprovado": c == "o", "bpm": (bpms[i] if bpms else None)} for i, c in enumerate(seq)]
+
+
+@teste
+def t_andamento_regra_pura():
+    import planos as PL
+    a = {"ini": 48, "alvo": 60, "passo": 4}
+    assert PL.andamento_estado(a, [])["bpm"] == 48
+    assert PL.andamento_estado(a, _rods("ooo"))["trilha"] == [48, 48, 52]           # 3 limpas → +4
+    assert PL.andamento_estado(a, _rods("ooooo"))["bpm"] == 52                       # contador zera ao subir
+    assert PL.andamento_estado(a, _rods("o" * 9))["bpm"] == 60
+    assert PL.andamento_estado(a, _rods("o" * 15))["bpm"] == 60                      # nunca passa do alvo
+    assert PL.andamento_estado(a, _rods("xx"))["trilha"] == [48, 44]                 # 2 falhas → −4
+    assert PL.andamento_estado(a, _rods("x" * 20))["bpm"] == 36                      # piso padrão = ini − 3 passos
+    assert PL.andamento_estado(dict(a, piso=46), _rods("xxxx"))["bpm"] == 46
+    assert PL.andamento_estado(a, _rods("oxoxoxox"))["bpm"] == 48                    # alternando não mexe
+    assert PL.andamento_estado(a, _rods("ooxooo"))["bpm"] == 52                      # falha quebra a sequência
+    assert PL.andamento_estado({"alvo": 80}, [])["bpm"] == 56                        # ini padrão = 70% do alvo
+    st = PL.andamento_estado(a, _rods("ooooo", [56, 60, 60, 52, 60]))
+    assert st["aprovadas_no_alvo"] == 3 and st["bpm_max_aprovado"] == 60
+
+
+@teste
+def t_andamento_etapa_so_aprova_no_alvo():
+    import planos as PL
+    p = PL.normalizar({"etapas": [{"exercicio": {"modo": "leitura"}, "andamento": {"ini": 52, "alvo": 60}}]}, "x")
+    e = p["etapas"][0]
+    assert e["ate_aprovar"] and e["min_aprovadas"] == 3 and e["max_rodadas"] == 30
+    abaixo = _rods("oooooo", [52, 52, 52, 56, 56, 56])
+    st = PL.estado_etapa(e, abaixo)
+    assert not st["passou"] and not st["concluida"] and st["aprovadas"] == 0 and st["andamento"]["bpm"] == 60
+    st = PL.estado_etapa(e, abaixo + _rods("oxoo", [60, 60, 60, 60]))
+    assert st["passou"] and st["concluida"] and st["aprovadas"] == 3
+    p2 = PL.normalizar({"etapas": [{"exercicio": {"modo": "leitura"}, "andamento": {"ini": 52, "alvo": 60},
+                                    "max_rodadas": 4}]}, "y")
+    st = PL.estado_etapa(p2["etapas"][0], _rods("oooo", [52, 52, 52, 56]))
+    assert st["concluida"] and not st["passou"]
+    v = PL.veredito(p2, [_rods("oooo", [52, 52, 52, 56])])
+    assert not v["aprovado"] and v["motivos"]
+    assert "♩=60" in PL.descrever_aceite(p)[0] and "+4" in PL.descrever_aceite(p)[0]
+
+
+@teste
+def t_andamento_validacao_e_estimativa():
+    import planos as PL
+    import web as W
+    construir = lambda par: W.novo_exercicio(par)            # noqa: E731
+
+    def erros(etapa):
+        try:
+            return PL.validar(PL.normalizar({"etapas": [etapa]}, "z"), construir)
+        except ValueError as e:                              # andamento inválido já trava ao carregar
+            return [str(e)]
+    tec = {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}
+    assert erros({"exercicio": tec, "andamento": {"ini": 48, "alvo": 60}}) == []
+    assert any("ini" in m for m in erros({"exercicio": tec, "andamento": {"ini": 70, "alvo": 60}}))
+    assert any("notas" in m for m in erros({"exercicio": {"modo": "notas"}, "andamento": {"alvo": 60}}))
+    assert any("alvo" in m for m in erros({"exercicio": tec, "andamento": {"ini": 50}}))
+    assert any("piso" in m for m in erros({"exercicio": tec, "andamento": {"ini": 50, "alvo": 60, "piso": 55}}))
+    com = PL.estimar(PL.normalizar({"etapas": [{"exercicio": tec, "andamento": {"ini": 48, "alvo": 60}}]}, "a"),
+                     {"fator": 1.0, "amostras": 0})
+    sem = PL.estimar(PL.normalizar({"etapas": [{"exercicio": tec, "rodadas": 3}]}, "b"), {"fator": 1.0, "amostras": 0})
+    assert com["total_s"] > sem["total_s"] > 3 * 8, (com, sem)      # escala de 1 oitava ♩=60: ~12 s por rodada
+
+
+@teste
+def t_plano_com_andamento_simulado():
+    import planos as PL
+    with _pagina_simulada(18767) as (P, url, req):
+        antigo = (PL.PLANOS, PL.GRAV)
+        PL.PLANOS, PL.GRAV = P.RAIZ / "planos", P.GRAV
+        PL.PLANOS.mkdir()
+        try:
+            (PL.PLANOS / "t-andamento.json").write_text(_json.dumps({
+                "titulo": "Pentacorde subindo o ♩", "habilidade": "TEC-01",
+                "etapas": [{"titulo": "Pentacorde", "min_aprovadas": 2,
+                            "exercicio": {"modo": "tecnica",
+                                          "comando": "escala --tipo pentacorde --tom C --maos MD --figura e "
+                                                     "--articulacao legato"},
+                            "andamento": {"ini": 200, "alvo": 208, "passo": 8, "limpas": 2, "falhas": 2}}]}),
+                encoding="utf-8")
+            assert req("/api/plano/iniciar", {"id": "t-andamento"})["plano"]
+            roteiro = "ooxxoooo"
+            esperado = [200, 200, 208, 208, 200, 200, 208, 208]
+            vistos = []
+            for c in roteiro:
+                r = req("/api/novo", {})
+                vistos.append(r["ex"]["bpm"])
+                res = _rodada(req, {"jitter_ms": 4} if c == "o" else {"jitter_ms": 4, "erradas": {"2": 1}})
+                assert res["aprovado"] == (c == "o"), (c, res["observacoes"])
+            assert vistos == esperado, vistos
+            fim = res["plano_fim"]
+            assert fim["veredito"]["aprovado"] and fim["status"] == "concluida", fim
+            d = _json.loads((P.RAIZ / fim["arquivo"]).read_text(encoding="utf-8"))
+            ve = d["etapas"][0]["veredito"]
+            assert ve["andamento"]["aprovadas_no_alvo"] == 2 and ve["andamento"]["trilha"][-1] == 208
+            assert [r["bpm"] for r in d["etapas"][0]["rodadas"]] == esperado
+        finally:
+            PL.PLANOS, PL.GRAV = antigo
+
+
 def main():
     falhas = 0
     for fn in TESTES:

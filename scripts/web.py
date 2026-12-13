@@ -247,6 +247,11 @@ def exercicio_de_tocar(par):
             crit.update(item["criterios"])
     crit.update(par.get("criterios") or {})
     ex["criterios"] = crit
+    arts = {n.get("art") or ex.get("art_padrao") for n in ex["notas"]}
+    for chave, art, nome in (("legato_min_pct", "leg", "legato"), ("staccato_min_pct", "st", "staccato")):
+        if crit.get(chave) is not None and art not in arts:
+            raise ValueError(f"o critério {chave} não tem como ser medido: o exercício não tem notas em {nome} "
+                             f"(use --articulacao {nome} no comando, ou tire o critério)")
     return ex
 
 
@@ -970,6 +975,8 @@ class Handler(BaseHTTPRequestHandler):
                 if E.plano:
                     et = E.plano["def"]["etapas"][E.plano["i"]]
                     par = dict(et["exercicio"])
+                    if et.get("andamento"):              # regra de andamento: ♩ da próxima rodada
+                        par["bpm"] = PL.andamento_estado(et["andamento"], E.plano["rodadas"][E.plano["i"]])["bpm"]
                     if E.plano["def"].get("habilidade"):
                         par.setdefault("habilidade", E.plano["def"]["habilidade"])
                     modo, ex = novo_exercicio(par)

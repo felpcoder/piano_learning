@@ -49,6 +49,14 @@ def normalizar(p: dict, ident: str | None = None) -> dict:
         e.setdefault("titulo", f"Etapa {k + 1}")
         e.setdefault("comentario", "")
         e["exercicio"] = dict(e.get("exercicio") or {})
+        if e.get("andamento"):
+            problemas = erros_andamento(e["andamento"])
+            if problemas:
+                raise ValueError(f"etapa {k + 1} ({e['titulo']}): " + "; ".join(problemas))
+            e["andamento"] = normalizar_andamento(e["andamento"])
+            e["ate_aprovar"] = True                  # com andamento, a etapa vai até aprovar no ♩ alvo
+            e.setdefault("min_aprovadas", e["andamento"]["limpas"])
+            e.setdefault("max_rodadas", 30)
         ate = bool(e.get("ate_aprovar"))
         e["ate_aprovar"] = ate
         n = int(e.get("rodadas") or (0 if ate else 5))
@@ -58,6 +66,58 @@ def normalizar(p: dict, ident: str | None = None) -> dict:
         etapas.append(e)
     p["etapas"] = etapas
     return p
+
+
+# ----------------------------------------------------------------- regra de andamento (ementa/processo)
+# "Comece a 60–70% do alvo. Três tentativas limpas seguidas → +4 a +6 BPM. Duas falhas seguidas → volte 4–6 BPM."
+# A etapa só é aprovada com rodadas aprovadas NO ♩ ALVO (abaixo dele não conta).
+def normalizar_andamento(a: dict) -> dict:
+    a = dict(a)
+    a["alvo"] = float(a["alvo"])
+    a["ini"] = float(a.get("ini") or round(a["alvo"] * 0.7))
+    a["passo"] = float(a.get("passo") or 4)
+    a["limpas"] = int(a.get("limpas") or 3)
+    a["falhas"] = int(a.get("falhas") or 2)
+    a["piso"] = float(a.get("piso") or max(30.0, a["ini"] - 3 * a["passo"]))
+    return a
+
+
+def erros_andamento(a: dict) -> list[str]:
+    erros = []
+    try:
+        a = normalizar_andamento(a)
+    except (KeyError, TypeError, ValueError):
+        return ["andamento precisa de 'alvo' numérico (e opcionais ini, passo, limpas, falhas, piso)"]
+    if a["ini"] > a["alvo"]:
+        erros.append(f"andamento: ini ({a['ini']:g}) maior que o alvo ({a['alvo']:g})")
+    if a["piso"] > a["ini"]:
+        erros.append(f"andamento: piso ({a['piso']:g}) maior que ini ({a['ini']:g})")
+    if a["passo"] <= 0 or a["limpas"] < 1 or a["falhas"] < 1:
+        erros.append("andamento: passo > 0, limpas ≥ 1 e falhas ≥ 1")
+    if not (20 <= a["piso"] and a["alvo"] <= 240):
+        erros.append("andamento: ♩ entre 20 e 240")
+    return erros
+
+
+def andamento_estado(a: dict, rodadas: list[dict]) -> dict:
+    """Aplica a regra às rodadas feitas (cada uma com 'aprovado' e 'bpm') → ♩ da próxima rodada."""
+    a = normalizar_andamento(a)
+    bpm, limpas, falhas, trilha = a["ini"], 0, 0, []
+    for r in rodadas:
+        if r.get("aprovado"):
+            limpas, falhas = limpas + 1, 0
+            if limpas >= a["limpas"] and bpm < a["alvo"]:
+                bpm, limpas = min(a["alvo"], bpm + a["passo"]), 0
+        else:
+            falhas, limpas = falhas + 1, 0
+            if falhas >= a["falhas"]:
+                bpm, falhas = max(a["piso"], bpm - a["passo"]), 0
+        trilha.append(bpm)
+    no_alvo = [r for r in rodadas if r.get("bpm") is not None and float(r["bpm"]) >= a["alvo"] - 0.01]
+    return {"bpm": bpm, "alvo": a["alvo"], "ini": a["ini"], "limpas_seguidas": limpas, "falhas_seguidas": falhas,
+            "trilha": trilha, "aprovadas_no_alvo": sum(1 for r in no_alvo if r.get("aprovado")),
+            "bpm_max_aprovado": max((float(r["bpm"]) for r in rodadas if r.get("aprovado") and r.get("bpm")),
+                                    default=None)}
 
 
 def carregar(ident: str) -> dict:
@@ -82,6 +142,10 @@ def validar(p: dict, construir) -> list[str]:
             construir(e["exercicio"])
         except Exception as x:
             erros.append(f"etapa {k + 1} ({e['titulo']}): {x}")
+        if e.get("andamento"):
+            if e["exercicio"].get("modo", "leitura") == "notas":
+                erros.append(f"etapa {k + 1}: andamento não vale no modo 'notas' (não tem ♩)")
+            erros += [f"etapa {k + 1}: {m}" for m in erros_andamento(e["andamento"])]
         if e["min_aprovadas"] > e["max_rodadas"]:
             erros.append(f"etapa {k + 1}: min_aprovadas > rodadas")
     return erros
@@ -127,6 +191,19 @@ def dificuldade(ex: dict) -> float:
 def custo_rodada(ex: dict) -> dict:
     modo = ex.get("modo", "leitura")
     dif = dificuldade(ex)
+    if modo in ("tecnica", "peca"):
+        try:
+            import web as W                          # monta o exercício de verdade para saber a duração
+            mont = W.exercicio_de_tocar(ex)
+            dur_b, bpm, bpc = mont["duracao_b"], float(mont["bpm"]), _bpc(mont["compasso"])
+            n_notas = len(mont["notas"])
+        except Exception:
+            dur_b, bpm, bpc, n_notas = 16.0, float(ex.get("bpm") or 60), 4.0, 16
+        contagem = int(ex.get("contagem") or 1)
+        tocar = (dur_b + contagem * bpc) * 60.0 / bpm
+        ler = 0.0 if modo == "tecnica" else n_notas * 0.25      # técnica é conhecida; peça: olhar a partitura
+        return {"tocar_s": tocar, "ler_s": ler, "resultado_s": VER_RESULTADO_S, "dificuldade": dif,
+                "total_s": tocar + ler + VER_RESULTADO_S}
     if modo == "notas":
         n = int(ex.get("n") or 8)
         tocar, ler = n * 1.0, n * (NOTAS_S_POR_NOTA - 1.0) * dif
@@ -145,6 +222,10 @@ def custo_rodada(ex: dict) -> dict:
 
 
 def rodadas_previstas(e: dict) -> float:
+    if e.get("andamento"):
+        a = normalizar_andamento(e["andamento"])
+        degraus = math.ceil(max(0.0, a["alvo"] - a["ini"]) / a["passo"])
+        return min(e["max_rodadas"], math.ceil((degraus * a["limpas"] + e["min_aprovadas"]) / 0.8))
     if not e["ate_aprovar"]:
         return e["rodadas"]
     chance = min(0.9, max(0.35, 0.75 / dificuldade(e["exercicio"])))
@@ -174,7 +255,11 @@ def estimar(p: dict, fator: dict | None = None) -> dict:
     fator = fator or fator_aluno()
     etapas, modelo, partes = [], [], {"tocar_s": 0.0, "ler_s": 0.0, "resultado_s": 0.0}
     for e in p["etapas"]:
-        c = custo_rodada(e["exercicio"])
+        exr = dict(e["exercicio"])
+        if e.get("andamento"):                       # ♩ médio da subida
+            a = normalizar_andamento(e["andamento"])
+            exr["bpm"] = (a["ini"] + a["alvo"]) / 2
+        c = custo_rodada(exr)
         r = rodadas_previstas(e)
         bruto = r * c["total_s"]
         modelo.append(round(bruto))
@@ -200,13 +285,19 @@ def fmt_min(seg) -> str:
 def estado_etapa(e: dict, rodadas: list[dict]) -> dict:
     feitas = len(rodadas)
     aprov = sum(1 for r in rodadas if r.get("aprovado"))
+    andam = andamento_estado(e["andamento"], rodadas) if e.get("andamento") else None
+    if andam:
+        aprov = andam["aprovadas_no_alvo"]           # abaixo do ♩ alvo não conta para aprovar a etapa
     alvo = e["max_rodadas"] if e["ate_aprovar"] else e["rodadas"]
     if e["ate_aprovar"]:
         concluida = aprov >= e["min_aprovadas"] or feitas >= e["max_rodadas"]
     else:
         concluida = feitas >= e["rodadas"]
-    return {"feitas": feitas, "aprovadas": aprov, "alvo": alvo, "min_aprovadas": e["min_aprovadas"],
-            "concluida": concluida, "passou": aprov >= e["min_aprovadas"]}
+    out = {"feitas": feitas, "aprovadas": aprov, "alvo": alvo, "min_aprovadas": e["min_aprovadas"],
+           "concluida": concluida, "passou": aprov >= e["min_aprovadas"]}
+    if andam:
+        out["andamento"] = andam
+    return out
 
 
 def veredito(p: dict, etapas_rodadas: list[list[dict]], completa: bool = True) -> dict:
@@ -237,7 +328,12 @@ def veredito(p: dict, etapas_rodadas: list[list[dict]], completa: bool = True) -
 def descrever_aceite(p: dict) -> list[str]:
     out = []
     for e in p["etapas"]:
-        if e["ate_aprovar"]:
+        if e.get("andamento"):
+            a = e["andamento"]
+            out.append(f"{e['titulo']}: {e['min_aprovadas']} aprovadas no ♩={a['alvo']:g} (começa em ♩={a['ini']:g}; "
+                       f"{a['limpas']} limpas seguidas → +{a['passo']:g}, {a['falhas']} falhas → −{a['passo']:g}; "
+                       f"até {e['max_rodadas']} rodadas)")
+        elif e["ate_aprovar"]:
             out.append(f"{e['titulo']}: {e['min_aprovadas']} aprovadas (até {e['max_rodadas']} rodadas)")
         else:
             out.append(f"{e['titulo']}: {e['min_aprovadas']} de {e['rodadas']} rodadas aprovadas")
