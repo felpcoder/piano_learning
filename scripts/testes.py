@@ -778,6 +778,9 @@ def t_pagina_todos_os_treinos_da_ementa_montam():
             if shlex.split(c)[0] in ("escala", "acordes"):
                 W.novo_exercicio({"modo": "tecnica", "comando": c, "habilidade": hid})
                 n += 1
+            elif shlex.split(c)[0] == "teoria":                  # treino de teoria: o parser do terminal aceita
+                import piano as P
+                P.construir_parser().parse_args(shlex.split(c))
     assert n >= 30, n
     try:
         W.novo_exercicio({"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD",
@@ -979,11 +982,118 @@ def t_teoria_sorteio():
     assert [x["texto"] for x in a] == [x["texto"] for x in b]                          # determinístico
     assert all(x["texto"] != y["texto"] for x, y in zip(a, a[1:]))                    # nunca repete em seguida
     assert {x["tipo"] for x in a} == set(Q.TIPOS)
+    uma = Q.gerar(["triade"], 3, random.Random(1), raizes=["D"], qualidades=("m",))      # não trava
+    assert [x["texto"] for x in uma] == ["Toque a tríade de Ré menor (estado fundamental)"] * 3
     so = Q.gerar(["triade"], 12, random.Random(1), qualidades=("m",))
     assert all("menor" in x["texto"] for x in so)
     for x in a:                                                                        # resposta certa passa sempre
         dt = 0.01 if x["tipo"] == "triade" else 0.4
         assert Q.corrigir(x, _toc(Q.resposta_certa(x), dt=dt))["status"] == "certo", x["texto"]
+
+
+@teste
+def t_teoria_sessao_tempo_e_janela():
+    import teoria_quiz as Q
+    from teoria import ler_nota
+    ps = [Q.pergunta("triade", ler_nota("D4"), qualidade="m"), Q.pergunta("passo", ler_nota("E4"), passo=1)]
+    s = Q.Sessao(ps, inicio=10.0)
+    assert s.receber(12.0, 62) is None and s.receber(12.02, 65) is None and s.receber(12.04, 69) is None
+    assert s.tick(12.2) is None                                       # janela do acorde ainda aberta
+    r = s.tick(12.31)
+    assert r["evento"] == "certo" and s.idx == 1 and s.marcas[0]["tempo_s"] == 2.0
+    assert s.receber(12.35, 74) is None                               # resto do acorde: ignorado
+    r = s.receber(14.0, 66)
+    assert r["evento"] == "errado" and s.idx == 1 and len(s.marcas[1]["tentativas"]) == 1
+    r = s.receber(15.0, 65)
+    assert r["evento"] == "certo" and s.fim and s.marcas[1]["status"] == "corrigida"
+    assert s.marcas[1]["tempo_s"] == round(15.0 - 12.31, 2)          # desde que a pergunta apareceu
+    res = s.resultado()
+    assert res["acerto_pct"] == 50.0 and not res["aprovado"] and res["erradas"] == 1
+    assert any("2 semitons" in o for o in res["observacoes"]), res["observacoes"]
+    s = Q.Sessao(ps[:1], {"tempo_medio_max_s": 1.0}, inicio=0.0)     # certo, mas devagar: reprova pelo tempo
+    s.receber(3.0, 62); s.receber(3.0, 65); s.receber(3.0, 69); s.tick(3.4)   # noqa: E702
+    res = s.resultado()
+    assert res["acerto_pct"] == 100 and not res["aprovado"] and not res["criterios"]["tempo_medio_max_s"]["ok"]
+    s = Q.Sessao(ps, inicio=0.0)
+    assert "Parou antes do fim (0/2)." in s.resultado()["observacoes"] and not s.resultado()["aprovado"]
+
+
+@teste
+def t_teoria_no_terminal_com_piano_simulado():
+    import web as W
+    with _raiz_temporaria() as P:
+        ent = W.EntradaSimulada()
+        antigo = P.abrir_entrada
+        P.abrir_entrada = lambda cfg: ent
+        try:
+            evs, t = [], 0.6
+            for alturas, dt in (([62, 65, 69], 0.01), ([62, 66, 69], 0.01), ([62, 65, 69], 0.01)):
+                for k, a in enumerate(alturas):
+                    evs += [{"t": t + k * dt, "tipo": "on", "nota": a, "vel": 64, "canal": 0},
+                            {"t": t + k * dt + 0.1, "tipo": "off", "nota": a, "vel": 0, "canal": 0}]
+                t += 0.9
+            ent.agendar(evs)
+            args = P.construir_parser().parse_args(["teoria", "--tipos", "triade", "--raizes", "D", "--qualidades", "m",
+                                                    "--n", "2", "--ja", "--sem-limpar", "--curto", "--semente", "1",
+                                                    "--habilidade", "TEO-02"])
+            with _ctx.redirect_stdout(io.StringIO()) as out:
+                args.func(args, {})
+        finally:
+            P.abrir_entrada = antigo
+        txt = out.getvalue()
+        assert "✗ tocou Ré4–Fá♯4/Sol♭4–Lá4" in txt and "RESULTADO: ainda não" in txt, txt
+        arq = sorted(P.GRAV.glob("*/*teoria*.json"))[-1]
+        d = _json.loads(arq.read_text(encoding="utf-8"))
+        assert (d["tipo"], d["habilidade"]) == ("teoria", "TEO-02") and d["avaliacao"]["acerto_pct"] == 50.0
+        assert [m["status"] for m in d["respostas"]] == ["ok", "corrigida"]
+        assert "Teoria no piano (triade): 1/2 certas de primeira" in P._texto_registro(d)
+
+
+@teste
+def t_pagina_teoria_simulada():
+    with _pagina_simulada(18768) as (P, url, req):
+        r = req("/api/novo", {"modo": "teoria", "tipos": "nada"})
+        assert "tipo de pergunta desconhecido" in r.get("erro", ""), r
+        r = req("/api/novo", {"modo": "teoria", "tipos": "triade", "n": 3, "qualidades": "m", "raizes": "D",
+                              "habilidade": "TEO-02"})
+        assert r["ex"]["modo"] == "teoria" and len(r["ex"]["perguntas"]) == 3 and r["ex"]["notas"] == []
+        assert "na teoria não tem Ouvir" in req("/api/ouvir", {}).get("erro", "")
+        res = _rodada(req, {"teoria": [["certa"], ["certa"], ["certa"]], "pausa_s": 0.6})
+        assert res["aprovado"] and res["acerto_pct"] == 100 and res["tempo_medio_s"] < 1.5, res
+        res = _rodada(req, {"teoria": [["certa"], [[62, 66, 69], "certa"], [[65, 69, 74], "certa"]], "pausa_s": 0.6})
+        assert not res["aprovado"] and res["acerto_pct"] == 33.3, res
+        assert [m["status"] for m in res["marcas"]] == ["ok", "corrigida", "corrigida"]
+        assert "invertida" in res["marcas"][2]["tentativas"][0]["motivo"]
+        d = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        assert (d["tipo"], d["origem"], d["habilidade"]) == ("teoria", "web", "TEO-02")
+        g = req("/api/gravacao?arquivo=" + res["arquivo"])
+        assert g["ex"]["modo"] == "teoria" and g["resultado"]["marcas"][1]["status"] == "corrigida"
+        fim = req("/api/sessao/fim", {})
+        assert fim["resumo"]["rodadas"] == 2 and fim["resumo"]["aprovadas"] == 1
+        sess = _json.loads((P.RAIZ / fim["arquivo"]).read_text(encoding="utf-8"))
+        assert sess["modo"] == "teoria" and sess["titulo"].startswith("Teoria no piano")
+        assert "certas de primeira" in P._texto_registro(sess) and "s/pergunta" in P._texto_registro(sess)
+
+
+@teste
+def t_planos_aceitam_teoria():
+    import random
+    import planos as PL
+    import web as W
+    plano = {"titulo": "t", "habilidade": "TEO-01", "etapas": [
+        {"titulo": "tom/semitom", "exercicio": {"modo": "teoria", "tipos": "passo", "n": 10}, "ate_aprovar": True,
+         "min_aprovadas": 1, "max_rodadas": 3}]}
+    d = PL.normalizar(plano)
+    assert PL.validar(d, lambda par: W.novo_exercicio(par, random.Random(0))) == []
+    c = PL.custo_rodada(d["etapas"][0]["exercicio"])
+    assert 30 <= c["total_s"] <= 80, c
+    plano["etapas"][0]["andamento"] = {"alvo": 60}
+    erros = PL.validar(PL.normalizar(plano), lambda par: W.novo_exercicio(par, random.Random(0)))
+    assert any("andamento não vale" in e for e in erros), erros
+    plano["etapas"][0].pop("andamento")
+    plano["etapas"][0]["exercicio"]["tipos"] = "acorde"
+    erros = PL.validar(PL.normalizar(plano), lambda par: W.novo_exercicio(par, random.Random(0)))
+    assert any("tipo de pergunta desconhecido" in e for e in erros), erros
 
 
 def main():

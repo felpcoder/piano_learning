@@ -37,11 +37,12 @@ CRIT = {
     "leitura": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85},
     "ritmo": {"pct_bom_min": 85, "faltas_max": 0, "extras_max": 0},
     "notas": {"acerto_min_pct": 90, "tempo_medio_max_s": 2.0},
+    "teoria": {"acerto_min_pct": 90, "tempo_medio_max_s": 4.0},
     "tecnica": {},                   # técnica e peça: critérios do próprio exercício + padrão do avaliador por tipo
     "peca": {},
 }
 NOME_MODO = {"leitura": "Leitura (notas + ritmo)", "notas": "Só notas", "ritmo": "Só ritmo",
-             "tecnica": "Técnica (escala/arpejo/acordes)", "peca": "Peça"}
+             "tecnica": "Técnica (escala/arpejo/acordes)", "peca": "Peça", "teoria": "Teoria no piano"}
 MODOS_TOCAR = ("tecnica", "peca")    # exercícios "de tocar" (os mesmos de escala/acordes/tocar no terminal)
 TIPOS = {"application/json": True}
 
@@ -140,6 +141,9 @@ def _nome(n):
 
 
 def ex_publico(ex, modo):
+    if modo == "teoria":
+        return {"titulo": ex["titulo"], "modo": modo, "perguntas": ex["perguntas"], "compasso": "4/4", "bpm": 60,
+                "notas": [], "clave": "sol", "duracao_b": 0, "criterios": ex["criterios"]}
     ps = [n["p"] for n in ex["notas"] if n.get("p") is not None]
     clave = "ritmo" if modo == "ritmo" else (clave_para(ps) if ps else "sol")
     if modo != "ritmo" and {"MD", "ME"} <= {n.get("mao") for n in ex["notas"]}:
@@ -285,11 +289,49 @@ def _chave_sessao(modo, ex):
         return "tecnica:" + " ".join(sem_bpm)
     if modo == "peca":
         return "peca:" + json.dumps(ex.get("peca"), sort_keys=True)
+    if modo == "teoria":
+        return "teoria:" + ",".join(ex["params"]["tipos"])
     return modo
+
+
+def exercicio_de_teoria(par, rng):
+    """{"modo": "teoria", "tipos": "passo,triade", "n": 10, "qualidades": "M,m", "fundamental": true, "raizes": "C,D"}"""
+    import teoria_quiz as Q
+    lista = lambda v: [x.strip() for x in (v.split(",") if isinstance(v, str) else (v or [])) if x.strip()]  # noqa: E731
+    tipos = lista(par.get("tipos")) or ["passo"]
+    ruins = [t for t in tipos if t not in Q.TIPOS]
+    if ruins:
+        raise ValueError(f"tipo de pergunta desconhecido: {', '.join(ruins)} (use {', '.join(Q.TIPOS)})")
+    qual = lista(par.get("qualidades")) or ["M", "m"]
+    if any(q not in Q.TRIADES for q in qual):
+        raise ValueError("qualidades: M (maior) e/ou m (menor)")
+    n = int(par.get("n") or 10)
+    if not 1 <= n <= 40:
+        raise ValueError("n entre 1 e 40")
+    raizes = lista(par.get("raizes")) or None
+    try:
+        perguntas = Q.gerar(tipos, n, rng, raizes=raizes, qualidades=qual, fundamental=par.get("fundamental", True)
+                            not in (False, "false", "0", 0))
+    except ValueError as e:
+        raise ValueError(f"teoria: {e}")
+    nomes = {"passo": "tom/semitom", "intervalo": "intervalos", "triade": "tríades", "escala": "escalas pela fórmula"}
+    return {"titulo": "Teoria no piano — " + ", ".join(nomes[t] for t in tipos) + f" ({n} perguntas)",
+            "tipo": "teoria", "perguntas": perguntas, "notas": [], "compasso": "4/4", "bpm": 60,
+            "criterios": dict(Q.CRITERIOS_PADRAO), "params": {"tipos": tipos, "n": n, "qualidades": qual}}
 
 
 def novo_exercicio(par, rng=None):
     modo = par.get("modo", "leitura")
+    if modo == "teoria":
+        ex = exercicio_de_teoria(par, rng or (E.rng if E else random.Random()))
+        if par.get("habilidade"):
+            ex["habilidade"] = par["habilidade"]
+            from exercicios import carregar_habilidades
+            item = carregar_habilidades().get(par["habilidade"]) or {}
+            ex["criterios"].update({k: v for k, v in (item.get("criterios") or {}).items()
+                                    if k in ("acerto_min_pct", "tempo_medio_max_s")})
+        ex["criterios"].update(par.get("criterios") or {})
+        return modo, ex
     if modo in MODOS_TOCAR:
         ex = exercicio_de_tocar(par)
         if par.get("habilidade"):
@@ -556,6 +598,70 @@ def _rodada_notas(ex):
     return res, rodada
 
 
+def _rodada_teoria(ex):
+    """Perguntas de teoria respondidas no piano (sem metrônomo). Errou: a pergunta fica até acertar."""
+    import teoria_quiz as Q
+    roteiro, E.sim_proxima = E.sim_proxima, None
+    # --simular: roteiro["teoria"] = tentativas por pergunta ([[ [alturas], ... ], ...]; "certa" = a resposta
+    # certa; pausa_s = tempo de pensar). Sem roteiro: acerta, errando 1 em 5 de primeira.
+    plano_sim = (roteiro or {}).get("teoria")
+    pausa = float((roteiro or {}).get("pausa_s", 0.8))
+    E.ent.limpar_fila()
+    s = Q.Sessao(ex["perguntas"], ex["criterios"], inicio=E.ent.agora())
+    prog = {"idx": 0, "marcas": s.marcas, "ultimo": None}
+    with E.lock:
+        E.prog, E.fase, E.grade = prog, "tocando", None
+    eventos, respondida = [], -1
+
+    def simular_resposta(idx):                                   # agenda todas as tentativas desta pergunta
+        per = s.perguntas[idx]
+        if plano_sim is not None:
+            tent = plano_sim[idx] if idx < len(plano_sim) else []
+        else:
+            tent = ([[Q.resposta_certa(per)[0] + 1] + Q.resposta_certa(per)[1:]] if E.rng.random() < 0.2 else [])
+            tent.append("certa")
+        dt = 0.01 if per["tipo"] == "triade" else 0.15
+        t, evs = E.ent.agora(), []
+        for alturas in tent:
+            alturas = Q.resposta_certa(per) if alturas == "certa" else alturas
+            t += pausa
+            for k, a in enumerate(alturas):
+                evs += [{"t": t + k * dt, "tipo": "on", "nota": a, "vel": 64, "canal": 0},
+                        {"t": t + k * dt + 0.1, "tipo": "off", "nota": a, "vel": 0, "canal": 0}]
+            t += len(alturas) * dt + Q.JANELA_ACORDE_S + 0.1
+        E.ent.agendar(evs)
+
+    while not s.fim and not E.parar:
+        if E.simular and respondida != s.idx:
+            respondida = s.idx
+            simular_resposta(s.idx)
+        ev = E.ent.proxima_nota(timeout=0.05)
+        if ev and ev.get("tipo") == "on":
+            eventos.append(ev)
+            r = s.receber(ev["t"], ev["nota"])
+        else:
+            r = s.tick(E.ent.agora())
+        if r:
+            with E.lock:
+                prog["idx"], prog["ultimo"] = s.idx, {k: r.get(k) for k in ("evento", "idx", "tocado", "motivo")}
+    with E.lock:
+        E.fase = "avaliando"
+    res = s.resultado()
+    caminho = P.salvar_gravacao({"tipo": "teoria", "modo": "teoria", "origem": "web", "habilidade": ex.get("habilidade"),
+                                 "porta": E.ent.nome, "exercicio": ex, "eventos": eventos, "respostas": s.marcas,
+                                 "avaliacao": res}, "teoria-web")
+    rel = caminho.relative_to(P.RAIZ).as_posix()
+    out = {"aprovado": res["aprovado"], "acerto_pct": res["acerto_pct"], "tempo_medio_s": res["tempo_medio_s"],
+           "observacoes": res["observacoes"], "marcas": s.marcas, "arquivo": rel, "criterios": res["criterios"],
+           "notas": {"certas": res["certas"], "total": res["total"], "erradas": res["erradas"],
+                     "faltando": res["faltando"], "extras": 0}}
+    rodada = {"partitura": None, "compasso": "4/4", "bpm": None, "arquivo": rel, "aprovado": res["aprovado"],
+              "notas_certas": res["certas"], "notas_total": res["total"], "erros": res["erradas"],
+              "pct_bom": None, "desvio_medio_ms": None, "tempo_medio_s": res["tempo_medio_s"],
+              "acerto_pct": res["acerto_pct"]}
+    return out, rodada
+
+
 def _agora():
     return E.ent.agora() if E.ent is not None else time.perf_counter() - E.t_base
 
@@ -610,6 +716,8 @@ def _executar(click, contagem):
     try:
         if modo == "notas":
             res, rodada = _rodada_notas(ex)
+        elif modo == "teoria":
+            res, rodada = _rodada_teoria(ex)
         else:
             res, rodada = _rodada_tempo(ex, modo, click, contagem)
         rodada["params"] = dict(E.params)
@@ -836,6 +944,12 @@ def abrir_gravacao(rel):
         modo = "leitura"
     if d.get("modo") in MODOS_TOCAR or (d.get("modo") is None and tipo in ("escala", "tecnica", "acordes", "peca")):
         modo = d.get("modo") or ("peca" if tipo == "peca" else "tecnica")   # inclui gravações do terminal
+    if tipo == "teoria":
+        av = d["avaliacao"]
+        return {"ex": ex_publico(ex, "teoria"), "quando": d.get("quando"),
+                "resultado": {"aprovado": av["aprovado"], "acerto_pct": av["acerto_pct"],
+                              "tempo_medio_s": av["tempo_medio_s"], "observacoes": av.get("observacoes", []),
+                              "marcas": d.get("respostas", []), "arquivo": rel, "criterios": av.get("criterios")}}
     pub = ex_publico(ex, modo)
     if modo == "notas":
         av = d["avaliacao"]
@@ -988,7 +1102,7 @@ class Handler(BaseHTTPRequestHandler):
                         fechou = fechar_sessao()       # outro modo, ou outro exercício de técnica/peça
                     E.sessao["modo"] = modo
                     E.sessao["chave"] = chave
-                    if modo in MODOS_TOCAR:
+                    if modo in MODOS_TOCAR or modo == "teoria":
                         E.sessao["titulo"] = ex["titulo"]
                     E.sessao["inicio"] = E.sessao["inicio"] or time.strftime("%Y-%m-%dT%H:%M:%S")
                     E.sessao["t0"] = E.sessao.get("t0") or time.time()
@@ -1015,7 +1129,7 @@ class Handler(BaseHTTPRequestHandler):
                 contagem = int(par.get("contagem") or E.cfg.get("contagem_padrao", 1))
                 with E.lock:
                     E.parar, E.resultado, E.prog, E.grade = False, None, None, None
-                    E.fase = "tocando" if E.modo == "notas" else "contagem"
+                    E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
                 threading.Thread(target=_executar, args=(click, contagem), daemon=True).start()
                 return self._json({"ok": True})
             if u.path == "/api/plano/iniciar":
@@ -1049,6 +1163,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "gere uma partitura primeiro"}, 409)
                 if E.fase in ("contagem", "tocando", "avaliando", "ouvindo"):
                     return self._json({"erro": "espere terminar"}, 409)
+                if E.modo == "teoria":
+                    return self._json({"erro": "na teoria não tem Ouvir (seria ouvir a resposta)"}, 409)
                 with E.lock:
                     E.parar = False
                     E.fase_antes = E.fase
@@ -1106,7 +1222,8 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/simular/proxima":
                 if not E.simular:
                     return self._json({"erro": "só com --simular"}, 403)
-                E.sim_proxima = {k: par[k] for k in ("erradas", "jitter_ms", "bpm_real", "semente", "assinc_me_ms")
+                E.sim_proxima = {k: par[k] for k in ("erradas", "jitter_ms", "bpm_real", "semente", "assinc_me_ms",
+                                                     "teoria", "pausa_s")
                                  if k in par}
                 return self._json({"ok": True})
             if u.path == "/api/sessao/fim":

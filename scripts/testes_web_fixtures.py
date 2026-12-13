@@ -24,6 +24,7 @@ CASOS = {
     "ode_md": {"modo": "peca", "nome": "ode-alegria-md"},
     "leitura": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "bpm": 60},
     "ritmo": {"modo": "ritmo", "nivel": 2, "bpm": 60},
+    "teoria": {"modo": "teoria", "tipos": "passo,triade", "n": 4, "raizes": "E,D"},
 }
 
 if __name__ == "__main__":

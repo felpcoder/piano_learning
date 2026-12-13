@@ -18,6 +18,9 @@ A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só exis
 - **Técnica.** Escala, arpejo, pentacorde, cadência, inversões e tríades, com a partitura, os dedos (MD em cima,
   ME embaixo), staccato e dinâmica. O resultado mostra também mãos juntas (qual mão atrasa), legato, volume,
   passagem do polegar e cada critério (✓/✗). É o mesmo exercício de `./piano escala|acordes`.
+- **Teoria no piano.** "Toque um semitom acima de Mi", "a tríade de Ré menor", "a escala de Ré maior pela
+  fórmula": você responde tocando. Errou, a página diz o que era e por quê, e a pergunta fica até acertar.
+  No terminal: `./piano teoria --tipos passo,triade`.
 - **Peça.** Um trecho (`5-8`) de uma peça de `exercicios/pecas/`, com uma mão ou as duas.
 - Nos planos do professor, uma etapa pode **subir o ♩ sozinha**: 3 rodadas limpas → +4; 2 falhas → −4;
   só vale aprovado no ♩ alvo.

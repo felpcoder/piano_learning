@@ -37,8 +37,8 @@ MD = RAIZ / "progresso.md"
 HAB = RAIZ / "exercicios" / "habilidades.json"
 HIST = RAIZ / "historico"
 INTERVALO = {0: 0, 1: 1, 2: 2, 3: 4, 4: 7, 5: 14, 6: 30}
-AREAS = ["leitura", "ritmo", "tecnica", "escalas", "acordes", "independencia", "repertorio"]
-NOME_AREA = {"leitura": "Leitura de notas", "ritmo": "Ritmo", "tecnica": "Técnica (5 dedos)",
+AREAS = ["leitura", "ritmo", "teoria", "tecnica", "escalas", "acordes", "independencia", "repertorio"]
+NOME_AREA = {"leitura": "Leitura de notas", "ritmo": "Ritmo", "teoria": "Teoria no piano", "tecnica": "Técnica (5 dedos)",
              "escalas": "Escalas e arpejos", "acordes": "Acordes e cadências",
              "independencia": "Independência, dinâmica e articulação", "repertorio": "Repertório"}
 NOME_ESTADO = {"novo": "novo", "em_estudo": "em estudo", "revisao": "revisão", "dominado": "DOMINADO"}

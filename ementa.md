@@ -67,6 +67,7 @@ escala de Dó mãos juntas; tocar a Ode à Alegria mãos juntas.
 | Ritmo | Semibreve, mínima, semínima; pulso interno | `treino RIT-01`, `treino RIT-00` | ≥ 85% a ±80 ms, 0 faltas |
 | Técnica | Pentacordes de Dó e Sol, legato, peso igual nos dedos | `treino TEC-01` | 0 erros, desvio ≤ 40 ms, legato ≥ 80%, CV ≤ 20% |
 | Escalas | Dó maior 1 oitava, mãos separadas; passagem do polegar; tom/semitom (T T S T T T S) | `treino ESC-01` | ♩=60 colcheias, 0 erros, desvio ≤ 40 ms, máx ≤ 100 ms |
+| Teoria | Tom e semitom no teclado, respondendo tocando (página: modo Teoria) | `treino TEO-01` | ≥ 90% certas de primeira, ≤ 4 s |
 | Repertório | Concluir as últimas peças do Livro 1 (`REP-01`) | `capturar` / JSON da peça | Sem parar, ≤ 1 nota errada |
 
 ### Semana 2 — Clave de Fá e pausas
@@ -75,6 +76,7 @@ escala de Dó mãos juntas; tocar a Ode à Alegria mãos juntas.
 | Leitura | Clave de Fá Fá2–Dó4; notas-guia (Fá3 = linha da clave, Dó3) | `treino LEI-02` | 95%, ≤ 2,0 s |
 | Ritmo | Pausas de semínima e mínima | `treino RIT-02` | ≥ 80% das rodadas aprovadas |
 | Acordes | Tríade maior/menor (4+3 / 3+4 semitons); tríades da escala de Dó em bloco | `treino ACO-01` | 0 erros, notas juntas (≤ 40 ms) |
+| Teoria | Montar tríade maior/menor em qualquer tom pela fórmula (4+3 / 3+4), respondendo tocando | `treino TEO-02` | ≥ 90% certas de primeira, ≤ 4 s |
 | Técnica | Legato × staccato numa mão (pentacorde) | `escala --tipo pentacorde --articulacao staccato` | staccato ≥ 80% |
 | Escalas | Dó maior: consolidar ♩=60 | `treino ESC-01` | idem S1 |
 | Repertório | Ode à Alegria — MD (posição de Dó; semínima pontuada + colcheia) (`REP-02`) | `tocar ode-alegria-md` | ♩=80, 100% notas, desvio ≤ 50 ms |

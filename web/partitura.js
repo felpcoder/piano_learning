@@ -601,4 +601,60 @@ function corDaNota(i, marcas, op) {
   return COR[m.classe] || COR.perfeito;
 }
 
-window.Partitura = { desenharPartitura, nomePt, nomeDeMidi, temposPorCompasso, COR };
+// ----------------------------------------------------------------- teoria no piano (perguntas, não partitura)
+const PRETAS = new Set([1, 3, 6, 8, 10]);
+function tecladoSvg(de, ate, marcas = {}) {
+  // de/ate em MIDI (ajustados para teclas brancas); marcas: {midi: "classe"} → bolinha na tecla
+  while (PRETAS.has(de % 12)) de--;
+  while (PRETAS.has(ate % 12)) ate++;
+  const W = 26, H = 96, brancas = [];
+  for (let p = de; p <= ate; p++) if (!PRETAS.has(p % 12)) brancas.push(p);
+  const xDe = {}, partes = [];
+  brancas.forEach((p, i) => {
+    xDe[p] = i * W;
+    partes.push(el("rect", { x: i * W, y: 0, width: W, height: H, fill: "#fff", stroke: "#888", class: "tecla branca", "data-p": p }));
+    if (p % 12 === 0) partes.push(texto(i * W + W / 2, H - 6, "Dó" + (Math.floor(p / 12) - 1), { class: "tecla-nome", "text-anchor": "middle", "font-size": 9, fill: "#888" }));
+  });
+  for (let p = de; p <= ate; p++) if (PRETAS.has(p % 12)) {
+    xDe[p] = xDe[p - 1] + W * 0.68;
+    partes.push(el("rect", { x: xDe[p], y: 0, width: W * 0.64, height: H * 0.6, fill: "#222", class: "tecla preta", "data-p": p }));
+  }
+  Object.entries(marcas).forEach(([p, classe]) => {
+    p = Number(p);
+    if (xDe[p] === undefined) return;
+    const preta = PRETAS.has(p % 12), cx = xDe[p] + (preta ? W * 0.32 : W / 2), cy = preta ? H * 0.45 : H * 0.72;
+    partes.push(el("circle", { cx, cy, r: 7, class: "marca-tecla " + classe, "data-p": p }));
+  });
+  return el("svg", { width: brancas.length * W + 1, height: H + 1, viewBox: `0 0 ${brancas.length * W + 1} ${H + 1}`, class: "teclado" }, partes.join(""));
+}
+
+function desenharTeoria(alvo, ex, op = {}) {
+  // op.marcas = status de cada pergunta (ok/corrigida/pendente + tentativas); op.atual = índice; op.ultimo = último retorno
+  const pergs = ex.perguntas || [], marcas = op.marcas || [], atual = op.atual;
+  const h = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const fim = atual === undefined || atual === null || atual >= pergs.length;
+  let html = "";
+  if (!fim) {
+    const q = pergs[atual];
+    const ref = q.mostrar && q.mostrar.length ? q.mostrar[0] : null;
+    const de = ref !== null ? ref - 12 : 48, ate = ref !== null ? ref + 14 : 74;
+    const mk = {}; if (ref !== null) mk[ref] = "ref";
+    html += `<div class="teoria-q"><div class="teoria-n">Pergunta ${atual + 1} de ${pergs.length}</div>
+      <div class="teoria-texto">${h(q.texto)}</div>${tecladoSvg(de, ate, mk)}</div>`;
+    const ul = op.ultimo;
+    if (ul && ul.evento === "errado" && ul.idx === atual) html += `<div class="teoria-erro">✗ ${h(ul.motivo)}<br>Tente de novo.</div>`;
+    else if (ul && ul.evento === "certo" && ul.idx === atual - 1) html += `<div class="teoria-certo">✓ ${h(ul.tocado)}</div>`;
+  }
+  html += `<ol class="teoria-lista">` + pergs.map((q, i) => {
+    const m = marcas[i] || { status: "pendente", tentativas: [] };
+    const cls = i === atual && !fim ? "atual" : m.status;
+    const simb = { ok: "✓", corrigida: "↻", pendente: "·", atual: "▶" }[cls] || "·";
+    const tent = (m.tentativas || []).map(t => `<div class="teoria-tent">✗ ${h(t.motivo)}</div>`).join("");
+    const resp = m.status !== "pendente" ? ` <small>— ${h(q.resposta)}${m.tempo_s != null ? ` · ${m.tempo_s} s` : ""}</small>` : "";
+    return `<li class="${cls}" data-i="${i}"><span class="simb">${simb}</span> ${h(q.texto)}${resp}${fim ? tent : ""}</li>`;
+  }).join("") + `</ol>`;
+  alvo.innerHTML = `<div class="teoria">${html}</div>`;
+  return { moverCursor() {}, aoVivo() {} };
+}
+
+window.Partitura = { desenharPartitura, desenharTeoria, tecladoSvg, nomePt, nomeDeMidi, temposPorCompasso, COR };

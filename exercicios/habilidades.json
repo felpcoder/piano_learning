@@ -285,6 +285,32 @@
    "extras_max": 0
   }
  },
+ "TEO-01": {
+  "nome": "Tom e semitom no teclado (responder tocando)",
+  "area": "teoria",
+  "semana": 1,
+  "criterio": "20 perguntas de tom/semitom acima/abaixo: ≥ 90% certas de primeira e ≤ 4 s para responder",
+  "treino": [
+   "teoria --tipos passo --n 20"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 4.0
+  }
+ },
+ "TEO-02": {
+  "nome": "Tríade maior e menor (4+3 / 3+4) em qualquer tom, responder tocando",
+  "area": "teoria",
+  "semana": 2,
+  "criterio": "12 tríades M/m em estado fundamental, 3 notas juntas: ≥ 90% certas de primeira e ≤ 4 s para responder",
+  "treino": [
+   "teoria --tipos triade --qualidades M,m --n 12"
+  ],
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 4.0
+  }
+ },
  "TEC-01": {
   "nome": "Pentacordes (5 dedos) de Dó e Sol, legato, mãos separadas",
   "area": "tecnica",

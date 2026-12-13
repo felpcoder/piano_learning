@@ -139,3 +139,22 @@ svg.partitura .acento { font: 700 14px sans-serif; fill: #1d1d1f; }
 .resultado details.criterios { font-size: 13px; margin: 6px 0; }
 .resultado details.criterios li.sim { color: var(--verde); }
 .resultado details.criterios li.nao { color: var(--vermelho); }
+
+/* teoria no piano */
+.teoria { padding: 8px 4px; }
+.teoria-q { margin-bottom: 10px; }
+.teoria-n { color: #666; font-size: 0.9em; }
+.teoria-texto { font-size: 1.6em; font-weight: 600; margin: 6px 0 12px; }
+.teclado .marca-tecla.ref { fill: #1f6feb; }
+.teoria-erro { background: #fdecec; color: #8a1c1c; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.teoria-certo { color: #1a7f37; font-weight: 600; margin: 8px 0; }
+.teoria-lista { margin: 10px 0 0; padding-left: 1.6em; }
+.teoria-lista li { margin: 3px 0; color: #999; }
+.teoria-lista li.atual { color: #1f6feb; font-weight: 600; }
+.teoria-lista li.ok { color: #1a7f37; }
+.teoria-lista li.corrigida { color: #b35900; }
+.teoria-lista .simb { display: inline-block; width: 1.1em; }
+.teoria-tent { color: #8a1c1c; font-size: 0.9em; margin-left: 1.2em; }
+.grupo-check { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; align-self: flex-end; padding-bottom: 6px; }
+.grupo-check label { display: inline-flex; flex-direction: row; align-items: center; gap: 4px; font-size: 0.95em; color: inherit; }
+label:has(> #q_inv) { flex-direction: row; align-items: center; gap: 4px; align-self: flex-end; padding-bottom: 6px; }

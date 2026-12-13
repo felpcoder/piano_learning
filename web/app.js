@@ -24,16 +24,22 @@ function aviso(msg, erro = false, ms = 4000) {
 
 // ----------------------------------------------------------------- preferências
 const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem",
-  "t_tipo", "t_tom", "t_modo", "t_maos", "t_oitavas", "t_figura", "t_art", "t_din", "t_mov", "t_prog", "t_estilo", "p_nome", "p_comp"];
+  "t_tipo", "t_tom", "t_modo", "t_maos", "t_oitavas", "t_figura", "t_art", "t_din", "t_mov", "t_prog", "t_estilo", "p_nome", "p_comp",
+  "q_passo", "q_intervalo", "q_triade", "q_escala", "q_qual", "q_inv", "q_n"];
+const valor = e => (e.type === "checkbox" ? e.checked : e.value);
 const ACORDES = ["cadencia", "inversoes", "triades"];
 function salvarPrefs() {
-  const o = {}; CAMPOS.forEach(c => (o[c] = $("#" + c).value));
+  const o = {}; CAMPOS.forEach(c => (o[c] = valor($("#" + c))));
   localStorage.setItem("piano-prefs", JSON.stringify(o));
 }
 function carregarPrefs() {
   try {
     const o = JSON.parse(localStorage.getItem("piano-prefs") || "{}");
-    CAMPOS.forEach(c => { if (o[c] !== undefined && $("#" + c)) $("#" + c).value = o[c]; });
+    CAMPOS.forEach(c => {
+      const e = $("#" + c);
+      if (o[c] === undefined || !e) return;
+      if (e.type === "checkbox") e.checked = !!o[c]; else e.value = o[c];
+    });
   } catch (e) { /* nada */ }
 }
 function ajustarCampos() {
@@ -43,7 +49,8 @@ function ajustarCampos() {
   const mostra = (sel, cond) => document.querySelectorAll(sel).forEach(e => e.classList.toggle("escondido", !cond));
   mostra(".so-leitura", m === "leitura" || m === "notas");
   mostra(".so-gerado", m === "leitura" || m === "ritmo");
-  mostra(".so-tempo", m !== "notas");
+  mostra(".so-tempo", m !== "notas" && m !== "teoria");
+  mostra(".so-teoria", m === "teoria");
   mostra(".so-sem-tempo", m === "notas");
   mostra(".so-tecnica, .so-peca", false);
   mostra(".so-tecnica", m === "tecnica");
@@ -213,6 +220,10 @@ function mostrarPiano() {
 }
 function desenharLegenda() {
   const C = P.COR;
+  if (st.modo === "teoria") {
+    $("#legenda").innerHTML = `<span>● azul = nota de partida</span><span>✓ certa de primeira</span><span>↻ certa depois de errar</span>`;
+    return;
+  }
   const itens = st.modo === "notas"
     ? [[C.atual, "nota da vez"], [C.perfeito, "acertou de primeira"], [C.corrigida, "acertou depois de errar"]]
     : [[C.perfeito, "no tempo (±40 ms)"], [C.bom, "±80 ms"], [C.ok, "±120 ms"], [C.fora, "fora do tempo"], [C.errada, "nota errada"], [C.faltou, "faltou"]];
@@ -242,13 +253,18 @@ function parametros() {
   const m = $("#modo").value;
   const tempo = { bpm: $("#bpm").value, click: $("#click").value, contagem: $("#contagem").value };
   if (m === "tecnica") return { modo: m, comando: comandoTecnica(), ...tempo };
+  if (m === "teoria") {
+    const tipos = ["passo", "intervalo", "triade", "escala"].filter(t => $("#q_" + t).checked);
+    return { modo: m, tipos: (tipos.length ? tipos : ["passo"]).join(","), qualidades: $("#q_qual").value,
+             fundamental: !$("#q_inv").checked, n: $("#q_n").value };
+  }
   if (m === "peca") {
     const o = { modo: m, nome: $("#p_nome").value, ...tempo };
     if ($("#p_comp").value.trim()) o.compassos = $("#p_comp").value.trim();
     if ($("#t_maos").value !== "MJ") o.so_mao = $("#t_maos").value;
     return o;
   }
-  const o = {}; CAMPOS.filter(c => !/^[tp]_/.test(c)).forEach(c => (o[c] = $("#" + c).value));
+  const o = {}; CAMPOS.filter(c => !/^[tpq]_/.test(c)).forEach(c => (o[c] = $("#" + c).value));
   if (!o.de) delete o.de; if (!o.ate) delete o.ate;
   return o;
 }
@@ -286,11 +302,15 @@ function mostrarDicas(ex) {
 }
 function redesenhar(op = {}) {
   if (!st.ex) return;
+  if (st.ex.modo === "teoria") {
+    st.desenho = P.desenharTeoria($("#partitura"), st.ex, op);
+    return;
+  }
   st.desenho = P.desenharPartitura($("#partitura"), st.ex, { modo: st.ex.modo, largura: Math.max(600, $("#partitura").clientWidth - 4), ...op });
 }
 function montarBatidas() {
   const b = $("#batidas");
-  if (!st.ex || st.ex.modo === "notas") { b.innerHTML = ""; return; }
+  if (!st.ex || st.ex.modo === "notas" || st.ex.modo === "teoria") { b.innerHTML = ""; return; }
   const n = Math.round(P.temposPorCompasso(st.ex.compasso));
   b.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i === 0 ? "forte" : ""}"></span>`).join("");
 }
@@ -311,19 +331,23 @@ async function tocar() {
     await api("/api/tocar", { click: $("#click").value, contagem: $("#contagem").value });
   } catch (e) { aviso(e.message, true); return; }
   finally { st.ocupado = false; }
-  st.fase = st.ex.modo === "notas" ? "tocando" : "contagem";
+  const semTempo = st.ex.modo === "notas" || st.ex.modo === "teoria";
+  st.fase = semTempo ? "tocando" : "contagem";
   st.prog = ""; st.ultimoBeat = null;
   limparResultado();
-  redesenhar({ atual: st.ex.modo === "notas" ? 0 : undefined });
+  redesenhar({ atual: semTempo ? 0 : undefined });
   $("#tocar").disabled = true; $("#nova").disabled = true; $("#ouvir").disabled = true; $("#parar").disabled = false;
   $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
-  $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar." : "Ouça a contagem e toque no tempo.";
+  $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar."
+    : st.ex.modo === "teoria" ? "Leia a pergunta e responda tocando. Errou? A pergunta fica até acertar."
+    : "Ouça a contagem e toque no tempo.";
   st.spb = 60 / st.ex.bpm;
   clearInterval(st.poll);
   st.poll = setInterval(consultar, 45);
   requestAnimationFrame(animar);
 }
 async function ouvir() {
+  if (st.ex && st.ex.modo === "teoria") { aviso("Na teoria não tem Ouvir: seria ouvir a resposta."); return; }
   if (st.ocupado || !st.ex || ["contagem", "tocando", "avaliando", "ouvindo"].includes(st.fase)) return;
   st.ocupado = true;
   try { await api("/api/ouvir", { click: $("#click").value }); }
@@ -352,10 +376,10 @@ async function consultar() {
   }
   st.fase = s.fase;
   if (s.beat !== undefined) { st.ultimoBeat = s.beat; st.ultimoT = performance.now(); }
-  if (s.tocadas && st.desenho && st.ex.modo !== "notas") st.desenho.aoVivo(s.tocadas);
+  if (s.tocadas && st.desenho && st.ex.modo !== "notas" && st.ex.modo !== "teoria") st.desenho.aoVivo(s.tocadas);
   if (s.prog) {
     const chave = JSON.stringify(s.prog);
-    if (chave !== st.prog) { st.prog = chave; redesenhar({ marcas: s.prog.marcas, atual: s.prog.idx }); }
+    if (chave !== st.prog) { st.prog = chave; redesenhar({ marcas: s.prog.marcas, atual: s.prog.idx, ultimo: s.prog.ultimo }); }
   }
   if (s.fase === "avaliando") $("#resultado").textContent = "Avaliando…";
   if (s.fase === "resultado" || s.fase === "erro") {
@@ -405,7 +429,12 @@ function esc(t) { return String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&
 function mostrarResultado(alvo, r, modo) {
   alvo.className = "resultado";
   let nums;
-  if (modo === "notas") {
+  if (modo === "teoria") {
+    const c = r.criterios || {}, n = r.notas || {};
+    nums = `<div><b>${r.acerto_pct}%</b><small>certas de primeira (alvo ≥ ${c.acerto_min_pct ? c.acerto_min_pct.alvo : 90}%)</small></div>
+            <div><b>${r.tempo_medio_s ?? "–"} s</b><small>para responder (alvo ≤ ${c.tempo_medio_max_s ? c.tempo_medio_max_s.alvo : 4} s)</small></div>
+            ${n.total != null ? `<div><b>${n.erradas}</b><small>pergunta(s) com erro</small></div>` : ""}`;
+  } else if (modo === "notas") {
     nums = `<div><b>${r.acerto_pct}%</b><small>acertou de primeira</small></div>
             <div><b>${r.tempo_medio_s ?? "–"} s</b><small>por nota (alvo ≤ 2 s)</small></div>`;
   } else {
@@ -454,11 +483,12 @@ function blocoTecnica(t) {
 function mostrarSessao(s) {
   if (!s) return;
   const lista = $("#sessao-rodadas");
+  const teo = st.ex && st.ex.modo === "teoria", un = teo ? "pergunta" : "nota";
   lista.innerHTML = (s.rodadas || []).map(r => `<li><span class="${r.aprovado ? "sim" : "nao"}">${r.aprovado ? "✓" : "✗"}</span>
-    ${r.notas_certas}/${r.notas_total} notas${r.pct_bom !== null && r.pct_bom !== undefined ? ` · ${r.pct_bom}% no tempo` : ""}${r.tempo_medio_s ? ` · ${r.tempo_medio_s} s/nota` : ""}</li>`).join("");
+    ${r.notas_certas}/${r.notas_total} ${teo ? "de primeira" : "notas"}${r.pct_bom !== null && r.pct_bom !== undefined ? ` · ${r.pct_bom}% no tempo` : ""}${r.tempo_medio_s ? ` · ${r.tempo_medio_s} s/${un}` : ""}</li>`).join("");
   const z = s.resumo;
   $("#sessao-resumo").innerHTML = z
-    ? `<b>${z.aprovadas}/${z.rodadas}</b> rodadas aprovadas · ${z.pct_notas_certas}% notas certas` +
+    ? `<b>${z.aprovadas}/${z.rodadas}</b> rodadas aprovadas · ${z.pct_notas_certas}% ${teo ? "certas de primeira" : "notas certas"}` +
       (z.desvio_medio_ms !== null ? ` · desvio ${z.desvio_medio_ms} ms` : "") +
       `<br>Sessão aprovada com ≥ 80% das rodadas (mín. 4): <span class="${z.aprovado ? "sim" : "nao"}">${z.aprovado ? "sim" : "ainda não"}</span>`
     : "Nenhuma rodada ainda.";
@@ -472,7 +502,7 @@ async function fimSessao() {
 }
 
 // ----------------------------------------------------------------- sessões salvas
-const NOME_MODO = { leitura: "Leitura (notas + ritmo)", notas: "Só notas", ritmo: "Só ritmo", tecnica: "Técnica", peca: "Peça" };
+const NOME_MODO = { leitura: "Leitura (notas + ritmo)", notas: "Só notas", ritmo: "Só ritmo", tecnica: "Técnica", peca: "Peça", teoria: "Teoria no piano" };
 async function carregarSessoes() {
   const alvo = $("#lista-sessoes");
   alvo.textContent = "Carregando…";
@@ -522,7 +552,8 @@ async function verGravacao(arq) {
   try {
     const g = await api("/api/gravacao?arquivo=" + encodeURIComponent(arq));
     $("#visor-titulo").textContent = `${g.ex.titulo} — ${(g.quando || "").replace("T", " ")}`;
-    P.desenharPartitura($("#visor-partitura"), g.ex, { modo: g.ex.modo, marcas: g.resultado.marcas, extras: g.resultado.extras,
+    if (g.ex.modo === "teoria") P.desenharTeoria($("#visor-partitura"), g.ex, { marcas: g.resultado.marcas });
+    else P.desenharPartitura($("#visor-partitura"), g.ex, { modo: g.ex.modo, marcas: g.resultado.marcas, extras: g.resultado.extras,
       tocadas: g.resultado.tocadas, largura: Math.max(600, $("#visor-partitura").clientWidth - 4) });
     mostrarResultado($("#visor-resultado"), g.resultado, g.ex.modo);
   } catch (e) { aviso(e.message, true); }

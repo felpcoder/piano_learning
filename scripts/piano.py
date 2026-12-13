@@ -625,6 +625,79 @@ def _resumo_notas(respostas, args, crit, titulo, de, ate, clave, duracao):
     print(cor(f"  salvo: {caminho.relative_to(RAIZ).as_posix()}", "cinza"))
 
 
+# ----------------------------------------------------------------- teoria no piano
+def cmd_teoria(args, cfg):
+    """Perguntas de teoria respondidas tocando (a mesma correção da página: teoria_quiz.Sessao)."""
+    import teoria_quiz as Q
+    from midi_io import ler_linha
+    rng = random.Random(args.semente)
+    lista = lambda v: [x.strip() for x in (v or "").split(",") if x.strip()]  # noqa: E731
+    tipos = lista(args.tipos) or ["passo"]
+    ruins = [t for t in tipos if t not in Q.TIPOS]
+    if ruins:
+        sys.exit(f"✗ tipo desconhecido: {', '.join(ruins)} (use {', '.join(Q.TIPOS)})")
+    perguntas = Q.gerar(tipos, args.n, rng, raizes=lista(args.raizes) or None,
+                        qualidades=lista(args.qualidades) or ("M", "m"), fundamental=not args.invertida)
+    crit = dict(Q.CRITERIOS_PADRAO)
+    if args.habilidade:
+        item = carregar_habilidades().get(args.habilidade) or {}
+        crit.update({k: v for k, v in (item.get("criterios") or {}).items() if k in crit})
+    if args.criterios:
+        crit.update(json.loads(args.criterios))
+    ent = abrir_entrada(cfg)
+    print(cor(f"\n══ Teoria no piano — {args.n} perguntas ══", "negrito"))
+    print("  Leia a pergunta e responda TOCANDO. Errou: a pergunta fica até acertar. [Enter] encerra.")
+    if not args.ja:
+        r = ler_linha("  [Enter] começa · [s] sai: ")
+        if r is not None and r.strip().lower() in ("s", "sair"):
+            ent.fechar()
+            return
+    ent.limpar_fila()
+    s = Q.Sessao(perguntas, crit, inicio=ent.agora())
+    eventos, mostrada, t_ini = [], -1, time.perf_counter()
+    while not s.fim:
+        if mostrada != s.idx:
+            mostrada = s.idx
+            per = s.atual
+            if not args.sem_limpar:
+                print(LIMPA, end="")
+            print(cor(f"Teoria — pergunta {s.idx + 1}/{len(perguntas)}", "negrito"))
+            print("\n  " + cor(per["texto"], "azul"))
+            if per["mostrar"] and not args.curto:
+                print(teclado(min(per["mostrar"]) - 7, max(per["mostrar"]) + 9, {m: "●" for m in per["mostrar"]}))
+        ev = ent.proxima_nota(timeout=0.05)
+        if ev and ev.get("tipo") == "enter":
+            break
+        if ev and ev.get("tipo") == "on":
+            eventos.append(ev)
+            r = s.receber(ev["t"], ev["nota"])
+        else:
+            r = s.tick(ent.agora())
+        if r and r["evento"] == "certo":
+            print(cor(f"  ✓ {r.get('tocado')}", "verde"))
+            if not args.sem_limpar:
+                time.sleep(0.7)
+        elif r:
+            print(cor(f"  ✗ {r['motivo']}", "vermelho"))
+            print("  Tente de novo…")
+    ent.fechar()
+    res = s.resultado()
+    print(cor("\n══ Resultado — teoria no piano ══", "negrito"))
+    print(f"  Certas de primeira: {res['certas']}/{res['total']} ({res['acerto_pct']}%) · "
+          f"tempo médio para responder {res['tempo_medio_s']} s")
+    for o in res["observacoes"]:
+        print(f"  · {o}")
+    print("  Critérios: " + " · ".join(f"{'✓' if c['ok'] else '✗'} {c['desc']} [{c['valor']}]"
+                                       for c in res["criterios"].values()))
+    print(f"  RESULTADO: {'APROVADO ✓' if res['aprovado'] else 'ainda não ✗'}")
+    ex = {"titulo": "Teoria no piano", "tipo": "teoria", "perguntas": perguntas, "criterios": crit,
+          "params": {"tipos": tipos, "n": args.n}}
+    caminho = salvar_gravacao({"tipo": "teoria", "habilidade": args.habilidade, "porta": ent.nome, "exercicio": ex,
+                               "eventos": eventos, "respostas": s.marcas, "avaliacao": res,
+                               "duracao_s": round(time.perf_counter() - t_ini)}, "teoria")
+    print(cor(f"  salvo: {caminho.relative_to(RAIZ).as_posix()}", "cinza"))
+
+
 # ----------------------------------------------------------------- ritmo
 SIMB = {"perfeito": "✓", "bom": "+", "ok": "~", "fora": "x"}
 
@@ -1077,6 +1150,13 @@ def _texto_registro(d: dict) -> str:
         return (f"Leitura de notas ({d.get('modo')}, {d.get('clave')}, {d['faixa'][0]}–{d['faixa'][1]}): "
                 f"{r['acertos']}/{r['total']} ({r['acerto_pct']}%), tempo médio {r['tempo_medio_s']} s, "
                 f"erros {r['erros_por_nota']} → {'APROVADO' if r['aprovado'] else 'não aprovado'}")
+    if tipo == "teoria":
+        r = d["avaliacao"]
+        return (f"Teoria no piano{' (página)' if d.get('origem') == 'web' else ''} "
+                f"({', '.join(d['exercicio'].get('params', {}).get('tipos', []))}): {r['certas']}/{r['total']} certas de "
+                f"primeira ({r['acerto_pct']}%), {r['tempo_medio_s']} s/pergunta"
+                + ("; " + " | ".join(r["observacoes"][:4]) if r.get("observacoes") else "")
+                + f" → {'APROVADO' if r['aprovado'] else 'não aprovado'}")
     if tipo == "ritmo-sessao":
         r = d["resumo"]
         return (f"Sessão de ritmo nível {d.get('nivel')} ({d.get('modo_ritmo')}, ♩={d.get('bpm')}): {r['aprovadas']}/{r['rodadas']}"
@@ -1084,10 +1164,12 @@ def _texto_registro(d: dict) -> str:
                 f"{'APROVADO' if r['aprovado'] else 'não aprovado'}")
     if tipo == "leitura-sessao":
         r = d["resumo"]
-        extra = (f", tempo médio {r['tempo_medio_s']} s/nota" if r.get("tempo_medio_s") is not None
+        un = "pergunta" if d.get("modo") == "teoria" else "nota"
+        extra = (f", tempo médio {r['tempo_medio_s']} s/{un}" if r.get("tempo_medio_s") is not None
                  else f", desvio médio {r['desvio_medio_ms']} ms")
         return (f"{_titulo_leitura(d)}: {r['aprovadas']}/{r['rodadas']} rodadas, {r['pct_notas_certas']}% notas certas"
-                f"{extra} → {'APROVADO' if r['aprovado'] else 'não aprovado'}")
+                f"{extra} → {'APROVADO' if r['aprovado'] else 'não aprovado'}").replace(
+                    "notas certas", "certas de primeira" if d.get("modo") == "teoria" else "notas certas")
     if tipo == "plano-sessao":
         v = d.get("veredito") or {}
         dur = f", durou {round((d.get('duracao_s') or 0) / 60, 1)} min (estimado {round((d.get('estimado_s') or 0) / 60, 1)})"
@@ -1121,7 +1203,7 @@ def _texto_registro(d: dict) -> str:
 def _titulo_leitura(d):
     modo = d.get("modo") or "leitura"
     faixa = "–".join(d.get("faixa") or [])
-    if modo in ("tecnica", "peca"):
+    if modo in ("tecnica", "peca", "teoria"):
         return f"{d.get('titulo') or modo} (página)"
     nome = {"leitura": "Leitura à 1ª vista", "notas": "Só notas", "ritmo": "Só ritmo"}.get(modo, modo)
     partes = [p for p in (f"nível {d.get('nivel')}" if d.get("nivel") and modo != "notas" else None, faixa or None,
@@ -1167,6 +1249,12 @@ def cmd_resumo(args, cfg):
         if tipo == "notas":
             r = d["resumo"]
             info = f"{r['acerto_pct']}% em {r['total']} · {r['tempo_medio_s']} s/nota"
+            ok = r["aprovado"]
+        elif tipo == "teoria" and d.get("origem") == "web":
+            continue                       # rodadas de teoria da página: a sessão resume
+        elif tipo == "teoria":
+            r = d["avaliacao"]
+            info = f"teoria · {r['acerto_pct']}% de primeira em {r['total']} · {r['tempo_medio_s']} s/pergunta"
             ok = r["aprovado"]
         elif tipo == "ritmo-sessao":
             r = d["resumo"]
@@ -1285,6 +1373,17 @@ def construir_parser():
     p.add_argument("--semente", type=int)
     _comuns(p)
     p.set_defaults(func=cmd_notas)
+
+    p = sp.add_parser("teoria", help="teoria respondida no piano: tom/semitom, intervalos, tríades M/m, escala pela fórmula")
+    p.add_argument("--tipos", default="passo", help="passo,intervalo,triade,escala (separados por vírgula)")
+    p.add_argument("--n", type=int, default=10, help="número de perguntas")
+    p.add_argument("--raizes", help="notas de partida, ex.: C,D,G,Bb (padrão: as 7 brancas)")
+    p.add_argument("--qualidades", default="M,m", help="tríades: M, m ou M,m")
+    p.add_argument("--invertida", action="store_true", help="tríade em qualquer inversão (padrão: estado fundamental)")
+    p.add_argument("--sem-limpar", action="store_true", help="não limpa a tela entre perguntas")
+    p.add_argument("--semente", type=int)
+    _comuns(p)
+    p.set_defaults(func=cmd_teoria)
 
     p = sp.add_parser("ritmo", help="leitura rítmica (ler) ou ditado/eco (eco) com metrônomo")
     p.add_argument("--nivel", type=int, default=1, choices=sorted(NIVEIS_RITMO))

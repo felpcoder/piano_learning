@@ -75,8 +75,8 @@ def pergunta(tipo: str, raiz: Nota, **k) -> dict:
                 "raiz": raiz.en(), "esperado": [n.midi for n in notas], "pcs": sorted({n.midi % 12 for n in notas}),
                 "nomes": [_pt(n, False) for n in notas],
                 "fundamental": k.get("fundamental", True), "resposta": "–".join(_pt(n, False) for n in notas),
-                "mostrar": [], "explicacao": f"{nome}: {'4 + 3' if q == 'M' else '3 + 4'} semitons "
-                                             f"({'3ª maior + 3ª menor' if q == 'M' else '3ª menor + 3ª maior'})"}
+                "mostrar": [], "explicacao": f"{nome} = {'4 + 3' if q == 'M' else '3 + 4'} semitons, "
+                                             f"{'3ª maior + 3ª menor' if q == 'M' else '3ª menor + 3ª maior'}"}
     if tipo == "escala":
         notas = escala(raiz, "maior", 1)
         return {"tipo": tipo, "texto": f"Toque a escala de {_pt(raiz, False)} maior subindo, pela fórmula {FORMULA}",
@@ -88,12 +88,13 @@ def pergunta(tipo: str, raiz: Nota, **k) -> dict:
 
 def gerar(tipos=("passo",), n=10, rng=None, raizes=None, oitava=4, intervalos=None, qualidades=("M", "m"),
           fundamental=True) -> list[dict]:
-    """n perguntas sorteadas (determinístico com rng). Nunca a mesma pergunta duas vezes seguidas."""
+    """n perguntas sorteadas (determinístico com rng). Não repete a mesma pergunta em seguida (salvo se só
+    existir uma: uma raiz, um tipo, uma qualidade)."""
     rng = rng or random.Random()
     tipos = [t for t in tipos if t in TIPOS] or ["passo"]
     raizes = raizes or RAIZES_BRANCAS
     intervalos = intervalos or ["2m", "2M", "3m", "3M", "4J", "5J"]
-    out, ultima = [], None
+    out, ultima, repetidas = [], None, 0
     while len(out) < n:
         t = rng.choice(tipos)
         r = ler_nota(rng.choice(raizes), oitava)
@@ -105,9 +106,10 @@ def gerar(tipos=("passo",), n=10, rng=None, raizes=None, oitava=4, intervalos=No
             p = pergunta(t, r, qualidade=rng.choice(list(qualidades)), fundamental=fundamental)
         else:
             p = pergunta(t, r)
-        if p["texto"] == ultima:
+        if p["texto"] == ultima and repetidas < 50:       # só há uma pergunta possível? aí repete
+            repetidas += 1
             continue
-        ultima = p["texto"]
+        ultima, repetidas = p["texto"], 0
         out.append(p)
     return out
 
@@ -126,7 +128,7 @@ def corrigir(p: dict, tocadas: list[dict], agora: float | None = None) -> dict:
             return {"status": "certo", "tocado": nomes}
         dif = x - ler_nota(p["raiz"]).midi
         return {"status": "errado", "tocado": _pt_midi(x),
-                "motivo": f"tocou {_pt_midi(x)} ({abs(dif)} semiton{'s' if abs(dif) != 1 else ''} "
+                "motivo": f"tocou {_pt_midi(x)} ({abs(dif)} {'semitom' if abs(dif) == 1 else 'semitons'} "
                           f"{'acima' if dif > 0 else 'abaixo'}); era {p['resposta']}. {p['explicacao']}."}
     if t == "triade":
         t0 = tocadas[0]["t"]
@@ -150,7 +152,7 @@ def corrigir(p: dict, tocadas: list[dict], agora: float | None = None) -> dict:
             if faltam:
                 partes.append("faltou " + ", ".join(p["nomes"][k] for k in faltam))
             return {"status": "errado", "tocado": tocado,
-                    "motivo": f"tocou {tocado}: " + "; ".join(partes) + f". Era {p['resposta']} ({p['explicacao']})."}
+                    "motivo": f"tocou {tocado}: " + "; ".join(partes) + f". Era {p['resposta']}; {p['explicacao']}."}
         if len(ps) > 3:
             return {"status": "errado", "tocado": tocado,
                     "motivo": f"tocou {len(ps)} notas ({tocado}): a tríade tem 3, sem dobrar nenhuma."}
@@ -182,3 +184,91 @@ def corrigir(p: dict, tocadas: list[dict], agora: float | None = None) -> dict:
 def resposta_certa(p: dict, oitava_desloc: int = 0) -> list[int]:
     """As alturas de uma resposta certa (para simulação e testes)."""
     return [q + 12 * oitava_desloc for q in p["esperado"]]
+
+
+# ----------------------------------------------------------------- sessão (a mesma na página e no terminal)
+CRITERIOS_PADRAO = {"acerto_min_pct": 90, "tempo_medio_max_s": 4.0}
+
+
+class Sessao:
+    """Recebe os ataques (t, altura) e conduz as perguntas: certo → próxima; errado → registra a tentativa e
+    a mesma pergunta fica (como em `notas`). Tempo de cada pergunta = do momento em que ela apareceu até a
+    1ª nota da resposta certa (o tempo de pensar, não o de tocar a escala inteira)."""
+
+    def __init__(self, perguntas: list[dict], criterios: dict | None = None, inicio: float = 0.0):
+        self.perguntas = perguntas
+        self.crit = dict(CRITERIOS_PADRAO, **(criterios or {}))
+        self.idx = 0
+        self.marcas = [{"status": "pendente", "tentativas": [], "tempo_s": None, "tocado": None} for _ in perguntas]
+        self.buf: list[dict] = []
+        self.t_pergunta = inicio
+        self.ignorar_ate = float("-inf")
+
+    @property
+    def fim(self) -> bool:
+        return self.idx >= len(self.perguntas)
+
+    @property
+    def atual(self) -> dict | None:
+        return None if self.fim else self.perguntas[self.idx]
+
+    def receber(self, t: float, p: int):
+        if self.fim or t < self.ignorar_ate:
+            return None
+        self.buf.append({"t": t, "p": p})
+        return self._avaliar(t)
+
+    def tick(self, agora: float):
+        """Chame de tempos em tempos: fecha a janela do acorde quando ninguém mais toca."""
+        if self.fim or not self.buf:
+            return None
+        return self._avaliar(agora)
+
+    def _avaliar(self, agora: float):
+        per = self.perguntas[self.idx]
+        r = corrigir(per, self.buf, agora)
+        if r["status"] == "esperando":
+            return None
+        m = self.marcas[self.idx]
+        sobra = 0.15 if per["tipo"] == "triade" else 0.0      # nota atrasada do mesmo acorde não vira resposta
+        if r["status"] == "errado":
+            m["tentativas"].append({"tocado": r.get("tocado"), "motivo": r.get("motivo")})
+            self.buf, self.ignorar_ate = [], agora + sobra       # o resto do acorde errado não vira outra tentativa
+            return {"evento": "errado", "idx": self.idx, **r}
+        m["status"] = "ok" if not m["tentativas"] else "corrigida"
+        m["tempo_s"] = round(max(0.0, self.buf[0]["t"] - self.t_pergunta), 2)
+        m["tocado"] = r.get("tocado")
+        idx = self.idx
+        self.idx += 1
+        self.buf, self.t_pergunta, self.ignorar_ate = [], agora, agora + sobra
+        return {"evento": "certo", "idx": idx, **r}
+
+    def resultado(self) -> dict:
+        n = len(self.perguntas)
+        feitas = [m for m in self.marcas if m["status"] != "pendente"]
+        certas = sum(1 for m in self.marcas if m["status"] == "ok")
+        tempos = [m["tempo_s"] for m in feitas if m["tempo_s"] is not None]
+        acerto = round(100 * certas / n, 1) if n else 0.0
+        tmed = round(sum(tempos) / len(tempos), 2) if tempos else None
+        c = self.crit
+        criterios = {
+            "acerto_min_pct": {"valor": acerto, "alvo": c["acerto_min_pct"], "ok": acerto >= c["acerto_min_pct"],
+                               "desc": f"certas de primeira ≥ {c['acerto_min_pct']}%"},
+            "tempo_medio_max_s": {"valor": tmed, "alvo": c["tempo_medio_max_s"],
+                                  "ok": tmed is not None and tmed <= c["tempo_medio_max_s"],
+                                  "desc": f"tempo médio para responder ≤ {c['tempo_medio_max_s']} s"},
+        }
+        obs = []
+        for per, m in zip(self.perguntas, self.marcas):
+            if m["tentativas"]:
+                obs.append(f"{per['texto']}: {m['tentativas'][0]['motivo']}")
+        lentas = [per["texto"] for per, m in zip(self.perguntas, self.marcas)
+                  if m["tempo_s"] is not None and m["tempo_s"] > c["tempo_medio_max_s"] * 1.5]
+        if lentas:
+            obs.append("Demorou em: " + "; ".join(lentas))
+        if len(feitas) < n:
+            obs.append(f"Parou antes do fim ({len(feitas)}/{n}).")
+        return {"aprovado": len(feitas) == n and all(x["ok"] for x in criterios.values()),
+                "acerto_pct": acerto, "tempo_medio_s": tmed, "certas": certas, "total": n,
+                "erradas": sum(1 for m in self.marcas if m["tentativas"]), "faltando": n - len(feitas),
+                "criterios": criterios, "observacoes": obs}

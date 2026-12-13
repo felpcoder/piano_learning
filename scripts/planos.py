@@ -24,6 +24,8 @@ nivel, saltos, compasso, compassos, n, bpm, partitura, armadura.
 Exercícios de tocar (os mesmos do terminal):
   {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}   (escala … | acordes …)
   {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD", "bpm": 60}
+  {"modo": "teoria", "tipos": "passo,triade", "n": 10, "qualidades": "M,m", "fundamental": true, "raizes": "C,D,E"}
+      tipos: passo (tom/semitom), intervalo, triade, escala (maior pela fórmula); responde tocando
 `andamento` (opcional, qualquer modo com ♩): começa em `ini` (padrão 70% do alvo); `limpas` rodadas aprovadas
 seguidas → +`passo`; `falhas` reprovadas seguidas → −`passo` (não abaixo de `piso`). A etapa vira "até aprovar":
 precisa de `min_aprovadas` (padrão = limpas) aprovadas NO ♩ alvo; `max_rodadas` padrão 30.
@@ -140,7 +142,7 @@ def validar(p: dict, construir) -> list[str]:
     if p.get("aula") and not _data_ok(p["aula"]):
         erros.append(f"aula '{p['aula']}' não é uma data AAAA-MM-DD")
     for k, e in enumerate(p["etapas"]):
-        if e["exercicio"].get("modo", "leitura") not in ("leitura", "notas", "ritmo", "tecnica", "peca"):
+        if e["exercicio"].get("modo", "leitura") not in ("leitura", "notas", "ritmo", "tecnica", "peca", "teoria"):
             erros.append(f"etapa {k + 1}: modo inválido")
             continue
         try:
@@ -148,8 +150,8 @@ def validar(p: dict, construir) -> list[str]:
         except Exception as x:
             erros.append(f"etapa {k + 1} ({e['titulo']}): {x}")
         if e.get("andamento"):
-            if e["exercicio"].get("modo", "leitura") == "notas":
-                erros.append(f"etapa {k + 1}: andamento não vale no modo 'notas' (não tem ♩)")
+            if e["exercicio"].get("modo", "leitura") in ("notas", "teoria"):
+                erros.append(f"etapa {k + 1}: andamento não vale no modo '{e['exercicio'].get('modo')}' (não tem ♩)")
             erros += [f"etapa {k + 1}: {m}" for m in erros_andamento(e["andamento"])]
         if e["min_aprovadas"] > e["max_rodadas"]:
             erros.append(f"etapa {k + 1}: min_aprovadas > rodadas")
@@ -209,6 +211,13 @@ def custo_rodada(ex: dict) -> dict:
         ler = 0.0 if modo == "tecnica" else n_notas * 0.25      # técnica é conhecida; peça: olhar a partitura
         return {"tocar_s": tocar, "ler_s": ler, "resultado_s": VER_RESULTADO_S, "dificuldade": dif,
                 "total_s": tocar + ler + VER_RESULTADO_S}
+    if modo == "teoria":                                 # ler a pergunta, pensar, tocar (escala: 8 notas)
+        n = int(ex.get("n") or 10)
+        tipos = [t for t in str(ex.get("tipos") or "passo").split(",") if t]
+        por = sum({"passo": 4.0, "intervalo": 6.0, "triade": 7.0, "escala": 12.0}.get(t.strip(), 6.0)
+                  for t in tipos) / max(1, len(tipos))
+        return {"tocar_s": n * 1.5, "ler_s": n * (por - 1.5), "resultado_s": VER_RESULTADO_S, "dificuldade": 1.0,
+                "total_s": n * por + VER_RESULTADO_S}
     if modo == "notas":
         n = int(ex.get("n") or 8)
         tocar, ler = n * 1.0, n * (NOTAS_S_POR_NOTA - 1.0) * dif

@@ -2,10 +2,10 @@
 
 > Gerado por `scripts/progresso.py` a partir de `progresso.json` e `exercicios/habilidades.json`. Não edite à mão.
 
-- Atualizado em: 2026-12-12
+- Atualizado em: 2026-12-13
 - Início do curso: —
 - Aulas registradas: 0
-- Habilidades: **0 dominadas** · 0 em revisão · 0 em estudo · 52 novas
+- Habilidades: **0 dominadas** · 0 em revisão · 0 em estudo · 54 novas
 
 ## Leitura de notas
 
@@ -37,6 +37,13 @@
 | RIT-ECO | Ditado rítmico (eco): ouvir 1 compasso e repetir | 8 | novo | 0 |  |  |  |
 | RIT-07 | Ritmo nível 7 — semicolcheias | 9 | novo | 0 |  |  |  |
 | RIT-08 | Ritmo nível 8 — colcheia pontuada + semicolcheia; tercinas | 11 | novo | 0 |  |  |  |
+
+## Teoria no piano
+
+| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|
+| TEO-01 | Tom e semitom no teclado (responder tocando) | 1 | novo | 0 |  |  |  |
+| TEO-02 | Tríade maior e menor (4+3 / 3+4) em qualquer tom, responder tocando | 2 | novo | 0 |  |  |  |
 
 ## Técnica (5 dedos)
 

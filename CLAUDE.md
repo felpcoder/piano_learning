@@ -40,7 +40,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 
 ## Como os exercícios rodam
 - O WSL não enxerga o MIDI: o atalho `./piano` chama o Python do Anaconda no Windows para os comandos com
-  piano (`portas calibrar capturar notas ritmo leitura web escala acordes tocar treino aula`). `ver avaliar ultimo resumo` e
+  piano (`portas calibrar capturar notas ritmo leitura web escala acordes tocar treino aula teoria`). `ver avaliar ultimo resumo` e
   `./piano progresso …` rodam no python3 do WSL.
 - **Exercícios que exigem olhar a tela** (`notas`, `ritmo`, `leitura`, e qualquer um em que o aluno queira ver a pauta):
   o **aluno roda no terminal dele**. Dê o comando num bloco ```bash (o app mostra um botão Run). Ao terminar,
@@ -110,6 +110,12 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   numa etapa aplica a regra da ementa sozinha (3 limpas → +4; 2 falhas → −4) e só aprova **no ♩ alvo**
   (`min_aprovadas` aprovadas no alvo). O veredito grava a trilha do ♩ (`veredito.etapas[k].andamento`).
   Exemplos: `planos/exemplo-tec-01-pentacordes.json`, `planos/exemplo-esc-01-do-maior.json`.
+- **Teoria no piano** (TEO-01 tom/semitom, TEO-02 tríade M/m): o aluno lê a pergunta e responde **tocando**.
+  Página: modo "Teoria no piano" (ou etapa de plano `{"modo": "teoria", "tipos": "passo,triade", "n": 10,
+  "qualidades": "M,m", "fundamental": true, "raizes": "C,D"}`); terminal: `./piano teoria --tipos passo|intervalo|triade|escala`.
+  Tríade = 3 notas juntas (até 300 ms), qualquer oitava, estado fundamental salvo `--invertida`; nota dobrada,
+  invertida ou arpejada = errada, com o motivo. Errou: a pergunta fica até acertar (conta como errada).
+  Critério: certas de primeira ≥ 90% e tempo médio para responder ≤ 4 s. Sem Ouvir (seria a resposta).
 - **Botão Ouvir (O)** na página: toca o exercício atual no ♩ dele (som do PC ou pelo piano, conforme o
   metrônomo escolhido), com o cursor andando; não grava nem conta rodada. Sugira usar antes da 1ª rodada de
   trecho de música; em leitura à primeira vista "de prova", peça para não ouvir antes.
@@ -194,7 +200,7 @@ Arquivo JSON: `{"titulo", "tipo": "peca"|"tecnica", "habilidade", "compasso": "3
 Critérios disponíveis: `precisao_min_pct erros_max faltas_max extras_max desvio_medio_max_ms desvio_max_ms
 metronomo_desvio_medio_max_ms bpm_tolerancia_pct bpm_min hesitacoes_max vel_cv_max_pct assincronia_media_max_ms
 espalhamento_max_ms pct_bom_min legato_min_pct staccato_min_pct dinamica_ok equilibrio_ok`; na leitura de
-notas: `acerto_min_pct tempo_medio_max_s`.
+notas e na teoria: `acerto_min_pct tempo_medio_max_s`.
 
 ## Problemas comuns
 - "Nenhuma porta MIDI": piano desligado/cabo; outro programa usando o piano (feche-o). `./piano portas`.

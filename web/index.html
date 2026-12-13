@@ -50,6 +50,7 @@
         <option value="ritmo">Só ritmo (qualquer tecla)</option>
         <option value="tecnica">Técnica: escala, arpejo, acordes</option>
         <option value="peca">Peça (trecho, mão)</option>
+        <option value="teoria">Teoria no piano (responder tocando)</option>
       </select>
     </label>
     <label class="so-tecnica">Tipo
@@ -99,6 +100,17 @@
     </label>
     <label class="so-peca">Peça <select id="p_nome"></select></label>
     <label class="so-peca">Compassos <input id="p_comp" size="5" placeholder="todos"></label>
+    <span class="so-teoria grupo-check">Perguntas:
+      <label><input type="checkbox" id="q_passo" checked> tom/semitom</label>
+      <label><input type="checkbox" id="q_intervalo"> intervalos</label>
+      <label><input type="checkbox" id="q_triade"> tríades</label>
+      <label><input type="checkbox" id="q_escala"> escala pela fórmula</label>
+    </span>
+    <label class="so-teoria">Tríades
+      <select id="q_qual"><option value="M,m">maior e menor</option><option value="M">só maior</option><option value="m">só menor</option></select>
+    </label>
+    <label class="so-teoria"><input type="checkbox" id="q_inv"> aceitar invertida</label>
+    <label class="so-teoria">Quantas <input id="q_n" type="number" min="1" max="40" value="10"></label>
     <label class="so-leitura">Notas
       <select id="faixa"></select>
     </label>

@@ -35,6 +35,45 @@ function igual(a, b, msg) {
   if (ja !== jb) throw new Error(`${msg || ""}\n   obtido:   ${ja}\n   esperado: ${jb}`);
 }
 
+// ---------------------------------------------------------------- teoria no piano
+function teoria(op = {}) {
+  const alvo = { innerHTML: "" };
+  const d = P.desenharTeoria(alvo, EX.teoria, op);
+  return { html: alvo.innerHTML, d };
+}
+teste("teoria: mostra a pergunta da vez, o nº e marca a nota de partida no teclado", () => {
+  const ex = EX.teoria;
+  const i = ex.perguntas.findIndex(q => q.mostrar.length);
+  ok(i >= 0, "fixture sem pergunta com nota de partida");
+  const { html, d } = teoria({ atual: i, marcas: [] });
+  ok(html.includes(`Pergunta ${i + 1} de ${ex.perguntas.length}`), "nº da pergunta");
+  ok(html.includes(`<div class="teoria-texto">${ex.perguntas[i].texto}</div>`), "texto da pergunta");
+  const ref = [...html.matchAll(/<circle ([^>]*)\/>/g)].map(m => attrs(m[1]));
+  igual(ref.map(r => [r.class, Number(r["data-p"])]), [["marca-tecla ref", ex.perguntas[i].mostrar[0]]]);
+  ok(typeof d.moverCursor === "function" && typeof d.aoVivo === "function", "API de desenho compatível");
+  ok(!html.includes(ex.perguntas[i].resposta + "</small>"), "não entrega a resposta antes");
+});
+teste("teoria: teclado tem 7 brancas por oitava e pretas no lugar certo", () => {
+  const svg = P.tecladoSvg(60, 71, { 61: "ref" });
+  igual(conta(svg, /class="tecla branca"/g), 7);
+  igual(conta(svg, /class="tecla preta"/g), 5);
+  const pretas = [...svg.matchAll(/<rect ([^>]*class="tecla preta"[^>]*)\/>/g)].map(m => Number(attrs(m[1])["data-p"]));
+  igual(pretas, [61, 63, 66, 68, 70]);
+});
+teste("teoria: erro mostra o motivo; no fim, a lista traz resposta, tempo e tentativas", () => {
+  const ex = EX.teoria;
+  const { html } = teoria({ atual: 1, marcas: [{ status: "ok", tentativas: [], tempo_s: 1.2 }],
+                            ultimo: { evento: "errado", idx: 1, motivo: "tocou Fá; era Mi" } });
+  ok(html.includes("teoria-erro") && html.includes("tocou Fá; era Mi"), "motivo do erro");
+  const marcas = ex.perguntas.map((q, k) => k === 2 ? { status: "corrigida", tempo_s: 3, tentativas: [{ motivo: "faltou Lá" }] }
+                                                   : { status: "ok", tempo_s: 1, tentativas: [] });
+  const fim = teoria({ marcas }).html;
+  ok(!fim.includes("teoria-texto"), "sem pergunta da vez no fim");
+  igual(conta(fim, /<li class="ok"/g), ex.perguntas.length - 1);
+  igual(conta(fim, /<li class="corrigida"/g), 1);
+  ok(fim.includes("faltou Lá") && ex.perguntas.every(q => fim.includes(q.resposta)), "respostas e tentativa");
+});
+
 // ---------------------------------------------------------------- dedilhado
 teste("escala MD: uma cabeça por nota e os dedos na ordem certa, em cima da pauta", () => {
   const { svg, ex } = desenhar("escala_md");
