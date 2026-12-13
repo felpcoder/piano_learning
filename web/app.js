@@ -585,12 +585,77 @@ function cartaoPlano(s) {
 async function verGravacao(arq) {
   try {
     const g = await api("/api/gravacao?arquivo=" + encodeURIComponent(arq));
+    st.visorArq = arq;
+    $("#visor-ouvir").disabled = false; $("#visor-comparar").disabled = false;
     $("#visor-titulo").textContent = `${g.ex.titulo} — ${(g.quando || "").replace("T", " ")}`;
-    if (g.ex.modo === "teoria") P.desenharTeoria($("#visor-partitura"), g.ex, { marcas: g.resultado.marcas });
-    else P.desenharPartitura($("#visor-partitura"), g.ex, { modo: g.ex.modo, marcas: g.resultado.marcas, extras: g.resultado.extras,
+    if (g.ex.modo === "teoria") st.visorDesenho = P.desenharTeoria($("#visor-partitura"), g.ex, { marcas: g.resultado.marcas });
+    else st.visorDesenho = P.desenharPartitura($("#visor-partitura"), g.ex, { modo: g.ex.modo, marcas: g.resultado.marcas, extras: g.resultado.extras,
       tocadas: g.resultado.tocadas, largura: Math.max(600, $("#visor-partitura").clientWidth - 4) });
     mostrarResultado($("#visor-resultado"), g.resultado, g.ex.modo);
+    if (st.compararA && st.compararA !== arq) {
+      const a = st.compararA;
+      compararModo(null);
+      mostrarComparacao(await api(`/api/comparar?a=${encodeURIComponent(a)}&b=${encodeURIComponent(arq)}`));
+    } else if (!st.compararA) $("#visor-comparacao").hidden = true;
   } catch (e) { aviso(e.message, true); }
+}
+
+// ----------------------------------------------------------------- comparar duas rodadas (Sessões salvas)
+function compararModo(a) {
+  st.compararA = a;
+  $("#visor-comparar").textContent = a ? "✕ Cancelar comparação" : "⇄ Comparar com…";
+  if (a) aviso("Agora clique na outra rodada (B = depois) na lista de sessões.");
+}
+function fmtComp(v, un) {
+  if (v === null || v === undefined) return "—";
+  if (typeof v === "boolean") return v ? "sim" : "não";
+  return `${v}${un}`;
+}
+function mostrarComparacao(c) {
+  const el = $("#visor-comparacao");
+  const quando = q => (q || "?").replace("T", " ").slice(0, 19);
+  const linhas = c.linhas.map(l => {
+    const cls = l.melhor === "B" ? "melhor" : l.melhor === "A" ? "pior" : "igual";
+    const tit = l.melhor === "B" ? "melhorou" : l.melhor === "A" ? "piorou" : (l.seta === "=" ? "igual (dentro da margem)" : "mudou (nem melhor nem pior)");
+    const palavra = l.melhor === "B" ? "melhor" : l.melhor === "A" ? "pior" : (l.seta === "=" ? "igual" : "mudou");
+    return `<tr class="${cls}"><td>${esc(l.medida)}</td><td>${esc(fmtComp(l.a, l.unidade))}</td><td>${esc(fmtComp(l.b, l.unidade))}</td><td title="${tit}"><span class="selo">${l.seta} ${palavra}</span></td></tr>`;
+  }).join("");
+  const cab = c.mesmo_exercicio || c.a.titulo === c.b.titulo
+    ? `${esc(c.a.titulo)}<br>A = ${quando(c.a.quando)} → B = ${quando(c.b.quando)}`
+    : `A: ${esc(c.a.titulo)} (${quando(c.a.quando)})<br>B: ${esc(c.b.titulo)} (${quando(c.b.quando)})`;
+  el.innerHTML = `<div class="comp-cab"><b>Comparação (A antes → B depois)</b> — ${cab}</div>
+    ${c.avisos.map(a => `<div class="comp-aviso">⚠ ${esc(a)}</div>`).join("")}
+    <table><thead><tr><th>medida</th><th>A</th><th>B</th><th></th></tr></thead><tbody>${linhas}</tbody></table>
+    <div class="comp-resumo"><span class="melhor">↑ melhorou: ${esc(c.melhorou.join(", ") || "nada além da margem")}</span><br>
+    <span class="pior">↓ piorou: ${esc(c.piorou.join(", ") || "nada além da margem")}</span></div>`;
+  el.hidden = false;
+}
+
+// ----------------------------------------------------------------- ouvir a gravação (Sessões salvas)
+async function ouvirGravacao() {
+  if (!st.visorArq) return;
+  let r;
+  try { r = await api("/api/ouvir_gravacao", { arquivo: st.visorArq, click: $("#click").value }); }
+  catch (e) { aviso(e.message, true); return; }
+  $("#visor-ouvir").disabled = true; $("#visor-parar").disabled = false;
+  const ini = performance.now() + 400;
+  let ultimoStatus = 0;
+  const passo = async () => {
+    const agora = performance.now();
+    const seg = (agora - ini) / 1000;
+    if (st.visorDesenho && r.b0 !== null && r.spb) st.visorDesenho.moverCursor(seg >= 0 ? r.b0 + seg / r.spb : null);
+    if (agora - ultimoStatus > 300) {           // terminou ou foi parado?
+      ultimoStatus = agora;
+      try { const s = await api("/api/status"); if (s.fase !== "ouvindo" && seg > 0) return fim(); } catch (e) { return fim(); }
+    }
+    if (seg > r.dur_s + 1.5) return fim();
+    requestAnimationFrame(passo);
+  };
+  const fim = () => {
+    if (st.visorDesenho) st.visorDesenho.moverCursor(null);
+    $("#visor-ouvir").disabled = false; $("#visor-parar").disabled = true;
+  };
+  requestAnimationFrame(passo);
 }
 
 // ----------------------------------------------------------------- eventos
@@ -616,6 +681,9 @@ $("#aula").addEventListener("change", async () => {
   catch (e) { aviso(e.message, true); }
 });
 $("#recarregar").addEventListener("click", carregarSessoes);
+$("#visor-ouvir").addEventListener("click", ouvirGravacao);
+$("#visor-comparar").addEventListener("click", () => compararModo(st.compararA ? null : st.visorArq));
+$("#visor-parar").addEventListener("click", parar);
 $("#sair").addEventListener("click", async () => {
   if (!confirm("Salvar a sessão e desligar a página?")) return;
   try { const r = await api("/api/sair", {}); document.body.innerHTML = `<main><h2>Página encerrada.</h2><p>${r.arquivo ? "Sessão salva em " + esc(r.arquivo) : "Nada novo para salvar."}</p><p>Para abrir de novo: <code>./piano web</code></p></main>`; }
@@ -633,8 +701,12 @@ let redim;
 window.addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { if (st.fase === "pronto") redesenhar(); }, 200); });
 iniciar().then(() => {
   const h = decodeURIComponent(location.hash || "");
-  if (h.startsWith("#sessoes") || h.startsWith("#ver=")) document.querySelector('.aba[data-aba="sessoes"]').click();
+  if (h.startsWith("#sessoes") || h.startsWith("#ver=") || h.startsWith("#comparar=")) document.querySelector('.aba[data-aba="sessoes"]').click();
   if (h.startsWith("#ver=")) verGravacao(h.slice(5));
+  if (h.startsWith("#comparar=")) {                 // #comparar=<A>,<B>: abre B já comparado com A
+    const [a, b] = decodeURIComponent(h.slice(10)).split(",");
+    st.compararA = a; verGravacao(b);
+  }
 });
 
 // ----------------------------------------------------------------- gravação da aula (selo no topo)

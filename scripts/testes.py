@@ -1486,6 +1486,123 @@ def t_transcrever_na_cli():
             assert "não tem clique" in str(e)
 
 
+# ---------------------------------------------------------------- ouvir a gravação (item 4a)
+@teste
+def t_ouvir_gravacao_ordem_tempos_e_parar():
+    with _pagina_simulada(18775) as (P, url, req):
+        ex = construir_escala(tom="C", tipo="pentacorde", maos="MD", figura="e", bpm=120)
+        evs, gr = simular(ex, jitter_ms=10, semente=1)
+        evs += [{"t": 2.1, "tipo": "cc", "cc": 64, "valor": 100, "canal": 0},
+                {"t": 3.0, "tipo": "cc", "cc": 64, "valor": 0, "canal": 0},
+                {"t": 2.5, "tipo": "on", "nota": 33, "vel": 90, "canal": 9}]          # clique do metrônomo: fica de fora
+        arq = P.salvar_gravacao({"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs,
+                                 "avaliacao": {"aprovado": True}}, "pentacorde")
+        rel = arq.relative_to(P.RAIZ).as_posix()
+        antes = sorted(p.name for p in P.GRAV.rglob("*"))
+        r = req("/api/ouvir_gravacao", {"arquivo": rel})
+        assert r["ok"] and r["spb"] == gr["spb"] and abs(r["b0"]) < 0.1, r
+        assert req("/api/ouvir_gravacao", {"arquivo": rel})["_http"] == 409             # um de cada vez
+        assert _esperar(lambda: req("/api/status")["fase"] != "ouvindo", 15)
+        msgs = req("/api/simular/saida", {})["mensagens"]
+        esperado = sorted((e for e in evs if e.get("canal") != 9), key=lambda e: e["t"])
+        tocou = [m for m in msgs][:len(esperado)]
+        tipo = {"on": 0x90, "off": 0x80, "cc": 0xB0}
+        assert [m[1][0] for m in tocou] == [tipo[e["tipo"]] for e in esperado], "ordem"
+        assert [m[1][1] for m in tocou] == [e.get("nota", e.get("cc")) for e in esperado], "notas"
+        t1, m1 = esperado[0]["t"], tocou[0][0]
+        desvios = [abs((m[0] - m1) - (e["t"] - t1)) * 1000 for m, e in zip(tocou, esperado)]
+        assert max(desvios) <= 5, max(desvios)                                          # mesmos tempos (±5 ms)
+        assert msgs[-1][1] == [0xB0, 123, 0] and [0xB0, 64, 0] in [m[1] for m in msgs[-3:]]
+        assert sorted(p.name for p in P.GRAV.rglob("*")) == antes                       # não grava nada
+        assert req("/api/info")["sessao"]["rodadas"] == []                              # nem conta rodada
+        # parar no meio: solta todas as notas e o pedal
+        longo = [{"t": 1.0, "tipo": "on", "nota": 60, "vel": 70, "canal": 0},
+                 {"t": 1.0, "tipo": "on", "nota": 64, "vel": 70, "canal": 0},
+                 {"t": 1.05, "tipo": "cc", "cc": 64, "valor": 127, "canal": 0},
+                 {"t": 9.0, "tipo": "off", "nota": 60, "vel": 0, "canal": 0},
+                 {"t": 9.0, "tipo": "off", "nota": 64, "vel": 0, "canal": 0}]
+        arq2 = P.salvar_gravacao({"tipo": "livre", "eventos": longo}, "longo")
+        assert req("/api/ouvir_gravacao", {"arquivo": arq2.relative_to(P.RAIZ).as_posix()})["ok"]
+        _time.sleep(0.8)
+        t_parar = _time.perf_counter()
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] != "ouvindo", 2)
+        assert _time.perf_counter() - t_parar < 1.0
+        fimm = [m[1] for m in req("/api/simular/saida", {})["mensagens"]]
+        assert [0x80, 60, 0] in fimm and [0x80, 64, 0] in fimm and [0xB0, 64, 0] in fimm and fimm[-1] == [0xB0, 123, 0]
+        # erros claros
+        assert "fora de gravacoes" in req("/api/ouvir_gravacao", {"arquivo": "../config.json"})["erro"]
+        vazio = P.salvar_gravacao({"tipo": "livre", "eventos": []}, "vazio")
+        r = req("/api/ouvir_gravacao", {"arquivo": vazio.relative_to(P.RAIZ).as_posix()})
+        assert r["_http"] == 400 and "não tem notas" in r["erro"]
+
+
+# ---------------------------------------------------------------- comparar (item 4b)
+@teste
+def t_comparar_setas_avisos_e_livre():
+    import comparar as CP
+    from avaliador import avaliar
+    ex = construir_escala(tom="C", maos="MJ", figura="e", bpm=60)
+    def grav(**k):
+        evs, gr = simular(ex, semente=3, **k)
+        return {"tipo": "escala", "exercicio": ex, "eventos": evs, "grade": gr, "avaliacao": avaliar(ex, evs, gr),
+                "quando": "2026-12-13T10:00:00"}
+    ruim, bom = grav(jitter_ms=70, erradas={3: 66, 9: 71}, assinc_me_ms=60), grav(jitter_ms=12)
+    c = CP.comparar(ruim, bom)
+    L = {l["medida"]: l for l in c["linhas"]}
+    assert c["familia"] == "avaliado" and c["mesmo_exercicio"] and not c["avisos"]
+    assert L["desvio médio do pulso"]["seta"] == "↓" and L["desvio médio do pulso"]["melhor"] == "B"
+    assert L["notas erradas"]["melhor"] == "B" and L["assincronia das mãos"]["melhor"] == "B"
+    assert L["♩ real"]["melhor"] is None                                     # neutro: nem melhor nem pior
+    # os números são os do avaliador gravado (nada recalculado)
+    assert L["desvio médio do pulso"]["a"] == ruim["avaliacao"]["tempo"]["desvio_medio_ms"]
+    inv = CP.comparar(bom, ruim)
+    assert {l["medida"] for l in inv["linhas"] if l["melhor"] == "A"} == set(c["melhorou"])
+    igual = CP.comparar(bom, bom)
+    assert not igual["melhorou"] and not igual["piorou"] and all(l["seta"] == "=" for l in igual["linhas"])
+    # exercícios diferentes: compara, com aviso
+    ex2 = construir_escala(tom="G", maos="MD", figura="q", bpm=60)
+    evs, gr = simular(ex2, semente=1)
+    outro = {"tipo": "escala", "exercicio": ex2, "eventos": evs, "grade": gr, "avaliacao": avaliar(ex2, evs, gr)}
+    c = CP.comparar(bom, outro)
+    assert not c["mesmo_exercicio"] and "exercícios diferentes" in c["avisos"][0]
+    # livre × livre: medidas do 3a
+    pe = carregar_peca("ode-alegria-mj")
+    l1, l2 = simular(pe, jitter_ms=15, semente=1), simular(pe, jitter_ms=15, semente=1, hesitacao=(10, 1.2))
+    c = CP.comparar({"tipo": "livre", "eventos": l2[0], "grade": l2[1]}, {"tipo": "livre", "eventos": l1[0], "grade": l1[1]})
+    L = {l["medida"]: l for l in c["linhas"]}
+    assert c["familia"] == "livre" and L["hesitações"]["a"] == 1 and L["hesitações"]["b"] == 0 and L["hesitações"]["melhor"] == "B"
+    assert "sem gabarito" in c["avisos"][0]
+    # avaliado × livre: base comum = medidas sem gabarito
+    c = CP.comparar(bom, {"tipo": "livre", "eventos": bom["eventos"], "grade": bom["grade"]})
+    assert c["familia"] == "livre" and "tipos diferentes" in c["avisos"][0]
+    assert "Melhorou:" in CP.texto(c) and "Piorou:" in CP.texto(c)
+
+
+@teste
+def t_comparar_cli_e_api():
+    with _pagina_simulada(18776) as (P, url, req):
+        from avaliador import avaliar
+        ex = construir_escala(tom="C", tipo="pentacorde", maos="MD", figura="q", bpm=60)
+        arqs = []
+        for j in (60, 10):
+            evs, gr = simular(ex, jitter_ms=j, semente=2)
+            arqs.append(P.salvar_gravacao({"tipo": "escala", "exercicio": ex, "eventos": evs, "grade": gr,
+                                           "avaliacao": avaliar(ex, evs, gr)}, f"pentacorde-{j}"))
+        rel = [a.relative_to(P.RAIZ).as_posix() for a in arqs]
+        c = req(f"/api/comparar?a={rel[0]}&b={rel[1]}")
+        assert c["familia"] == "avaliado" and "desvio médio do pulso" in c["melhorou"], c
+        assert req("/api/comparar?a=../config.json&b=" + rel[1])["_http"] == 400
+        args = P.construir_parser().parse_args(["comparar", str(arqs[0]), str(arqs[1])])
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            args.func(args, {})
+        assert "desvio médio do pulso" in out.getvalue() and "↓ melhor" in out.getvalue(), out.getvalue()
+        args = P.construir_parser().parse_args(["comparar", str(arqs[0]), str(arqs[1]), "--json"])
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            args.func(args, {})
+        assert _json.loads(out.getvalue())["melhorou"]
+
+
 def main():
     falhas = 0
     for fn in TESTES:

@@ -1018,6 +1018,15 @@ def cmd_aula(args, cfg):
     A.cmd_aula(args, cfg)
 
 
+# ----------------------------------------------------------------- comparar duas gravações
+def cmd_comparar(args, cfg):
+    import comparar as CP
+    pa, a = _carregar(args.a)
+    pb, b = _carregar(args.b)
+    c = CP.comparar(a, b, pa.stem, pb.stem)
+    print(json.dumps(c, ensure_ascii=False, indent=1) if args.json else CP.texto(c))
+
+
 # ----------------------------------------------------------------- transcrever (criar a peça tocando)
 def cmd_transcrever(args, cfg):
     import transcrever as TR
@@ -1582,6 +1591,12 @@ def construir_parser():
     p.add_argument("--simular", action="store_true", help="piano simulado (para testar a página)")
     p.add_argument("--aula", action="store_true", help="já começa gravando a aula inteira")
     p.set_defaults(func=cmd_web)
+
+    p = sp.add_parser("comparar", help="compara duas gravações (A antes, B depois): melhorou / piorou / igual")
+    p.add_argument("a")
+    p.add_argument("b")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_comparar)
 
     p = sp.add_parser("transcrever", help="captura COM clique → peça na DSL (exercicios/pecas/), para conferir")
     p.add_argument("captura", help="gravação de ./piano capturar --bpm N (precisa do clique)")

@@ -194,7 +194,13 @@
     </div>
     <div class="visor">
       <div id="visor-titulo" class="titulo-ex">Clique numa rodada para ver a partitura com o resultado.</div>
+      <div class="visor-botoes">
+        <button id="visor-ouvir" disabled title="Toca o que você gravou (não conta rodada)">▶ Ouvir a gravação</button>
+        <button id="visor-parar" disabled>■ Parar</button>
+        <button id="visor-comparar" disabled title="Compara com outra gravação do mesmo exercício">⇄ Comparar com…</button>
+      </div>
       <div id="visor-partitura" class="partitura-area"></div>
+      <div id="visor-comparacao" class="comparacao" hidden></div>
       <div id="visor-resultado" class="resultado vazio"></div>
     </div>
   </div>

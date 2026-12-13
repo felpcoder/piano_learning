@@ -136,6 +136,12 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 - **Botão Ouvir (O)** na página: toca o exercício atual no ♩ dele (som do PC ou pelo piano, conforme o
   metrônomo escolhido), com o cursor andando; não grava nem conta rodada. Sugira usar antes da 1ª rodada de
   trecho de música; em leitura à primeira vista "de prova", peça para não ouvir antes.
+- **Sessões salvas → rodada** (página): **▶ Ouvir a gravação** toca o que o aluno tocou (mesmos tempos, volume e
+  pedal; som do PC ou piano; não grava nem conta rodada; ■ Parar solta tudo) e **⇄ Comparar com…** (depois
+  clique na outra rodada) mostra A antes → B depois com selos melhor/pior/igual. Para abrir direto na tela
+  dele: link `#comparar=<A>,<B>` (caminhos `gravacoes/...`). No terminal: `./piano comparar <A> <B> [--json]`.
+  Usa a avaliação gravada (o mesmo avaliador); exercícios diferentes → aviso; captura livre → medidas sem
+  gabarito. Margens de "igual": 4 ms no desvio, 1% nas notas, 2 pontos; ♩ e volume são neutros (sem juízo).
 - **Exercícios só de tocar** (escala, acordes, peça): você pode rodar direto pelo Bash com
   `--ja --uma-vez --curto` (sem esperar Enter; o metrônomo `som` ou `piano` é audível). Avise antes:
   "Mãos em posição; a contagem começa em 2 segundos". Use timeout de 180000 ms. A saída já traz o relatório.

@@ -109,6 +109,7 @@ class Estado:
         self.t_base = time.perf_counter()
         self.fase_antes = None
         self.sim_proxima = None      # só --simular: roteiro da próxima rodada (testes)
+        self.sim_saida = []          # só --simular: o que teria sido enviado ao som/piano (testes do Ouvir)
         # canal professor → página: eventos numerados (fim de rodada / fim de sessão de plano) para o
         # long-poll de /api/professor/aguardar; "base" = até onde o professor já viu; "pedido" = nº de aberturas
         self.prof = {"seq": 0, "eventos": [], "base": 0, "pedido": 0, "aguardando": 0, "ultimo_aberto": None}
@@ -670,6 +671,90 @@ def _agora():
     return E.ent.agora() if E.ent is not None else time.perf_counter() - E.t_base
 
 
+class _SaidaGravadora:
+    """--simular: em vez de tocar, registra (instante, mensagem MIDI) — os testes conferem ordem e tempos."""
+    nome = "saída simulada"
+
+    def __init__(self):
+        self.mo = self
+        E.sim_saida = []
+
+    def send_message(self, msg):
+        E.sim_saida.append((time.perf_counter(), list(msg)))
+
+    def nota(self, p, vel=90, canal=0):
+        self.send_message([0x90 | canal, p, vel])
+
+    def soltar(self, p, canal=0):
+        self.send_message([0x80 | canal, p, 0])
+
+    def fechar(self):
+        pass
+
+
+def _abrir_saida(click):
+    if E.simular:
+        return _SaidaGravadora()
+    from midi_io import Saida
+    prefer = E.cfg.get("porta_saida") if click == "piano" else "Microsoft GS Wavetable"
+    for p in (prefer, None):
+        try:
+            return Saida(p)
+        except Exception:
+            continue
+    return None
+
+
+def ouvir_gravacao_inicio(rel, click):
+    """Valida e devolve o que tocar: eventos (ataque, soltura, pedal) da gravação, sem cliques do metrônomo."""
+    caminho = (P.RAIZ / rel).resolve()
+    if P.GRAV.resolve() not in caminho.parents or caminho.suffix != ".json":
+        raise ValueError("arquivo fora de gravacoes/")
+    d = json.loads(caminho.read_text(encoding="utf-8"))
+    evs = sorted((e for e in d.get("eventos") or [] if e.get("canal") != 9 and
+                  (e["tipo"] in ("on", "off") or (e["tipo"] == "cc" and e.get("cc") == 64))), key=lambda e: e["t"])
+    if not any(e["tipo"] == "on" for e in evs):
+        raise ValueError("essa gravação não tem notas para ouvir")
+    gr = d.get("grade") or {}
+    t1 = evs[0]["t"]
+    b0 = ((t1 - (gr.get("latencia_s") or 0) - gr["t0"]) / gr["spb"]) if gr.get("t0") is not None and gr.get("spb") else None
+    return evs, {"dur_s": round(evs[-1]["t"] - t1, 3), "b0": b0, "spb": gr.get("spb")}
+
+
+def _ouvir_gravacao(evs, click, rel):
+    """Toca a gravação (não grava, não conta rodada). Parar solta todas as notas e o pedal."""
+    from midi_io import Agenda
+    saida = _abrir_saida(click)
+    E.hub.marcar("ouvir_gravacao", arquivo=rel, origem="página")
+    atraso, t1 = 0.4, evs[0]["t"]
+    perf0 = time.perf_counter() + atraso
+    soando = set()
+    acoes = []
+    if saida:
+        for e in evs:
+            if e["tipo"] == "on":
+                f = (lambda p=e["nota"], v=e.get("vel", 80): (saida.nota(p, v, 0), soando.add(p)))
+            elif e["tipo"] == "off":
+                f = (lambda p=e["nota"]: (saida.soltar(p, 0), soando.discard(p)))
+            else:
+                f = (lambda v=e.get("valor", 0): saida.mo.send_message([0xB0, 64, v]))
+            acoes.append((perf0 + e["t"] - t1, f))
+    ag = Agenda(acoes)
+    ag.start()
+    fim = perf0 + evs[-1]["t"] - t1 + 0.2
+    while time.perf_counter() < fim and not E.parar:
+        time.sleep(0.02)
+    ag.parar()
+    if saida:
+        for p in sorted(soando):
+            saida.soltar(p, 0)
+        saida.mo.send_message([0xB0, 64, 0])                  # pedal solto
+        saida.mo.send_message([0xB0, 123, 0])                 # todas as notas desligadas
+        saida.fechar()
+    with E.lock:
+        E.fase = E.fase_antes or "pronto"
+
+
 def _ouvir(click):
     """Toca o exercício atual (sem gravar nada) para o aluno ouvir, com o cursor andando."""
     from midi_io import Agenda
@@ -1098,6 +1183,18 @@ def listar_sessoes(limite=60):
     return out
 
 
+def _ler_gravacao(rel):
+    caminho = (P.RAIZ / rel).resolve()
+    if P.GRAV.resolve() not in caminho.parents or caminho.suffix != ".json":
+        raise ValueError("arquivo fora de gravacoes/")
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def comparar_gravacoes(a, b):
+    import comparar as CP
+    return CP.comparar(_ler_gravacao(a), _ler_gravacao(b), Path(a).stem, Path(b).stem)
+
+
 def abrir_gravacao(rel):
     caminho = (P.RAIZ / rel).resolve()
     if P.GRAV.resolve() not in caminho.parents or caminho.suffix != ".json":
@@ -1223,6 +1320,8 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/professor/aguardar":
                 return self._json(professor_aguardar(q.get("ate", "fim_sessao"), float(q.get("timeout", 900)),
                                                      q.get("desde")))
+            if u.path == "/api/comparar":
+                return self._json(comparar_gravacoes(q.get("a", ""), q.get("b", "")))
             if u.path == "/api/gravacao":
                 return self._json(abrir_gravacao(q.get("arquivo", "")))
             if u.path == "/api/ping":
@@ -1352,6 +1451,24 @@ class Handler(BaseHTTPRequestHandler):
                 threading.Thread(target=_ouvir, args=(par.get("click") or E.cfg.get("click_padrao", "som"),),
                                  daemon=True).start()
                 return self._json({"ok": True})
+            if u.path == "/api/ouvir_gravacao":
+                if E.fase in ("contagem", "tocando", "avaliando", "ouvindo"):
+                    return self._json({"erro": "espere a rodada (ou o Ouvir) terminar"}, 409)
+                t = E.hub.terminal_ativo()
+                if t:
+                    return self._json({"erro": f"um comando de terminal está usando o piano ({t['comando']})"}, 409)
+                evs, info = ouvir_gravacao_inicio(par.get("arquivo", ""), par.get("click") or E.cfg.get("click_padrao", "som"))
+                with E.lock:
+                    E.parar = False
+                    E.fase_antes = E.fase
+                    E.fase = "ouvindo"
+                threading.Thread(target=_ouvir_gravacao, args=(evs, par.get("click") or E.cfg.get("click_padrao", "som"),
+                                                               par.get("arquivo", "")), daemon=True).start()
+                return self._json({"ok": True, **info})
+            if u.path == "/api/simular/saida":
+                if not E.simular:
+                    return self._json({"erro": "só com --simular"}, 403)
+                return self._json({"mensagens": [[round(t, 5), m] for t, m in E.sim_saida]})
             if u.path == "/api/parar":
                 E.parar = True
                 return self._json({"ok": True})
