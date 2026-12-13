@@ -1121,6 +1121,8 @@ def _texto_registro(d: dict) -> str:
 def _titulo_leitura(d):
     modo = d.get("modo") or "leitura"
     faixa = "–".join(d.get("faixa") or [])
+    if modo in ("tecnica", "peca"):
+        return f"{d.get('titulo') or modo} (página)"
     nome = {"leitura": "Leitura à 1ª vista", "notas": "Só notas", "ritmo": "Só ritmo"}.get(modo, modo)
     partes = [p for p in (f"nível {d.get('nivel')}" if d.get("nivel") and modo != "notas" else None, faixa or None,
                           f"♩={d.get('bpm')}" if d.get("bpm") and modo != "notas" else None) if p]
@@ -1186,6 +1188,8 @@ def cmd_resumo(args, cfg):
             ok = v.get("aprovado")
         elif tipo in ("ritmo", "leitura", "leitura-notas"):
             continue                       # as rodadas aparecem resumidas na sessão
+        elif d.get("origem") == "web" and d.get("modo") in ("tecnica", "peca"):
+            continue                       # rodadas de técnica/peça da página: idem (a sessão resume)
         elif tipo == "livre":
             info = f"{d.get('analise', {}).get('tocadas')} notas · {d.get('nome') or ''}"
             ok = None

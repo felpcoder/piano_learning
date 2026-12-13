@@ -571,6 +571,192 @@ def t_aula_terminal_usa_piano_da_pagina():
         assert not A.estado_servidor().exists() and A.servidor_url() is None
 
 
+# ---------------------------------------------------------------- página: técnica e peça (item 1a)
+def _parse_cli(comando):
+    import shlex
+    import piano as P
+    return P.construir_parser().parse_args(shlex.split(comando))
+
+
+def _resumo_nota(ex):
+    return [(n["p"], round(n["b"], 4), n["d"], n.get("dedo"), n.get("mao"), n.get("art")) for n in ex["notas"]]
+
+
+@teste
+def t_pagina_tecnica_igual_ao_terminal():
+    import piano as P
+    import web as W
+    comandos = ["escala --tom C --maos MD --figura e --bpm 60",
+                "escala --tom G --maos ME --tipo arpejo --figura e --bpm 60",
+                "escala --tipo pentacorde --tom C --maos MJ --movimento contrario --figura e --bpm 66",
+                "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72 --dinamica cresc-dim",
+                "acordes --tipo cadencia --progressao 'I IV V7 I' --tom G --maos MJ --bpm 72",
+                "acordes --tipo triades --maos MD --bpm 60",
+                "escala --tipo pentacorde --tom C --maos MD --articulacao staccato --bpm 60"]
+    for c in comandos:
+        modo, ex = W.novo_exercicio({"modo": "tecnica", "comando": c})
+        sub = _parse_cli(c)
+        ref = (P.ex_escala if sub.cmd == "escala" else P.ex_acordes)(sub)
+        assert modo == "tecnica"
+        assert _resumo_nota(ex) == _resumo_nota(ref), c
+        assert ex["criterios"] == ref["criterios"], (c, ex["criterios"], ref["criterios"])
+        assert ex["bpm"] == ref["bpm"] and ex["titulo"] == ref["titulo"] and ex["tipo"] == ref["tipo"], c
+        pub = W.ex_publico(ex, modo)
+        assert len(pub["notas"]) == len(ex["notas"]) and all("dedo" in n and "art" in n for n in pub["notas"])
+        if "MJ" in c:
+            assert pub["clave"] == "dupla", c
+    # ♩ trocado pela página e critérios da habilidade + extras por cima
+    _, ex = W.novo_exercicio({"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60",
+                              "bpm": 48, "habilidade": "ESC-01", "criterios": {"desvio_max_ms": 90}})
+    assert ex["bpm"] == 48 and ex["habilidade"] == "ESC-01"
+    assert ex["criterios"]["legato_min_pct"] == 80 and ex["criterios"]["desvio_max_ms"] == 90
+    # dinâmica chega à página
+    _, ex = W.novo_exercicio({"modo": "tecnica", "comando": "escala --tom C --maos MD --figura q --dinamica p-f"})
+    assert [s["tipo"] for s in W.ex_publico(ex, "tecnica")["dinamicas"]] == ["p", "f"]
+
+
+@teste
+def t_pagina_peca_trecho_e_mao():
+    import argparse
+    import piano as P
+    import web as W
+    modo, ex = W.novo_exercicio({"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD",
+                                 "bpm": 70})
+    ref = P.ex_peca(argparse.Namespace(nome="ode-alegria-mj", compassos="1-4", bpm=70, so_mao="MD"))
+    assert modo == "peca" and _resumo_nota(ex) == _resumo_nota(ref) and ex["notas"]
+    assert {n["mao"] for n in ex["notas"]} == {"MD"} and ex["bpm"] == 70
+    assert ex["peca"] == {"nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD"}
+    _, inteira = W.novo_exercicio({"modo": "peca", "nome": "ode-alegria-mj"})
+    assert {n["mao"] for n in inteira["notas"]} == {"MD", "ME"} and len(inteira["notas"]) > len(ex["notas"])
+    assert W.ex_publico(inteira, "peca")["clave"] == "dupla"
+    nomes = {p["nome"] for p in W.listar_pecas()}
+    assert {"ode-alegria-mj", "ode-alegria-md", "legato-staccato-C"} <= nomes, nomes
+    assert not [p for p in W.listar_pecas() if p.get("erro")]
+
+
+@teste
+def t_pagina_erros_claros_sem_traceback():
+    import web as W
+    ruins = [{"modo": "tecnica"}, {"modo": "tecnica", "comando": "tocar ode-alegria-mj"},
+             {"modo": "tecnica", "comando": "escala --tom"}, {"modo": "tecnica", "comando": "escala --maos XX"},
+             {"modo": "tecnica", "comando": "escala --tom 'C"}, {"modo": "peca"},
+             {"modo": "peca", "nome": "nao-existe-essa"}, {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "4-1"},
+             {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "abc"},
+             {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "90-95"},
+             {"modo": "peca", "nome": "ode-alegria-mj", "so_mao": "MX"}, {"modo": "xyz"}]
+    err = io.StringIO()
+    with _ctx.redirect_stderr(err):
+        for par in ruins:
+            try:
+                W.novo_exercicio(par)
+            except ValueError as e:
+                assert str(e), par
+            else:
+                raise AssertionError(f"deveria recusar: {par}")
+
+
+@_ctx.contextmanager
+def _pagina_simulada(porta):
+    import aula as A
+    import web as W
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+        srv, url = W.criar_servidor({"click_padrao": "visual", "contagem_padrao": 1}, porta=porta, simular=True)
+        url = url.rstrip("/")
+        _th.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
+        try:
+            yield P, url, (lambda caminho, dados=None: A._req(url + caminho, dados))
+        finally:
+            srv.shutdown()
+            W.encerrar_servidor(srv)
+
+
+def _rodada(req, roteiro, s=25):
+    assert req("/api/simular/proxima", roteiro)["ok"]
+    assert req("/api/tocar", {"contagem": 1}).get("ok")
+    assert _esperar(lambda: req("/api/status")["fase"] in ("resultado", "erro"), s)
+    st = req("/api/status")
+    assert st["fase"] == "resultado", st
+    return st["resultado"]
+
+
+@teste
+def t_pagina_rodada_de_tecnica_e_peca_simulada():
+    import argparse
+    import aula as A
+    with _pagina_simulada(18766) as (P, url, req):
+        r = req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 240",
+                              "habilidade": "ESC-01"})
+        assert r["ex"]["modo"] == "tecnica" and r["ex"]["notas"][0]["dedo"] == 1, r
+        res = _rodada(req, {"jitter_ms": 5})
+        assert res["aprovado"], res["observacoes"]
+        assert res["tecnica"]["criterios"] and all(c["ok"] for c in res["tecnica"]["criterios"])
+        assert any(c["nome"] == "legato_min_pct" for c in res["tecnica"]["criterios"])     # critério da habilidade
+        d = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        assert (d["tipo"], d["modo"], d["origem"], d["habilidade"]) == ("escala", "tecnica", "web", "ESC-01")
+        # nota errada: reprova e aponta a nota
+        res = _rodada(req, {"jitter_ms": 5, "erradas": {"3": 1}})
+        assert not res["aprovado"] and res["marcas"][3]["status"] == "errada", res["marcas"][:5]
+        # reabrir a rodada salva mostra a técnica
+        g = req("/api/gravacao?arquivo=" + res["arquivo"])
+        assert g["ex"]["modo"] == "tecnica" and g["resultado"]["marcas"][3]["status"] == "errada"
+        # outro exercício fecha a sessão anterior, com título
+        r = req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 240"})
+        assert r["sessao_fechada"] and r["sessao_fechada"]["resumo"]["rodadas"] == 2
+        sess = _json.loads((P.RAIZ / r["sessao_fechada"]["arquivo"]).read_text(encoding="utf-8"))
+        assert sess["modo"] == "tecnica" and sess["titulo"].startswith("Escala") and sess["faixa"] == []
+        # mãos juntas com a ME atrasada: a assincronia aparece
+        res = _rodada(req, {"jitter_ms": 3, "assinc_me_ms": 60})
+        assert res["tecnica"]["maos"]["assincronia_media_ms"] > 40
+        assert not res["aprovado"]                                   # padrão MJ: assincronia ≤ 35 ms
+        # mudar só o ♩ NÃO fecha a sessão
+        r = req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 200"})
+        assert r["sessao_fechada"] is None
+        # peça
+        r = req("/api/novo", {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2", "bpm": 240})
+        assert r["sessao_fechada"] and r["ex"]["clave"] == "dupla"
+        res = _rodada(req, {"jitter_ms": 5})
+        d = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        assert d["tipo"] == "peca" and d["modo"] == "peca"
+        fim = req("/api/sessao/fim", {})
+        assert fim["arquivo"]
+        sessoes = req("/api/sessoes")["sessoes"]
+        assert [s["modo"] for s in sessoes][:3] == ["peca", "tecnica", "tecnica"], [s["modo"] for s in sessoes]
+        assert any(x["nome"] == "ode-alegria-mj" for x in req("/api/pecas")["pecas"])
+        # resumo do terminal: sessões aparecem, rodadas da página não (como na leitura)
+        out = io.StringIO()
+        with _ctx.redirect_stdout(out):
+            P.cmd_resumo(argparse.Namespace(desde=None, ate=None, habilidade=None, json=True), {})
+        linhas = _json.loads(out.getvalue())
+        assert [x["tipo"] for x in linhas] == ["leitura-sessao"] * 3, [x["tipo"] for x in linhas]
+        assert any("(página)" in x["titulo"] and "Escala" in x["titulo"] for x in linhas)
+        out = io.StringIO()
+        with _ctx.redirect_stdout(out):
+            P.cmd_ultimo(argparse.Namespace(n=4, json=False), {})
+        assert "Escala" in out.getvalue() and "rodadas" in out.getvalue()
+        # terminal usando o piano: a página não começa rodada de técnica
+        req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MD --bpm 240"})
+        t = A.EntradaRemota(url, "escala --tom C")
+        try:
+            assert req("/api/tocar", {}).get("_http") == 409
+        finally:
+            t.fechar()
+
+
+@teste
+def t_planos_aceitam_tecnica_e_peca():
+    import planos as PL
+    import web as W
+    bom = PL.normalizar({"titulo": "t", "etapas": [
+        {"exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}, "rodadas": 3},
+        {"exercicio": {"modo": "peca", "nome": "ode-alegria-md", "compassos": "1-4"}, "rodadas": 2}]}, "x")
+    assert PL.validar(bom, lambda par: W.novo_exercicio(par)) == []
+    ruim = PL.normalizar({"titulo": "t", "etapas": [
+        {"exercicio": {"modo": "tecnica", "comando": "escala --tom H"}, "rodadas": 3},
+        {"exercicio": {"modo": "peca", "nome": "nao-existe"}, "rodadas": 2}]}, "y")
+    erros = PL.validar(ruim, lambda par: W.novo_exercicio(par))
+    assert len(erros) == 2 and "etapa 1" in erros[0] and "etapa 2" in erros[1], erros
+
+
 def main():
     falhas = 0
     for fn in TESTES:

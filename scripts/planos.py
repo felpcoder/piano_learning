@@ -19,6 +19,9 @@ Arquivo `planos/<id>.json`:
 }
 `exercicio` usa os mesmos campos da página: modo (leitura|notas|ritmo), faixa ou de/ate, acidentes,
 nivel, saltos, compasso, compassos, n, bpm, partitura, armadura.
+Exercícios de tocar (os mesmos do terminal):
+  {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}   (escala … | acordes …)
+  {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD", "bpm": 60}
 """
 from __future__ import annotations
 
@@ -72,7 +75,7 @@ def validar(p: dict, construir) -> list[str]:
     if p.get("aula") and not _data_ok(p["aula"]):
         erros.append(f"aula '{p['aula']}' não é uma data AAAA-MM-DD")
     for k, e in enumerate(p["etapas"]):
-        if e["exercicio"].get("modo", "leitura") not in ("leitura", "notas", "ritmo"):
+        if e["exercicio"].get("modo", "leitura") not in ("leitura", "notas", "ritmo", "tecnica", "peca"):
             erros.append(f"etapa {k + 1}: modo inválido")
             continue
         try:
