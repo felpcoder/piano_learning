@@ -1128,6 +1128,7 @@ def _exercicio_do_plano():
         par.setdefault("habilidade", E.plano["def"]["habilidade"])
     modo, ex = novo_exercicio(par)
     ex["criterios"].update(et.get("criterios") or {})
+    ex["_plano_etapa"] = [E.plano["def"]["id"], E.plano["i"]]     # a rodada só conta para a etapa desta partitura
     return modo, ex, par
 
 
@@ -1394,6 +1395,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "gere uma partitura primeiro"}, 409)
                 if E.fase in ("tocando", "avaliando"):
                     return self._json({"erro": "já está tocando"}, 409)
+                if E.plano and E.ex.get("_plano_etapa") != [E.plano["def"]["id"], E.plano["i"]]:
+                    return self._json({"erro": "a partitura na tela não é a da etapa atual do plano — gere a "
+                                               "partitura da etapa (N) antes de tocar"}, 409)
                 click = par.get("click") or E.cfg.get("click_padrao", "som")
                 if click == "nenhum":
                     click = "visual"

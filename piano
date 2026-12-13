@@ -16,6 +16,19 @@ case "$CMD" in
       echo "Python do Windows não encontrado em $PYWIN (ajuste python_windows em config.json)" >&2
       exit 1
     fi
+    if [ "$CMD" = "aula" ] && [ "${2:-}" = "encerrar" ]; then
+      # 1º encerra no Windows (a aula fica salva); 2º pós-aula no WSL (memória, resumo, índice), com limite de
+      # tempo. Falha no pós-aula vai para logs/pos-aula.log e não muda o resultado do encerramento.
+      set +e
+      "$PYEXE" -X utf8 -u "$(wslpath -w "$SCRIPT")" "$@"
+      rc=$?
+      if [ $rc -eq 0 ]; then
+        mkdir -p "$DIR/logs"
+        timeout 120 python3 "$DIR/scripts/pos_aula.py" --raiz "$DIR" 2>>"$DIR/logs/pos-aula.log" \
+          || echo "(pós-aula não terminou — ver logs/pos-aula.log; a aula já foi encerrada)"
+      fi
+      exit $rc
+    fi
     exec "$PYEXE" -X utf8 -u "$(wslpath -w "$SCRIPT")" "$@"
     ;;
   progresso)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import os
 import sys
 import traceback
@@ -463,7 +464,7 @@ def t_aula_grava_tudo_e_le_trecho():
                      for k, n in enumerate((60, 64, 67))]      # acorde, 20 ms de espalhamento
                     + [{"t": base + 1.6, "tipo": "off", "nota": n, "vel": 0, "canal": 0} for n in (60, 64, 67)]
                     + [{"t": base + 1.1, "tipo": "cc", "cc": 64, "valor": 127, "canal": 0}])
-        assert _esperar(lambda: len(hub.aula.eventos) >= 13)
+        assert _esperar(lambda: len(hub.aula.eventos) >= 13, 10)        # margem para a suíte sob carga
         hub.marcar("exercicio_inicio", rotulo="escala", origem="terminal")
         P.salvar_gravacao({"tipo": "escala", "eventos": [{"t": 0, "tipo": "on", "nota": 60, "vel": 1, "canal": 0}],
                            "avaliacao": {"aprovado": True}}, "teste")
@@ -1622,9 +1623,10 @@ def _raiz_com_gravacoes(porta):
     from avaliador import avaliar
     with _pagina_com_planos(porta) as (P, url, req, PL):
         (PL.PLANOS / "t-degrau.json").write_text(_json.dumps({
-            "titulo": "Degraus", "habilidade": "ESC-01", "degrau": "D3", "comentario": "teste",
+            "titulo": "Degraus", "degrau": "D3", "comentario": "teste",
             "etapas": [{"titulo": "Escala", "degrau": "D2", "rodadas": 2, "min_aprovadas": 1,
-                        "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 240"}},
+                        "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 240",
+                                      "habilidade": "ESC-01"}},
                        {"titulo": "Ode", "rodadas": 1, "min_aprovadas": 1,
                         "exercicio": {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2", "bpm": 240}}]},
             ensure_ascii=False), encoding="utf-8")
@@ -1712,7 +1714,8 @@ def t_memoria_backfill_regressao_idempotente_reconstruir():
         assert {"escala", "peca", "leitura", "teoria", "leitura-notas"} <= tipos, tipos
         # ligações: plano/etapa/degrau (etapa herda o do plano) e aula
         plano = con.execute("SELECT etapa, degrau, habilidade FROM execucao WHERE plano='t-degrau' ORDER BY quando, arquivo").fetchall()
-        assert [tuple(x) for x in plano] == [(1, "D2", "ESC-01"), (1, "D2", "ESC-01"), (2, "D3", "ESC-01")], [tuple(x) for x in plano]
+        assert [tuple(x) for x in plano] == [(1, "D2", "ESC-01"), (1, "D2", "ESC-01"), (2, "D3", "REP-02")], [tuple(x) for x in plano]
+        assert "Ode" in con.execute("SELECT exercicio FROM execucao WHERE plano='t-degrau' AND etapa=2").fetchone()[0]
         sem = con.execute("SELECT COUNT(*) FROM execucao WHERE degrau IS NULL AND valida=1").fetchone()[0]
         assert sem > 0                                                                # sem degrau = não informado
         assert con.execute("SELECT COUNT(*) FROM aula").fetchone()[0] == 1
@@ -1737,6 +1740,7 @@ def t_memoria_backfill_regressao_idempotente_reconstruir():
 
 @teste
 def t_memoria_divergencia_e_migracao():
+    import sqlite3
     import memoria as M
     from avaliador import avaliar
     with _raiz_temporaria() as P:
@@ -1767,10 +1771,11 @@ def t_memoria_divergencia_e_migracao():
             con = M.conectar(P.RAIZ / "memoria.db", mig)
             assert M.versao_schema(con) == 99
             con.close()
-            bk = list((P.RAIZ / "backups").glob("memoria-*-antes-migracao-1-para-99.db"))
-            assert len(bk) == 1
-            con = M.conectar(bk[0])
-            assert M.versao_schema(con) == 1                      # o backup é o banco de antes
+            v = max(n for n, _ in M.MIGRACOES)
+            bk = list((P.RAIZ / "backups").glob(f"memoria-*-antes-migracao-{v}-para-99.db"))
+            assert len(bk) == 1, list((P.RAIZ / "backups").iterdir())
+            con = sqlite3.connect(bk[0])
+            assert M.versao_schema(con) == v                      # o backup é o banco de antes (não migrado)
             con.close()
         finally:
             M.BACKUPS = antigo
@@ -1856,6 +1861,141 @@ def t_memoria_consultas():
         assert "2026-12-14: 4 execuções" in cli("aulas")
         assert "Memória: 12 execuções" in cli("memoria")
         assert "desligada" in cli("perfil-erros", cfg={"memoria": False})
+
+
+# ---------------------------------------------------------------- resumo da aula + pós-aula (passo c)
+HIST_PREENCHIDO = """# Aula de {data} — semana 1 da ementa
+
+- Duração: 55 min · Situação: concluída
+
+## Objetivos
+- **Micro** (habilidades): ESC-01 em D3 (passou a 108), TEC-01 em D2.
+- **Macro** (semana): Semana 1 · 2/4 objetivos centrais fechados — falta leitura e ritmo.
+- Ritmo na ementa: no ritmo
+
+## Observações do professor
+- Pontos fortes (com número): desvio 18 ms na escala.
+- Prioridade 1: polegar atrasa na passagem da descida.
+- Decisões (ex.: manter a semana, subir ♩, trocar peça): a escala de Dó saturou em D3; amanhã D4 com variação.
+"""
+
+
+@teste
+def t_resumo_da_aula_e_pos_aula():
+    import pos_aula as PA
+    import resumo_aula as R
+    with _raiz_com_gravacoes(18778) as (P, url, req):
+        raiz = P.RAIZ
+        (raiz / "config.json").write_text(_json.dumps({"memoria": True, "resumo_aula": True, "busca": False}),
+                                          encoding="utf-8")
+        hoje = next(p.name for p in P.GRAV.iterdir() if any(p.glob("aula-*.json")))
+        # sem histórico escrito: só métricas, sem #saturou/#avancou
+        o = PA.rodar(raiz)
+        assert not o["erros"] and o["resumo"].startswith("historico/resumos/" + hoje), o
+        txt = (raiz / o["resumo"]).read_text(encoding="utf-8")
+        assert "histórico da aula ainda não escrito" in txt and "#saturou" not in txt and "#avancou" not in txt, txt
+        corpo = [ln for ln in txt.splitlines() if ln.startswith("-") or ln.startswith("  -")]
+        assert 3 <= len(corpo) <= 15, corpo
+        assert all(re.match(r"^ *- (\[métrica\]|\[dito na aula\]|\(inferência\)|macro: não registrado|histórico|dados)", ln)
+                   for ln in corpo), corpo
+        assert "#micro" in txt and "ESC-01 · D2" in txt                              # habilidade e degrau do plano
+        # com o histórico preenchido: o que foi dito entra com a fonte; saturou porque foi dito
+        (raiz / "historico").mkdir(exist_ok=True)
+        (raiz / "historico" / f"{hoje}.md").write_text(HIST_PREENCHIDO.format(data=hoje), encoding="utf-8")
+        o = PA.rodar(raiz)
+        txt = (raiz / o["resumo"]).read_text(encoding="utf-8")
+        for t in ("#micro", "#macro", "#dificuldade", "#saturou"):
+            assert t in txt, (t, txt)
+        assert "#avancou" not in txt                                                  # ninguém disse que avançou
+        assert "[dito na aula] macro: Semana 1 · 2/4" in txt and "[dito na aula] prioridade: polegar" in txt
+        assert len([ln for ln in txt.splitlines() if ln.startswith("-") or ln.startswith("  -")]) <= 15
+        # tabela espelha os .md (derivada)
+        import memoria as M
+        con = M.conectar(raiz / "memoria.db")
+        assert con.execute("SELECT COUNT(*) FROM resumo_aula").fetchone()[0] == 1   # mesmo nome: sobrescreveu
+        con.close()
+        # falha no resumo não impede o resto; vai para o log
+        orig = R.gerar
+        R.gerar = lambda *a, **k: 1 / 0
+        try:
+            o = PA.rodar(raiz)
+        finally:
+            R.gerar = orig
+        assert o["erros"] == ["resumo"] and o["memoria"], o
+        log = (raiz / "logs" / "pos-aula.log").read_text(encoding="utf-8")
+        assert "ZeroDivisionError" in log
+        # flags desligam cada parte
+        (raiz / "config.json").write_text(_json.dumps({"memoria": False, "resumo_aula": False, "busca": False}),
+                                          encoding="utf-8")
+        o = PA.rodar(raiz)
+        assert "desligad" in o["memoria"] and o["resumo"] is None or "desligad" in (o["resumo"] or ""), o
+        assert o["indice"].startswith("desligado")
+
+
+@teste
+def t_atalho_encerrar_chama_pos_aula_depois():
+    """O ./piano de verdade numa pasta temporária, com um 'Python do Windows' falso."""
+    import shutil
+    import subprocess
+    tutor = Path(__file__).resolve().parent.parent
+    with _tmp.TemporaryDirectory() as d:
+        d = Path(d)
+        shutil.copy2(tutor / "piano", d / "piano")
+        (d / "scripts").symlink_to(tutor / "scripts")
+        (d / "gravacoes").mkdir()
+        falso = d / "pywin.sh"
+        def config(rc):
+            falso.write_text(f"#!/bin/bash\necho \"[windows] $@\"\necho fim-windows > {d}/ordem.txt\nexit {rc}\n")
+            falso.chmod(0o755)
+            win = subprocess.run(["wslpath", "-w", str(falso)], capture_output=True, text=True).stdout.strip()
+            (d / "config.json").write_text(_json.dumps({"python_windows": win, "busca": False}), encoding="utf-8")
+        config(0)
+        r = subprocess.run([str(d / "piano"), "aula", "encerrar"], capture_output=True, text=True, timeout=120,
+                           stdin=subprocess.DEVNULL)
+        assert r.returncode == 0, r
+        assert "[windows]" in r.stdout and "aula encerrar" in r.stdout
+        assert r.stdout.index("[windows]") < r.stdout.index("Pós-aula:"), r.stdout    # depois do encerramento
+        assert (d / "logs" / "pos-aula.log").exists() and (d / "memoria.db").exists()
+        assert not (tutor / "logs" / "pos-aula.log").exists() or \
+            "pywin" not in (tutor / "logs" / "pos-aula.log").read_text(encoding="utf-8")
+        # encerramento falhou no Windows: devolve o mesmo código e não roda o pós-aula
+        (d / "logs" / "pos-aula.log").unlink()
+        config(3)
+        r = subprocess.run([str(d / "piano"), "aula", "encerrar"], capture_output=True, text=True, timeout=60,
+                           stdin=subprocess.DEVNULL)
+        assert r.returncode == 3 and "Pós-aula" not in r.stdout and not (d / "logs" / "pos-aula.log").exists()
+        # outros comandos de aula: sem pós-aula
+        config(0)
+        r = subprocess.run([str(d / "piano"), "aula", "status"], capture_output=True, text=True, timeout=60,
+                           stdin=subprocess.DEVNULL)
+        assert r.returncode == 0 and "Pós-aula" not in r.stdout
+
+
+@teste
+def t_plano_habilidade_do_plano_vale_na_validacao_e_etapa_certa():
+    """Defeitos achados na memória: (1) a validação montava a etapa sem a habilidade do plano (a página monta com
+    ela) → plano 'válido' quebrava no meio; (2) com a etapa sem partitura, Tocar repetia a partitura anterior e a
+    rodada contava para a etapa errada."""
+    with _pagina_com_planos(18784) as (P, url, req, PL):
+        ruim = {"titulo": "x", "habilidade": "ESC-01", "etapas": [
+            {"titulo": "Escala", "rodadas": 1, "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --articulacao legato"}},
+            {"titulo": "Ode", "rodadas": 1, "exercicio": {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2"}}]}
+        (PL.PLANOS / "ruim.json").write_text(_json.dumps(ruim), encoding="utf-8")
+        r = req("/api/plano/iniciar", {"id": "ruim"})
+        assert r.get("_http") == 400 and "etapa 2" in r["erro"] and "legato" in r["erro"], r
+        bom = {"titulo": "y", "etapas": [
+            {"titulo": "Escala", "rodadas": 1, "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 240"}},
+            {"titulo": "Ode", "rodadas": 1, "exercicio": {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2", "bpm": 240}}]}
+        (PL.PLANOS / "bom.json").write_text(_json.dumps(bom), encoding="utf-8")
+        assert req("/api/plano/iniciar", {"id": "bom"})["plano"]
+        req("/api/novo", {})
+        _rodada(req, {"jitter_ms": 5})                       # etapa 1 feita → plano na etapa 2
+        r = req("/api/tocar", {"contagem": 1})               # sem gerar a partitura da etapa 2
+        assert r.get("_http") == 409 and "etapa atual" in r["erro"], r
+        assert "Ode" in req("/api/novo", {})["ex"]["titulo"]
+        res = _rodada(req, {"jitter_ms": 5})
+        d = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        assert d["exercicio"]["_plano_etapa"] == ["bom", 1]
 
 
 def main():

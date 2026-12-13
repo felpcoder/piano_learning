@@ -1,0 +1,197 @@
+# -*- coding: utf-8 -*-
+"""Resumo automático da aula (10–15 linhas, com tags) — gerado no `./piano aula encerrar` (pós-aula, WSL).
+
+Fontes, e só elas: as métricas da memória (gravações da aula) e o `historico/AAAA-MM-DD.md` (o que foi dito
+na aula, escrito no fechamento). Cada linha diz de onde veio: [métrica], [dito na aula] ou (inferência).
+Tags: #micro #macro #dificuldade #saturou #avancou. O resumo NÃO decide avanço nem saturação: #saturou e
+#avancou só aparecem quando o histórico da aula diz isso.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+
+from consultas import MIN_AMOSTRAS, NOME_ERRO
+
+MAX_LINHAS = 15
+
+
+def secoes_md(texto: str) -> dict[str, str]:
+    """{título da seção: corpo} de um markdown (## e ###)."""
+    out, atual, corpo = {}, "_topo", []
+    for ln in texto.splitlines():
+        m = re.match(r"^#{2,3}\s+(.*)", ln)
+        if m:
+            out[atual] = "\n".join(corpo).strip()
+            atual, corpo = m.group(1).strip(), []
+        else:
+            corpo.append(ln)
+    out[atual] = "\n".join(corpo).strip()
+    return out
+
+
+def _do_historico(raiz: Path, data: str) -> dict:
+    """O que foi dito na aula (historico/AAAA-MM-DD.md), sem interpretar: linhas preenchidas das seções."""
+    f = raiz / "historico" / f"{data}.md"
+    if not f.exists():
+        return {}
+    sec = secoes_md(f.read_text(encoding="utf-8"))
+    achado = {}
+
+    def bullet(secao, rotulo):
+        for ln in (sec.get(secao) or "").splitlines():
+            m = re.match(rf"^\s*-\s*\**{rotulo}\**[^:]*:\s*(.+)$", ln, re.I)
+            if m and m.group(1).strip() and "..." not in m.group(1) and not m.group(1).startswith("o que fechou"):
+                return m.group(1).strip().strip("*").strip()
+        return None
+
+    achado["micro"] = bullet("Objetivos", "Micro")
+    achado["macro"] = bullet("Objetivos", "Macro")
+    achado["ritmo"] = bullet("Objetivos", "Ritmo na ementa")
+    achado["prioridade"] = bullet("Observações do professor", "Prioridade 1")
+    achado["decisoes"] = bullet("Observações do professor", "Decisões")
+    todo = f.read_text(encoding="utf-8")
+    achado["saturou"] = next((ln.strip(" -*") for ln in todo.splitlines()
+                              if re.search(r"\bsatur", ln, re.I) and not ln.lstrip().startswith(">")
+                              and "escada de saturação" not in ln.lower()), None)
+    achado["avancou"] = next((ln.strip(" -*") for ln in todo.splitlines()
+                              if re.search(r"\bavan[cç]", ln, re.I) and not ln.lstrip().startswith(">")
+                              and "avançar antes do calendário" not in ln.lower()), None)
+    achado["arquivo"] = f"historico/{data}.md"
+    return achado
+
+
+def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = None) -> dict:
+    raiz = Path(raiz)
+    aula = None
+    if aula_arquivo:
+        aula = con.execute("SELECT * FROM aula WHERE arquivo=?", (aula_arquivo,)).fetchone()
+    elif not data:
+        aula = con.execute("SELECT * FROM aula ORDER BY inicio DESC LIMIT 1").fetchone()
+    if aula:
+        data = aula["data"]
+        rows = con.execute("SELECT * FROM execucao WHERE aula_id=? ORDER BY quando", (aula["id"],)).fetchall()
+    else:
+        if not data:
+            raise ValueError("nenhuma aula gravada para resumir")
+        rows = con.execute("SELECT * FROM execucao WHERE data=? ORDER BY quando", (data,)).fetchall()
+    validas = [r for r in rows if r["valida"]]
+    inval = [r for r in rows if not r["valida"]]
+    hist = _do_historico(raiz, data)
+    L, tags = [], set()
+
+    # 1. cabeçalho
+    dur = f"{round(aula['duracao_s'] / 60)} min gravados · " if aula and aula["duracao_s"] else ""
+    L.append(f"- [métrica] {dur}{len(validas)} execuções válidas ({sum(1 for r in validas if r['aprovado'])} aprovadas)"
+             + (f" · {len(inval)} inválida(s), fora das estatísticas" if inval else ""))
+    # 2. por exercício
+    por_ex = defaultdict(list)
+    for r in validas:
+        por_ex[r["exercicio"] or r["exercicio_titulo"]].append(r)
+    for ex, rs in sorted(por_ex.items(), key=lambda kv: -len(kv[1]))[:5]:
+        ap = [r for r in rs if r["aprovado"]]
+        hab = next((r["habilidade"] for r in rs if r["habilidade"]), None)
+        deg = next((r["degrau"] for r in rs if r["degrau"]), None)
+        partes = [f"{len(rs)} tentativa(s), {len(ap)} aprovada(s)"]
+        melhor = max(ap or rs, key=lambda r: ((r["bpm_alvo"] or 0), -(r["desvio_medio_ms"] or 1e9), r["acerto_pct"] or 0))
+        if melhor["bpm_alvo"]:
+            partes.append(f"melhor ♩={melhor['bpm_alvo']:g}")
+        if melhor["desvio_medio_ms"] is not None:
+            partes.append(f"desvio {melhor['desvio_medio_ms']:g} ms")
+        if melhor["acerto_pct"] is not None:
+            partes.append(f"acerto {melhor['acerto_pct']:g}%")
+        if melhor["assincronia_ms"] is not None:
+            partes.append(f"assincronia {melhor['assincronia_ms']:g} ms")
+        rot = f" ({hab}{' · ' + deg if deg else ''})" if hab else (f" ({deg})" if deg else "")
+        tag = " #micro" if hab else ""
+        tags |= {"micro"} if hab else set()
+        L.append(f"- [métrica] {ex}{rot}: " + ", ".join(partes) + tag)
+        # comparação com a aula anterior do mesmo exercício (fato, não juízo)
+        ant = con.execute("SELECT desvio_medio_ms, bpm_alvo, data FROM execucao WHERE valida=1 AND exercicio=? "
+                          "AND data < ? ORDER BY quando DESC LIMIT 1", (ex, data)).fetchone()
+        if ant and ant["desvio_medio_ms"] is not None and melhor["desvio_medio_ms"] is not None and len(rs) >= 1:
+            L.append(f"  - [métrica] vs {ant['data']}: desvio {ant['desvio_medio_ms']:g} → {melhor['desvio_medio_ms']:g} ms"
+                     + (f", ♩ {ant['bpm_alvo']:g} → {melhor['bpm_alvo']:g}" if ant["bpm_alvo"] and melhor["bpm_alvo"] else ""))
+    # 3. dificuldades (onde os erros se repetem nesta aula)
+    ids = [r["id"] for r in validas]
+    if ids:
+        q = ",".join("?" * len(ids))
+        cont = Counter()
+        exemplos = {}
+        for e in con.execute(f"SELECT e.*, x.exercicio FROM erro e JOIN execucao x ON x.id=e.execucao_id "
+                             f"WHERE e.execucao_id IN ({q}) AND e.tipo IN ('errada','faltou','hesitacao','tempo_fora',"
+                             f"'passagem_suspeita','resposta')", ids):
+            k = (e["exercicio"], e["tipo"], e["compasso"], e["mao"])
+            cont[k] += 1
+            exemplos[k] = e
+        for (ex, tipo, comp, mao), n in cont.most_common(3):
+            if n < 2:
+                break
+            lugar = f"c.{comp} " if comp else ""
+            L.append(f"- [métrica] {NOME_ERRO.get(tipo, tipo)}: {lugar}{mao or ''} em {ex} ({n}×) #dificuldade".replace("  ", " "))
+            tags.add("dificuldade")
+    # 4. o que foi dito na aula
+    if hist.get("micro"):
+        L.append(f"- [dito na aula] micro: {hist['micro']} #micro")
+        tags.add("micro")
+    if hist.get("macro"):
+        L.append(f"- [dito na aula] macro: {hist['macro']} #macro")
+        tags.add("macro")
+    else:
+        L.append("- macro: não registrado no histórico da aula")
+    if hist.get("prioridade"):
+        L.append(f"- [dito na aula] prioridade: {hist['prioridade']} #dificuldade")
+        tags.add("dificuldade")
+    if hist.get("saturou"):
+        L.append(f"- [dito na aula] {hist['saturou']} #saturou")
+        tags.add("saturou")
+    if hist.get("avancou"):
+        L.append(f"- [dito na aula] {hist['avancou']} #avancou")
+        tags.add("avancou")
+    if hist.get("decisoes") and len(L) < MAX_LINHAS - 1:
+        L.append(f"- [dito na aula] decisões: {hist['decisoes']}")
+    # 5. inferências (marcadas): plano aprovado em D4 é candidato a teste a frio — quem decide é o professor
+    for s in con.execute("SELECT DISTINCT s.plano, s.degrau, s.aprovado, s.habilidade FROM sessao s JOIN execucao x "
+                         f"ON x.sessao_id = s.id WHERE x.id IN ({','.join('?' * len(ids)) or 'NULL'})", ids):
+        if s["aprovado"] and s["degrau"] == "D4" and len(L) < MAX_LINHAS:
+            L.append(f"- (inferência) {s['habilidade'] or s['plano']}: D4 aprovado hoje → candidato a teste a frio (D5) "
+                     "na próxima aula; decisão do professor")
+    if not hist:
+        L.append("- histórico da aula ainda não escrito: o resumo traz só métricas")
+    if len(validas) < MIN_AMOSTRAS:
+        L.append(f"- dados insuficientes para tendência (menos de {MIN_AMOSTRAS} execuções válidas)")
+    L = L[:MAX_LINHAS]
+    hora = (aula["inicio"] or "")[11:16].replace(":", "") if aula else datetime.now().strftime("%H%M")
+    cab = [f"# Resumo da aula de {data}" + (f" ({Path(aula['arquivo']).stem})" if aula else ""),
+           "",
+           "Gerado automaticamente no encerramento. Fontes: [métrica] = gravações (avaliador); "
+           f"[dito na aula] = {hist.get('arquivo') or 'historico/' + data + '.md'}; (inferência) = conclusão não medida. "
+           "Não decide avanço nem saturação.",
+           "",
+           "Tags: " + (" ".join(f"#{t}" for t in sorted(tags)) or "—"),
+           ""]
+    return {"data": data, "aula_arquivo": aula["arquivo"] if aula else None, "hora": hora,
+            "linhas": L, "tags": sorted(tags), "texto": "\n".join(cab + L) + "\n"}
+
+
+def salvar(con, raiz: Path, r: dict) -> Path:
+    pasta = Path(raiz) / "historico" / "resumos"
+    pasta.mkdir(parents=True, exist_ok=True)
+    f = pasta / f"{r['data']}-{r['hora']}.md"
+    f.write_text(r["texto"], encoding="utf-8", newline="\n")
+    importar_resumos(con, raiz)
+    return f
+
+
+def importar_resumos(con, raiz: Path):
+    """Tabela resumo_aula = espelho de historico/resumos/*.md (derivada: reconstruível)."""
+    pasta = Path(raiz) / "historico" / "resumos"
+    with con:
+        con.execute("DELETE FROM resumo_aula")
+        for f in sorted(pasta.glob("*.md")) if pasta.exists() else []:
+            txt = f.read_text(encoding="utf-8")
+            m = re.search(r"^Tags: (.*)$", txt, re.M)
+            con.execute("INSERT INTO resumo_aula (data, arquivo, tags, texto) VALUES (?, ?, ?, ?)",
+                        (f.stem[:10], f.relative_to(raiz).as_posix(), m.group(1).strip() if m else "", txt))

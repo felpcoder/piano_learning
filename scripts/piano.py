@@ -1075,6 +1075,18 @@ def cmd_aulas(args, cfg):
     print(json.dumps(a, ensure_ascii=False, indent=1) if args.json else C.texto_aulas(a))
 
 
+def cmd_resumo_aula(args, cfg):
+    import resumo_aula as R
+    _, con, _ = _memoria(cfg)
+    try:
+        r = R.gerar(con, RAIZ, aula_arquivo=args.aula, data=args.data)
+    except ValueError as e:
+        sys.exit(f"✗ {e}")
+    print(r["texto"])
+    if args.salvar:
+        print(f"✓ salvo: {R.salvar(con, RAIZ, r).relative_to(RAIZ).as_posix()}")
+
+
 # ----------------------------------------------------------------- comparar duas gravações
 def cmd_comparar(args, cfg):
     import comparar as CP
@@ -1668,6 +1680,12 @@ def construir_parser():
     p.add_argument("--n", type=int, default=5)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_aulas)
+
+    p = sp.add_parser("resumo-aula", help="resumo automático (10–15 linhas, tags) da última aula ou de --data")
+    p.add_argument("--data", help="AAAA-MM-DD (sem gravação da aula: usa as execuções do dia)")
+    p.add_argument("--aula", help="gravacoes/AAAA-MM-DD/aula-HHMM.json")
+    p.add_argument("--salvar", action="store_true", help="grava em historico/resumos/ (o encerrar já faz)")
+    p.set_defaults(func=cmd_resumo_aula)
 
     p = sp.add_parser("comparar", help="compara duas gravações (A antes, B depois): melhorou / piorou / igual")
     p.add_argument("a")

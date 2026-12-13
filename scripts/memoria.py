@@ -69,6 +69,10 @@ MIGRACOES = [
     CREATE INDEX ix_erro_exec ON erro(execucao_id);
     CREATE INDEX ix_nota_exec ON nota(execucao_id);
     """),
+    (2, """
+    CREATE TABLE resumo_aula (
+        id INTEGER PRIMARY KEY, data TEXT, arquivo TEXT UNIQUE NOT NULL, tags TEXT, texto TEXT);
+    """),
 ]
 
 
@@ -374,6 +378,11 @@ def sincronizar(con=None, raiz: Path | None = None, com_regressao=True) -> dict:
                     con.execute(f"DELETE FROM {tab} WHERE id=?", (r["id"],))
                     stats["removidas"] += 1
         _ligar(con, raiz)
+    try:
+        from resumo_aula import importar_resumos
+        importar_resumos(con, raiz)
+    except Exception:
+        pass                                    # resumos são opcionais; o banco de métricas não depende deles
     stats["total"] = con.execute("SELECT COUNT(*) FROM execucao").fetchone()[0]
     stats["validas"] = con.execute("SELECT COUNT(*) FROM execucao WHERE valida=1").fetchone()[0]
     if fechar:
@@ -442,6 +451,7 @@ def instantaneo(con) -> dict:
         cols = [c[1] for c in con.execute(f"PRAGMA table_info({tab})") if c[1] != "execucao_id"]
         out[tab] = sorted(tuple(map(str, r)) for r in con.execute(
             f"SELECT e.arquivo, {', '.join('t.' + c for c in cols)} FROM {tab} t JOIN execucao e ON e.id = t.execucao_id"))
+    out["resumo_aula"] = [tuple(r) for r in con.execute("SELECT data, arquivo, tags, texto FROM resumo_aula ORDER BY arquivo")]
     out["ligacoes"] = [tuple(r) for r in con.execute(
         "SELECT e.arquivo, s.arquivo, a.arquivo FROM execucao e LEFT JOIN sessao s ON s.id=e.sessao_id "
         "LEFT JOIN aula a ON a.id=e.aula_id ORDER BY e.arquivo")]

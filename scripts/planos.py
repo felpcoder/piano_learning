@@ -153,7 +153,10 @@ def validar(p: dict, construir) -> list[str]:
             erros.append(f"etapa {k + 1}: modo inválido")
             continue
         try:
-            construir(e["exercicio"])
+            par = dict(e["exercicio"])
+            if p.get("habilidade"):                     # como a página monta: a habilidade do plano vale na etapa
+                par.setdefault("habilidade", p["habilidade"])
+            construir(par)
         except Exception as x:
             erros.append(f"etapa {k + 1} ({e['titulo']}): {x}")
         if e.get("andamento"):
