@@ -15,6 +15,12 @@ A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só exis
   cinza faltou. Embaixo de cada nota aparece quantos ms ela ficou longe do clique; notas a mais aparecem com ✕.
 - **Só notas.** Sem tempo: a nota azul é a da vez; acertou, avança; errou, fica até acertar (conta como erro).
 - **Só ritmo.** Qualquer tecla, só o ritmo conta.
+- **Técnica.** Escala, arpejo, pentacorde, cadência, inversões e tríades, com a partitura, os dedos (MD em cima,
+  ME embaixo), staccato e dinâmica. O resultado mostra também mãos juntas (qual mão atrasa), legato, volume,
+  passagem do polegar e cada critério (✓/✗). É o mesmo exercício de `./piano escala|acordes`.
+- **Peça.** Um trecho (`5-8`) de uma peça de `exercicios/pecas/`, com uma mão ou as duas.
+- Nos planos do professor, uma etapa pode **subir o ♩ sozinha**: 3 rodadas limpas → +4; 2 falhas → −4;
+  só vale aprovado no ♩ alvo.
 - Teclas: **N** nova partitura · **Espaço** tocar (e repetir a mesma) · **Esc** parar.
 - **Sessões salvas**: toda rodada e toda sessão ficam em `gravacoes/`; na aba "Sessões salvas" você reabre
   qualquer rodada e vê a partitura com o resultado. "Encerrar sessão e salvar" fecha o resumo da sessão
@@ -67,7 +73,8 @@ Nada sai deste computador.
 - O WSL não vê o MIDI USB; `./piano` chama o Python do **Anaconda no Windows**
   (`C:\Users\felp\AppData\Local\anaconda3\python.exe`, com mido 1.3.3 + python-rtmidi 1.5.8).
   O Python 3.14 (`C:\Python314`) não tem pacote pronto do python-rtmidi.
-- Testes do avaliador com performances simuladas: `python3 scripts/testes.py` (`-v` mostra os relatórios).
+- Testes com performances simuladas: `python3 scripts/testes.py` (`-v` mostra os relatórios) e o desenho da
+  partitura sem navegador: `node web/testes.js`.
 - Gravação da aula e ponte do piano: `scripts/aula.py`. A página (único processo com o piano aberto) repassa
   cada nota, com o instante exato (`perf_counter`, o mesmo relógio para todos os processos no Windows), aos
   comandos de terminal por `127.0.0.1` (long-poll em `/api/terminal/eventos`); `.servidor.json` diz em que

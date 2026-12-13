@@ -97,6 +97,19 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   sem acidentes (as de `0_iniciante`, em Dó maior), depois Sol maior (Fá♯), etc. Exemplo pronto:
   `planos/ode-alegria-escadinha-1.json`. Os MIDIs são de partitura (limpos); mesmo assim, confira o trecho
   com `--mostrar`/Ouvir e com o PDF antes de cobrar; se algo estiver estranho, diga que é a fonte.
+- **Técnica e peça na página** (preferível ao terminal: o aluno vê a partitura com dedos, articulação e dinâmica).
+  Na página ou numa etapa de plano: `{"modo": "tecnica", "comando": "<o mesmo texto de ./piano escala|acordes>"}`
+  (ex.: os comandos de `treino` em `habilidades.json`) e `{"modo": "peca", "nome": "<exercicios/pecas>",
+  "compassos": "5-8", "so_mao": "MD", "bpm": 60}`. É o mesmo exercício e a mesma avaliação do terminal; com
+  `"habilidade"` no plano, os critérios da habilidade valem. Critério de articulação sem notas para medir
+  (ex.: `legato_min_pct` num pentacorde sem `--articulacao legato`) é recusado na validação.
+  Resultado: notas, desvio, ♩ real, mãos juntas (qual atrasa), acordes, legato/staccato, volume, polegar e a
+  lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão
+  (`leitura-sessao`, `modo: tecnica|peca`) é o que aparece no `resumo`.
+- **Regra de andamento num plano**: `"andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}`
+  numa etapa aplica a regra da ementa sozinha (3 limpas → +4; 2 falhas → −4) e só aprova **no ♩ alvo**
+  (`min_aprovadas` aprovadas no alvo). O veredito grava a trilha do ♩ (`veredito.etapas[k].andamento`).
+  Exemplos: `planos/exemplo-tec-01-pentacordes.json`, `planos/exemplo-esc-01-do-maior.json`.
 - **Botão Ouvir (O)** na página: toca o exercício atual no ♩ dele (som do PC ou pelo piano, conforme o
   metrônomo escolhido), com o cursor andando; não grava nem conta rodada. Sugira usar antes da 1ª rodada de
   trecho de música; em leitura à primeira vista "de prova", peça para não ouvir antes.
@@ -192,4 +205,5 @@ notas: `acerto_min_pct tempo_medio_max_s`.
   o Python 3.14 em `C:\Python314` **não** tem wheel do python-rtmidi — use o Anaconda).
 - Timing sempre "atrasado" igual em tudo → `./piano calibrar --click <modo>`.
 - Pedal: notas com pedal não entram na medida de articulação (o relatório avisa).
-- Testes do avaliador (sem piano): `python3 scripts/testes.py`.
+- Testes (sem piano): `python3 scripts/testes.py` (avaliador, página simulada, planos) e `node web/testes.js`
+  (desenho da partitura). Rode os dois antes de qualquer commit.

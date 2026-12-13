@@ -1,0 +1,21 @@
+{
+  "titulo": "TEC-01 na página: pentacordes de Dó e Sol (subindo o ♩)",
+  "aula": null,
+  "habilidade": "TEC-01",
+  "comentario": "Exemplo do professor: o treino TEC-01 inteiro na página. Cada etapa começa em ♩=48 e sobe 4 a cada 3 rodadas limpas (2 falhas seguidas: volta 4). Só vale aprovado no ♩=60. Peso igual em todos os dedos; uma nota solta quando a próxima soa.",
+  "etapas": [
+    {"titulo": "Dó — mão direita", "comentario": "Polegar no Dó central. Dedos curvos, sem bater.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2},
+    {"titulo": "Dó — mão esquerda", "comentario": "5º dedo no Dó3. O polegar tende a pesar: alivie.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2},
+    {"titulo": "Sol — mão direita", "comentario": "Polegar no Sol4. Mesma forma de mão.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom G --maos MD --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2},
+    {"titulo": "Sol — mão esquerda", "comentario": "5º dedo no Sol2.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2}
+  ],
+  "aceite": {"todas_etapas": true}
+}

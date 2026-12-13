@@ -1,0 +1,15 @@
+{
+  "titulo": "ESC-01 na página: escala de Dó, mãos separadas (subindo o ♩)",
+  "aula": null,
+  "habilidade": "ESC-01",
+  "comentario": "Exemplo do professor: escala de Dó maior, 1 oitava, em colcheias. Começa em ♩=44 e sobe 4 a cada 3 rodadas limpas até ♩=60; só vale aprovado no ♩=60. Atenção à passagem do polegar (o resultado mostra se ela atrasa).",
+  "etapas": [
+    {"titulo": "Mão direita", "comentario": "Subindo: polegar passa por baixo do 3º dedo para o Fá. Descendo: 3º dedo passa por cima para o Mi.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"},
+     "andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2},
+    {"titulo": "Mão esquerda", "comentario": "Subindo: 3º dedo passa por cima para o Lá. Descendo: polegar passa por baixo para o Sol.",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos ME --figura e --bpm 60"},
+     "andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2}
+  ],
+  "aceite": {"todas_etapas": true}
+}

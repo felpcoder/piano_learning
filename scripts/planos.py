@@ -13,7 +13,9 @@ Arquivo `planos/<id>.json`:
      "rodadas": 2, "min_aprovadas": 1},
     {"titulo": "Leitura", "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "bpm": 60},
      "rodadas": 5, "min_aprovadas": 4, "criterios": {"pct_bom_min": 85}},
-    {"titulo": "Até passar 3", "exercicio": {...}, "ate_aprovar": true, "min_aprovadas": 3, "max_rodadas": 12}
+    {"titulo": "Até passar 3", "exercicio": {...}, "ate_aprovar": true, "min_aprovadas": 3, "max_rodadas": 12},
+    {"titulo": "Escala subindo o ♩", "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e"},
+     "andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2}
   ],
   "aceite": {"todas_etapas": true}            (ou {"min_etapas": 2}; opcional "pct_rodadas_min": 80)
 }
@@ -22,6 +24,9 @@ nivel, saltos, compasso, compassos, n, bpm, partitura, armadura.
 Exercícios de tocar (os mesmos do terminal):
   {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}   (escala … | acordes …)
   {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD", "bpm": 60}
+`andamento` (opcional, qualquer modo com ♩): começa em `ini` (padrão 70% do alvo); `limpas` rodadas aprovadas
+seguidas → +`passo`; `falhas` reprovadas seguidas → −`passo` (não abaixo de `piso`). A etapa vira "até aprovar":
+precisa de `min_aprovadas` (padrão = limpas) aprovadas NO ♩ alvo; `max_rodadas` padrão 30.
 """
 from __future__ import annotations
 

@@ -363,6 +363,14 @@ def t_catalogo_de_musicas():
     from pathlib import Path
     import musicas as MU
     from exercicios import exercicio_da_musica
+    antigo = (MU.MUS, MU.CATALOGO)                      # restaurado no fim (não vazar para os outros testes)
+    try:
+        _catalogo_em_pasta_temporaria(MU, Path, tempfile, exercicio_da_musica)
+    finally:
+        MU.MUS, MU.CATALOGO = antigo
+
+
+def _catalogo_em_pasta_temporaria(MU, Path, tempfile, exercicio_da_musica):
     with tempfile.TemporaryDirectory() as d:
         base = Path(d)
         MU.MUS, MU.CATALOGO = base / "pecas", base / "catalogo.json"
@@ -880,6 +888,21 @@ def t_plano_com_andamento_simulado():
             assert [r["bpm"] for r in d["etapas"][0]["rodadas"]] == esperado
         finally:
             PL.PLANOS, PL.GRAV = antigo
+
+
+@teste
+def t_todos_os_planos_do_professor_validam():
+    import random
+    import planos as PL
+    import web as W
+    ids = [f.stem for f in PL.PLANOS.glob("*.json")]
+    assert {"exemplo-tec-01-pentacordes", "exemplo-esc-01-do-maior"} <= set(ids), ids
+    for ident in ids:
+        d = PL.carregar(ident)
+        assert PL.validar(d, lambda par: W.novo_exercicio(par, random.Random(0))) == [], ident
+        assert PL.estimar(d, {"fator": 1.0, "amostras": 0})["total_s"] > 0, ident
+    d = PL.carregar("exemplo-esc-01-do-maior")
+    assert all(e["andamento"]["alvo"] == 60 and e["ate_aprovar"] for e in d["etapas"])
 
 
 def main():
