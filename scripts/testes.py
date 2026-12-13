@@ -1296,6 +1296,89 @@ def t_professor_na_cli():
             A.servidor_url = antigo
 
 
+# ---------------------------------------------------------------- captura livre sem gabarito (item 3a)
+def _acelerar(evs, t0, B, de, ate):
+    """Deforma o tempo: o ♩ vai de `de` a `ate` ao longo de B tempos (gravação feita a ♩=60)."""
+    import math
+    k = (ate - de) / B
+    for e in evs:
+        e["t"] = t0 + 60 / k * math.log((de + k * (e["t"] - t0)) / de)
+    return evs
+
+
+@teste
+def t_livre_sem_falso_positivo():
+    from avaliador import analise_livre
+    for nome in ("ode-alegria-md", "ode-alegria-mj", "minueto-sol-petzold-md"):
+        ex = carregar_peca(nome)
+        for sem in range(1, 13):
+            a = analise_livre(simular(ex, jitter_ms=30, semente=sem)[0])
+            assert not a["hesitacoes"] and not a["recomecos"], (nome, sem, a["hesitacoes"], a["recomecos"])
+            assert a["andamento"]["tendencia"] == "estável", (nome, sem, a["andamento"])
+
+
+@teste
+def t_livre_hesitacao_recomeco_andamento_volume():
+    import copy
+    from avaliador import analise_livre, texto_analise_livre
+    ex = carregar_peca("ode-alegria-md")
+    ns = sorted(ex["notas"], key=lambda n: (n["b"], n["p"]))
+    i3 = next(i for i, n in enumerate(ns) if n["b"] >= 8)                       # 1ª nota do c. 3
+    evs, gr = simular(ex, jitter_ms=20, hesitacao=(i3, 1.2), semente=3)
+    a = analise_livre(evs, dict(gr, bpc=4))
+    assert len(a["hesitacoes"]) == 1 and a["hesitacoes"][0]["compasso"] == 3, a["hesitacoes"]
+    assert a["hesitacoes"][0]["nota_n"] == i3 + 1 and not a["recomecos"]
+    # recomeço: toca até o c. 2, para e volta ao começo do c. 2
+    ex2 = copy.deepcopy(ex)
+    c2 = [n for n in ns if 4 <= n["b"] < 8]
+    ate = [n for n in ns if n["b"] < 8]
+    volta = [dict(n, b=n["b"] + 4) for n in ns if n["b"] >= 4]
+    ex2["notas"] = ate + volta
+    k = len(ate)
+    evs, _ = simular(ex2, jitter_ms=20, hesitacao=(k, 1.0), semente=4)
+    a = analise_livre(evs)
+    assert len(a["recomecos"]) == 1 and a["recomecos"][0]["nota_n"] == k + 1, a["recomecos"]
+    assert a["recomecos"][0]["voltou_n"] == len(c2), a["recomecos"]
+    assert len(a["hesitacoes"]) == 1
+    # acelerou 60 → 70 e atrasou 70 → 60
+    ex60 = dict(ex, bpm=60)
+    B = max(n["b"] + n["d"] for n in ex["notas"])
+    evs, gr = simular(ex60, jitter_ms=15, semente=2)
+    an = analise_livre(_acelerar(evs, gr["t0"], B, 60, 70))["andamento"]
+    assert an["tendencia"] == "acelerou" and 10 <= an["variacao_pct"] <= 20, an
+    evs, gr = simular(ex60, jitter_ms=15, semente=2)
+    an = analise_livre(_acelerar(evs, gr["t0"], B, 70, 60))["andamento"]
+    assert an["tendencia"] == "atrasou" and -20 <= an["variacao_pct"] <= -10, an
+    # volume: uniforme × irregular
+    sem_din = dict(ex, dinamicas=[], notas=[{k: v for k, v in n.items() if k != "din"} for n in ex["notas"]])
+    assert analise_livre(simular(sem_din, vel=(70, 3), semente=1)[0])["vel_cv_pct"] < 8
+    assert analise_livre(simular(sem_din, vel=(70, 22), semente=1)[0])["vel_cv_pct"] > 20
+    # mãos pelo registro (estimativa), com quem atrasa
+    exmj = carregar_peca("ode-alegria-mj")
+    m = analise_livre(simular(exmj, jitter_ms=5, assinc_me_ms=-50, semente=1)[0])["maos_estimadas"]
+    assert m["quem_atrasa"] == "ME" and 35 <= m["assincronia_media_ms"] <= 65 and "registro" in m["estimativa"], m
+    txt = texto_analise_livre(analise_livre(evs))
+    assert "Hesitações: 0" in txt and "estimativa sem partitura" in txt and "Recomeços: 0" in txt, txt
+
+
+@teste
+def t_livre_no_avaliar_e_no_ultimo():
+    with _raiz_temporaria() as P:
+        ex = carregar_peca("ode-alegria-md")
+        ns = sorted(ex["notas"], key=lambda n: (n["b"], n["p"]))
+        evs, _ = simular(ex, jitter_ms=20, hesitacao=(9, 1.2), semente=3)
+        arq = P.salvar_gravacao({"tipo": "livre", "nome": "recital", "eventos": evs, "grade": None,
+                                 "analise": {"tocadas": len(ns)}}, "recital")       # captura antiga, sem as medidas
+        args = P.construir_parser().parse_args(["avaliar", str(arq)])
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            args.func(args, {})
+        txt = out.getvalue()
+        assert "Hesitações: 1" in txt and "sem partitura de referência" in txt, txt
+        d = _json.loads(arq.read_text(encoding="utf-8"))
+        assert "Hesitações: 1" in P._texto_registro(d)
+        assert d["analise"] == {"tocadas": len(ns)}                                  # não reescreve a gravação
+
+
 def main():
     falhas = 0
     for fn in TESTES:

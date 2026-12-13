@@ -862,4 +862,159 @@ def analise_livre(eventos, grade=None, subdivisao: int = 2):
             devs.append((t - lat - grade["t0"] - k * passo) * 1000)
         out["vs_grade"] = _stats(devs)
         out["vs_grade"]["subdivisao"] = subdivisao
+    out.update(_medidas_sem_gabarito(toc, grade))
     return out
+
+
+# ----------------------------------------------------------------- captura livre: medidas sem gabarito
+DIVISAO_MAOS = 60          # estimativa: Dó central para cima = MD (o relatório diz que é estimativa)
+FIGURAS_REL = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0)
+
+
+def _grupos(toc, janela=0.04):
+    """Ataques quase juntos (acorde) viram um grupo: {t, ps, off_max, vel}."""
+    gs = []
+    for n in sorted(toc, key=lambda x: x["t"]):
+        if gs and n["t"] - gs[-1]["t"] <= janela:
+            g = gs[-1]
+            g["ps"].append(n["p"])
+            g["off"] = max(g["off"], n["off"] or n["t"])
+            g["notas"].append(n)
+        else:
+            gs.append({"t": n["t"], "ps": [n["p"]], "off": n["off"] or n["t"], "notas": [n]})
+    for g in gs:
+        g["ps"] = sorted(set(g["ps"]))
+    return gs
+
+
+def _pulso_global(iois):
+    """Pulso mais provável: a mediana dos intervalos 'curtos' (os longos são figuras longas ou paradas)."""
+    if not iois:
+        return None
+    m = st.median(iois)
+    curtos = [x for x in iois if x <= 1.6 * m]
+    return st.median(curtos) if curtos else m
+
+
+def _medidas_sem_gabarito(toc, grade=None):
+    gs = _grupos(toc)
+    out = {"hesitacoes": [], "recomecos": [], "andamento": None, "vel_cv_pct": None, "maos_estimadas": None}
+    v = [x["vel"] for x in toc]
+    if len(v) >= 2 and _media(v):
+        out["vel_cv_pct"] = _r(100 * st.pstdev(v) / _media(v))
+    if len(gs) < 4:
+        return out
+    iois = [b["t"] - a["t"] for a, b in zip(gs, gs[1:])]
+    pulso = _pulso_global(iois)
+
+    def onde(k):
+        g = gs[k]
+        txt = {"t_s": round(g["t"] - gs[0]["t"], 2), "nota_n": k + 1,
+               "antes": "+".join(nome_pt(p) for p in gs[k - 1]["ps"]) if k else None,
+               "depois": "+".join(nome_pt(p) for p in g["ps"])}
+        if grade and grade.get("t0") is not None and grade.get("spb"):
+            b = (g["t"] - (grade.get("latencia_s") or 0) - grade["t0"]) / grade["spb"]
+            bpc = grade.get("bpc") or 4
+            txt["compasso"] = int(b // bpc) + 1
+        return txt
+
+    # hesitações: intervalo > 2× o pulso local e o som parou (nota longa segurada não é hesitação)
+    paradas = set()
+    for k in range(1, len(gs)):
+        gap = gs[k]["t"] - gs[k - 1]["t"]
+        viz = [x for x in iois[max(0, k - 9):k - 1] if x <= 1.6 * pulso] or [pulso]
+        local = st.median(viz)
+        silencio = gs[k]["t"] - max(g["off"] for g in gs[max(0, k - 4):k])
+        if gap > 2 * local and gap > 0.45 and silencio > 0.35 * gap:
+            paradas.add(k)
+            out["hesitacoes"].append({**onde(k), "pausa_s": round(gap, 2), "pulso_local_s": round(local, 3)})
+    # recomeços: parou e voltou a tocar um trecho que já tinha tocado (3+ grupos iguais, recentes)
+    for k in sorted(paradas):
+        seq = [tuple(g["ps"]) for g in gs[k:k + 3]]
+        if len(seq) < 3:
+            continue
+        for i in range(max(0, k - 24), k):
+            if [tuple(g["ps"]) for g in gs[i:i + 3]] == seq:
+                out["recomecos"].append({**onde(k), "voltou_n": k - i,
+                                         "trecho": " ".join("+".join(nome_pt(p) for p in ps) for ps in seq)})
+                break
+    # andamento ao longo: cada intervalo dividido pela figura mais provável → duração do pulso
+    amostras = []
+    for k, x in enumerate(iois, start=1):
+        if k in paradas:
+            continue
+        fig = min(FIGURAS_REL, key=lambda f: abs(x / pulso - f))
+        if abs(x / pulso - fig) <= 0.25 * fig:
+            amostras.append((gs[k]["t"], x / fig))
+    if len(amostras) >= 8:
+        n = len(amostras)
+        partes = 4 if n >= 16 else 2
+        tam = n // partes
+        bpms = [round(60 / st.median([a[1] for a in amostras[j * tam:(j + 1) * tam if j < partes - 1 else n]]), 1)
+                for j in range(partes)]
+        # tendência pela reta (♩ × tempo) com todas as amostras: uma janela ruidosa não vira "acelerou"
+        xs, ys = [x[0] for x in amostras], [60 / x[1] for x in amostras]
+        # Theil–Sen (mediana das inclinações entre pares): uma figura mal lida não puxa a reta
+        incl = st.median([(ys[j] - ys[i]) / (xs[j] - xs[i]) for i in range(len(xs)) for j in range(i + 1, len(xs))
+                          if xs[j] - xs[i] > 1e-6] or [0.0])
+        my = st.median([y - incl * x for x, y in zip(xs, ys)])
+        ini = my + incl * xs[0]
+        var = round(100 * incl * (xs[-1] - xs[0]) / ini, 1) if ini else 0.0
+        meio = len(ys) // 2
+        h1, h2 = st.median(ys[:meio]), st.median(ys[meio:])
+        metades = 100 * (h2 - h1) / h1 if h1 else 0.0
+        # só é tendência se a reta e as metades concordam (ruído de iniciante não vira "acelerou")
+        tendencia = ("acelerou" if var >= 10 and metades >= 4 else
+                     "atrasou" if var <= -10 and metades <= -4 else "estável")
+        saltos = [abs(b - a) for a, b in zip(bpms, bpms[1:])]
+        j = saltos.index(max(saltos)) if saltos else 0
+        out["andamento"] = {"bpm_por_parte": bpms, "variacao_pct": var,
+                            "tendencia": tendencia,
+                            "maior_mudanca": f"da parte {j + 1} para a {j + 2} (de {partes})" if saltos else None,
+                            "bpm_estimado": round(60 / st.median([a[1] for a in amostras]), 1)}
+    # mãos pelo registro (estimativa)
+    md = [n for n in toc if n["p"] >= DIVISAO_MAOS]
+    me = [n for n in toc if n["p"] < DIVISAO_MAOS]
+    if md and me:
+        # "juntas": cada nota grave com a aguda mais próxima (até 120 ms) — assincronia de mãos juntas
+        dts, ts_md = [], sorted(n["t"] for n in md)
+        for n in me:
+            perto = min(ts_md, key=lambda t: abs(t - n["t"]))
+            if abs(perto - n["t"]) <= 0.12:
+                dts.append((perto - n["t"]) * 1000)
+        out["maos_estimadas"] = {
+            "estimativa": f"MD = do Dó central para cima, ME = abaixo (pelo registro; o MIDI não diz a mão)",
+            "notas_MD": len(md), "notas_ME": len(me),
+            "vel_media_MD": _r(_media([n["vel"] for n in md])), "vel_media_ME": _r(_media([n["vel"] for n in me])),
+            "juntas": len(dts), "assincronia_media_ms": _r(_media([abs(x) for x in dts])) if dts else None,
+            "quem_atrasa": (None if not dts or abs(_media(dts)) < 15 else ("MD" if _media(dts) > 0 else "ME"))}
+    return out
+
+
+def texto_analise_livre(a: dict) -> str:
+    """Relatório legível da captura livre (sem gabarito: medidas do que foi tocado, não certo/errado)."""
+    if not a.get("tocadas"):
+        return "Captura livre: nenhuma nota."
+    L = [f"Captura livre: {a['tocadas']} notas em {a.get('duracao_s')} s ({a.get('extensao')}); "
+         f"volume médio {a.get('vel_media')} (CV {a.get('vel_cv_pct')}%)" + (" · pedal usado" if a.get("pedal_usado") else "")]
+    an = a.get("andamento")
+    if an:
+        L.append(f"  Andamento (estimativa sem partitura): ♩≈{an['bpm_estimado']} — {an['tendencia']} "
+                 f"({an['variacao_pct']:+}% do começo ao fim; "
+                 f"por parte: {' → '.join(str(b) for b in an['bpm_por_parte'])})")
+    hs = a.get("hesitacoes") or []
+    L.append(f"  Hesitações: {len(hs)}" + ("" if not hs else " — " + "; ".join(
+        f"{h['pausa_s']} s antes de {h['depois']} (nota {h['nota_n']}, {h['t_s']} s"
+        + (f", c.{h['compasso']}" if h.get("compasso") else "") + ")" for h in hs[:5])))
+    rs = a.get("recomecos") or []
+    L.append(f"  Recomeços: {len(rs)}" + ("" if not rs else " — " + "; ".join(
+        f"aos {r['t_s']} s voltou {r['voltou_n']} notas ({r['trecho']})" for r in rs[:5])))
+    m = a.get("maos_estimadas")
+    if m:
+        L.append(f"  Mãos (estimativa pelo registro): MD {m['notas_MD']} notas vol. {m['vel_media_MD']}, "
+                 f"ME {m['notas_ME']} notas vol. {m['vel_media_ME']}"
+                 + (f"; juntas {m['juntas']}×, assincronia {m['assincronia_media_ms']} ms"
+                    + (f" ({m['quem_atrasa']} atrasa)" if m['quem_atrasa'] else "") if m["juntas"] else ""))
+    if a.get("vs_grade"):
+        L.append(f"  Contra o clique: desvio médio {a['vs_grade'].get('medio_abs')} ms")
+    return "\n".join(L)

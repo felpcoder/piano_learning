@@ -61,6 +61,18 @@ def simular(ex, bpm_real=None, jitter_ms=12.0, atraso_ms=0.0, erradas=None, falt
         t = t0 + b * spb + rng.gauss(0, 0.01)
         eventos.append({"t": round(t, 5), "tipo": "on", "nota": p, "vel": 50, "canal": 0})
         eventos.append({"t": round(t + 0.1, 5), "tipo": "off", "nota": p, "vel": 0, "canal": 0})
+    # numa tecla de verdade não dá para tocar de novo sem soltar: a nota repetida solta antes do novo ataque
+    por_tecla = {}
+    for e in eventos:
+        por_tecla.setdefault(e["nota"], []).append(e)
+    for evs in por_tecla.values():
+        ons = sorted(e["t"] for e in evs if e["tipo"] == "on")
+        pares = sorted(((a, b) for a, b in zip([e for e in evs if e["tipo"] == "on"], [e for e in evs if e["tipo"] == "off"])),
+                       key=lambda x: x[0]["t"])
+        for a, b in pares:
+            seg = [t for t in ons if t > a["t"] + 1e-9]
+            if seg and b["t"] > seg[0] - 0.02:
+                b["t"] = round(max(a["t"] + 0.03, seg[0] - 0.02), 5)
     eventos.sort(key=lambda e: (e["t"], e["tipo"] == "on"))
     grade = {"t0": t0, "spb": spb_alvo, "latencia_s": latencia_ms / 1000, "clique": "simulado"} if com_grade else None
     return eventos, grade

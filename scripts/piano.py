@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 if __name__ == "__main__":          # aula.py/web.py fazem `import piano`: que seja este mesmo módulo (AO_SALVAR único)
     sys.modules["piano"] = sys.modules[__name__]
 
-from avaliador import analise_livre, avaliar, relatorio_texto  # noqa: E402
+from avaliador import analise_livre, avaliar, relatorio_texto, texto_analise_livre  # noqa: E402
 from exercicios import (NIVEIS_RITMO, carregar_habilidades, carregar_peca, construir_acordes,  # noqa: E402
                         construir_escala, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo)
 from notacao import clave_para, cor, figuras_por_compasso, grade_ritmo, partitura, pauta, teclado  # noqa: E402
@@ -395,8 +395,10 @@ def cmd_capturar(args, cfg):
         eventos, grade = _capturar_livre(ent, args, cfg, segs), None
     ent.fechar()
     clique.fechar()
+    if grade is not None:
+        grade["bpc"] = tempos_por_compasso(args.compasso)
     res = analise_livre(eventos, grade, args.subdivisao)
-    print(json.dumps(res, ensure_ascii=False, indent=1))
+    print(texto_analise_livre(res))
     caminho = salvar_gravacao({"tipo": "livre", "habilidade": args.habilidade, "nome": args.nome, "porta": ent.nome,
                                "grade": grade, "bpm": args.bpm, "eventos": eventos, "analise": res},
                               args.nome or "livre", eventos, args.bpm)
@@ -1236,6 +1238,13 @@ def cmd_avaliar(args, cfg):
     else:
         ex = dados.get("exercicio")
         if not ex:
+            if dados.get("tipo") == "livre" or not dados.get("avaliacao"):
+                # captura livre: sem gabarito, só as medidas do que foi tocado (não é certo/errado)
+                from avaliador import analise_livre, texto_analise_livre
+                a = analise_livre(dados["eventos"], dados.get("grade"))
+                print(json.dumps(a, ensure_ascii=False, indent=1) if args.json else texto_analise_livre(a))
+                print(cor("  (sem partitura de referência: para certo/errado, use --exercicio NOME)", "cinza"))
+                return
             sys.exit("A captura não tem exercício associado; use --exercicio NOME.")
     av = avaliar(ex, dados["eventos"], dados.get("grade"))
     if args.json:
@@ -1299,7 +1308,11 @@ def _texto_registro(d: dict) -> str:
         return (f"Só notas (página): {v['acerto_pct']}% de primeira, {v['tempo_medio_s']} s/nota → "
                 f"{'APROVADO' if v['aprovado'] else 'não aprovado'}. " + " ".join(v.get("observacoes", [])))
     if tipo == "livre":
-        return "Captura livre: " + json.dumps(d.get("analise"), ensure_ascii=False)
+        from avaliador import analise_livre, texto_analise_livre
+        a = d.get("analise") or {}
+        if "hesitacoes" not in a and d.get("eventos"):           # captura antiga: recalcula as medidas novas
+            a = analise_livre(d["eventos"], d.get("grade"))
+        return texto_analise_livre(a)
     if d.get("avaliacao"):
         return relatorio_texto(d["avaliacao"])
     return json.dumps(d, ensure_ascii=False)[:2000]
