@@ -1096,6 +1096,206 @@ def t_planos_aceitam_teoria():
     assert any("tipo de pergunta desconhecido" in e for e in erros), erros
 
 
+# ---------------------------------------------------------------- canal professor → página
+@_ctx.contextmanager
+def _pagina_com_planos(porta):
+    import planos as PL
+    with _pagina_simulada(porta) as (P, url, req):
+        antigo = (PL.RAIZ, PL.PLANOS, PL.GRAV)
+        PL.RAIZ, PL.PLANOS, PL.GRAV = P.RAIZ, P.RAIZ / "planos", P.GRAV
+        PL.PLANOS.mkdir()
+        try:
+            yield P, url, req, PL
+        finally:
+            PL.RAIZ, PL.PLANOS, PL.GRAV = antigo
+
+
+def _plano_teoria(PL, ident, rodadas=1, titulo=None, comentario="Responda tocando."):
+    (PL.PLANOS / f"{ident}.json").write_text(_json.dumps({
+        "titulo": titulo or ident, "comentario": comentario, "habilidade": "TEO-01",
+        "etapas": [{"titulo": "Semitom", "rodadas": rodadas, "min_aprovadas": rodadas,
+                    "exercicio": {"modo": "teoria", "tipos": "passo", "n": 1, "raizes": "E"}}]},
+        ensure_ascii=False), encoding="utf-8")
+
+
+def _tocar_teoria(req, tentativas=("certa",), s=15):
+    """Uma rodada de teoria (1 pergunta) com o roteiro dado; devolve o resultado da rodada."""
+    return _rodada(req, {"teoria": [list(tentativas)], "pausa_s": 0.2}, s)
+
+
+def _aguardar_em_paralelo(url, q):
+    import aula as A
+    caixa = {}
+    th = _th.Thread(target=lambda: caixa.update(A._req(url + "/api/professor/aguardar" + q, timeout=40)), daemon=True)
+    th.start()
+    return th, caixa
+
+
+@teste
+def t_professor_planos_aparecem_sem_recarregar():
+    with _pagina_com_planos(18769) as (P, url, req, PL):
+        c0 = req("/api/aula")["planos_carimbo"]
+        assert req("/api/planos")["planos"] == [] and req("/api/info")["planos_carimbo"] == c0
+        _plano_teoria(PL, "p-novo")
+        c1 = req("/api/aula")["planos_carimbo"]
+        assert c1 != c0 and [p["id"] for p in req("/api/planos")["planos"]] == ["p-novo"]
+        assert req("/api/planos")["carimbo"] == c1
+        assert req("/api/aula")["planos_carimbo"] == c1                    # nada mudou: mesmo carimbo
+        _plano_teoria(PL, "p-novo", titulo="outro título bem maior")       # alterado
+        c2 = req("/api/aula")["planos_carimbo"]
+        assert c2 != c1 and req("/api/planos")["planos"][0]["titulo"] == "outro título bem maior"
+        (PL.PLANOS / "p-novo.json").unlink()                                 # apagado
+        assert req("/api/aula")["planos_carimbo"] not in (c1, c2) and req("/api/planos")["planos"] == []
+
+
+@teste
+def t_professor_abrir_valido_invalido_ocupado():
+    import planos as _PL  # noqa: F401
+    with _pagina_com_planos(18770) as (P, url, req, PL):
+        r = req("/api/professor/abrir", {"plano": "nao-existe"})
+        assert r["_http"] == 400 and "não existe" in r["erro"], r
+        (PL.PLANOS / "ruim.json").write_text(_json.dumps({"titulo": "ruim", "etapas": [
+            {"exercicio": {"modo": "teoria", "tipos": "acorde"}}]}), encoding="utf-8")
+        r = req("/api/professor/abrir", {"plano": "ruim"})
+        assert r["_http"] == 400 and r["erro"].startswith("plano inválido") and "acorde" in r["erro"], r
+        assert req("/api/professor/abrir", {})["_http"] == 400
+        pedido0 = req("/api/aula")["professor_pedido"]
+        _plano_teoria(PL, "p1", rodadas=2, comentario="Semitom: tecla vizinha.")
+        r = req("/api/professor/abrir", {"plano": "p1"})
+        assert r["ok"] and r["plano"]["id"] == "p1" and r["exercicio"].startswith("Teoria no piano"), r
+        info = req("/api/info")
+        assert info["plano"]["comentario"] == "Semitom: tecla vizinha." and info["fase"] == "pronto"
+        assert info["ex"]["modo"] == "teoria" and info["professor_pedido"] == pedido0 + 1
+        st = req("/api/professor/status")
+        assert st["plano"]["id"] == "p1" and st["plano"]["esperando_aluno_comecar"] and st["fase"] == "pronto"
+        assert info["plano"]["esperando_aluno"] and info["plano"]["decorrido_s"] == 0
+        # plano em andamento: não substitui sem pedir
+        _plano_teoria(PL, "p2")
+        r = req("/api/professor/abrir", {"plano": "p2"})
+        assert r["_http"] == 409 and "já tem o plano 'p1'" in r["erro"] and "--substituir" in r["erro"], r
+        # no meio de uma rodada: recusa
+        assert req("/api/simular/proxima", {"teoria": [["certa"]], "pausa_s": 2.5})["ok"]
+        assert req("/api/tocar", {})["ok"]
+        assert not req("/api/professor/status")["plano"]["esperando_aluno_comecar"]     # relógio começou no Espaço
+        r = req("/api/professor/abrir", {"plano": "p2", "substituir": True})
+        assert r["_http"] == 409 and "meio de uma rodada" in r["erro"], r
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 15)
+        # terminal usando o piano: recusa
+        t = req("/api/terminal/abrir", {"comando": "escala --tom C"})
+        r = req("/api/professor/abrir", {"plano": "p2", "substituir": True})
+        assert r["_http"] == 409 and "terminal" in r["erro"] and "escala --tom C" in r["erro"], r
+        req("/api/terminal/fechar", {"cliente": t["cliente"]})
+        # substituir: o p1 fica salvo como interrompido e o p2 abre
+        r = req("/api/professor/abrir", {"plano": "p2", "substituir": True})
+        assert r["ok"] and r["plano"]["id"] == "p2", r
+        ex = PL.execucoes()
+        assert ex["p1"][-1]["status"] == "interrompida" and not ex["p1"][-1]["aprovado"], ex
+        # exercício avulso (formato de etapa), sem arquivo em planos/
+        req("/api/plano/abandonar", {})
+        r = req("/api/professor/abrir", {"etapa": {"titulo": "Tríade de Ré menor", "exercicio":
+                                                   {"modo": "teoria", "tipos": "triade", "n": 1, "raizes": "D",
+                                                    "qualidades": "m"}}, "comentario": "3 notas juntas."})
+        assert r["ok"] and r["plano"]["id"].startswith("avulso-") and r["plano"]["comentario"] == "3 notas juntas."
+        assert not any(f.stem.startswith("avulso") for f in PL.PLANOS.glob("*.json"))      # não cria plano
+        req("/api/plano/abandonar", {})
+        r = req("/api/professor/abrir", {"etapa": {"modo": "teoria", "tipos": "passo", "n": 1}})   # só o exercício
+        assert r["ok"] and r["plano"]["etapas"][0]["modo"] == "teoria", r
+
+
+@teste
+def t_professor_aguardar_fim_de_sessao():
+    with _pagina_com_planos(18771) as (P, url, req, PL):
+        # timeout: devolve o estado atual, sem erro
+        r = req("/api/professor/aguardar?ate=fim_sessao&timeout=0.3")
+        assert r["evento"] == "timeout" and r["status"]["fase"] in ("ocioso", "pronto") and "_http" not in r, r
+        assert req("/api/professor/aguardar?ate=outra&timeout=0")["_http"] == 400
+        # aprovada (o professor já está esperando quando o aluno termina)
+        _plano_teoria(PL, "ok1")
+        assert req("/api/professor/abrir", {"plano": "ok1"})["ok"]
+        th, caixa = _aguardar_em_paralelo(url, "?ate=fim_sessao&timeout=30")
+        assert _esperar(lambda: req("/api/professor/status") and _ocupados(url) > 0, 3)
+        res = _tocar_teoria(req)
+        assert res["plano_fim"]["professor_aguardando"] is True                 # a página avisa o aluno
+        th.join(20)
+        assert caixa["evento"] == "fim_sessao" and caixa["aprovado"] and caixa["plano"] == "ok1", caixa
+        assert caixa["status"] == "concluida" and (P.RAIZ / caixa["arquivo"]).is_file()
+        # já visto: o próximo aguardar não devolve o mesmo
+        assert req("/api/professor/aguardar?ate=fim_sessao&timeout=0.2")["evento"] == "timeout"
+        # reprovada, e o professor só pergunta DEPOIS que acabou: não perde
+        _plano_teoria(PL, "nao1")
+        assert req("/api/professor/abrir", {"plano": "nao1"})["ok"]
+        res = _tocar_teoria(req, ([66], "certa"))
+        assert res["plano_fim"]["professor_aguardando"] is False
+        r = req("/api/professor/aguardar?ate=fim_sessao&timeout=5")
+        assert r["evento"] == "fim_sessao" and not r["aprovado"] and r["motivos"], r
+        # fim_rodada: cada rodada, na ordem
+        _plano_teoria(PL, "duas", rodadas=2)
+        assert req("/api/professor/abrir", {"plano": "duas"})["ok"]
+        _tocar_teoria(req)
+        r = req("/api/professor/aguardar?ate=fim_rodada&timeout=5")
+        assert r["evento"] == "fim_rodada" and r["aprovado"] and r["plano"] == "duas" and r["arquivo"], r
+        assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.2")["evento"] == "timeout"
+        # abandonada pelo aluno
+        th, caixa = _aguardar_em_paralelo(url, "?ate=fim_sessao&timeout=30")
+        assert _esperar(lambda: _ocupados(url) > 0, 3)
+        assert req("/api/plano/abandonar", {})["plano_fim"]["status"] == "interrompida"
+        th.join(20)
+        assert caixa["evento"] == "fim_sessao" and caixa["status"] == "interrompida" and not caixa["aprovado"], caixa
+        # desde=agora: ignora o que já passou
+        assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.2&desde=0")["evento"] == "fim_rodada"
+        assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.2&desde=agora")["evento"] == "timeout"
+
+
+def _ocupados(url):
+    import web as W
+    return W.E.prof["aguardando"]
+
+
+@teste
+def t_professor_na_cli():
+    import aula as A
+    with _pagina_com_planos(18772) as (P, url, req, PL):
+        antigo = A.servidor_url
+        A.servidor_url = lambda: url
+        try:
+            def cli(*argv):
+                args = P.construir_parser().parse_args(["professor", *argv])
+                buf = io.StringIO()
+                with _ctx.redirect_stdout(buf):
+                    try:
+                        args.func(args, {})
+                    except SystemExit as e:
+                        return f"SAIU: {e}"
+                return buf.getvalue()
+            assert "Nenhum plano em andamento" in cli("status") and "Aula: não está gravando" in cli("status")
+            assert cli("abrir", "nada").startswith("SAIU: ✗ plano 'nada' não existe")
+            _plano_teoria(PL, "cli1", titulo="Semitom na CLI")
+            out = cli("abrir", "cli1")
+            assert "✓ Aberto na página: Semitom na CLI" in out and "Espaço" in out, out
+            out = cli("status")
+            assert "Plano 'cli1'" in out and "etapa 1/1" in out and "esperando o aluno começar" in out, out
+            out = cli("aguardar", "--timeout", "0.3")
+            assert "ainda não houve fim de sessao" in out and "Plano 'cli1'" in out, out
+            _tocar_teoria(req)
+            out = cli("aguardar", "--timeout", "5")
+            assert "Sessão 'Semitom na CLI' terminou: APROVADA ✓" in out, out
+            assert "Sessão do professor 'Semitom na CLI'" in out                # o mesmo texto de ./piano ultimo
+            j = _json.loads(cli("aguardar", "--ate", "fim_rodada", "--desde", "0", "--json", "--timeout", "2"))
+            assert j["evento"] == "fim_rodada" and j["plano"] == "cli1"
+        finally:
+            A.servidor_url = antigo
+        A.servidor_url = lambda: None
+        try:
+            args = P.construir_parser().parse_args(["professor", "status"])
+            try:
+                args.func(args, {})
+                raise AssertionError("devia sair")
+            except SystemExit as e:
+                assert "./piano web --aula" in str(e)
+        finally:
+            A.servidor_url = antigo
+
+
 def main():
     falhas = 0
     for fn in TESTES:

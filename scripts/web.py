@@ -109,6 +109,10 @@ class Estado:
         self.t_base = time.perf_counter()
         self.fase_antes = None
         self.sim_proxima = None      # só --simular: roteiro da próxima rodada (testes)
+        # canal professor → página: eventos numerados (fim de rodada / fim de sessão de plano) para o
+        # long-poll de /api/professor/aguardar; "base" = até onde o professor já viu; "pedido" = nº de aberturas
+        self.prof = {"seq": 0, "eventos": [], "base": 0, "pedido": 0, "aguardando": 0, "ultimo_aberto": None}
+        self.prof_cond = threading.Condition()
         self.hub = A.Hub()           # gravação da aula + piano para os comandos de terminal
 
     def conectar(self):
@@ -727,6 +731,8 @@ def _executar(click, contagem):
                 res["plano"] = plano_publico()
                 if E.plano_fim and not E.plano:
                     res["plano_fim"] = E.plano_fim
+                    # a página diz ao aluno se o professor já está esperando (./piano professor aguardar)
+                    res["plano_fim"]["professor_aguardando"] = E.prof["aguardando"] > 0
             else:
                 E.sessao["rodadas"].append(rodada)
             E.resultado = res
@@ -736,6 +742,7 @@ def _executar(click, contagem):
         with E.lock:
             E.resultado = {"erro": f"{type(e).__name__}: {e}"}
             E.fase = "erro"
+    _eventos_da_rodada(E.resultado or {}, modo, ex)
 
 
 # ----------------------------------------------------------------- sessão
@@ -783,6 +790,153 @@ def fechar_sessao():
 
 
 # ----------------------------------------------------------------- planos do professor
+# ----------------------------------------------------------------- canal professor → página
+def _prof_evento(tipo, dados):
+    with E.prof_cond:
+        E.prof["seq"] += 1
+        ev = {"seq": E.prof["seq"], "tipo": tipo, "quando": time.strftime("%Y-%m-%dT%H:%M:%S"), **dados}
+        E.prof["eventos"] = (E.prof["eventos"] + [ev])[-200:]
+        E.prof_cond.notify_all()
+    return ev
+
+
+def _eventos_da_rodada(res, modo, ex):
+    """Depois de cada rodada: avisa quem está em /api/professor/aguardar (rodada e, se for o caso, fim do plano)."""
+    pf = res.get("plano_fim")
+    pl = res.get("plano") or {}
+    _prof_evento("fim_rodada", {"modo": modo, "titulo": ex.get("titulo") if ex else None,
+                                "aprovado": res.get("aprovado"), "arquivo": res.get("arquivo"),
+                                "erro": res.get("erro"), "observacoes": (res.get("observacoes") or [])[:5],
+                                "plano": pf["id"] if pf else pl.get("id"),
+                                "etapa": (pl.get("atual") if pl else None)})
+    if pf is not None:
+        _prof_evento("fim_sessao", {"plano": pf["id"], "titulo": pf["titulo"], "status": pf["status"],
+                                    "aprovado": pf["veredito"]["aprovado"], "arquivo": pf["arquivo"],
+                                    "motivos": pf["veredito"].get("motivos", []), "plano_fim": pf})
+
+
+def _evento_fim_plano(fim):
+    """Plano encerrado sem passar por uma rodada (abandonado, página encerrada, substituído pelo professor)."""
+    if fim:
+        _prof_evento("fim_sessao", {"plano": fim["id"], "titulo": fim["titulo"], "status": fim["status"],
+                                    "aprovado": fim["veredito"]["aprovado"], "arquivo": fim["arquivo"],
+                                    "motivos": fim["veredito"].get("motivos", []), "plano_fim": fim})
+
+
+def carimbo_planos():
+    """Muda quando um plano é criado, alterado ou apagado em planos/ (a página relê a lista sozinha)."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in sorted(PL.PLANOS.glob("*.json")):
+        try:
+            st_ = f.stat()
+        except OSError:
+            continue
+        h.update(f"{f.name}:{st_.st_mtime_ns}:{st_.st_size};".encode())
+    return h.hexdigest()[:16]
+
+
+def _ocupado_para_professor():
+    if E.fase in ("contagem", "tocando", "avaliando"):
+        return "o aluno está no meio de uma rodada; espere ela terminar (./piano professor aguardar --ate fim_rodada)"
+    if E.fase == "ouvindo":
+        return "a página está tocando o exemplo (Ouvir); tente de novo em alguns segundos"
+    t = E.hub.terminal_ativo()
+    if t:
+        return f"um comando de terminal está usando o piano ({t['comando']}); espere ele terminar"
+    return None
+
+
+def professor_abrir(par):
+    """Valida e abre um plano (ou um exercício avulso no formato de uma etapa) já pronto para o aluno tocar."""
+    if par.get("plano"):
+        d = PL.carregar(str(par["plano"]))
+    elif par.get("etapa") or par.get("exercicio"):
+        etapa = dict(par.get("etapa") or {"exercicio": par["exercicio"]})
+        if "exercicio" not in etapa and "modo" in etapa:      # mandou só o exercício: vira uma etapa
+            etapa = {"exercicio": etapa}
+        etapa.setdefault("titulo", par.get("titulo") or "Exercício do professor")
+        for k in ("rodadas", "ate_aprovar", "min_aprovadas", "max_rodadas", "andamento", "criterios"):
+            if k in par and k not in etapa:
+                etapa[k] = par[k]
+        d = PL.normalizar({"titulo": par.get("titulo") or etapa["titulo"], "comentario": par.get("comentario") or "",
+                           "habilidade": par.get("habilidade"), "aula": par.get("aula"), "etapas": [etapa]},
+                          "avulso-" + time.strftime("%Y%m%d-%H%M%S"))
+    else:
+        raise ValueError('diga o plano ({"plano": "<id>"}) ou o exercício ({"etapa": {...}})')
+    erros = PL.validar(d, lambda q: novo_exercicio(q, random.Random(0)))
+    if erros:
+        raise ValueError("plano inválido: " + "; ".join(erros))
+    ocupado = _ocupado_para_professor()
+    if ocupado:
+        return None, ocupado
+    if E.plano:
+        if not par.get("substituir"):
+            pl = E.plano
+            return None, (f"a página já tem o plano '{pl['def']['id']}' em andamento (etapa {pl['i'] + 1} de "
+                          f"{len(pl['def']['etapas'])}); espere terminar (./piano professor aguardar) ou use "
+                          "--substituir (o atual fica salvo como interrompido)")
+        _evento_fim_plano(salvar_plano(completa=False))
+    iniciar_plano(d)
+    modo, ex, q = _exercicio_do_plano()
+    with E.lock:
+        E.ex, E.modo, E.params = ex, modo, dict(q)
+        E.fase, E.resultado, E.prog, E.grade = "pronto", None, None, None
+    E.plano["espera_aluno"] = True                     # o relógio do plano começa no 1º Espaço, não agora
+    with E.prof_cond:
+        E.prof["pedido"] += 1
+        E.prof["base"] = E.prof["seq"]
+        E.prof["ultimo_aberto"] = {"plano": d["id"], "titulo": d["titulo"], "quando": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    return {"ok": True, "plano": plano_publico(), "exercicio": ex["titulo"], "seq": E.prof["seq"]}, None
+
+
+def professor_aguardar(ate="fim_sessao", timeout=900.0, desde=None):
+    """Long-poll: devolve o 1º evento do tipo pedido depois de `desde` (padrão: o que o professor ainda não viu)."""
+    if ate not in ("fim_sessao", "fim_rodada"):
+        raise ValueError("ate: fim_sessao ou fim_rodada")
+    timeout = max(0.0, min(float(timeout), 3600.0))
+    fim = time.monotonic() + timeout
+    with E.prof_cond:
+        base = E.prof["seq"] if desde == "agora" else (int(desde) if desde not in (None, "") else E.prof["base"])
+        E.prof["aguardando"] += 1
+        try:
+            while True:
+                ev = next((e for e in E.prof["eventos"] if e["seq"] > base and e["tipo"] == ate), None)
+                if ev:
+                    E.prof["base"] = max(E.prof["base"], ev["seq"])
+                    return {"evento": ate, **ev}
+                resta = fim - time.monotonic()
+                if resta <= 0:
+                    break
+                E.prof_cond.wait(min(resta, 1.0))
+        finally:
+            E.prof["aguardando"] -= 1
+    return {"evento": "timeout", "status": professor_status()}
+
+
+def professor_status():
+    pl = plano_publico()
+    out = {"fase": E.fase, "modo": E.modo, "exercicio": E.ex.get("titulo") if E.ex else None,
+           "bpm": E.ex.get("bpm") if E.ex and E.modo not in ("notas", "teoria") else None,
+           "piano": E.ent.nome if E.ent else None, "erro_piano": E.erro_piano,
+           "terminal": (E.hub.terminal_ativo() or {}).get("comando"), "gravacao_aula": _aula_status(),
+           "aula": E.aula, "seq": E.prof["seq"], "ultimo_aberto": E.prof["ultimo_aberto"],
+           "sessao_livre": None, "plano": None}
+    if pl:
+        et = pl["etapas"][pl["atual"]] if pl["atual"] < len(pl["etapas"]) else None
+        out["plano"] = {"id": pl["id"], "titulo": pl["titulo"], "etapa": pl["atual"] + 1, "etapas": len(pl["etapas"]),
+                        "etapa_titulo": et["titulo"] if et else None,
+                        "rodadas": len(et["rodadas"]) if et else None,
+                        "aprovadas": et["aprovadas"] if et else None,
+                        "min_aprovadas": et["min_aprovadas"] if et else None,
+                        "andamento": et.get("andamento") if et else None,
+                        "esperando_aluno_comecar": bool(E.plano and E.plano.get("espera_aluno")),
+                        "decorrido_s": pl["decorrido_s"]}
+    elif E.sessao["rodadas"]:
+        out["sessao_livre"] = {"modo": E.sessao["modo"], **(resumo_sessao(E.sessao) or {})}
+    return out
+
+
 def plano_publico():
     pl = E.plano
     if not pl:
@@ -792,8 +946,9 @@ def plano_publico():
     agora = time.time()
     return {"id": d["id"], "titulo": d["titulo"], "comentario": d["comentario"], "aula": pl["aula"],
             "habilidade": d.get("habilidade"), "atual": pl["i"], "aceite": PL.descrever_aceite(d),
-            "retorno": pl.get("retorno"),
-            "decorrido_s": round(agora - pl["t0"]), "estimado_s": pl["estimativa"]["total_s"],
+            "retorno": pl.get("retorno"), "esperando_aluno": bool(pl.get("espera_aluno")),
+            "decorrido_s": 0 if pl.get("espera_aluno") else round(agora - pl["t0"]),
+            "estimado_s": pl["estimativa"]["total_s"],
             "estimativa": pl["estimativa"],
             "etapas": [{"titulo": e["titulo"], "comentario": e["comentario"], "modo": e["exercicio"].get("modo", "leitura"),
                         "ate_aprovar": e["ate_aprovar"], **est,
@@ -805,7 +960,7 @@ def plano_publico():
 
 
 def iniciar_plano(ident):
-    d = PL.carregar(ident)
+    d = ident if isinstance(ident, dict) else PL.carregar(ident)
     erros = PL.validar(d, lambda par: novo_exercicio(par, random.Random(0)))
     if erros:
         raise ValueError("Plano com problema: " + "; ".join(erros))
@@ -874,6 +1029,19 @@ def salvar_plano(completa):
                       for k, (e, est) in enumerate(zip(d["etapas"], ver["etapas"]))]}
     E.plano = None
     return fim
+
+
+def _exercicio_do_plano():
+    """Partitura da etapa atual do plano ativo (com o ♩ da regra de andamento e os critérios da etapa)."""
+    et = E.plano["def"]["etapas"][E.plano["i"]]
+    par = dict(et["exercicio"])
+    if et.get("andamento"):                              # regra de andamento: ♩ da próxima rodada
+        par["bpm"] = PL.andamento_estado(et["andamento"], E.plano["rodadas"][E.plano["i"]])["bpm"]
+    if E.plano["def"].get("habilidade"):
+        par.setdefault("habilidade", E.plano["def"]["habilidade"])
+    modo, ex = novo_exercicio(par)
+    ex["criterios"].update(et.get("criterios") or {})
+    return modo, ex, par
 
 
 def marcar_aula(rel, aula):
@@ -1020,7 +1188,8 @@ class Handler(BaseHTTPRequestHandler):
                                "resumo": resumo_sessao(E.sessao)},
                     "ex": ex_publico(E.ex, E.modo) if E.ex else None, "fase": E.fase,
                     "plano": plano_publico(), "aulas": PL.aulas(), "aula": E.aula,
-                    "gravacao_aula": _aula_status(),
+                    "gravacao_aula": _aula_status(), "planos_carimbo": carimbo_planos(),
+                    "professor_pedido": E.prof["pedido"],
                     "resultado": E.resultado if E.fase == "resultado" else None})
             if u.path == "/api/status":
                 with E.lock:
@@ -1048,13 +1217,19 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/pecas":
                 return self._json({"pecas": listar_pecas()})
             if u.path == "/api/planos":
-                return self._json({"planos": PL.listar(), "ativo": plano_publico()})
+                return self._json({"planos": PL.listar(), "ativo": plano_publico(), "carimbo": carimbo_planos()})
+            if u.path == "/api/professor/status":
+                return self._json(professor_status())
+            if u.path == "/api/professor/aguardar":
+                return self._json(professor_aguardar(q.get("ate", "fim_sessao"), float(q.get("timeout", 900)),
+                                                     q.get("desde")))
             if u.path == "/api/gravacao":
                 return self._json(abrir_gravacao(q.get("arquivo", "")))
             if u.path == "/api/ping":
                 return self._json({"ok": True, "pid": os.getpid(), "simulado": E.simular, "perf": time.perf_counter()})
-            if u.path == "/api/aula":
-                return self._json(_aula_status())
+            if u.path == "/api/aula":                   # a página consulta a cada 2 s: leva os sinais do professor
+                return self._json(dict(_aula_status(), planos_carimbo=carimbo_planos(),
+                                       professor_pedido=E.prof["pedido"]))
             if u.path == "/api/aula/recente":
                 if E.hub.aula is None:
                     return self._json({"erro": "nenhuma aula gravando"}, 409)
@@ -1068,6 +1243,8 @@ class Handler(BaseHTTPRequestHandler):
                 E.hub.visto(ident)
                 return self._json({"seq": seq, "eventos": evs})
             return self._json({"erro": "não achei"}, 404)
+        except ValueError as e:                        # parâmetro errado: erro claro, sem traceback
+            return self._json({"erro": str(e)}, 400)
         except Exception as e:
             traceback.print_exc()
             return self._json({"erro": f"{type(e).__name__}: {e}"}, 500)
@@ -1087,14 +1264,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "espere a rodada terminar (ou pare)"}, 409)
                 fechou = None
                 if E.plano:
-                    et = E.plano["def"]["etapas"][E.plano["i"]]
-                    par = dict(et["exercicio"])
-                    if et.get("andamento"):              # regra de andamento: ♩ da próxima rodada
-                        par["bpm"] = PL.andamento_estado(et["andamento"], E.plano["rodadas"][E.plano["i"]])["bpm"]
-                    if E.plano["def"].get("habilidade"):
-                        par.setdefault("habilidade", E.plano["def"]["habilidade"])
-                    modo, ex = novo_exercicio(par)
-                    ex["criterios"].update(et.get("criterios") or {})
+                    modo, ex, par = _exercicio_do_plano()
                 else:
                     modo, ex = novo_exercicio(par)
                     chave = _chave_sessao(modo, ex)
@@ -1127,11 +1297,20 @@ class Handler(BaseHTTPRequestHandler):
                 if click == "nenhum":
                     click = "visual"
                 contagem = int(par.get("contagem") or E.cfg.get("contagem_padrao", 1))
+                if E.plano and E.plano.pop("espera_aluno", False):     # aberto pelo professor: conta daqui
+                    agora = time.time()
+                    E.plano["t0"] = agora
+                    E.plano["t_etapa"][E.plano["i"]] = agora
                 with E.lock:
                     E.parar, E.resultado, E.prog, E.grade = False, None, None, None
                     E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
                 threading.Thread(target=_executar, args=(click, contagem), daemon=True).start()
                 return self._json({"ok": True})
+            if u.path == "/api/professor/abrir":
+                out, ocupado = professor_abrir(par)
+                if ocupado:
+                    return self._json({"erro": ocupado}, 409)
+                return self._json(out)
             if u.path == "/api/plano/iniciar":
                 if E.fase in ("tocando", "avaliando"):
                     return self._json({"erro": "espere a rodada terminar"}, 409)
@@ -1147,6 +1326,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "nenhum plano em andamento"}, 409)
                 fim = salvar_plano(completa=False)
                 E.ex, E.fase, E.resultado = None, "ocioso", None
+                _evento_fim_plano(fim)
                 return self._json({"plano_fim": fim})
             if u.path == "/api/aula":
                 aula = par.get("aula") or None
@@ -1234,6 +1414,7 @@ class Handler(BaseHTTPRequestHandler):
                 out = fechar_sessao() if E.fase not in ("tocando", "avaliando") else {}
                 if E.plano and E.fase not in ("tocando", "avaliando"):
                     out["plano_fim"] = salvar_plano(completa=False)
+                    _evento_fim_plano(out["plano_fim"])
                 if E.hub.aula is not None:
                     out["aula_fim"] = E.hub.encerrar_aula("interrompida", "a página foi encerrada com a aula gravando")
                 threading.Thread(target=self.server.shutdown, daemon=True).start()

@@ -65,6 +65,19 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   gravando, ou o processo cair, deixa a aula **interrompida**; a próxima é aula nova).
   Arquivos: `gravacoes/AAAA-MM-DD/aula-HHMM.json` + `.mid` (e `.jsonl` enquanto grava). Sem a página aberta,
   `./piano aula recente` lê a última aula gravada (ou `--arquivo`).
+- **Canal professor → página** (use em vez de pedir F5 ou esperar o aluno dizer "pronto"):
+  `./piano professor abrir <id>` valida o plano e o abre na tela do aluno, já na 1ª partitura, com o seu
+  comentário; o aluno só aperta Espaço (o relógio do plano começa aí). Exercício avulso sem criar arquivo:
+  `./piano professor abrir --exercicio '{"titulo": "...", "exercicio": {...}, "rodadas": 3}' --comentario "..."`
+  (formato de uma etapa). Recusa com motivo claro se o aluno estiver no meio de uma rodada, se um comando de
+  terminal estiver usando o piano, se o plano for inválido, ou se já houver plano em andamento
+  (`--substituir` salva o atual como interrompido). Depois: `./piano professor aguardar` (bloqueia até a sessão
+  acabar — aprovada, reprovada ou abandonada — e imprime o mesmo relatório de `./piano ultimo`; `--ate fim_rodada`
+  para cada rodada; `--timeout 900` padrão; ao estourar mostra o estado, sem erro). Rode o `aguardar` em
+  segundo plano (`run_in_background`, timeout do Bash ≥ o `--timeout`) e siga conversando; nenhum fim se perde
+  (o próximo `aguardar` devolve o que ainda não foi visto; `--desde agora` ignora o que já passou).
+  `./piano professor status`: plano, etapa, rodadas, ♩, aula gravando, terminal. Plano novo ou alterado em
+  `planos/` aparece sozinho no seletor da página (sem F5). Precisa da página aberta (`./piano web --aula`).
 - **Planos de sessão** (`planos/<id>.json`, formato completo no topo de `scripts/planos.py`): você é quem
   escreve. Um plano = comentário geral + etapas (cada uma: exercício da página, nº de rodadas ou
   `ate_aprovar` com `max_rodadas`, `min_aprovadas`, comentário, `criterios` extras por rodada) + `aceite` da
@@ -138,6 +151,8 @@ mínimo micro/macro, ritmo da programação, gravação da aula) está em **`pro
 toda aula. Comandos de apoio para os blocos:
 - Preparação: `./piano progresso hoje` · último `historico/*.md` · `./piano portas` · `./piano catalogo` ·
   `./piano web --aula` (segundo plano; piano ligado antes) · `./piano aula status`.
+- Planos na página: escreva `planos/<id>.json` → `./piano planos --validar` → `./piano professor abrir <id>` →
+  `./piano professor aguardar` (segundo plano) → feedback do bloco com o relatório que ele devolve.
 - Revisão / assunto do dia: `./piano treino <ID>` (D1), planos da página e variações (D2–D4); comece
   abaixo do alvo (60–70% do ♩) e siga as regras de movimento do processo.
 - Leitura + ritmo: planos da página com trechos de `../musicas/`; `notas`/`ritmo`/`leitura` como aquecimento ou

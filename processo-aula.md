@@ -52,8 +52,12 @@ O aluno abre o Claude Code em `tutor/` e diz **"estou pronto pra aula"** (ou "au
 3. "O que eu fiz agora?" → `./piano aula recente` (últimos 30 s), `--s 90`, ou `--desde 14:32 [--ate 14:35]`:
    cada ataque com horário, Δ ms do anterior, notas, velocity e duração; acordes juntos (com o espalhamento);
    pedal; e as marcas de início/fim de exercício com o arquivo do exercício e se foi aprovado. `--json` dá tudo.
-4. Fechamento: `./piano aula encerrar` (estado **encerrada**), antes de fechar a página.
-5. Se a página fechar com a aula gravando (Encerrar, Ctrl+C) a aula vira **interrompida**; se o processo cair,
+4. Blocos com plano: o professor escreve o plano e roda `./piano professor abrir <id>` — a sessão aparece na
+   tela do aluno (sem F5), pronta; o aluno só aperta Espaço. O professor espera o fim com
+   `./piano professor aguardar` (em segundo plano), que devolve o veredito e o relatório: o aluno não precisa
+   dizer "pronto". `./piano professor status` mostra onde a página está.
+5. Fechamento: `./piano aula encerrar` (estado **encerrada**), antes de fechar a página.
+6. Se a página fechar com a aula gravando (Encerrar, Ctrl+C) a aula vira **interrompida**; se o processo cair,
    o que estava gravado é recuperado e marcado **interrompida** na próxima vez que a página abrir. Em ambos os
    casos a próxima é **uma aula nova** (arquivo novo).
 

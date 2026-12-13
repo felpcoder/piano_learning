@@ -7,7 +7,8 @@
 
 Os exercícios de leitura (notas, ritmo, primeira vista) rodam numa **página no navegador**: `./piano web`.
 A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só existe nesta máquina
-(endereço `127.0.0.1`), nada vai para a internet. Depois, diga "pronto": o professor lê o resultado sozinho.
+(endereço `127.0.0.1`), nada vai para a internet. Nas sessões que o professor abre, ele recebe o resultado
+sozinho quando você termina (a página avisa "O professor já recebeu o resultado"); fora delas, diga "pronto".
 
 ## Página de leitura (`./piano web`)
 - **Leitura: notas + ritmo.** Uma partitura nova a cada rodada. O metrônomo conta, um cursor anda pela partitura e
@@ -32,8 +33,9 @@ A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só exis
 - **Gravação da aula**: com a aula ligada, o topo da página mostra "● Gravando a aula". Tudo o que você toca
   fica gravado do começo ao fim (inclusive entre os exercícios). Os exercícios de terminal (`escala`, `tocar`,
   `treino`…) funcionam com a página aberta: o piano passa por ela (o topo mostra "⌨ Terminal usando o piano").
-- **Sessão do professor** (topo da página): o professor deixa roteiros prontos em `planos/`. Você escolhe, clica
-  em **Começar sessão** e a página conduz: etapa por etapa, rodada por rodada (cada rodada é uma partitura nova;
+- **Sessão do professor** (topo da página): o professor deixa roteiros prontos em `planos/` (aparecem na lista
+  sozinhos, sem F5). Na aula ele mesmo abre a sessão na sua tela (`./piano professor abrir`): é só apertar
+  **Espaço**. Fora da aula, você escolhe, clica em **Começar sessão** e a página conduz: etapa por etapa, rodada por rodada (cada rodada é uma partitura nova;
   **Espaço** gera a próxima e **Espaço** de novo toca), com o comentário do professor em cada etapa. No fim:
   **sessão APROVADA ou REPROVADA** pelos critérios do professor, com o motivo. "Abandonar" salva como interrompida.
 - **Aula**: cada sessão fica ligada a uma aula (data). Planos já vêm com a aula; sessões livres usam o seletor
@@ -45,6 +47,10 @@ A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só exis
 | `./piano web` | Abre a página de leitura no navegador (partitura de verdade, resultado colorido, sessões salvas); `--aula` já começa gravando a aula |
 | `./piano aula iniciar\|encerrar\|status\|recente [--s 30] [--desde 14:32]` | Gravação da aula inteira (precisa da página aberta); `recente` mostra o que você tocou agora há pouco |
 | `./piano planos [--validar]` | Lista as sessões do professor (`planos/`) e como foi cada uma |
+| `./piano professor abrir <id>` | O professor abre um plano direto na sua tela (sem F5): você só aperta Espaço. `--exercicio '<etapa JSON>'` abre um exercício avulso; `--substituir` troca o plano em andamento |
+| `./piano professor aguardar [--ate fim_sessao\|fim_rodada] [--timeout 900] [--json]` | Espera você terminar a sessão (ou a rodada) e mostra o resultado, sem você precisar avisar |
+| `./piano professor status` | O que a página está fazendo agora: plano, etapa, rodadas, ♩, aula gravando |
+| `./piano teoria --tipos passo,triade` | Teoria respondida no piano (tom/semitom, intervalos, tríades M/m, escala pela fórmula) |
 | `./piano sessao <arquivo> --aula AAAA-MM-DD --comentario "..."` | Liga uma sessão gravada a uma aula e/ou anota comentário do professor |
 | `./piano portas [--teste 10]` | Lista as portas MIDI; com `--teste`, mostra as notas que você toca |
 | `./piano calibrar [--click som\|piano]` | Mede o atraso do clique para medir seu timing com justiça (faça 1×) |

@@ -9,7 +9,7 @@ SCRIPT="$DIR/scripts/piano.py"
 CMD="${1:-}"
 
 case "$CMD" in
-  portas|calibrar|capturar|notas|ritmo|leitura|web|escala|acordes|tocar|treino|aula|teoria)
+  portas|calibrar|capturar|notas|ritmo|leitura|web|escala|acordes|tocar|treino|aula|teoria|professor)
     PYWIN="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["python_windows"])' "$DIR/config.json")"
     PYEXE="$(wslpath -u "$PYWIN")"
     if [ ! -x "$PYEXE" ]; then

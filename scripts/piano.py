@@ -1016,6 +1016,111 @@ def cmd_aula(args, cfg):
     A.cmd_aula(args, cfg)
 
 
+# ----------------------------------------------------------------- professor → página
+def _url_pagina():
+    import aula as A
+    url = A.servidor_url()
+    if not url:
+        sys.exit("✗ A página não está aberta. Abra com: ./piano web --aula   (em segundo plano; piano ligado antes)")
+    return url
+
+
+def _texto_status(s: dict) -> str:
+    linhas = []
+    pl = s.get("plano")
+    if pl:
+        anda = pl.get("andamento") or {}
+        linhas.append(f"Plano '{pl['id']}' — {pl['titulo']}: etapa {pl['etapa']}/{pl['etapas']}"
+                      + (f" ({pl['etapa_titulo']})" if pl.get("etapa_titulo") else "")
+                      + (f", {pl['rodadas']} rodada(s), {pl['aprovadas']}/{pl['min_aprovadas']} aprovadas"
+                         if pl.get("rodadas") is not None else "")
+                      + (f", ♩ {anda['bpm']} → alvo {anda['alvo']}" if anda else "")
+                      + (" · esperando o aluno começar (Espaço)" if pl.get("esperando_aluno_comecar") else "")
+                      + f" · {round((pl.get('decorrido_s') or 0) / 60, 1)} min")
+    elif s.get("sessao_livre"):
+        z = s["sessao_livre"]
+        linhas.append(f"Sessão livre ({z.get('modo')}): {z.get('aprovadas')}/{z.get('rodadas')} rodadas aprovadas")
+    else:
+        linhas.append("Nenhum plano em andamento.")
+    fase = {"ocioso": "parada", "pronto": "partitura na tela, esperando o aluno", "contagem": "contagem",
+            "tocando": "o aluno está tocando", "avaliando": "avaliando", "resultado": "mostrando o resultado",
+            "ouvindo": "tocando o exemplo (Ouvir)", "erro": "erro na última rodada"}.get(s.get("fase"), s.get("fase"))
+    linhas.append(f"Página: {fase}" + (f" — {s['exercicio']}" if s.get("exercicio") else "")
+                  + (f" (♩ {s['bpm']})" if s.get("bpm") else ""))
+    g = s.get("gravacao_aula") or {}
+    linhas.append("Aula: " + (f"gravando ({round((g['aula'].get('decorrido_s') or 0) / 60)} min)"
+                              if g.get("ativa") else "não está gravando") + (f" · marcada {s['aula']}" if s.get("aula") else ""))
+    if s.get("terminal"):
+        linhas.append(f"Terminal usando o piano: {s['terminal']}")
+    if not s.get("piano"):
+        linhas.append(f"Sem piano: {s.get('erro_piano') or '?'}")
+    return "\n".join(linhas)
+
+
+def _texto_evento(ev: dict) -> str:
+    """O mesmo relatório de ./piano ultimo, a partir do arquivo gravado (a fonte da verdade)."""
+    arq = ev.get("arquivo")
+    if arq and (RAIZ / arq).is_file():
+        d = json.loads((RAIZ / arq).read_text(encoding="utf-8"))
+        return cor(f"[{arq}] {d.get('quando')} · habilidade {d.get('habilidade') or '-'}", "cinza") + "\n" + _texto_registro(d)
+    if ev.get("erro"):
+        return f"Erro na rodada: {ev['erro']}"
+    return (f"{ev.get('titulo')}: {'aprovado' if ev.get('aprovado') else 'não aprovado'} "
+            f"({ev.get('status') or ''}, nada gravado)")
+
+
+def cmd_professor(args, cfg):
+    import aula as A
+    url = _url_pagina()
+    if args.acao == "status":
+        s = A._req(url + "/api/professor/status", timeout=10)
+        print(json.dumps(s, ensure_ascii=False, indent=1) if args.json else _texto_status(s))
+        return
+    if args.acao == "abrir":
+        if args.id:
+            corpo = {"plano": args.id}
+        elif args.exercicio:
+            try:
+                corpo = {"etapa": json.loads(args.exercicio)}
+            except json.JSONDecodeError as e:
+                sys.exit(f"✗ --exercicio não é JSON válido: {e}")
+        else:
+            sys.exit("✗ diga o plano (./piano professor abrir <id>) ou --exercicio '<etapa em JSON>'")
+        corpo.update({k: v for k, v in (("titulo", args.titulo), ("comentario", args.comentario),
+                                        ("habilidade", args.habilidade)) if v})
+        if args.substituir:
+            corpo["substituir"] = True
+        r = A._req(url + "/api/professor/abrir", corpo, timeout=60)
+        if r.get("erro"):
+            sys.exit(f"✗ {r['erro']}")
+        if args.json:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+            return
+        pl = r["plano"]
+        print(f"✓ Aberto na página: {pl['titulo']} ({len(pl['etapas'])} etapa(s)) — 1ª partitura: {r['exercicio']}")
+        print("  O aluno aperta Espaço para começar. Depois: ./piano professor aguardar")
+        return
+    if args.acao == "aguardar":
+        q = f"?ate={args.ate}&timeout={args.timeout}" + (f"&desde={args.desde}" if args.desde else "")
+        try:
+            ev = A._req(url + "/api/professor/aguardar" + q, timeout=args.timeout + 30)
+        except Exception as e:                    # página fechada no meio da espera
+            sys.exit(f"✗ a página parou de responder: {e}")
+        if ev.get("erro"):
+            sys.exit(f"✗ {ev['erro']}")
+        if args.json:
+            print(json.dumps(ev, ensure_ascii=False, indent=1))
+            return
+        if ev["evento"] == "timeout":
+            print(f"(passaram {args.timeout:g} s e ainda não houve {args.ate.replace('_', ' de ')})")
+            print(_texto_status(ev["status"]))
+            return
+        if ev["evento"] == "fim_sessao":
+            estado = {"concluida": "terminou", "interrompida": "foi INTERROMPIDA/abandonada"}.get(ev.get("status"), ev.get("status"))
+            print(cor(f"Sessão '{ev['titulo']}' {estado}: {'APROVADA ✓' if ev.get('aprovado') else 'REPROVADA ✗'}", "negrito"))
+        print(_texto_evento(ev))
+
+
 # ----------------------------------------------------------------- escala / acordes / peça / treino
 def ex_escala(args):
     return construir_escala(tom=args.tom, modo=args.modo, tipo=args.tipo, oitavas=args.oitavas, maos=args.maos,
@@ -1440,6 +1545,21 @@ def construir_parser():
     p.add_argument("--simular", action="store_true", help="piano simulado (para testar a página)")
     p.add_argument("--aula", action="store_true", help="já começa gravando a aula inteira")
     p.set_defaults(func=cmd_web)
+
+    p = sp.add_parser("professor", help="professor → página aberta: abrir plano, aguardar o resultado, status")
+    p.add_argument("acao", choices=["abrir", "aguardar", "status"])
+    p.add_argument("id", nargs="?", help="abrir: id do plano em planos/")
+    p.add_argument("--exercicio", help="abrir: exercício avulso no formato de uma etapa de plano (JSON)")
+    p.add_argument("--titulo", help="abrir avulso: título")
+    p.add_argument("--comentario", help="abrir avulso: comentário do professor")
+    p.add_argument("--habilidade", help="abrir avulso: habilidade (critérios dela valem)")
+    p.add_argument("--substituir", action="store_true",
+                   help="abrir: se já houver plano em andamento, salva-o como interrompido e abre o novo")
+    p.add_argument("--ate", choices=["fim_sessao", "fim_rodada"], default="fim_sessao", help="aguardar: até quando")
+    p.add_argument("--timeout", type=float, default=900, help="aguardar: segundos (padrão 900)")
+    p.add_argument("--desde", help="aguardar: nº do evento (padrão: o que você ainda não viu; 'agora' = só os novos)")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_professor)
 
     p = sp.add_parser("aula", help="gravação da aula inteira (vive dentro da página ./piano web)")
     p.add_argument("acao", choices=["iniciar", "encerrar", "status", "recente"])

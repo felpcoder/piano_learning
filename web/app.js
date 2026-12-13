@@ -72,6 +72,7 @@ function textoEstimativa(e) {
 function atualizarRelogio() {
   const el = document.getElementById("plano-relogio");
   if (!st.plano || !el) return;
+  if (st.plano.esperando_aluno) { el.textContent = `⏱ começa no Espaço · ~${minutos(st.plano.estimado_s)}`; return; }
   const dec = st.plano.decorrido_s + (performance.now() - st.planoT) / 1000;
   el.textContent = `⏱ ${mmss(dec)} de ~${minutos(st.plano.estimado_s)}`;
   el.classList.toggle("passou", dec > st.plano.estimado_s);
@@ -85,18 +86,21 @@ function preencherAulas(sel, atual, livre) {
     st.aulas.map(a => `<option value="${a}">${a}${a === hoje ? " (hoje)" : ""}</option>`).join("");
   sel.value = atual || "";
 }
-async function carregarPlanos() {
+async function carregarPlanos(selecionar) {
+  const sel = $("#plano-sel");
+  const antes = selecionar || sel.value;               // relê sem perder o plano que o aluno estava olhando
   try {
     const r = await api("/api/planos");
     st.planos = r.planos || [];
+    if (r.carimbo) st.carimbo = r.carimbo;
   } catch (e) { st.planos = []; }
-  const sel = $("#plano-sel");
   if (!st.planos.length) { sel.innerHTML = `<option value="">— nenhum plano do professor ainda —</option>`; $("#plano-comecar").disabled = true; return; }
   sel.innerHTML = st.planos.map(p => {
     const est = p.erro ? "⚠ com erro" : p.aprovado_alguma_vez ? "✓ já aprovado" : p.execucoes ? `✗ ${p.execucoes}× sem aprovar` : "novo";
     return `<option value="${esc(p.id)}">${esc(p.titulo)}${p.aula ? " · aula " + p.aula : ""} — ${est}</option>`;
   }).join("");
-  $("#plano-comecar").disabled = false;
+  if (antes && st.planos.some(p => p.id === antes)) sel.value = antes;
+  $("#plano-comecar").disabled = !!st.plano;
   mostrarInfoPlano();
 }
 function mostrarInfoPlano() {
@@ -175,7 +179,8 @@ function mostrarFimPlano(fim) {
     <ul>${fim.etapas.map(e => `<li>${e.passou ? "✓" : "✗"} ${esc(e.titulo)}: ${e.aprovadas}/${e.feitas} aprovadas (mínimo ${e.min_aprovadas})${e.duracao_s != null ? ` · ${minutos(e.duracao_s)}` : ""}</li>`).join("")}</ul>
     ${v.motivos.length ? `<div><b>Por quê:</b> ${v.motivos.map(esc).join("; ")}</div>` : ""}
     </div><div class="arq">${esc(fim.arquivo || "nada gravado")}</div>` + box.innerHTML;
-  aviso(v.aprovado ? "Sessão aprovada! Diga \"pronto\" ao professor." : "Sessão não aprovada. Diga \"pronto\" ao professor.", !v.aprovado, 8000);
+  const avisar = fim.professor_aguardando ? "O professor já recebeu o resultado." : "Diga \"pronto\" ao professor.";
+  aviso((v.aprovado ? "Sessão aprovada! " : "Sessão não aprovada. ") + avisar, !v.aprovado, 8000);
 }
 
 async function iniciar() {
@@ -198,19 +203,45 @@ async function iniciar() {
   desenharLegenda();
   st.aulas = st.info.aulas || [];
   preencherAulas($("#aula"), st.info.aula, true);
-  await carregarPlanos();
+  await carregarPlanos(st.info.plano && st.info.plano.id);
+  st.carimbo = st.info.planos_carimbo;
+  st.profPedido = st.info.professor_pedido;
   mostrarPlano(st.info.plano);
-  if (st.info.ex) {                     // recarregou a página: mostra o que estava na tela
-    st.ex = st.info.ex; st.fase = st.info.fase;
-    $("#modo").value = st.ex.modo; ajustarCampos(); desenharLegenda();
-    $("#titulo-ex").textContent = st.ex.titulo;
-    mostrarDicas(st.ex);
-    montarBatidas();
-    $("#tocar").disabled = false; $("#ouvir").disabled = false;
-    const r = st.info.resultado;
-    if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
-    else redesenhar();
-    if (["contagem", "tocando", "avaliando"].includes(st.fase)) { st.spb = 60 / st.ex.bpm; st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
+  if (st.info.ex) mostrarEstado(st.info);   // recarregou a página: mostra o que estava na tela
+}
+function mostrarEstado(info) {
+  st.ex = info.ex; st.fase = info.fase;
+  $("#modo").value = st.ex.modo; ajustarCampos(); desenharLegenda();
+  $("#titulo-ex").textContent = st.ex.titulo;
+  mostrarDicas(st.ex);
+  montarBatidas();
+  $("#tocar").disabled = false; $("#ouvir").disabled = st.ex.modo === "teoria";
+  $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
+  const r = info.resultado;
+  if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
+  else { limparResultado(); redesenhar(); }
+  if (["contagem", "tocando", "avaliando"].includes(st.fase)) { st.spb = 60 / st.ex.bpm; st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
+}
+
+// ----------------------------------------------------------------- professor → página (sem F5)
+const emRodada = () => st.ocupado || st.ouvindo || ["contagem", "tocando", "avaliando", "ouvindo"].includes(st.fase);
+async function sinaisDoProfessor(a) {
+  if (emRodada()) return;                      // nunca mexe na tela no meio de uma rodada: fica para o próximo ciclo
+  if (a.professor_pedido !== undefined && st.profPedido !== undefined && a.professor_pedido !== st.profPedido) {
+    st.profPedido = a.professor_pedido;
+    let info;
+    try { info = await api("/api/info"); } catch (e) { return; }
+    await carregarPlanos(info.plano && info.plano.id);
+    mostrarPlano(info.plano);
+    mostrarSessao({ rodadas: [], resumo: null });
+    if (info.ex) mostrarEstado(info);
+    if (info.plano) aviso(`O professor abriu: ${info.plano.titulo}. Aperte Espaço para começar.`, false, 10000);
+    return;
+  }
+  if (a.planos_carimbo && st.carimbo !== undefined && a.planos_carimbo !== st.carimbo) {
+    const n = st.planos.length;
+    await carregarPlanos();
+    if (st.planos.length > n && !st.plano) aviso("Plano novo do professor na lista.", false, 5000);
   }
 }
 function mostrarPiano() {
@@ -290,7 +321,7 @@ async function nova() {
     limparResultado();
     redesenhar();
     montarBatidas();
-    $("#tocar").disabled = false; $("#ouvir").disabled = false;
+    $("#tocar").disabled = false; $("#ouvir").disabled = r.ex.modo === "teoria";
     $("#tocar").focus();
   } catch (e) { aviso(e.message, true); }
   finally { st.ocupado = false; }
@@ -329,6 +360,9 @@ async function tocar() {
   salvarPrefs();
   try {
     await api("/api/tocar", { click: $("#click").value, contagem: $("#contagem").value });
+    if (st.plano && st.plano.esperando_aluno) {      // aberto pelo professor: o relógio começa agora
+      st.plano.esperando_aluno = false; st.plano.decorrido_s = 0; st.planoT = performance.now();
+    }
   } catch (e) { aviso(e.message, true); return; }
   finally { st.ocupado = false; }
   const semTempo = st.ex.modo === "notas" || st.ex.modo === "teoria";
@@ -371,7 +405,7 @@ async function consultar() {
     clearInterval(st.poll); st.poll = null; st.ouvindo = false; st.ultimoBeat = null;
     st.fase = st.faseAntes || "pronto";
     acenderBatida(null); if (st.desenho) st.desenho.moverCursor(null);
-    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = false; $("#parar").disabled = true;
+    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = !!(st.ex && st.ex.modo === "teoria"); $("#parar").disabled = true;
     return;
   }
   st.fase = s.fase;
@@ -387,7 +421,7 @@ async function consultar() {
     st.ultimoBeat = null;
     $("#contagem-grande").textContent = "";
     acenderBatida(null);
-    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = false; $("#parar").disabled = true;
+    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = !!(st.ex && st.ex.modo === "teoria"); $("#parar").disabled = true;
     if (s.fase === "erro") { aviso("Erro: " + (s.resultado && s.resultado.erro), true, 10000); return; }
     const r = s.resultado;
     redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas });
@@ -615,6 +649,7 @@ async function atualizarAula() {
   el.textContent = partes.join("  ·  ");
   el.classList.toggle("escondido", !partes.length);
   el.classList.toggle("terminal", !!a.terminal);
+  if (st.info) sinaisDoProfessor(a);
 }
 setInterval(atualizarAula, 2000);
 atualizarAula();
