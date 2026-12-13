@@ -203,6 +203,12 @@ function desenharPartitura(alvo, ex, op = {}) {
   const pautaDe = p => (!dupla ? pautas[0] : (p >= 60 ? "sol" : "fa"));
   const ambasMaos = ex.notas.some(n => n.mao === "MD") && ex.notas.some(n => n.mao === "ME");
   const pautaDaNota = n => (dupla && ambasMaos && (n.mao === "MD" || n.mao === "ME")) ? (n.mao === "MD" ? "sol" : "fa") : pautaDe(n.p);
+  // dinâmicas (p, f, cresc…): uma faixa embaixo da pauta da mão (ME → clave de Fá na pauta dupla)
+  const dins = ritmo ? [] : (ex.dinamicas || []).filter(s => s && s.tipo);
+  const pautaDaDin = s => (dupla ? (s.mao === "ME" ? "fa" : "sol") : pautas[0]);
+  const pautasComDin = new Set(dins.map(pautaDaDin));
+  const temDedos = !ritmo && op.modo !== "ritmo" && ex.notas.some(n => n.dedo !== null && n.dedo !== undefined && n.dedo !== "");
+  const compIni = ex.compasso_inicial || 1;
 
   // posição vertical (grau) de cada nota
   const grau = n => {
@@ -242,6 +248,7 @@ function desenharPartitura(alvo, ex, op = {}) {
   let yCursor = 0;
   const infoSis = [];
   const glifos = [];         // posições das cabeças por índice da nota
+  const yDedoTopo = {};      // altura do dedo mais alto (MD) por tempo: os rótulos de cima ficam acima dele
   const primeira = ex.notas.find(n => n.p !== null && n.p !== undefined);
   let ultimaPauta = dupla ? (primeira ? pautaDaNota(primeira) : "sol") : pautas[0];
 
@@ -260,19 +267,20 @@ function desenharPartitura(alvo, ex, op = {}) {
       if (t.b >= sis.compassos[0].ini - EPS && t.b <= sis.compassos[sis.compassos.length - 1].fim + EPS)
         (graus[pa] || (graus[pa] = [])).push(lerNome(nomeDeMidi(t.p)).pos);
     });
-    const topos = {};
+    const topos = {}, faixaDin = {};
     let y = yCursor;
     pautas.forEach((pa, k) => {
       const cl = CLAVES[pa];
       const gs = graus[pa] || [];
       const acima = Math.max(0, ...gs.map(g => g - cl.topo)) * HS;
-      const margemCima = Math.max(k === 0 ? (si === 0 ? 46 : 64) : 26, acima + 44);
+      const margemCima = Math.max(k === 0 ? (si === 0 ? 46 : 64) : 26, acima + 44) + (temDedos && pa !== "fa" ? 10 : 0);
       y += margemCima;
       topos[pa] = y;
       const abaixo = Math.max(0, ...gs.map(g => cl.base - g)) * HS;
-      y += 4 * LS + Math.max(k === pautas.length - 1 ? 40 : 18, abaixo + 34);
+      y += 4 * LS + Math.max(k === pautas.length - 1 ? 40 : 18, abaixo + 34) + (temDedos && pa === "fa" ? 14 : 0);
+      if (pautasComDin.has(pa)) { faixaDin[pa] = y + 16; y += 34; }   // abaixo dos números de ms
     });
-    infoSis.push({ topos, y0: yCursor, y1: y });
+    infoSis.push({ topos, y0: yCursor, y1: y, faixaDin });
     const yTopo = (pa) => topos[pa];
     const yDe = (pa, g) => yTopo(pa) + (CLAVES[pa].topo - g) * HS;
     const x0 = 6, x1 = x0 + sis.pref + sis.soma * escala;
@@ -307,6 +315,9 @@ function desenharPartitura(alvo, ex, op = {}) {
     if (dupla) svg += el("path", { d: `M${x0 - 1},${yA} C${x0 - 9},${yA + 20} ${x0 - 1},${yB - 50} ${x0 - 6},${(yA + yB) / 2} C${x0 - 1},${yA + 50} ${x0 - 9},${yB - 20} ${x0 - 1},${yB}`, fill: "none", stroke: "#1d1d1f", "stroke-width": 2 });
 
     let x = x0 + sis.pref;
+    // número do compasso no começo do sistema (sempre a partir do 2º sistema; no 1º se o trecho não começa no c. 1)
+    const nComp = compassos.indexOf(sis.compassos[0]) + compIni - ((ex.anacruse || 0) > EPS ? 1 : 0);
+    if (!ritmo && (si > 0 || compIni > 1) && nComp >= 1) svg += texto(x0 + 2, yA - 8, nComp, { class: "num-compasso" });
     sis.compassos.forEach((c, ci) => {
       ancoras.push({ b: c.ini, x: x + 2, sis: si });
       let xi = x + 14 * escala;
@@ -340,6 +351,28 @@ function desenharPartitura(alvo, ex, op = {}) {
               for (let g = cl.base - 2; g >= gmin; g -= 2) svg += linha(xc - 10, yDe(pa, g), xc + 10, yDe(pa, g), 1.2);
             }
             const coresN = ns.map(n => corDaNota(n.i, marcas, op));
+            const cimaH = cl.linhaUnica ? true : (gs.reduce((a, b) => a + b, 0) / gs.length < cl.meio);
+            const yTopoGrupo = Math.min(...gs.map(g => yDe(pa, g))), yBaseGrupo = Math.max(...gs.map(g => yDe(pa, g)));
+            // articulação (staccato/acento): do lado da cabeça, oposto à haste
+            const art = ns.find(n => n.art === "st") ? "st" : null, acento = ns.some(n => n.acento);
+            if (art || acento) {
+              const yArt = cimaH || f.base >= 4 ? yBaseGrupo + 11 : yTopoGrupo - 11;
+              if (art) svg += el("circle", { cx: xc, cy: yArt, r: 1.9, fill: coresN[0], class: "stacc" });
+              if (acento) svg += texto(xc - 5, yArt + (cimaH ? 12 : -6), ">", { class: "acento" });
+            }
+            // dedilhado: MD em cima da pauta de Sol, ME embaixo da de Fá (acorde: números empilhados)
+            const dedos = ns.filter(n => n.dedo !== null && n.dedo !== undefined && n.dedo !== "")
+              .sort((a, b) => grau(b) - grau(a)).map(n => String(n.dedo));
+            if (dedos.length) {
+              const embaixo = pa === "fa" || (!dupla && ns.every(n => n.mao === "ME"));
+              const yRef = embaixo ? Math.max(yBaseGrupo + (cimaH ? 0 : 3.5 * LS), yTopo(pa) + 4 * LS) + 16
+                                   : Math.min(yTopoGrupo - (cimaH ? 3.5 * LS : 0), yTopo(pa)) - 8;
+              const passo = 11, ordem = embaixo ? dedos.slice() : dedos.slice().reverse();
+              ordem.forEach((d, k) => {
+                svg += texto(xc, embaixo ? yRef + k * passo : yRef - k * passo, d, { class: "dedo", "text-anchor": "middle" });
+              });
+              if (!embaixo) yDedoTopo[it.b] = yRef - (ordem.length - 1) * passo;
+            }
             ns.forEach((n, k) => {
               const g = gs[k];
               const yy = yDe(pa, g);
@@ -351,7 +384,7 @@ function desenharPartitura(alvo, ex, op = {}) {
                 svg += el("circle", { cx: xc + 11, cy: naLinha ? yy - 3 : yy, r: 1.9, fill: cor });
                 if (f.ponto > 1) svg += el("circle", { cx: xc + 16, cy: naLinha ? yy - 3 : yy, r: 1.9, fill: cor });
               }
-              glifos[n.i] = { x: xc, y: yy, pa, sis: si, cor };
+              glifos[n.i] = { x: xc, y: yy, pa, sis: si, cor, dedoEmbaixo: !!(dedos.length && (pa === "fa" || (!dupla && ns.every(n => n.mao === "ME")))) };
             });
             if (f.base < 4) {
               const cima = cl.linhaUnica ? true : (gs.reduce((a, b) => a + b, 0) / gs.length < cl.meio);
@@ -428,21 +461,33 @@ function desenharPartitura(alvo, ex, op = {}) {
 
   // marcas (desvio, nota tocada, F) e extras
   let camadaMarcas = "";
+  // acorde (várias notas na mesma coluna/pauta): um número de ms só (o pior) e os "tocou" empilhados
+  const coluna = {}, pior = {};
   ex.notas.forEach((n, i) => {
     const g = glifos[i]; const m = marcas[i];
     if (!g || !m) return;
+    const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
+    const dev = m.status === "errada" || m.status === "faltou" ? Infinity : Math.abs(m.desvio_ms ?? -1);
+    if (!(k in pior) || dev > pior[k].dev) pior[k] = { i, dev };
+  });
+  ex.notas.forEach((n, i) => {
+    const g = glifos[i]; const m = marcas[i];
+    if (!g || !m) return;
+    const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
+    const nCol = coluna[k] = (coluna[k] || 0) + 1;
+    if (op.modo !== "notas" && m.status !== "errada" && pior[k].i !== i) return;
     const sisInfo = infoSis[g.sis];
     const topoP = sisInfo.topos[g.pa];
-    const yAbaixo = Math.max(g.y + 3.6 * LS, topoP + (ritmo ? 3 : 4) * LS + 26);
-    const yAcima = Math.min(g.y - 2.6 * LS, topoP - 14);
+    const yAbaixo = Math.max(g.y + 3.6 * LS, topoP + (ritmo ? 3 : 4) * LS + 26) + (g.dedoEmbaixo ? 14 : 0);
+    const yAcima = Math.min(g.y - 2.6 * LS, topoP - 14, yDedoTopo[n.b] !== undefined ? yDedoTopo[n.b] - 13 : Infinity);
     if (op.modo === "notas") {
       if (m.tentativas && m.tentativas.length) camadaMarcas += texto(g.x, yAcima, m.tentativas.map(nomePt).join(" "), { class: "rotulo erro", "text-anchor": "middle" });
       if (m.tempo_s !== null && m.tempo_s !== undefined) camadaMarcas += texto(g.x, yAbaixo, m.tempo_s.toFixed(1) + "s", { class: "rotulo", fill: g.cor, "text-anchor": "middle" });
       return;
     }
     if (m.status === "errada") {
-      camadaMarcas += texto(g.x, yAcima, "tocou " + nomePt(m.tocada), { class: "rotulo erro", "text-anchor": "middle" });
-      camadaMarcas += texto(g.x, yAbaixo, "✗", { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
+      camadaMarcas += texto(g.x, yAcima - (nCol - 1) * 12, "tocou " + nomePt(m.tocada), { class: "rotulo erro", "text-anchor": "middle" });
+      if (pior[k].i === i) camadaMarcas += texto(g.x, yAbaixo, "✗", { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
     } else if (m.status === "faltou") {
       camadaMarcas += texto(g.x, yAbaixo, "faltou", { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
     } else if (m.desvio_ms !== null && m.desvio_ms !== undefined) {
@@ -494,8 +539,35 @@ function desenharPartitura(alvo, ex, op = {}) {
     camadaTocadas += el("circle", { cx: q.x, cy: q.y, r: 3, class: "tocada" });
   });
 
+  // dinâmicas: letra no início do trecho; cresc/dim como "garfo" (quebra em sistemas se precisar)
+  let camadaDin = "";
+  const fimDoSis = si => Math.max(...ancoras.filter(p => p.sis === si).map(p => p.x));
+  const iniDoSis = si => Math.min(...ancoras.filter(p => p.sis === si).map(p => p.x));
+  dins.forEach(s => {
+    const pa = pautaDaDin(s);
+    const p0 = xDoTempo(s.de_b + EPS), p1 = xDoTempo(Math.max(s.de_b, (s.ate_b ?? s.de_b) - 0.05));
+    if (!p0 || !p1) return;
+    const rot = !dupla && s.mao ? ` (${s.mao})` : "";
+    if (s.tipo === "cresc" || s.tipo === "dim") {
+      for (let si = p0.sis; si <= p1.sis; si++) {
+        const yv = infoSis[si].faixaDin[pa];
+        if (yv === undefined) continue;
+        const xa = si === p0.sis ? p0.x : iniDoSis(si), xb = si === p1.sis ? p1.x + 8 : fimDoSis(si);
+        if (xb - xa < 10) continue;
+        const abre = s.tipo === "cresc";
+        // garfo: cresc abre para a direita, dim fecha
+        const [xBico, xBoca] = abre ? [xa, xb] : [xb, xa];
+        camadaDin += el("path", { d: `M${xBoca},${yv - 6} L${xBico},${yv} L${xBoca},${yv + 6}`, fill: "none",
+          stroke: "#1d1d1f", "stroke-width": 1.2, class: "garfo " + s.tipo });
+      }
+    } else {
+      const yv = infoSis[p0.sis].faixaDin[pa];
+      if (yv !== undefined) camadaDin += texto(p0.x - 4, yv + 5, s.tipo + rot, { class: "din" });
+    }
+  });
+
   alvo.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${H}" viewBox="0 0 ${largura} ${H}" class="partitura">` +
-    svg + `<g class="tocadas">${camadaTocadas}</g>` + camadaMarcas + camadaExtras +
+    svg + `<g class="tocadas">${camadaTocadas}</g>` + camadaDin + camadaMarcas + camadaExtras +
     `<g class="overlay"><line class="cursor" x1="-10" x2="-10" y1="0" y2="0"/><g class="ao-vivo"></g></g></svg>`;
   const svgEl = alvo.querySelector("svg");
   return {

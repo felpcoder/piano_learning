@@ -48,14 +48,63 @@
         <option value="leitura">Leitura: notas + ritmo</option>
         <option value="notas">Só notas (sem tempo)</option>
         <option value="ritmo">Só ritmo (qualquer tecla)</option>
+        <option value="tecnica">Técnica: escala, arpejo, acordes</option>
+        <option value="peca">Peça (trecho, mão)</option>
       </select>
     </label>
-    <label class="so-notas">Notas
+    <label class="so-tecnica">Tipo
+      <select id="t_tipo">
+        <option value="escala">escala</option>
+        <option value="arpejo">arpejo</option>
+        <option value="pentacorde">pentacorde (5 dedos)</option>
+        <option value="cadencia">cadência</option>
+        <option value="inversoes">inversões</option>
+        <option value="triades">tríades da escala</option>
+      </select>
+    </label>
+    <label class="so-tecnica">Tom
+      <select id="t_tom">
+        <option value="C">Dó</option><option value="G">Sol</option><option value="D">Ré</option>
+        <option value="F">Fá</option><option value="A">Lá</option><option value="E">Mi</option><option value="Bb">Si♭</option>
+      </select>
+    </label>
+    <label class="so-tecnica">Modo
+      <select id="t_modo">
+        <option value="maior">maior</option><option value="menor">menor</option>
+        <option value="menor-harmonica">menor harmônica</option>
+      </select>
+    </label>
+    <label class="so-tecnica so-peca">Mãos
+      <select id="t_maos"><option value="MD">MD</option><option value="ME">ME</option><option value="MJ">juntas</option></select>
+    </label>
+    <label class="so-tecnica so-escala">Oitavas
+      <select id="t_oitavas"><option value="1">1</option><option value="2">2</option></select>
+    </label>
+    <label class="so-tecnica so-escala">Figura
+      <select id="t_figura"><option value="q">semínimas</option><option value="e" selected>colcheias</option><option value="s">semicolcheias</option></select>
+    </label>
+    <label class="so-tecnica so-escala">Articulação
+      <select id="t_art"><option value="">padrão</option><option value="legato">legato</option><option value="staccato">staccato</option></select>
+    </label>
+    <label class="so-tecnica so-escala">Dinâmica
+      <select id="t_din"><option value="">—</option><option value="p-f">p → f</option><option value="f-p">f → p</option>
+        <option value="cresc-dim">cresc. e dim.</option><option value="md-forte">MD forte, ME suave</option></select>
+    </label>
+    <label class="so-tecnica so-escala">Movimento
+      <select id="t_mov"><option value="paralelo">paralelo</option><option value="contrario">contrário</option></select>
+    </label>
+    <label class="so-tecnica so-acordes">Progressão <input id="t_prog" size="10" value="I IV V I"></label>
+    <label class="so-tecnica so-acordes">Estilo
+      <select id="t_estilo"><option value="bloco">bloco</option><option value="quebrado">quebrado</option></select>
+    </label>
+    <label class="so-peca">Peça <select id="p_nome"></select></label>
+    <label class="so-peca">Compassos <input id="p_comp" size="5" placeholder="todos"></label>
+    <label class="so-leitura">Notas
       <select id="faixa"></select>
     </label>
-    <label class="so-notas">De <input id="de" size="4" placeholder="C4"></label>
-    <label class="so-notas">Até <input id="ate" size="4" placeholder="G4"></label>
-    <label class="so-notas">Acidentes
+    <label class="so-leitura">De <input id="de" size="4" placeholder="C4"></label>
+    <label class="so-leitura">Até <input id="ate" size="4" placeholder="G4"></label>
+    <label class="so-leitura">Acidentes
       <select id="acidentes">
         <option value="nenhum">nenhum (só teclas brancas)</option>
         <option value="alguns">alguns ♯ e ♭ soltos</option>
@@ -64,10 +113,10 @@
         <option value="F">Fá maior (Si♭)</option>
       </select>
     </label>
-    <label class="so-ritmo">Ritmo
+    <label class="so-gerado">Ritmo
       <select id="nivel"></select>
     </label>
-    <label class="so-notas">Saltos
+    <label class="so-leitura">Saltos
       <select id="saltos">
         <option value="1">só vizinhas</option>
         <option value="2" selected>até 3ª</option>
@@ -75,23 +124,23 @@
         <option value="4">até 5ª</option>
       </select>
     </label>
-    <label class="so-ritmo">Compasso
+    <label class="so-gerado">Compasso
       <select id="compasso">
         <option value="">sorteado</option>
         <option>4/4</option><option>3/4</option><option>2/4</option>
       </select>
     </label>
-    <label class="so-ritmo">Compassos <input id="compassos" type="number" min="1" max="8" value="2"></label>
+    <label class="so-gerado">Compassos <input id="compassos" type="number" min="1" max="8" value="2"></label>
     <label class="so-sem-tempo">Notas <input id="n" type="number" min="4" max="24" value="8"></label>
-    <label class="so-ritmo">♩ = <input id="bpm" type="number" min="30" max="160" value="60"></label>
-    <label class="so-ritmo">Metrônomo
+    <label class="so-tempo">♩ = <input id="bpm" type="number" min="30" max="160" value="60"></label>
+    <label class="so-tempo">Metrônomo
       <select id="click">
         <option value="som">som do PC</option>
         <option value="piano">no piano (fone)</option>
         <option value="visual">só visual</option>
       </select>
     </label>
-    <label class="so-ritmo">Contagem
+    <label class="so-tempo">Contagem
       <select id="contagem"><option value="1">1 compasso</option><option value="2">2 compassos</option></select>
     </label>
   </div>
@@ -108,6 +157,7 @@
   <div class="palco">
     <div class="partitura-box">
       <div class="titulo-ex" id="titulo-ex">Escolha o exercício e clique em <b>Nova partitura</b>.</div>
+      <div id="dicas-ex" class="dicas-ex"></div>
       <div id="batidas" class="batidas"></div>
       <div id="contagem-grande" class="contagem-grande"></div>
       <div id="partitura" class="partitura-area"></div>

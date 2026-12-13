@@ -129,3 +129,13 @@ svg.partitura .tocada { fill: var(--azul); opacity: .45; }
 
 .aula-rec { font-size: 13px; color: #b3261e; font-weight: 600; white-space: nowrap; }
 .aula-rec.terminal { color: #8a5a00; }
+/* técnica e peça */
+svg.partitura .dedo { font: 600 11px "Segoe UI", sans-serif; fill: #3d3d40; }
+svg.partitura .din { font: italic 700 16px Georgia, "Times New Roman", serif; fill: #1d1d1f; }
+svg.partitura .num-compasso { font: 11px "Segoe UI", sans-serif; fill: #77777c; }
+svg.partitura .acento { font: 700 14px sans-serif; fill: #1d1d1f; }
+.dicas-ex { color: var(--suave); font-size: 13px; margin: 2px 0 6px; white-space: pre-line; }
+.resultado ul.tec { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.resultado details.criterios { font-size: 13px; margin: 6px 0; }
+.resultado details.criterios li.sim { color: var(--verde); }
+.resultado details.criterios li.nao { color: var(--vermelho); }

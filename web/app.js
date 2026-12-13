@@ -23,7 +23,9 @@ function aviso(msg, erro = false, ms = 4000) {
 }
 
 // ----------------------------------------------------------------- preferências
-const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem"];
+const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem",
+  "t_tipo", "t_tom", "t_modo", "t_maos", "t_oitavas", "t_figura", "t_art", "t_din", "t_mov", "t_prog", "t_estilo", "p_nome", "p_comp"];
+const ACORDES = ["cadencia", "inversoes", "triades"];
 function salvarPrefs() {
   const o = {}; CAMPOS.forEach(c => (o[c] = $("#" + c).value));
   localStorage.setItem("piano-prefs", JSON.stringify(o));
@@ -37,9 +39,16 @@ function carregarPrefs() {
 function ajustarCampos() {
   const m = $("#modo").value;
   st.modo = m;
-  document.querySelectorAll(".so-notas").forEach(e => e.classList.toggle("escondido", m === "ritmo"));
-  document.querySelectorAll(".so-ritmo").forEach(e => e.classList.toggle("escondido", m === "notas"));
-  document.querySelectorAll(".so-sem-tempo").forEach(e => e.classList.toggle("escondido", m !== "notas"));
+  const acordes = ACORDES.includes($("#t_tipo").value);
+  const mostra = (sel, cond) => document.querySelectorAll(sel).forEach(e => e.classList.toggle("escondido", !cond));
+  mostra(".so-leitura", m === "leitura" || m === "notas");
+  mostra(".so-gerado", m === "leitura" || m === "ritmo");
+  mostra(".so-tempo", m !== "notas");
+  mostra(".so-sem-tempo", m === "notas");
+  mostra(".so-tecnica, .so-peca", false);
+  mostra(".so-tecnica", m === "tecnica");
+  mostra(".so-peca", m === "peca");
+  if (m === "tecnica") { mostra(".so-escala", !acordes); mostra(".so-acordes", acordes); }
 }
 
 // ----------------------------------------------------------------- início
@@ -141,7 +150,8 @@ function mostrarPlano(pl) {
   $("#plano-comentario").textContent = pl.comentario || "";
   $("#plano-etapas").innerHTML = pl.etapas.map((et, k) => {
     const cls = k === pl.atual ? "atual" : et.concluida ? (et.passou ? "passou" : "falhou") : "";
-    const meta = et.ate_aprovar ? `${et.aprovadas}/${et.min_aprovadas} aprovadas (máx. ${et.alvo})` : `${et.aprovadas} aprovadas · precisa ${et.min_aprovadas} de ${et.alvo}`;
+    let meta = et.ate_aprovar ? `${et.aprovadas}/${et.min_aprovadas} aprovadas (máx. ${et.alvo})` : `${et.aprovadas} aprovadas · precisa ${et.min_aprovadas} de ${et.alvo}`;
+    if (et.andamento) meta = `♩ ${et.andamento.bpm} → alvo ${et.andamento.alvo} · ${et.aprovadas}/${et.min_aprovadas} aprovadas no alvo (máx. ${et.alvo} rodadas)`;
     const tempo = et.concluida ? `levou ${minutos(et.duracao_s)} (est. ~${minutos(et.estimado_s)})` : `~${minutos(et.estimado_s)}`;
     return `<li class="${cls}"><b>${k + 1}. ${esc(et.titulo)}</b>${et.concluida ? (et.passou ? " ✓" : " ✗") : ""}<div class="plano-meta">${meta}</div><div class="plano-meta">${tempo}</div><div class="bolinhas">${bolinhas(et)}</div></li>`;
   }).join("");
@@ -173,6 +183,7 @@ async function iniciar() {
   Object.entries(st.info.niveis).forEach(([k, v]) => nv.add(new Option(`${k} · ${v}`, k)));
   $("#click").value = st.info.click_padrao === "nenhum" ? "som" : st.info.click_padrao;
   $("#contagem").value = String(st.info.contagem_padrao || 1);
+  await carregarPecas();
   carregarPrefs();
   ajustarCampos();
   mostrarPiano();
@@ -186,6 +197,7 @@ async function iniciar() {
     st.ex = st.info.ex; st.fase = st.info.fase;
     $("#modo").value = st.ex.modo; ajustarCampos(); desenharLegenda();
     $("#titulo-ex").textContent = st.ex.titulo;
+    mostrarDicas(st.ex);
     montarBatidas();
     $("#tocar").disabled = false; $("#ouvir").disabled = false;
     const r = st.info.resultado;
@@ -205,14 +217,47 @@ function desenharLegenda() {
     ? [[C.atual, "nota da vez"], [C.perfeito, "acertou de primeira"], [C.corrigida, "acertou depois de errar"]]
     : [[C.perfeito, "no tempo (±40 ms)"], [C.bom, "±80 ms"], [C.ok, "±120 ms"], [C.fora, "fora do tempo"], [C.errada, "nota errada"], [C.faltou, "faltou"]];
   $("#legenda").innerHTML = itens.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") +
-    (st.modo === "notas" ? "" : `<span>números = ms em relação ao clique (+ atrasado, − adiantado)</span>`);
+    (st.modo === "notas" ? "" : `<span>números embaixo = ms em relação ao clique (+ atrasado, − adiantado)</span>`) +
+    (st.modo === "tecnica" || st.modo === "peca" ? `<span>números pequenos em cima (MD) / embaixo (ME) = dedos</span>` : "");
 }
 
 // ----------------------------------------------------------------- exercício
+function comandoTecnica() {
+  const v = id => $("#" + id).value;
+  const tipo = v("t_tipo");
+  if (ACORDES.includes(tipo)) {
+    const modo = v("t_modo") === "maior" ? "maior" : "menor";
+    let c = `acordes --tipo ${tipo} --tom ${v("t_tom")} --modo ${modo} --maos ${v("t_maos")}`;
+    if (tipo === "cadencia") c += ` --progressao '${v("t_prog").replace(/'/g, "")}' --estilo ${v("t_estilo")}`;
+    return c;
+  }
+  let c = `escala --tipo ${tipo} --tom ${v("t_tom")} --modo ${v("t_modo")} --maos ${v("t_maos")} --figura ${v("t_figura")}`;
+  if (tipo !== "pentacorde") c += ` --oitavas ${v("t_oitavas")}`;
+  if (v("t_art")) c += ` --articulacao ${v("t_art")}`;
+  if (v("t_din")) c += ` --dinamica ${v("t_din")}`;
+  if (v("t_maos") === "MJ" && v("t_mov") === "contrario") c += " --movimento contrario";
+  return c;
+}
 function parametros() {
-  const o = {}; CAMPOS.forEach(c => (o[c] = $("#" + c).value));
+  const m = $("#modo").value;
+  const tempo = { bpm: $("#bpm").value, click: $("#click").value, contagem: $("#contagem").value };
+  if (m === "tecnica") return { modo: m, comando: comandoTecnica(), ...tempo };
+  if (m === "peca") {
+    const o = { modo: m, nome: $("#p_nome").value, ...tempo };
+    if ($("#p_comp").value.trim()) o.compassos = $("#p_comp").value.trim();
+    if ($("#t_maos").value !== "MJ") o.so_mao = $("#t_maos").value;
+    return o;
+  }
+  const o = {}; CAMPOS.filter(c => !/^[tp]_/.test(c)).forEach(c => (o[c] = $("#" + c).value));
   if (!o.de) delete o.de; if (!o.ate) delete o.ate;
   return o;
+}
+async function carregarPecas() {
+  try {
+    const { pecas } = await api("/api/pecas");
+    const sel = $("#p_nome");
+    sel.innerHTML = pecas.filter(p => !p.erro).map(p => `<option value="${esc(p.nome)}">${esc(p.titulo)} (${p.compassos} c.)</option>`).join("");
+  } catch (e) { /* sem peças */ }
 }
 async function nova() {
   if (st.ocupado || ["contagem", "tocando", "avaliando"].includes(st.fase)) return;
@@ -225,6 +270,7 @@ async function nova() {
     if (r.avisos && r.avisos.length) console.warn(r.avisos);
     st.ex = r.ex; st.fase = "pronto";
     $("#titulo-ex").textContent = r.ex.titulo;
+    mostrarDicas(r.ex);
     limparResultado();
     redesenhar();
     montarBatidas();
@@ -232,6 +278,11 @@ async function nova() {
     $("#tocar").focus();
   } catch (e) { aviso(e.message, true); }
   finally { st.ocupado = false; }
+}
+function mostrarDicas(ex) {
+  // o texto do terminal repete notas e dedos (a partitura já mostra): fica só o resto (articulação, dicas…)
+  const linhas = (ex && ex.texto || []).map(t => String(t).trim()).filter(t => t && !/^(MD|ME) (notas|dedos):/.test(t));
+  $("#dicas-ex").innerHTML = linhas.map(esc).join("<br>");
 }
 function redesenhar(op = {}) {
   if (!st.ex) return;
@@ -364,10 +415,41 @@ function mostrarResultado(alvo, r, modo) {
             <div><b>${r.desvio_medio_ms ?? "–"} ms</b><small>desvio médio do clique</small></div>
             <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>`;
   }
+  if (r.tecnica && (modo === "tecnica" || modo === "peca")) {
+    const n = r.notas, t = r.tecnica;
+    nums = `<div><b>${n.certas}/${n.total}</b><small>notas certas</small></div>
+            <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>
+            <div><b>${r.desvio_medio_ms ?? "–"} ms</b><small>desvio médio${t.desvio_max_ms != null ? ` (máx. ${t.desvio_max_ms})` : ""}</small></div>
+            <div><b>♩ ${t.bpm_real ?? "–"}</b><small>alvo ${t.bpm_alvo ?? "–"}${t.hesitacoes ? ` · ${t.hesitacoes} parada(s)` : ""}</small></div>`;
+  }
   alvo.innerHTML = `<div class="veredito ${r.aprovado ? "ok" : "nao"}">${r.aprovado ? "✓ Passou" : "✗ De novo"}</div>
-    <div class="nums">${nums}</div>
+    <div class="nums">${nums}</div>${r.tecnica && (modo === "tecnica" || modo === "peca") ? blocoTecnica(r.tecnica) : ""}
     ${r.observacoes && r.observacoes.length ? `<ul>${r.observacoes.slice(0, 5).map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
     <div class="arq">${esc(r.arquivo || "")}</div>`;
+}
+function blocoTecnica(t) {
+  const itens = [];
+  if (t.maos) {
+    const d = t.maos.md_menos_me_ms;
+    const quem = Math.abs(d) < 8 ? "mãos juntas" : d > 0 ? `MD atrasa ${Math.round(d)} ms` : `ME atrasa ${Math.round(-d)} ms`;
+    itens.push(`Mãos juntas: assincronia ${t.maos.assincronia_media_ms} ms (${quem})`);
+  }
+  if (t.acordes) itens.push(`Acordes: notas espalhadas ${t.acordes.espalhamento_medio_ms} ms em média`);
+  const art = t.articulacao || {};
+  if (art.legato) itens.push(`Legato: ${art.legato.pct_ok}% das notas ligadas`);
+  if (art.staccato) itens.push(`Staccato: ${art.staccato.pct_ok}% das notas curtas`);
+  if (t.dinamica && t.dinamica.cv_pct != null) {
+    let s = `Volume: média ${t.dinamica.vel_media}, irregularidade ${t.dinamica.cv_pct}%`;
+    if (t.dinamica.vel_media_MD != null && t.dinamica.vel_media_ME != null) s += ` · MD ${t.dinamica.vel_media_MD} × ME ${t.dinamica.vel_media_ME}`;
+    itens.push(s);
+  }
+  ((t.dinamica || {}).checagens || []).filter(c => c.ok !== undefined).forEach(c =>
+    itens.push(`${c.ok ? "✓" : "✗"} ${c.tipo}${c.mao ? " " + c.mao : ""}: ${c.comparado_com ? `diferença ${c.diferenca} de velocity` : `média ${c.vel_media}`}`));
+  const susp = ((t.dedilhado || {}).passagens || []).filter(p => p.suspeita);
+  if (susp.length) itens.push("Passagem do polegar: " + susp.map(p => `${p.mao} ${p.nota} (c. ${p.comp}) ${p.atraso_ms > 0 ? "+" : ""}${Math.round(p.atraso_ms)} ms`).join("; "));
+  const crit = (t.criterios || []).map(c => `<li class="${c.ok ? "sim" : "nao"}">${c.ok ? "✓" : "✗"} ${esc(c.desc)} <small>[${esc(c.valor ?? "não medido")}]</small></li>`).join("");
+  return `${itens.length ? `<ul class="tec">${itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+    ${crit ? `<details class="criterios"><summary>Critérios (${(t.criterios || []).filter(c => c.ok).length}/${(t.criterios || []).length})</summary><ul>${crit}</ul></details>` : ""}`;
 }
 function mostrarSessao(s) {
   if (!s) return;
@@ -390,7 +472,7 @@ async function fimSessao() {
 }
 
 // ----------------------------------------------------------------- sessões salvas
-const NOME_MODO = { leitura: "Leitura (notas + ritmo)", notas: "Só notas", ritmo: "Só ritmo" };
+const NOME_MODO = { leitura: "Leitura (notas + ritmo)", notas: "Só notas", ritmo: "Só ritmo", tecnica: "Técnica", peca: "Peça" };
 async function carregarSessoes() {
   const alvo = $("#lista-sessoes");
   alvo.textContent = "Carregando…";
@@ -419,7 +501,7 @@ function cartaoLivre(s) {
   const quando = (s.quando || "").replace("T", " ").slice(0, 16);
   const det = [s.nivel && s.modo !== "notas" ? `ritmo nível ${s.nivel}` : null, (s.faixa || []).join("–") || null,
                s.bpm && s.modo !== "notas" ? `♩=${s.bpm}` : null, s.origem === "web" ? "página" : "terminal"].filter(Boolean).join(" · ");
-  return `<div class="cartao"><div class="cab"><b>${NOME_MODO[s.modo] || s.modo}</b><span class="${z.aprovado ? "sim" : "nao"}">${z.aprovado ? "aprovada" : "não aprovada"}</span></div>
+  return `<div class="cartao"><div class="cab"><b>${NOME_MODO[s.modo] || s.modo}${s.titulo ? ": " + esc(s.titulo) : ""}</b><span class="${z.aprovado ? "sim" : "nao"}">${z.aprovado ? "aprovada" : "não aprovada"}</span></div>
     <div class="meta">${quando} · ${det}${s.duracao_s ? ` · ⏱ ${minutos(s.duracao_s)}` : ""}</div>
     <div class="meta">${z.aprovadas ?? "?"}/${z.rodadas ?? "?"} rodadas · ${z.pct_notas_certas ?? "–"}% notas${z.desvio_medio_ms != null ? ` · desvio ${z.desvio_medio_ms} ms` : ""}${z.tempo_medio_s != null ? ` · ${z.tempo_medio_s} s/nota` : ""}</div>
     ${seletorAula(s)}
@@ -454,6 +536,7 @@ document.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () =>
   if (b.dataset.aba === "sessoes") carregarSessoes();
 }));
 $("#modo").addEventListener("change", () => { ajustarCampos(); desenharLegenda(); salvarPrefs(); });
+$("#t_tipo").addEventListener("change", () => { ajustarCampos(); salvarPrefs(); });
 $("#faixa").addEventListener("change", () => { $("#de").value = ""; $("#ate").value = ""; });
 $("#nova").addEventListener("click", nova);
 $("#tocar").addEventListener("click", tocar);
