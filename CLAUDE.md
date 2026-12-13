@@ -17,7 +17,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 - Seja honesto com os números. Se a captura falhou ou o dado não mede algo (ex.: o MIDI **não registra dedos**),
   diga isso.
 - Não invente notas de peças protegidas (Livro 1/2 da Leila Fletcher etc.): para virar exercício, o aluno dita
-  as notas da partitura dele, ou você escreve e ele confere com `./piano ver <peça>`.
+  as notas da partitura dele, ou você escreve e ele confere com `./piano ver <peça>`, ou ele **toca do livro com
+  clique** (`./piano capturar --bpm 60 --compasso 3/4 --nome x`) e `./piano transcrever <captura> --nome <peça>
+  --compasso 3/4 [--grade 0.5] [--divisao C4] [--anacruse 1] [--tom G]` gera o JSON marcado
+  "transcrito do aluno — conferir com o livro", com a lista do que ficou ambíguo. Sem clique, recusa.
+  Depois ele confere com `./piano ver <peça>` e você corrige o JSON com ele.
 
 ## Mapa da pasta
 | Caminho | Para quê |
@@ -143,7 +147,9 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 - Comandos úteis: `./piano ver <ID|peça|"escala --tom G">` (mostra pauta, dedos, teclado),
   `./piano treino <ID>` (roda o treino oficial da habilidade, com os critérios dela),
   `./piano resumo --desde AAAA-MM-DD` (tudo que foi praticado desde a data),
-  `./piano avaliar <captura.json> [--exercicio <peça>]` (reavaliar; serve para capturas livres).
+  `./piano avaliar <captura.json> [--exercicio <peça>]` (reavaliar; numa captura livre sem `--exercicio` mostra
+  as medidas sem gabarito: hesitações com o lugar, recomeços, andamento ao longo (estimativa), CV de volume e
+  MD×ME estimadas pelo registro — **não** é certo/errado; para isso, `--exercicio`).
 
 ## Protocolo da aula
 O passo a passo (investigação na 1ª aula, blocos da aula regular, escada de saturação D1–D5, aproveitamento

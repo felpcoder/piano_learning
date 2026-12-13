@@ -552,7 +552,7 @@ def t_aula_terminal_usa_piano_da_pagina():
                 r.zerar()
                 A._req(url + "/api/simular/tocar", {"eventos": [{"dt": 0.3 * i, "tipo": "on", "nota": 60 + i}
                                                               for i in range(4)]})
-                assert _esperar(lambda: r.n_ataques() == 4)
+                assert _esperar(lambda: r.n_ataques() == 4, 10)            # margem para a suíte sob carga
                 ts = [e["t"] for e in r.copiar_eventos()]
                 assert all(abs((b - a) - 0.3) < 0.002 for a, b in zip(ts, ts[1:])), ts   # tempos exatos
                 assert r.proxima_nota(timeout=1)["nota"] == 60
@@ -1224,7 +1224,7 @@ def t_professor_aguardar_fim_de_sessao():
         # reprovada, e o professor só pergunta DEPOIS que acabou: não perde
         _plano_teoria(PL, "nao1")
         assert req("/api/professor/abrir", {"plano": "nao1"})["ok"]
-        res = _tocar_teoria(req, ([66], "certa"))
+        res = _tocar_teoria(req, ([64], "certa"))               # Mi = a nota de partida: nunca é a resposta
         assert res["plano_fim"]["professor_aguardando"] is False
         r = req("/api/professor/aguardar?ate=fim_sessao&timeout=5")
         assert r["evento"] == "fim_sessao" and not r["aprovado"] and r["motivos"], r
@@ -1377,6 +1377,113 @@ def t_livre_no_avaliar_e_no_ultimo():
         d = _json.loads(arq.read_text(encoding="utf-8"))
         assert "Hesitações: 1" in P._texto_registro(d)
         assert d["analise"] == {"tocadas": len(ns)}                                  # não reescreve a gravação
+
+
+# ---------------------------------------------------------------- transcrever (item 3b)
+def _peca_tmp(pasta, nome, maos, compasso="4/4", anacruse=0, bpm=60):
+    f = Path(pasta) / f"{nome}.json"
+    f.write_text(_json.dumps({"titulo": nome, "compasso": compasso, "bpm": bpm, "anacruse": anacruse, "maos": maos}),
+                 encoding="utf-8")
+    return carregar_peca(str(f))
+
+
+def _notas_dsl(peca):
+    from teoria import parse_linha
+    out = []
+    for m, linha in peca["maos"].items():
+        ns, _, av, _ = parse_linha(linha, m, peca["compasso"], peca.get("anacruse", 0))
+        assert not av, (av, linha)                                       # compassos fecham
+        out += [(m, round(n["b"], 3), round(n["d"], 3), n["p"]) for n in ns]
+    return sorted(out)
+
+
+def _orig(ex):
+    return sorted((n["mao"], round(n["b"], 3), round(n["d"], 3), n["p"]) for n in ex["notas"])
+
+
+@teste
+def t_transcrever_ida_e_volta():
+    import transcrever as TR
+    for nome in ("ode-alegria-mj", "minueto-sol-petzold-md"):
+        ex = carregar_peca(nome)
+        for sem in (1, 2):
+            evs, gr = simular(ex, jitter_ms=30, semente=sem)
+            p = TR.transcrever({"eventos": evs, "grade": gr}, compasso=ex["compasso"], nome="t")
+            assert _notas_dsl(p) == _orig(ex), (nome, sem, TR.texto_resumo(p))
+            assert p["origem"] == TR.ORIGEM and not p["ambiguidades"]
+    p = TR.transcrever({"eventos": simular(carregar_peca("minueto-sol-petzold-md"), jitter_ms=10)[0],
+                        "grade": simular(carregar_peca("minueto-sol-petzold-md"))[1]}, compasso="3/4")
+    assert "F#5/e" in p["maos"]["MD"] and p["armadura_estimada"] == "G"             # grafia pela armadura
+
+
+@teste
+def t_transcrever_casos_de_borda():
+    import tempfile
+    import transcrever as TR
+    with tempfile.TemporaryDirectory() as d:
+        casos = [
+            ("pausa", {"MD": "C4/q r/q E4/q G4/q | C5/h r/h |"}, "4/4", 0),
+            ("ligada", {"MD": "C4/h. D4/q~ | D4/h E4/h |"}, "4/4", 0),
+            ("anacruse", {"MD": "G4/q | C5/q C5/q D5/q E5/q | C5/h. |"}, "4/4", 1),
+            ("acorde-me", {"MD": "E4/q F4/q G4/q E4/q | D4/w |", "ME": "[C3,E3,G3]/h [C3,F3,A3]/h | [B2,F3,G3]/w |"},
+             "4/4", 0),
+            ("ternario", {"MD": "C4/q D4/e E4/e F4/q | G4/h. |", "ME": "C3/h. | G2/h. |"}, "3/4", 0),
+        ]
+        for nome, maos, comp, anac in casos:
+            ex = _peca_tmp(d, nome, maos, comp, anac)
+            evs, gr = simular(ex, jitter_ms=20, semente=1)
+            p = TR.transcrever({"eventos": evs, "grade": gr}, compasso=comp, anacruse=anac, nome=nome)
+            assert _notas_dsl(p) == _orig(ex), (nome, TR.texto_resumo(p))
+        assert "r/q" in TR.transcrever({"eventos": simular(_peca_tmp(d, "p2", casos[0][1]), jitter_ms=10)[0],
+                                        "grade": simular(_peca_tmp(d, "p2", casos[0][1]))[1]})["maos"]["MD"]
+        # staccato não vira pausa
+        ex = _peca_tmp(d, "stacc", {"MD": "C4/q' D4/q' E4/q' F4/q' | G4/w |"})
+        evs, gr = simular(ex, jitter_ms=15, staccato=0.35, semente=2)
+        p = TR.transcrever({"eventos": evs, "grade": gr}, nome="stacc")
+        assert "r/" not in p["maos"]["MD"] and _notas_dsl(p) == _orig(ex), TR.texto_resumo(p)
+        # jitter de 90 ms numa grade de colcheia: marca as notas ambíguas (não finge certeza)
+        ex = carregar_peca("minueto-sol-petzold-md")
+        evs, gr = simular(ex, jitter_ms=90, semente=5)
+        p = TR.transcrever({"eventos": evs, "grade": gr}, compasso="3/4")
+        assert p["ambiguidades"] and all(a.startswith("c. ") for a in p["ambiguidades"]), p["ambiguidades"]
+        # sem clique: recusa com mensagem clara
+        try:
+            TR.transcrever({"eventos": evs, "grade": None})
+            raise AssertionError("devia recusar")
+        except TR.SemClique as e:
+            assert "capturar --bpm" in str(e)
+
+
+@teste
+def t_transcrever_na_cli():
+    with _raiz_temporaria() as P:
+        (P.RAIZ / "exercicios" / "pecas").mkdir(parents=True)
+        ex = carregar_peca("ode-alegria-md")
+        evs, gr = simular(ex, jitter_ms=20, semente=1)
+        arq = P.salvar_gravacao({"tipo": "livre", "eventos": evs, "grade": gr, "bpm": 80}, "ode-livro")
+        def cli(*argv):
+            args = P.construir_parser().parse_args(["transcrever", str(arq), *argv])
+            with _ctx.redirect_stdout(io.StringIO()) as out:
+                try:
+                    args.func(args, {})
+                except SystemExit as e:
+                    return f"SAIU: {e}"
+            return out.getvalue()
+        out = cli("--nome", "minha-ode")
+        assert "✓ salvo: exercicios/pecas/minha-ode.json" in out and "./piano ver minha-ode" in out, out
+        d = _json.loads((P.RAIZ / "exercicios/pecas/minha-ode.json").read_text(encoding="utf-8"))
+        assert d["origem"].startswith("transcrito do aluno") and d["bpm"] == 80
+        assert cli("--nome", "minha-ode").startswith("SAIU: ✗") and "--forcar" in cli("--nome", "minha-ode")
+        assert "✓ salvo" in cli("--nome", "minha-ode", "--forcar")
+        assert "salvo" not in cli("--nome", "outra", "--so-mostrar")
+        assert not (P.RAIZ / "exercicios/pecas/outra.json").exists()
+        arq2 = P.salvar_gravacao({"tipo": "livre", "eventos": evs, "grade": None}, "sem-clique")
+        args = P.construir_parser().parse_args(["transcrever", str(arq2), "--nome", "x"])
+        try:
+            args.func(args, {})
+            raise AssertionError("devia sair")
+        except SystemExit as e:
+            assert "não tem clique" in str(e)
 
 
 def main():

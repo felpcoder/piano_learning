@@ -61,7 +61,8 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 | `./piano acordes --tipo cadencia --maos MJ` | Cadências (`--progressao "I IV V7 I"`), `--tipo inversoes\|triades`, `--estilo quebrado` |
 | `./piano tocar ode-alegria-mj [--compassos 1-4] [--so-mao MD] [--bpm 60]` | Toca uma peça de `exercicios/` e avalia |
 | `./piano treino ESC-01` | Treino oficial de uma habilidade da ementa, com os critérios dela |
-| `./piano capturar [--bpm 80] --nome recital1` | Gravação livre (.json + .mid) |
+| `./piano capturar [--bpm 80] --nome recital1` | Gravação livre (.json + .mid); o relatório mostra hesitações, recomeços, andamento ao longo, volume e mãos (estimadas) |
+| `./piano transcrever <captura> --nome minha-peca --compasso 3/4` | Cria a peça a partir do que você tocou com clique (para conferir com o livro em `./piano ver`) |
 | `./piano ver ESC-01` / `./piano ver ode-alegria-mj` | Mostra a habilidade, ou a peça na pauta com dedilhado, sem tocar |
 | `./piano ultimo` / `./piano resumo --desde 2026-12-01` | Último resultado / tabela de tudo que você praticou |
 | `./piano progresso hoje` | O que revisar hoje (repetição espaçada) |

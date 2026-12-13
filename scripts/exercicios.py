@@ -284,6 +284,14 @@ def construir_ritmo(padrao: str, compasso="4/4", bpm=70, titulo=None, nivel=None
 
 
 # ----------------------------------------------------------------- peças / arquivos
+def _rel(caminho: Path) -> str:
+    """Caminho relativo à pasta do tutor (ou absoluto, se o arquivo estiver fora dela)."""
+    try:
+        return str(caminho.resolve().relative_to(RAIZ.resolve())).replace("\\", "/")
+    except ValueError:
+        return str(caminho).replace("\\", "/")
+
+
 def achar_arquivo(nome: str) -> Path:
     p = Path(nome)
     if p.exists():
@@ -315,7 +323,7 @@ def carregar_peca(nome: str, compassos: str | None = None) -> dict:
     ex = {"tipo": dados.get("tipo", "peca"), "titulo": dados.get("titulo", caminho.stem), "compasso": comp,
           "bpm": dados.get("bpm", 60), "anacruse": anac, "notas": notas, "dinamicas": dinamicas,
           "criterios": dados.get("criterios", {}), "texto": dados.get("texto", []), "avisos": avisos,
-          "habilidade": dados.get("habilidade"), "arquivo": str(caminho.relative_to(RAIZ)).replace("\\", "/"),
+          "habilidade": dados.get("habilidade"), "arquivo": _rel(caminho),
           "equilibrio": dados.get("equilibrio"), "art_padrao": ART.get(dados.get("articulacao_padrao"))}
     if not ex["equilibrio"]:
         ex.pop("equilibrio")

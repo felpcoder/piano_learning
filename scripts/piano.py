@@ -1018,6 +1018,30 @@ def cmd_aula(args, cfg):
     A.cmd_aula(args, cfg)
 
 
+# ----------------------------------------------------------------- transcrever (criar a peça tocando)
+def cmd_transcrever(args, cfg):
+    import transcrever as TR
+    p, dados = _carregar(args.captura)
+    divisao = ler_nota(args.divisao).midi if args.divisao else 60
+    try:
+        peca = TR.transcrever(dados, compasso=args.compasso, grade=args.grade, divisao=divisao,
+                              anacruse=args.anacruse, tom=args.tom, nome=args.nome, titulo=args.titulo)
+    except ValueError as e:
+        sys.exit(f"✗ {e}")
+    print(TR.texto_resumo(peca))
+    if args.so_mostrar:
+        return
+    destino = RAIZ / "exercicios" / "pecas" / f"{args.nome}.json"
+    if destino.exists() and not args.forcar:
+        sys.exit(f"✗ {destino.relative_to(RAIZ).as_posix()} já existe (use --forcar para substituir, ou outro --nome)")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(peca, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ex = carregar_peca(str(destino))
+    if ex.get("avisos"):
+        print(cor("  avisos do parser: " + "; ".join(ex["avisos"]), "amarelo"))
+    print(f"✓ salvo: {destino.relative_to(RAIZ).as_posix()} — confira: ./piano ver {args.nome}")
+
+
 # ----------------------------------------------------------------- professor → página
 def _url_pagina():
     import aula as A
@@ -1558,6 +1582,19 @@ def construir_parser():
     p.add_argument("--simular", action="store_true", help="piano simulado (para testar a página)")
     p.add_argument("--aula", action="store_true", help="já começa gravando a aula inteira")
     p.set_defaults(func=cmd_web)
+
+    p = sp.add_parser("transcrever", help="captura COM clique → peça na DSL (exercicios/pecas/), para conferir")
+    p.add_argument("captura", help="gravação de ./piano capturar --bpm N (precisa do clique)")
+    p.add_argument("--nome", required=True, help="nome do arquivo (exercicios/pecas/<nome>.json)")
+    p.add_argument("--compasso", default="4/4")
+    p.add_argument("--grade", type=float, default=0.5, help="menor figura: 0.25, 0.5 (colcheia) ou 1")
+    p.add_argument("--divisao", help="nota que separa as mãos (dela para cima = MD; padrão C4)")
+    p.add_argument("--anacruse", type=float, default=0.0, help="tempos de anacruse")
+    p.add_argument("--tom", help="armadura para a grafia (ex.: G, F, Bb); padrão: estimada")
+    p.add_argument("--titulo")
+    p.add_argument("--so-mostrar", action="store_true", help="só mostra, não grava")
+    p.add_argument("--forcar", action="store_true", help="substitui se já existir")
+    p.set_defaults(func=cmd_transcrever)
 
     p = sp.add_parser("professor", help="professor → página aberta: abrir plano, aguardar o resultado, status")
     p.add_argument("acao", choices=["abrir", "aguardar", "status"])
