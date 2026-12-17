@@ -1,0 +1,208 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:06:38",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-13-inv-ritmo-1-2",
+ "titulo": "Investigação — ritmo níveis 1 e 2",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Confirmação do nível 1 e sondagem do nível 2 (pausas). Mãos fora do teclado na contagem; segure as notas longas até o tempo seguinte.",
+ "aceite": [
+  "RIT-01 confirmação (♩=70): 3 de 3 rodadas aprovadas",
+  "RIT-02 pausas (♩=70): 3 de 3 rodadas aprovadas",
+  "Sessão: pelo menos 1 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T16:04:13",
+ "duracao_s": 137,
+ "estimado_s": 136,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "RIT-01 confirmação (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 1,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "x/h x/h | x/q x/q x/q x/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160437_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 26.3,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/h x/q x/q | x/w",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160502_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 75.0,
+     "desvio_medio_ms": 29.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/w | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160525_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 6.2,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    }
+   ],
+   "duracao_s": 63,
+   "estimado_s": 68,
+   "estimado_modelo_s": 58
+  },
+  {
+   "titulo": "RIT-02 pausas (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 2,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 3,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "x/h x/h | x/h r/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160552_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 23.5,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/h x/h | x/q x/q r/q r/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160615_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 24.7,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/q x/q r/h | x/h x/q r/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160638_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 25.9,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70
+     }
+    }
+   ],
+   "duracao_s": 73,
+   "estimado_s": 68,
+   "estimado_modelo_s": 58
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 3,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 5,
+  "pct_aprovadas": 83,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 22.7,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T16:55:19",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-a-frio",
+ "titulo": "Testes a frio: o que ficou da aula 1",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "Uma tentativa em cada, sem ensaiar e sem Ouvir. Errou, segue. Quero ver o que ficou depois de 4 dias.",
+ "aceite": [
+  "Clave de Fá, 25 notas: 1 de 1 rodadas aprovadas",
+  "Ritmo com pausas (♩=70): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mão direita (♩=60): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mão esquerda (♩=60): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mãos juntas (♩=60): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T16:50:41",
+ "duracao_s": 248,
+ "estimado_s": 156,
+ "degrau": null,
+ "conduta": {
+  "tipo": "a_frio",
+  "respeitada": false,
+  "violacoes": [
+   {
+    "tipo": "aquecido_antes",
+    "notas": 32,
+    "minutos": 0.9,
+    "rodada": 1,
+    "etapa": 2
+   },
+   {
+    "tipo": "aquecido_antes",
+    "notas": 36,
+    "minutos": 1.0,
+    "rodada": 1,
+    "etapa": 3
+   },
+   {
+    "tipo": "tocou_antes",
+    "notas": 2,
+    "primeiras": [
+     "Dó3",
+     "Ré3"
+    ],
+    "hora": "16:54:11",
+    "rodada": 1,
+    "etapa": 4
+   },
+   {
+    "tipo": "aquecido_antes",
+    "notas": 46,
+    "minutos": 1.1,
+    "rodada": 1,
+    "etapa": 4
+   },
+   {
+    "tipo": "aquecido_antes",
+    "notas": 63,
+    "minutos": 1.2,
+    "rodada": 1,
+    "etapa": 5
+   }
+  ]
+ },
+ "etapas": [
+  {
+   "titulo": "Clave de Fá, 25 notas",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "C4",
+    "n": 25
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "D3/q C3/q B2/q G2/q | A2/q B2/q C3/q B2/q | A2/q G2/q B2/q C3/q | B2/q A2/q B2/q A2/q | A2/q B2/q C3/q E3/q | F3/q F3/q G3/q B3/q | A3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/165227_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 20,
+     "notas_total": 25,
+     "erros": 5,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 3.04,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "C4",
+      "n": 25,
+      "conduta": "a_frio"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 76,
+   "estimado_s": 67,
+   "estimado_modelo_s": 56
+  },
+  {
+   "titulo": "Ritmo com pausas (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 2,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "aquecido_antes",
+      "notas": 32,
+      "minutos": 0.9,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": "x/q x/q r/q x/q | r/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-17/165309_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 75.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.0,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70,
+      "conduta": "a_frio"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "aquecido_antes",
+        "notas": 32,
+        "minutos": 0.9
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 42,
+   "estimado_s": 23,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Escala de Dó, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "aquecido_antes",
+      "notas": 36,
+      "minutos": 1.0,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/165358_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 1,
+     "notas_total": 15,
+     "erros": 15,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 31.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MD --figura e --bpm 60",
+      "conduta": "a_frio"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "aquecido_antes",
+        "notas": 36,
+        "minutos": 1.0
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 50,
+   "estimado_s": 22,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Escala de Dó, mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "tocou_antes",
+      "notas": 2,
+      "primeiras": [
+       "Dó3",
+       "Ré3"
+      ],
+      "hora": "16:54:11",
+      "rodada": 1
+     },
+     {
+      "tipo": "aquecido_antes",
+      "notas": 46,
+      "minutos": 1.1,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/165434_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 21.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos ME --figura e --bpm 60",
+      "conduta": "a_frio"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "tocou_antes",
+        "notas": 2,
+        "primeiras": [
+         "Dó3",
+         "Ré3"
+        ],
+        "hora": "16:54:11"
+       },
+       {
+        "tipo": "aquecido_antes",
+        "notas": 46,
+        "minutos": 1.1
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 36,
+   "estimado_s": 22,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Escala de Dó, mãos juntas (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MJ --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "aquecido_antes",
+      "notas": 63,
+      "minutos": 1.2,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/165519_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 37.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 60",
+      "conduta": "a_frio"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "aquecido_antes",
+        "notas": 63,
+        "minutos": 1.2
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 45,
+   "estimado_s": 22,
+   "estimado_modelo_s": 18
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Clave de Fá, 25 notas, Ritmo com pausas (♩=70), Escala de Dó, mão direita (♩=60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 5,
+  "aprovadas": 2,
+  "pct_aprovadas": 40,
+  "pct_notas_certas": 78.7,
+  "desvio_medio_ms": 29.9,
+  "tempo_medio_s": 3.04,
+  "aprovado": false
+ }
+}

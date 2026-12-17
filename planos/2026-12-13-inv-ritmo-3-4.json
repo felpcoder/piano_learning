@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-inv-ritmo-3-4",
+  "titulo": "Investigação — ritmo níveis 3 e 4",
+  "aula": "aula 1 - 20261213",
+  "comentario": "Sondagem: mínima pontuada (3/4, 2/4) e colcheias. Conte '1 e 2 e'. Segure as notas longas até o tempo seguinte.",
+  "etapas": [
+    {"titulo": "RIT-03 mínima pontuada, 3/4 e 2/4 (♩=72)", "habilidade": "RIT-03",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72}, "rodadas": 3, "min_aprovadas": 3,
+     "comentario": "Mínima pontuada = 3 tempos: '1-2-3' e solta."},
+    {"titulo": "RIT-04 colcheias (♩=72)", "habilidade": "RIT-04",
+     "exercicio": {"modo": "ritmo", "nivel": 4, "bpm": 72}, "rodadas": 3, "min_aprovadas": 3,
+     "comentario": "Conte '1 e 2 e': a colcheia cai no 'e'."}
+  ],
+  "aceite": {"min_etapas": 1}
+}

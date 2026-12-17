@@ -1,0 +1,89 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T15:52:26",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "avulso-20261213-155115",
+ "titulo": "Investigação — LEI-01 clave de Sol (confirmação)",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Confirmação. Âncora: Sol = 2ª linha; conte linha-espaço a partir dela.",
+ "aceite": [
+  "Investigação — LEI-01 clave de Sol (confirmação): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T15:51:15",
+ "duracao_s": 37,
+ "estimado_s": 56,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "Investigação — LEI-01 clave de Sol (confirmação)",
+   "exercicio": {
+    "modo": "notas",
+    "faixa": "sol-basica",
+    "n": 25
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "B4/q B4/q A4/q C5/q | A4/q B4/q C5/q D5/q | E5/q F5/q G5/q E5/q | D5/q E5/q F5/q G5/q | F5/q G5/q F5/q G5/q | F5/q G5/q F5/q G5/q | E5/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-13/155226_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 22,
+     "notas_total": 25,
+     "erros": 3,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.49,
+     "params": {
+      "modo": "notas",
+      "faixa": "sol-basica",
+      "n": 25
+     }
+    }
+   ],
+   "duracao_s": 37,
+   "estimado_s": 56,
+   "estimado_modelo_s": 56
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Investigação — LEI-01 clave de Sol (confirmação)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 88.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.49,
+  "aprovado": false
+ }
+}

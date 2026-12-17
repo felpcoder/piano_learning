@@ -1,0 +1,1408 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:13:48",
+ "comando": "treino RIT-00",
+ "tipo": "ritmo",
+ "habilidade": "RIT-00",
+ "nivel": 1,
+ "modo_ritmo": "ler",
+ "porta": "Digital Piano 0 (pela página)",
+ "exercicio": {
+  "tipo": "ritmo",
+  "titulo": "Leitura rítmica — nível 1 — 4/4 — ♩=72",
+  "compasso": "4/4",
+  "bpm": 72.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 1.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 2.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 3.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 4.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 5.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "b": 6.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 4.0
+   },
+   {
+    "b": 8.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "b": 9.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "b": 10.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 3.0
+   },
+   {
+    "b": 11.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 4.0
+   },
+   {
+    "b": 12.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 1.0
+   },
+   {
+    "b": 13.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 2.0
+   },
+   {
+    "b": 14.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 3.0
+   },
+   {
+    "b": 15.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 4.0
+   }
+  ],
+  "padrao": "x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q",
+  "avisos": [],
+  "nivel": 1,
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "criterios": {
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "texto": [],
+  "modo": "ritmo",
+  "duracao_b": 16.0,
+  "habilidade": "RIT-00"
+ },
+ "grade": {
+  "t0": 147.8011456333188,
+  "spb": 0.8333333333333334,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som"
+ },
+ "eventos": [
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 65,
+   "canal": 0,
+   "t": 147.8226
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 148.31307
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 65,
+   "canal": 0,
+   "t": 148.56921
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 149.11217
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 149.35276
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 149.84502
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 71,
+   "canal": 0,
+   "t": 150.13793
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 150.59282
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 71,
+   "canal": 0,
+   "t": 150.90646
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 151.41325
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 70,
+   "canal": 0,
+   "t": 151.65944
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 152.1727
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 152.42461
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 152.87763
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 69,
+   "canal": 0,
+   "t": 153.24951
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 153.67055
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 71,
+   "canal": 0,
+   "t": 153.97154
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 154.476
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 70,
+   "canal": 0,
+   "t": 154.7107
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 155.18823
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 155.47487
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 155.94283
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 66,
+   "canal": 0,
+   "t": 156.22297
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 156.70148
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 156.97704
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 157.4295
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 157.72215
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 158.17565
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 158.4645
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 158.9423
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 159.20578
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 159.67055
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 70,
+   "canal": 0,
+   "t": 159.93714
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 160.48038
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 160.71603
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 161.23624
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 64,
+   "canal": 0,
+   "t": 161.47512
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 162.01282
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 66,
+   "canal": 0,
+   "t": 162.22131
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 162.68437
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 162.93665
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 163.42544
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 69,
+   "canal": 0,
+   "t": 163.64714
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 164.15345
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 70,
+   "canal": 0,
+   "t": 164.36559
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 164.86502
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 63,
+   "canal": 0,
+   "t": 165.10586
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 165.58046
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 165.80459
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 166.27697
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 69,
+   "canal": 0,
+   "t": 166.50376
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 167.0208
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 167.22367
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 167.74672
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 167.96476
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 168.44897
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 68,
+   "canal": 0,
+   "t": 168.6643
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 169.14336
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 71,
+   "canal": 0,
+   "t": 169.38009
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 169.92395
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 66,
+   "canal": 0,
+   "t": 170.12147
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 170.63826
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 170.83367
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 171.33855
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 171.57336
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 172.03645
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 63,
+   "canal": 0,
+   "t": 172.31387
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 172.82105
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 61,
+   "canal": 0,
+   "t": 173.04008
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 173.55723
+  },
+  {
+   "tipo": "on",
+   "nota": 71,
+   "vel": 67,
+   "canal": 0,
+   "t": 173.7952
+  },
+  {
+   "tipo": "off",
+   "nota": 71,
+   "vel": 0,
+   "canal": 0,
+   "t": 174.15522
+  }
+ ],
+ "avaliacao": {
+  "modo": "ritmo",
+  "titulo": "Leitura rítmica — nível 1 — 4/4 — ♩=72",
+  "tipo": "ritmo",
+  "habilidade": "RIT-00",
+  "notas": {
+   "esperadas": 16,
+   "corretas": 16,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 20,
+   "tocadas": 36,
+   "precisao_pct": 100.0
+  },
+  "tempo": {
+   "bpm_alvo": 72.0,
+   "bpm_real": 79.6,
+   "bpm_dif_pct": 10.5,
+   "desvio_medio_ms": 193.4,
+   "desvio_max_ms": 394.5,
+   "regularidade_dp_ms": 26.1,
+   "interno": {
+    "n": 16,
+    "medio_abs": 22.5,
+    "max_abs": 47.2,
+    "dp": 26.1,
+    "media_com_sinal": -0.0,
+    "pct_ate_40ms": 87.5,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 16,
+    "medio_abs": 193.4,
+    "max_abs": 394.5,
+    "dp": 206.4,
+    "media_com_sinal": -96.7,
+    "pct_ate_40ms": 12.5,
+    "pct_ate_80ms": 18.8,
+    "pct_ate_120ms": 31.2
+   },
+   "tendencia_vs_metronomo_ms": -96.7,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 1,
+   "insercoes_onde": [
+    {
+     "b": 7.0,
+     "pausa_s": 0.79,
+     "t_antes": 152.4246,
+     "t_depois": 153.9715,
+     "notas": [
+      "Si4"
+     ],
+     "comp": 2,
+     "tempo": 4.0
+    }
+   ],
+   "deriva": {
+    "bpm_inicio": 78.0,
+    "bpm_fim": 80.4,
+    "variacao_pct": 3.0
+   },
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 2,
+   "bom": 1,
+   "ok": 2,
+   "fora": 11,
+   "pct_bom": 18.8
+  },
+  "dinamica": {
+   "vel_media": 68.2,
+   "vel_min": 65,
+   "vel_max": 71,
+   "vel_dp": 2.0,
+   "cv_pct": 2.9,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 16,
+   "ok": 15,
+   "curtas": 1,
+   "longas": 0,
+   "pct_ok": 93.8,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [
+   {
+    "tocada": "Si4",
+    "t": 153.25,
+    "vel": 69,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 7.14,
+    "comp": 2,
+    "tempo": 4.143
+   },
+   {
+    "tocada": "Si4",
+    "t": 160.716,
+    "vel": 67,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 15.97,
+    "comp": 4,
+    "tempo": 4.974
+   },
+   {
+    "tocada": "Si4",
+    "t": 161.475,
+    "vel": 64,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 16.98,
+    "comp": 5,
+    "tempo": 1.98
+   },
+   {
+    "tocada": "Si4",
+    "t": 162.221,
+    "vel": 66,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 17.97,
+    "comp": 5,
+    "tempo": 2.969
+   },
+   {
+    "tocada": "Si4",
+    "t": 162.937,
+    "vel": 67,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 18.92,
+    "comp": 5,
+    "tempo": 3.918
+   },
+   {
+    "tocada": "Si4",
+    "t": 163.647,
+    "vel": 69,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 19.86,
+    "comp": 5,
+    "tempo": 4.86
+   },
+   {
+    "tocada": "Si4",
+    "t": 164.366,
+    "vel": 70,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 20.81,
+    "comp": 6,
+    "tempo": 1.813
+   },
+   {
+    "tocada": "Si4",
+    "t": 165.106,
+    "vel": 63,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 21.79,
+    "comp": 6,
+    "tempo": 2.794
+   },
+   {
+    "tocada": "Si4",
+    "t": 165.805,
+    "vel": 68,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 22.72,
+    "comp": 6,
+    "tempo": 3.721
+   },
+   {
+    "tocada": "Si4",
+    "t": 166.504,
+    "vel": 69,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 23.65,
+    "comp": 6,
+    "tempo": 4.648
+   },
+   {
+    "tocada": "Si4",
+    "t": 167.224,
+    "vel": 68,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 24.6,
+    "comp": 7,
+    "tempo": 1.602
+   },
+   {
+    "tocada": "Si4",
+    "t": 167.965,
+    "vel": 68,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 25.59,
+    "comp": 7,
+    "tempo": 2.585
+   },
+   {
+    "tocada": "Si4",
+    "t": 168.664,
+    "vel": 68,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 26.51,
+    "comp": 7,
+    "tempo": 3.513
+   },
+   {
+    "tocada": "Si4",
+    "t": 169.38,
+    "vel": 71,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 27.46,
+    "comp": 7,
+    "tempo": 4.462
+   },
+   {
+    "tocada": "Si4",
+    "t": 170.121,
+    "vel": 66,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 28.44,
+    "comp": 8,
+    "tempo": 1.445
+   },
+   {
+    "tocada": "Si4",
+    "t": 170.834,
+    "vel": 67,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 29.39,
+    "comp": 8,
+    "tempo": 2.389
+   },
+   {
+    "tocada": "Si4",
+    "t": 171.573,
+    "vel": 67,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 30.37,
+    "comp": 8,
+    "tempo": 3.37
+   },
+   {
+    "tocada": "Si4",
+    "t": 172.314,
+    "vel": 63,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 31.35,
+    "comp": 8,
+    "tempo": 4.352
+   },
+   {
+    "tocada": "Si4",
+    "t": 173.04,
+    "vel": 61,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 32.31,
+    "comp": 9,
+    "tempo": 1.315
+   },
+   {
+    "tocada": "Si4",
+    "t": 173.795,
+    "vel": 67,
+    "repetida": true,
+    "fora_do_exercicio": false,
+    "b": 33.32,
+    "comp": 9,
+    "tempo": 2.316
+   }
+  ],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 65,
+    "t": 147.8226,
+    "desvio_ms": -39.6,
+    "vs_metronomo_ms": 3.5,
+    "dur_razao": 0.65,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.65,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 65,
+    "t": 148.5692,
+    "desvio_ms": -47.2,
+    "vs_metronomo_ms": -83.3,
+    "dur_razao": 0.72,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.72,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 67,
+    "t": 149.3528,
+    "desvio_ms": -17.8,
+    "vs_metronomo_ms": -133.1,
+    "dur_razao": 0.65,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.65,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 71,
+    "t": 150.1379,
+    "desvio_ms": 13.2,
+    "vs_metronomo_ms": -181.2,
+    "dur_razao": 0.6,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.6,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 4,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 71,
+    "t": 150.9065,
+    "desvio_ms": 27.6,
+    "vs_metronomo_ms": -246.0,
+    "dur_razao": 0.67,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.67,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 5,
+    "comp": 2,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 70,
+    "t": 151.6594,
+    "desvio_ms": 26.4,
+    "vs_metronomo_ms": -326.4,
+    "dur_razao": 0.68,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.68,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 6,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 68,
+    "t": 152.4246,
+    "desvio_ms": 37.4,
+    "vs_metronomo_ms": -394.5,
+    "dur_razao": 0.6,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.6,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 7,
+    "comp": 2,
+    "tempo": 4.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 71,
+    "t": 153.9715,
+    "desvio_ms": 23.0,
+    "vs_metronomo_ms": 319.1,
+    "dur_razao": 0.67,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.67,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 8,
+    "comp": 3,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 70,
+    "t": 154.7107,
+    "desvio_ms": 8.0,
+    "vs_metronomo_ms": 224.9,
+    "dur_razao": 0.63,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.63,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 9,
+    "comp": 3,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 67,
+    "t": 155.4749,
+    "desvio_ms": 18.0,
+    "vs_metronomo_ms": 155.7,
+    "dur_razao": 0.62,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.62,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 10,
+    "comp": 3,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 66,
+    "t": 156.223,
+    "desvio_ms": 11.9,
+    "vs_metronomo_ms": 70.5,
+    "dur_razao": 0.63,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.63,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 11,
+    "comp": 3,
+    "tempo": 4.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 68,
+    "t": 156.977,
+    "desvio_ms": 11.9,
+    "vs_metronomo_ms": -8.8,
+    "dur_razao": 0.6,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.6,
+    "duracao": "curta",
+    "classe": "perfeito"
+   },
+   {
+    "i": 12,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 68,
+    "t": 157.7221,
+    "desvio_ms": 2.8,
+    "vs_metronomo_ms": -97.0,
+    "dur_razao": 0.6,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.6,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 13,
+    "comp": 4,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 68,
+    "t": 158.4645,
+    "desvio_ms": -9.0,
+    "vs_metronomo_ms": -188.0,
+    "dur_razao": 0.63,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.63,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 14,
+    "comp": 4,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 67,
+    "t": 159.2058,
+    "desvio_ms": -21.9,
+    "vs_metronomo_ms": -280.0,
+    "dur_razao": 0.62,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.62,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 15,
+    "comp": 4,
+    "tempo": 4.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Si4",
+    "vel": 70,
+    "t": 159.9371,
+    "desvio_ms": -44.7,
+    "vs_metronomo_ms": -382.0,
+    "dur_razao": 0.72,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.72,
+    "duracao": "ok",
+    "classe": "fora"
+   }
+  ],
+  "pontuacao": 47,
+  "criterios": {
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ≤ 0"
+   },
+   "extras_max": {
+    "valor": 20,
+    "alvo": 0,
+    "ok": false,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 18.8,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques a ±80 ms ≥ 85%"
+   },
+   "duracao_min_pct": {
+    "valor": 93.8,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Repetiu nota que o exercício não repete: Si4 (c.2 t.4.1), Si4 (c.4 t.5), Si4 (c.5 t.2), Si4 (c.5 t.3).",
+   "No c.2 a(s) nota(s) a mais (Si4) empurraram o resto ~1 tempo(s) para depois do clique: daí em diante você tocou fora do lugar.",
+   "Andamento 79.6 BPM, 10.5% acima (correndo) do alvo 72.",
+   "Em média 96.7 ms adiantado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`).",
+   "Nota mais fora do pulso: x em c.1 t.2 (-47.2 ms).",
+   "Duração: 93.8% das notas no valor certo; 1 curta(s) (soltou antes): c.3 t.4 semínima (1 t) segurada 0.6 t. Conte o valor inteiro e solte no tempo seguinte."
+  ]
+ },
+ "aula": "aula 1 - 20261213"
+}

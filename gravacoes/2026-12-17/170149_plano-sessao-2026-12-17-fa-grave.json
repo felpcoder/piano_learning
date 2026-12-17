@@ -1,0 +1,203 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:01:49",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-fa-grave",
+ "titulo": "Fá grave e pauta dupla",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "Primeiro só a região que falhou na aula 1, depois a pauta inteira.",
+ "aceite": [
+  "Só o grave: Fá2 a Ré3: 2 aprovadas (até 4 rodadas)",
+  "Pauta dupla, 30 notas: 1 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T16:55:43",
+ "duracao_s": 267,
+ "estimado_s": 286,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Só o grave: Fá2 a Ré3",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "D3",
+    "n": 12
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "B2/q B2/q B2/q A2/q | G2/q F2/q A2/q G2/q | F2/q G2/q F2/q G2/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/165734_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 12,
+     "notas_total": 12,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.03,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "D3",
+      "n": 12,
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá2 = abaixo da 1ª linha",
+       "Sol2 = 1ª linha · Si2 = 2ª · Ré3 = 3ª"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "A2/q F2/q G2/q A2/q | G2/q A2/q G2/q A2/q | B2/q C3/q B2/q C3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/165840_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 11,
+     "notas_total": 12,
+     "erros": 1,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.39,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "D3",
+      "n": 12,
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá2 = abaixo da 1ª linha",
+       "Sol2 = 1ª linha · Si2 = 2ª · Ré3 = 3ª"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 78,
+   "estimado_s": 116,
+   "estimado_modelo_s": 90
+  },
+  {
+   "titulo": "Pauta dupla, 30 notas",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "E3/q F3/q A3/q B3/q | A3/q B3/q G3/q F3/q | E3/q F3/q E3/q D3/q | C3/q E3/q D3/q E3/q | D3/q C3/q B2/q C3/q | D3/q C3/q B2/q D3/q | C3/q B2/q A2/q B2/q | G2/q F2/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/170149_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 28,
+     "notas_total": 30,
+     "erros": 2,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.79,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a clave antes da nota"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 189,
+   "estimado_s": 170,
+   "estimado_modelo_s": 132
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 3,
+  "pct_aprovadas": 100,
+  "pct_notas_certas": 94.4,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.4,
+  "aprovado": true
+ }
+}

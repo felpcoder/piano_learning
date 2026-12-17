@@ -1,221 +1,82 @@
-# Ementa — 3 meses (12 semanas + 1 de folga)
+# Ementa: 12 semanas + 1 de folga (início 2026-12-14)
 
-**Aluno:** iniciante, quase terminando o *Piano Course* de Leila Fletcher, Livro 1. Piano digital via USB.
-**Prática:** ~1 h/dia, com dias curtos ou sem prática (a ementa prevê versões de 20 e 5 minutos).
-**Objetivos do trimestre:** (1) ler partitura nas claves de Sol e Fá, (2) tocar músicas, (3) técnica e ritmo.
+> Escrita a partir da investigação de 2026-12-13 (`historico/2026-12-13.md`). **Só vale depois que o aluno aprovar**
+> (`./piano progresso ementa --aprovar`). O calendário está em `ementa.json`. Critérios e comandos de cada ID estão em
+> `catalogo-habilidades.md`. Onde esta ementa divergir de `processo-aula.md`, vale o processo.
 
-## Como esta ementa funciona
+**Aluno:** voltando depois de ~1 ano parado (Livro 1 da Leila Fletcher quase concluído). Aula diária de ~1 h, tudo
+dentro da aula. Metrônomo pelo som do PC (latência +18 ms).
 
-- **Domínio manda, calendário sugere.** A semana indica quando um conteúdo é *liberado*. Só avançamos o
-  núcleo da semana seguinte quando o núcleo da atual já foi aprovado ao menos uma vez. Atrasou? A semana 13
-  é folga/reposição (e as festas de fim de ano caem nas semanas 2–3).
-- **Cada habilidade tem um ID** (ex.: `ESC-01`). O catálogo completo, com o comando de treino e os
-  critérios numéricos que o avaliador confere, está em `exercicios/habilidades.json`
-  (`./piano ver ESC-01` mostra um item). O estado de cada uma está em `progresso.md`.
-- **Estados:** novo → em estudo → revisão → **dominado**. *Dominado* = critério cumprido em 4 dias
-  diferentes ao longo de pelo menos uma semana (repetição espaçada: revisões em 1, 2, 4, 7, 14 e 30 dias) — é o
-  estado que `progresso.py` calcula. A habilidade só conta como **fechada** para avançar quando também cumpre
-  D4 + D5 a frio (`processo-aula.md`).
-- **Medições** (feitas pelo `./piano`, a partir do MIDI):
-  - *notas*: certas, erradas (com compasso/tempo), faltando, extras;
-  - *tempo*: BPM real × alvo, desvio de cada nota em relação ao pulso (ms), desvio máximo, regularidade,
-    aceleração ao longo do exercício, hesitações (paradas), e — com o clique do script — atraso/adiantamento
-    em relação ao metrônomo;
-  - *dinâmica*: velocity média, irregularidade (CV%), contraste p/f, crescendo, equilíbrio entre as mãos;
-  - *articulação*: legato (a nota dura até a próxima) e staccato (≤ 60% do valor);
-  - *mãos juntas*: assincronia entre MD e ME; *acordes*: notas "espalhadas";
-  - *dedilhado*: o MIDI não vê dedos; o avaliador aponta atrasos/saltos de volume nas passagens do polegar.
-- **Tolerâncias de referência:** ±40 ms = perfeito, ±80 ms = bom, ±120 ms = aceitável.
+## De onde cada área parte (fronteira medida)
 
-## Metas do trimestre (mensuráveis)
+| Área | Já sabe (dominado provisório, teste a frio na semana 1) | Parte de |
+|---|---|---|
+| Leitura de notas | LEI-02 clave de Fá (96%, 1,3 s) | LEI-03 pauta dupla (93%, falta 1 acerto) e LEI-01 (88%) |
+| Notas juntas | nada | LEI-08 começando **só pelas duplas** (50–67% hoje) |
+| Primeira vista | nada | LEI-PV1 (Mary c.1–4: 84,6% no tempo, alvo 85%) |
+| Ritmo | RIT-02 pausas (3/3, 6–26 ms) | RIT-03 (1/3); RIT-01 só pela semibreve curta |
+| Pulso interno | nada | RIT-00 (regular, dp 15–26 ms, mas acelera +4 a +10%) |
+| Escalas | ESC-01 Dó MS, ESC-03 Dó MJ (11 ms, assincronia 12,5 ms) | ESC-02 Sol (MD ok, ME não) |
+| Técnica, acordes, teoria, independência, repertório | nada (decisão do aluno: não sondar) | **nível 1** de cada área |
 
-| Área | Meta ao fim da semana 12 |
-|---|---|
-| Leitura | Pauta dupla Fá2–Sol5 + suplementares (Lá3–Dó6, Dó2–Mi4) com acidentes: ≥ 90–95% de acerto, ≤ 1,5–2,5 s por nota; sequências de 4 notas a ≤ 1,5 s/nota (`LEI-01…07`) |
-| Ritmo | Níveis 1–6 dominados (≥ 85% dos ataques a ±80 ms, 0 faltas/extras); 7–8 em estudo; pulso interno estável sem metrônomo (`RIT-00…08`, `RIT-ECO`) |
-| Escalas | Dó, Sol, Ré, Fá maior e Lá menor (natural/harmônica) 1 oitava mãos juntas; Dó e Sol 2 oitavas mãos juntas ♩=72 |
-| **Meta-escala** | **Dó maior, 2 oitavas, mãos juntas, ♩=80 em colcheias: 0 erros, desvio médio ≤ 35 ms, máx ≤ 90 ms, assincronia ≤ 25 ms, irregularidade de volume ≤ 15%, em 3 dias diferentes** (`ESC-META`) |
-| Arpejos | Dó, Sol, Fá, Lá m 1 oitava mãos separadas; Dó e Sol 2 oitavas ♩=60 colcheias (`ARP-01…03`) |
-| Acordes | Tríades da escala, inversões de Dó/Fá/Sol, cadência I–IV–V7–I em Dó, Sol e Fá ♩=72 mãos juntas (`ACO-01…05`) |
-| Independência | Legato × staccato simultâneos, movimento contrário, melodia ≥ 8 de velocity acima do acompanhamento, ritmos diferentes entre as mãos (`IND-01…05`) |
-| Repertório | Livro 1 concluído; Ode à Alegria mãos juntas; 1–2 peças do Livro 2; peça com anacruse; **Minueto em Sol (Petzold) c. 1–16 mãos juntas ♩=80** (`REP-01…06`) |
+## Metas do trimestre (fim da semana 12)
 
-> Sobre "escala de Dó a 80 BPM em semicolcheias": são 5,3 notas por segundo, nível de 6–9 meses para quem
-> está saindo do Livro 1. Neste trimestre a meta é ♩=80 em **colcheias** (2,7 notas/s) com qualidade de
-> timing; semicolcheias a ♩=60–80 entram como desafio do próximo trimestre.
+| Área | Meta | IDs |
+|---|---|---|
+| Leitura | Pauta dupla com linhas suplementares e acidentes: ≥ 90–95%, ≤ 2,0–2,5 s/nota | LEI-01, 03, 04, 05, 07 |
+| Notas juntas | Duplas e triplas na clave de Sol: ≥ 90% certas de primeira, ≤ 3 s por grupo | LEI-08 |
+| Primeira vista | Trechos de 2 compassos com colcheias, nas duas claves, ♩=60: ≥ 80% das rodadas com 0 erros | LEI-PV2 |
+| Ritmo | Níveis 1–6 + ditado (eco) dominados; **pulso interno a ♩=72 sem acelerar** (≥ 85% a ±80 ms) | RIT-00…06, RIT-ECO |
+| Escalas | Dó, Sol, Ré, Fá maior e Lá menor harmônica com mãos juntas; **Dó e Sol 2 oitavas MJ ♩=72** | ESC-02…09 |
+| Acordes | Tríades da escala, inversões, cadência I–IV–V7–I em Dó, Sol e Fá ♩=72 | ACO-01…04 |
+| Independência | Dinâmica p/f, movimento contrário, legato × staccato, melodia acima do acompanhamento | IND-01…04 |
+| Repertório | Ode à Alegria MJ ♩=80; When the Saints ♩=90; 1 peça do Livro 2 | REP-02, 03, 04 |
+| **Desafio (não é meta)** | Dó 2 oitavas MJ ♩=80 (ESC-META); Minueto em Sol c.1–16 MJ (REP-05); semicolcheias (RIT-07/08) | entram nas semanas 9–11 se o ritmo deixar |
 
-## Rotina diária
-
-A aula é **diária, ~1 h, e tudo acontece dentro dela** (não existe dever de casa). A divisão dos blocos, a escada
-de saturação D1–D5 e o aproveitamento mínimo estão em `processo-aula.md` — onde esta ementa divergir, vale ele.
-
-**Como subir o andamento:** comece a 60–70% do alvo. Três tentativas limpas seguidas → +4 a +6 BPM.
-Duas falhas seguidas → volte 4–6 BPM. Nunca "atropele" um erro: pare, isole, conserte devagar.
+## Dificuldades abertas (bloco de revisão desde a semana 1)
+1. Clave de Fá grave (Fá2–Si2) e Ré3 (3ª linha).
+2. **Notas longas soltas antes** (semibreve segurada 3,5 t) e tecla repetida dentro da nota longa.
+3. **Pressa** sem clique (♩ 72 → 75–80).
+4. Sol maior na ME (tocou uma oitava acima) e passagem do polegar 3→1 na ME descendo (volume −21/−25).
 
 ---
 
-## Mês 1 — Fundamentos: leitura nas duas claves, pulso estável, Dó e Sol
+## Mês 1: leitura automática, pulso sem pressa, Sol maior, primeiros acordes
+**Macro do mês:** ler a pauta dupla sem contar linhas (LEI-03 fechada), duplas na pauta, ritmo até colcheias, Sol
+maior MJ, tríades de Dó, Ode à Alegria MD.
 
-**Objetivos macro:** ler as notas de Dó3 a Sol5 sem contar linhas; manter o pulso com e sem metrônomo;
-escala de Dó mãos juntas; tocar a Ode à Alegria mãos juntas.
+| Sem. | Núcleo (central) | Também entra |
+|---|---|---|
+| 1 | **LEI-03** pauta dupla · **RIT-03** mínima pontuada, 3/4 e 2/4 · **ESC-02** Sol MS | LEI-01, LEI-NOMES, LEI-PV1 (escadinha na pasta `0_iniciante`), RIT-00, RIT-01 (semibreve), TEC-01 pentacordes Dó/Sol, TEO-01 tom/semitom, REP-02 Ode MD |
+| 2 | **LEI-07** intervalos · **RIT-04** colcheias · **ESC-06** Sol MJ | ACO-01 tríades de Dó, IND-03 dinâmica p/f |
+| 3 | **LEI-08** notas juntas (duplas → triplas) · **TEC-02** pentacordes MJ | TEO-02 tríade M/m, IND-02 movimento contrário, REP-02 Ode MJ |
+| 4 | **RIT-05** semínima pontuada + colcheia · **ESC-04** Ré e Fá MS | ARP-01 arpejos Dó/Sol, ACO-02 inversões, REP-01 Livro 1 (se trouxer o livro) |
 
-### Semana 1 — Diagnóstico e base
-| Área | Conteúdo | Treino | Critério de domínio |
-|---|---|---|---|
-| Diagnóstico (1ª aula) | Calibrar o clique; mini-testes de leitura, ritmo, escala e 1 peça do Livro 1 | `./piano calibrar`, `notas`, `ritmo`, `escala`, `capturar` | Define o que já está dominado e ajusta a ementa |
-| Leitura | Clave de Sol Dó4–Sol5; notas-guia (Dó central, Sol4 = linha da clave, Dó5); nomes das teclas | `treino LEI-01`, `treino LEI-NOMES` | 95% e ≤ 2,0 s/nota; nomes 100% e ≤ 1,5 s |
-| Ritmo | Semibreve, mínima, semínima; pulso interno | `treino RIT-01`, `treino RIT-00` | ≥ 85% a ±80 ms, 0 faltas |
-| Técnica | Pentacordes de Dó e Sol, legato, peso igual nos dedos | `treino TEC-01` | 0 erros, desvio ≤ 40 ms, legato ≥ 80%, CV ≤ 20% |
-| Escalas | Dó maior 1 oitava, mãos separadas; passagem do polegar; tom/semitom (T T S T T T S) | `treino ESC-01` | ♩=60 colcheias, 0 erros, desvio ≤ 40 ms, máx ≤ 100 ms |
-| Teoria | Tom e semitom no teclado, respondendo tocando (página: modo Teoria) | `treino TEO-01` | ≥ 90% certas de primeira, ≤ 4 s |
-| Repertório | Concluir as últimas peças do Livro 1 (`REP-01`) | `capturar` / JSON da peça | Sem parar, ≤ 1 nota errada |
+**Saída do mês 1:** LEI-03, RIT-03, RIT-04, ESC-02 fechadas (D4 + D5 a frio); LEI-08 só duplas ≥ 90%; Ode MJ a ♩≥60.
 
-### Semana 2 — Clave de Fá e pausas
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Clave de Fá Fá2–Dó4; notas-guia (Fá3 = linha da clave, Dó3) | `treino LEI-02` | 95%, ≤ 2,0 s |
-| Ritmo | Pausas de semínima e mínima | `treino RIT-02` | ≥ 80% das rodadas aprovadas |
-| Acordes | Tríade maior/menor (4+3 / 3+4 semitons); tríades da escala de Dó em bloco | `treino ACO-01` | 0 erros, notas juntas (≤ 40 ms) |
-| Teoria | Montar tríade maior/menor em qualquer tom pela fórmula (4+3 / 3+4), respondendo tocando | `treino TEO-02` | ≥ 90% certas de primeira, ≤ 4 s |
-| Técnica | Legato × staccato numa mão (pentacorde) | `escala --tipo pentacorde --articulacao staccato` | staccato ≥ 80% |
-| Escalas | Dó maior: consolidar ♩=60 | `treino ESC-01` | idem S1 |
-| Repertório | Ode à Alegria — MD (posição de Dó; semínima pontuada + colcheia) (`REP-02`) | `tocar ode-alegria-md` | ♩=80, 100% notas, desvio ≤ 50 ms |
+## Mês 2: colcheias na leitura, acidentes, menores, cadências
+**Macro do mês:** primeira vista com colcheias, leitura com acidentes, Lá menor, cadência I–IV–V–I, When the Saints.
 
-### Semana 3 — Pauta dupla e compasso ternário
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Pauta dupla Fá2–Sol5, alternando claves | `treino LEI-03` | 95%, ≤ 2,0 s |
-| 1ª vista | Partitura de 2 compassos (notas + ritmo) na clave de Sol, tocada com o clique | `treino LEI-PV1` | ≥ 80% das rodadas: 0 erros, ≥ 85% a ±80 ms |
-| Ritmo | Mínima pontuada; 3/4 e 2/4 | `treino RIT-03` | ≥ 80% das rodadas |
-| Escalas | Sol maior (Fá#) mãos separadas; armadura de Sol | `treino ESC-02` | ♩=60, 0 erros, ≤ 40 ms |
-| Independência | MD legato × ME staccato e vice-versa | `treino IND-01` | legato e staccato ≥ 80%, assincronia ≤ 40 ms |
-| Repertório | Ode à Alegria — mãos juntas, melodia por cima | `tocar ode-alegria-mj` | 100% notas, 0 hesitações |
+| Sem. | Núcleo (central) | Também entra |
+|---|---|---|
+| 5 | **LEI-04** linhas suplementares · **LEI-PV2** primeira vista com colcheias · **ESC-05** Lá menor | IND-01 legato × staccato, REP-04 When the Saints |
+| 6 | **LEI-05** acidentes e armaduras · **RIT-06** contratempo/síncope · **ESC-07** Dó/Sol 2 oitavas MS | ACO-03 cadência I–IV–V–I, IND-04 melodia × acompanhamento |
+| 7 | **RIT-ECO** ditado rítmico · **ARP-02** arpejos Fá/Lá m | REP-03 Livro 2 (1ª peça) |
+| 8 | **ESC-08** Dó/Sol 2 oitavas MJ ♩=72 · **ACO-04** I–IV–V7–I em 3 tons | IND-05 ritmos diferentes entre as mãos |
 
-### Semana 4 — Mãos juntas e colcheias (fechamento do mês 1)
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Intervalos 2ª–5ª pelo desenho (linha-linha, linha-espaço) | `treino LEI-07` | 90%, ≤ 1,8 s/nota |
-| Ritmo | Colcheias ("1 e 2 e") | `treino RIT-04` | ≥ 80% das rodadas |
-| Escalas | Dó maior mãos juntas | `treino ESC-03` | ♩=60, 0 erros, assincronia ≤ 30 ms |
-| Independência | Movimento contrário (pentacordes) | `treino IND-02` | assincronia ≤ 30 ms |
-| **Recital 1** | Gravar Ode (MJ) + 1 peça do Livro 1; comparar com o diagnóstico | `capturar --nome recital1` | Sem parar; registro em `historico/` |
+**Saída do mês 2:** LEI-04, LEI-05, LEI-PV2, RIT-05, RIT-06, ESC-05 fechadas; ESC-08 em D2+; Saints ♩=90.
 
-**Critério de saída do mês 1:** LEI-01/02 e RIT-01/02 em revisão ou dominados; ESC-01 dominado; ESC-03 aprovado ao menos 1×; Ode mãos juntas aprovada.
+## Mês 3: consolidação e desafios
+| Sem. | Núcleo (central) | Também entra |
+|---|---|---|
+| 9 | **LEI-06** sequências de 4 notas · **ESC-09** Ré, Fá, Lá m harmônica MJ | RIT-07 semicolcheias, REP-05 Minueto (MD c.1–8) |
+| 10 | **LEI-PV3** primeira vista 4 compassos · **ARP-03** arpejos 2 oitavas | ACO-05 acompanhamento quebrado |
+| 11 | **ESC-META** (desafio) · revisão de tudo que ficou em D2–D3 | RIT-08, REP-06 peça livre escolhida pelo aluno |
+| 12 | Revisão geral e testes a frio de todas as metas | |
+| 13 | **Folga**: reposição do que atrasou | |
 
----
-
-## Mês 2 — Mãos juntas e harmonia
-
-**Objetivos macro:** ler com linhas suplementares e acidentes; escalas de Ré, Fá e Lá menor; inversões e
-cadência I–IV–V–I; dinâmica e equilíbrio entre as mãos; começar o Livro 2.
-
-### Semana 5 — Linhas suplementares e inversões
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Suplementares: Lá3–Dó6 (Sol) e Dó2–Mi4 (Fá); o Dó central nas duas claves | `treino LEI-04` | 90%, ≤ 2,5 s |
-| Ritmo | Semínima pontuada + colcheia | `treino RIT-05` | ≥ 80% das rodadas |
-| 1ª vista | Partituras com colcheias, claves de Fá e de Sol | `treino LEI-PV2` | idem LEI-PV1 |
-| Escalas | Ré maior (Fá#, Dó#) e Fá maior (Sib; MD 1-2-3-4) mãos separadas | `treino ESC-04` | ♩=60, 0 erros, ≤ 40 ms |
-| Técnica | Pentacordes de Fá, Ré e Lá m mãos juntas | `treino TEC-02` | assincronia ≤ 30 ms |
-| Acordes | Inversões (fundamental, 1ª, 2ª) de Dó, Fá e Sol | `treino ACO-02` | 0 erros, espalhamento ≤ 35 ms |
-| Repertório | Livro 2 — 1ª peça (escolhida em aula; vira JSON em `exercicios/pecas/`) (`REP-03`) | `tocar <peça>` | ≥ 97% notas, ≤ 60 ms |
-
-### Semana 6 — Acidentes, armaduras e a primeira cadência
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Sustenidos/bemóis; armaduras de Sol, Ré e Fá | `treino LEI-05` | 90%, ≤ 2,5 s |
-| Escalas | Lá menor natural e harmônica (relativa de Dó; Sol#) | `treino ESC-05` | ♩=60, 0 erros |
-| Acordes | Cadência I–IV–V–I em Dó (MD com inversões, baixo na ME) | `treino ACO-03` | assincronia ≤ 35 ms |
-| Dinâmica | p × f, crescendo/diminuendo audíveis | `treino IND-03` | contraste ≥ 8 de velocity; cresc ≥ 10 |
-| Repertório | Livro 2 — 1ª peça polida; 2ª peça iniciada | `tocar <peça>` | idem |
-
-### Semana 7 — Leitura à primeira vista e equilíbrio
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Leitura | Sequências de 4 notas (primeira vista diária) | `treino LEI-06` | 90%, ≤ 1,5 s/nota |
-| 1ª vista | 4 compassos, figuras pontuadas, saltos até 5ª, ♩=66 | `treino LEI-PV3` | idem LEI-PV1 |
-| Ritmo | Pausa de colcheia, contratempo, síncope simples | `treino RIT-06` | ≥ 80% das rodadas |
-| Escalas | Sol maior mãos juntas; arpejos de Dó e Sol 1 oitava | `treino ESC-06`, `treino ARP-01` | ♩=66 / ♩=60, 0 erros |
-| Independência | Melodia forte (MD) × acompanhamento suave (ME) | `treino IND-04` | MD ≥ 8–10 acima da ME |
-| Repertório | Peça com anacruse (sugestão: *When the Saints*, tradicional) (`REP-04`) | `tocar <peça>` | anacruse no lugar, ≥ 97% |
-
-### Semana 8 — Duas oitavas e ritmos diferentes (fechamento do mês 2)
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Escalas | Dó e Sol 2 oitavas mãos separadas | `treino ESC-07` | ♩=72, 0 erros, passagens sem atraso > 40 ms |
-| Independência | Colcheias na MD × notas longas na ME | `treino IND-05` | ≤ 50 ms, assincronia ≤ 40 ms |
-| Ritmo | Ditado rítmico (ouvir e repetir) | `treino RIT-ECO` | ≥ 80% das rodadas |
-| **Recital 2** | 2 peças do Livro 2 / Saints + escala de Sol MJ | `capturar --nome recital2` | sem parar |
-
-**Critério de saída do mês 2:** ESC-03/04/05 em revisão; ACO-02/03 aprovados; LEI-04/05 aprovados ao menos 1×; 2 peças novas aprovadas.
-
----
-
-## Mês 3 — Fluência e repertório
-
-**Objetivos macro:** escalas 2 oitavas mãos juntas; cadências com V7 em três tons; acompanhamento em
-acorde quebrado; semicolcheias; Minueto em Sol mãos juntas.
-
-### Semana 9
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Acordes | Cadência I–IV–V7–I em Dó, Sol, Fá | `treino ACO-04` | ♩=72, assincronia ≤ 30 ms |
-| Arpejos | Fá maior e Lá menor 1 oitava | `treino ARP-02` | ♩=60, 0 erros |
-| Ritmo | Semicolcheias | `treino RIT-07` | ≥ 80% das rodadas a ♩=60 |
-| Repertório | Minueto em Sol (Petzold), c. 1–8 MD (`REP-05`) | `tocar minueto-sol-petzold-md` | ♩=80, 100% notas, ≤ 45 ms |
-
-### Semana 10
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Escalas | Dó e Sol 2 oitavas mãos juntas | `treino ESC-08` | ♩=72, assincronia ≤ 30 ms |
-| Acordes | Acompanhamento quebrado na ME (I–IV–V7–I) | `treino ACO-05` | ♩=72, CV ≤ 20% |
-| Repertório | Minueto c. 1–8 mãos juntas (ME conferida com a partitura); peça livre (`REP-06`) | `tocar …` | 0 hesitações |
-
-### Semana 11
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Escalas | Ré, Fá e Lá m harmônica mãos juntas | `treino ESC-09` | ♩=66, 0 erros |
-| Arpejos | Dó e Sol 2 oitavas | `treino ARP-03` | ♩=60, passagem do polegar sem atraso |
-| Ritmo | Colcheia pontuada + semicolcheia; tercinas (introdução) | `treino RIT-08` | ≥ 80% das rodadas |
-| Repertório | Minueto c. 9–16 | `tocar …` | idem |
-
-### Semana 12 — Avaliação trimestral
-| Área | Conteúdo | Treino | Critério |
-|---|---|---|---|
-| Meta | Dó maior 2 oitavas mãos juntas ♩=80 | `treino ESC-META` | ver *Metas do trimestre* |
-| Revisão | Todos os itens vencidos | `progresso.py hoje` | — |
-| **Recital final** | Minueto c. 1–16 MJ + Ode + 1 do Livro 2 + escalas | `capturar --nome recital-final` | sem parar, ≥ 97% |
-| Plano | Relatório do trimestre e plano dos próximos 3 meses | — | — |
-
-### Semana 13 — Folga / reposição
-Para recuperar atrasos (férias, viagens) ou consolidar o que ficou em "em estudo".
-
----
-
-## Referências de estilo dos exercícios
-
-- **Leitura de notas** (no estilo dos exercícios de identificação do musictheory.net): `./piano notas`
-  - `--modo pauta`: nota na pauta → tocar a tecla (Note Identification, respondendo no piano)
-  - `--modo nome`: nome da nota → tocar em qualquer oitava (Keyboard Reverse Identification)
-  - `--modo tecla`: tecla marcada no desenho do teclado → tocar
-  - `--modo sequencia`: 2–4 notas por vez (leitura de intervalos / primeira vista)
-  - opções: clave (Sol/Fá/dupla), faixa de notas, linhas suplementares, acidentes, número de questões.
-    Erros voltam 2–3 questões depois, e é preciso tocar a nota certa antes de seguir.
-- **Leitura à primeira vista com ritmo** (junta os dois anteriores): `./piano web` (página com a partitura
-  desenhada, recomendado) ou `./piano leitura` (no terminal)
-  - uma partitura curta e sempre nova aparece na tela: pauta com o tempo na horizontal, contagem e grade rítmica;
-    o metrônomo conta um compasso e você toca. Vale a **nota certa no momento certo**: o resultado marca
-    cada nota embaixo da partitura (✓ + ~ x no tempo, ✗ nota errada, F faltou).
-  - opções: `--faixa` ou `--de/--ate`, `--nivel` (o mesmo nível rítmico de `ritmo`), `--saltos`, `--compassos`,
-    `--partitura '…'` (uma partitura fixa na DSL); `[r]` repete a mesma partitura.
-- **Ritmo** (no estilo dos treinadores "toque o ritmo" e "chamada e resposta" do 4four.io): `./piano ritmo`
-  - `--modo ler`: o padrão aparece numa grade com a contagem; você toca qualquer tecla junto com o clique
-  - `--modo eco`: o padrão toca (escondido) e você repete no compasso seguinte
-  - níveis 1–8 introduzem as figuras aos poucos (ver `exercicios.py`, `NIVEIS_RITMO`)
-
-## Repertório sugerido (além do Livro 1 e 2 da Leila Fletcher)
-- *Ode à Alegria* (Beethoven, arranjo simples) — já em `exercicios/pecas/`.
-- *When the Saints Go Marching In* (tradicional) — anacruse, notas longas.
-- *Minueto em Sol*, BWV Anh. 114 (Petzold, do Caderno de Anna Magdalena Bach) — meta do trimestre.
-- Alternativas para leitura à primeira vista: Bartók, *Mikrokosmos* vol. 1 (nº 1–20) e Czerny op. 599 (primeiros números).
-- Cantigas populares em posição de 5 dedos (*Ciranda, cirandinha*, *Marcha soldado*) para tocar de ouvido.
+## Regras do calendário (resumo de `processo-aula.md`)
+- A semana **libera** o assunto; ele só fecha com D4 + D5 a frio. O núcleo seguinte abre quando o atual passou.
+- Atrasou 1 semana: normal (a 13 é folga). Atrasou ≥ 2: volta a revisar o básico e o calendário é deslocado.
+- Adiantou: só abre a semana seguinte se o macro passou e os exercícios deixaram de ser significativos.
+- Leitura, ritmo e primeira vista saem das músicas da pasta `../musicas/` (escadinha), começando por `0_iniciante`.

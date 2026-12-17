@@ -1,0 +1,69 @@
+{
+  "id": "2026-12-17-au-clair",
+  "titulo": "Au Clair de la Lune, c.1–4",
+  "comentario": "Música nova para ler. A primeira etapa é à primeira vista: só olhe, não toque antes.",
+  "etapas": [
+    {
+      "titulo": "Melodia à primeira vista (♩=60)",
+      "habilidade": "LEI-PV1",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-03-au-clair-de-la-lune",
+          "voz": "melodia",
+          "compassos": "1-4"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "Uma tentativa. Errou, entre no próximo tempo.",
+      "criterios": {
+        "erros_max": 0,
+        "pct_bom_min": 85
+      }
+    },
+    {
+      "titulo": "Mão esquerda (♩=60)",
+      "conduta": "ensino",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-03-au-clair-de-la-lune",
+          "voz": "baixo",
+          "compassos": "1-4"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "Semibreve: 4 tempos inteiros"
+      ]
+    },
+    {
+      "titulo": "Mãos juntas (♩=50)",
+      "conduta": "ensino",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 50,
+        "fonte": {
+          "musica": "iniciante-03-au-clair-de-la-lune",
+          "voz": "melodia+baixo",
+          "compassos": "1-4"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 4,
+      "lembretes": [
+        "Segure a esquerda enquanto a direita anda"
+      ]
+    }
+  ],
+  "aceite": {
+    "min_etapas": 2
+  }
+}

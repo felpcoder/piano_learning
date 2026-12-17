@@ -1,0 +1,210 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:08:56",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-13-inv-ritmo-3-4",
+ "titulo": "Investigação — ritmo níveis 3 e 4",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Sondagem: mínima pontuada (3/4, 2/4) e colcheias. Conte '1 e 2 e'. Segure as notas longas até o tempo seguinte.",
+ "aceite": [
+  "RIT-03 mínima pontuada, 3/4 e 2/4 (♩=72): 3 de 3 rodadas aprovadas",
+  "RIT-04 colcheias (♩=72): 3 de 3 rodadas aprovadas",
+  "Sessão: pelo menos 1 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T16:06:54",
+ "duracao_s": 117,
+ "estimado_s": 136,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "RIT-03 mínima pontuada, 3/4 e 2/4 (♩=72)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 3,
+    "bpm": 72
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "r/q r/q x/h | x/h. x/q",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160715_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 22.2,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72
+     }
+    },
+    {
+     "partitura": "x/h x/q | r/q r/q x/q",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160734_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 0,
+     "notas_total": 3,
+     "erros": 3,
+     "pct_bom": 0.0,
+     "duracao_pct": null,
+     "desvio_medio_ms": null,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72
+     }
+    },
+    {
+     "partitura": "x/h. x/q | r/q r/q x/q x/q",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160756_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 1,
+     "pct_bom": 75.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 46.5,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72
+     }
+    }
+   ],
+   "duracao_s": 57,
+   "estimado_s": 68,
+   "estimado_modelo_s": 58
+  },
+  {
+   "titulo": "RIT-04 colcheias (♩=72)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 4,
+    "bpm": 72
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "r/q x/e x/e x/q | x/h x/e x/e",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160814_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 1,
+     "pct_bom": 50.0,
+     "duracao_pct": 83.3,
+     "desvio_medio_ms": 126.6,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 4,
+      "bpm": 72
+     }
+    },
+    {
+     "partitura": "x/e x/e x/q x/h | x/h r/q x/e x/e",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160833_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 85.7,
+     "desvio_medio_ms": 28.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 4,
+      "bpm": 72
+     }
+    },
+    {
+     "partitura": "x/e x/e x/q x/q | x/e x/e x/q x/q",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/160856_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 8,
+     "notas_total": 8,
+     "erros": 0,
+     "pct_bom": 50.0,
+     "duracao_pct": 87.5,
+     "desvio_medio_ms": 60.3,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 4,
+      "bpm": 72
+     }
+    }
+   ],
+   "duracao_s": 60,
+   "estimado_s": 68,
+   "estimado_modelo_s": 58
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "só 0 etapa(s) aprovada(s); mínimo 1"
+  ]
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 2,
+  "pct_aprovadas": 33,
+  "pct_notas_certas": 90.3,
+  "desvio_medio_ms": 56.9,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

@@ -11,7 +11,369 @@
   "metronomo_proprio": "metrônomo no celular",
   "preferencias": "a definir na 1ª aula: clique do PC, do piano ou do celular; usa fone no piano?"
  },
- "inicio_curso": null,
- "aulas": [],
- "habilidades": {}
+ "inicio_curso": "2026-12-13",
+ "aulas": [
+  {
+   "data": "2026-12-13",
+   "minutos": 45,
+   "arquivo": "historico/2026-12-13.md"
+  },
+  {
+   "data": "2026-12-17",
+   "minutos": 48,
+   "arquivo": "historico/2026-12-17.md"
+  }
+ ],
+ "habilidades": {
+  "LEI-01": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "parcial",
+     "valor": "25 notas: 88% (22/25), 1,49 s/nota (1ª: 76%, 3,34 s); na pauta dupla, clave de Sol sem erro",
+     "obs": "investigação; erros só entre vizinhas (Lá4/Si4, Dó5/Ré5, Mi5/Fá5); ferrugem"
+    }
+   ]
+  },
+  "LEI-02": {
+   "estado": "revisao",
+   "caixa": 2,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-19",
+   "aprovacoes": [
+    "2026-12-13"
+   ],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "aprovado",
+     "valor": "25 notas: 96% (24/25), 1,32 s/nota (1ª: 84%, 1,69 s)",
+     "obs": "investigação, D1; Ré3 (3ª linha) ainda frágil; dominado provisório — testar a frio"
+    },
+    {
+     "data": "2026-12-13",
+     "resultado": "estado→dominado",
+     "valor": null,
+     "obs": "ajuste manual"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "reprovado",
+     "valor": "a frio: 20/25 (80%), 3,04 s/nota",
+     "obs": "teste a frio (conduta ok) falhou; erros em Sol2, Lá2, Si2; depois Fá2-Ré3 12/12 a 1,03 s e 11/12 a 1,39 s"
+    }
+   ],
+   "ultimo_aprovado": {
+    "data": "2026-12-13",
+    "valor": "25 notas: 96% (24/25), 1,32 s/nota (1ª: 84%, 1,69 s)"
+   }
+  },
+  "LEI-03": {
+   "estado": "revisao",
+   "caixa": 2,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-19",
+   "aprovacoes": [
+    "2026-12-17"
+   ],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "parcial",
+     "valor": "30 notas: 93,3% (28/30), 1,71 s/nota (1ª: 70%, 2,74 s)",
+     "obs": "investigação; fronteira da leitura; 1ª tentativa: 9 erros todos na clave de Fá grave (Fá2–Si2, Ré3)"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "aprovado",
+     "valor": "30/30 (100%), 1,47 s/nota; antes 93,3% duas vezes",
+     "obs": "D1; falta D2 (material novo)"
+    }
+   ],
+   "ultimo_aprovado": {
+    "data": "2026-12-17",
+    "valor": "30/30 (100%), 1,47 s/nota; antes 93,3% duas vezes"
+   }
+  },
+  "LEI-08": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "12 grupos duplas+triplas Sol: 67% 7,4 s; 50% 6,2 s",
+     "obs": "investigação; nota de cima trocada por vizinha / grupo inteiro deslocado 1 nota; começar por só duplas"
+    }
+   ]
+  },
+  "RIT-01": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-18",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "parcial",
+     "valor": "♩70: 5/7 rodadas; 100% ataques ±80 ms, desvio 22–30 ms",
+     "obs": "investigação; reprova só por semibreve solta em 3,5 t (2×) e 1 tecla na contagem"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "parcial",
+     "valor": "3/5 rodadas a 70, as 3 últimas limpas",
+     "obs": "D1; semibreve 3,5 t na 2a rodada"
+    }
+   ]
+  },
+  "RIT-02": {
+   "estado": "revisao",
+   "caixa": 3,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-21",
+   "aprovacoes": [
+    "2026-12-13"
+   ],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "aprovado",
+     "valor": "♩70: 3/3 rodadas, desvio 6–26 ms",
+     "obs": "investigação, D1; dominado provisório — testar a frio"
+    },
+    {
+     "data": "2026-12-13",
+     "resultado": "estado→dominado",
+     "valor": null,
+     "obs": "ajuste manual"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "parcial",
+     "valor": "1 rodada a 70: 4/4 notas, 75% no tempo (uma a 81 ms)",
+     "obs": "não vale como D5: já tinha tocado na aula"
+    }
+   ],
+   "ultimo_aprovado": {
+    "data": "2026-12-13",
+    "valor": "♩70: 3/3 rodadas, desvio 6–26 ms"
+   },
+   "forcado": "dominado"
+  },
+  "RIT-03": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-18",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "♩72: 2/6 rodadas; atraso 36–45 ms vs clique nas reprovadas",
+     "obs": "investigação; fronteira do ritmo; repete tecla dentro da nota longa; 1 rodada sem entrar"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "reprovado",
+     "valor": "4/8 rodadas; a 72: 1/4",
+     "obs": "D1; notas certas, entra atrasado"
+    }
+   ]
+  },
+  "RIT-04": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "♩72: 1/3 rodadas, 50% no tempo, correu até ♩80",
+     "obs": "investigação; acima da fronteira"
+    }
+   ]
+  },
+  "RIT-00": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "♩72 só contagem: ♩ real 74,6–79,6 (+4 a +10%), 19–25% a ±80 ms; regularidade dp 15–26 ms",
+     "obs": "investigação; acelera sem clique (pressa), regular; extras porque não sabia onde parar (instrução minha)"
+    }
+   ]
+  },
+  "ESC-01": {
+   "estado": "revisao",
+   "caixa": 5,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-31",
+   "aprovacoes": [
+    "2026-12-13",
+    "2026-12-17"
+   ],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "aprovado",
+     "valor": "MD 0 erros 13,5 ms legato 93%; ME 0 erros 18,7 ms legato 100% (♩60 colch.)",
+     "obs": "investigação, D1 de primeira; ME passagem 3→1 em Sol3 descendo com volume −25; dominado provisório"
+    },
+    {
+     "data": "2026-12-13",
+     "resultado": "estado→dominado",
+     "valor": null,
+     "obs": "ajuste manual"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "aprovado",
+     "valor": "MD 60 BPM 0 erros 31 ms (3a tentativa); ME 60 BPM 0 erros 21 ms (de primeira)",
+     "obs": "D1; não vale como D5: já tinha tocado na aula; MD falhou na 1a (voltou no Sol)"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "estado→revisao",
+     "valor": null,
+     "obs": "ajuste manual"
+    }
+   ],
+   "ultimo_aprovado": {
+    "data": "2026-12-17",
+    "valor": "MD 60 BPM 0 erros 31 ms (3a tentativa); ME 60 BPM 0 erros 21 ms (de primeira)"
+   },
+   "forcado": "dominado"
+  },
+  "ESC-03": {
+   "estado": "revisao",
+   "caixa": 5,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-31",
+   "aprovacoes": [
+    "2026-12-13",
+    "2026-12-17"
+   ],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "aprovado",
+     "valor": "MJ ♩60 colch.: 0 erros, 11,3 ms, assincronia 12,5 ms (2ª rodada)",
+     "obs": "investigação, D1; 1ª rodada entrou antes da contagem e recomeçou; dominado provisório"
+    },
+    {
+     "data": "2026-12-13",
+     "resultado": "estado→dominado",
+     "valor": null,
+     "obs": "ajuste manual"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "aprovado",
+     "valor": "60 BPM 0 erros 38 ms, assincronia 12 ms, de primeira",
+     "obs": "D1; não vale como D5: já tinha tocado na aula"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "estado→revisao",
+     "valor": null,
+     "obs": "ajuste manual"
+    }
+   ],
+   "ultimo_aprovado": {
+    "data": "2026-12-17",
+    "valor": "60 BPM 0 erros 38 ms, assincronia 12 ms, de primeira"
+   },
+   "forcado": "dominado"
+  },
+  "ESC-02": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-18",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "parcial",
+     "valor": "MD 0 erros 24 ms (2ª rodada); ME reprovada (2ª rodada toda 1 oitava acima)",
+     "obs": "investigação; fronteira das escalas: Sol ME"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "reprovado",
+     "valor": "MD 60 BPM 0 erros 25 ms ok; ME 0/8, melhor 48 BPM 0 erros 44 ms",
+     "obs": "D1; oitava da ME corrigida; falta o tempo; recomeçar em 48, piso 44"
+    }
+   ]
+  },
+  "ESC-06": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "MJ ♩66: 15/30 e 8/30 notas",
+     "obs": "investigação; acima da fronteira"
+    }
+   ]
+  },
+  "LEI-PV1": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-17",
+   "proxima_revisao": "2026-12-18",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "parcial",
+     "valor": "gerada ♩60: 4/4 notas 75% no tempo; Mary c.1–4 melodia: 13/13 notas 84,6% no tempo (alvo 85%); melodia+baixo ♩50 aprovada na 2ª",
+     "obs": "investigação; fronteira da primeira vista; melodia+baixo já não era 1ª vista; semibreve curta de novo"
+    },
+    {
+     "data": "2026-12-17",
+     "resultado": "parcial",
+     "valor": "Au Clair c.1-4 melodia: 11/11, 90,9% no tempo, conduta ok",
+     "obs": "1 partitura de 6; MJ a 50 passou na 7a tentativa (15/15, 100%)"
+    }
+   ]
+  },
+  "ESC-08": {
+   "estado": "em_estudo",
+   "caixa": 1,
+   "ultima_pratica": "2026-12-13",
+   "proxima_revisao": "2026-12-14",
+   "aprovacoes": [],
+   "historico": [
+    {
+     "data": "2026-12-13",
+     "resultado": "reprovado",
+     "valor": "Dó 2 oit. MJ ♩72: 23/58 e 0/58",
+     "obs": "investigação; acima da fronteira (registrado por engano como ESC-09 e corrigido no mesmo dia)"
+    }
+   ]
+  }
+ }
 }

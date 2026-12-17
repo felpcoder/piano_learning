@@ -1,0 +1,89 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T15:53:44",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "avulso-20261213-155238",
+ "titulo": "Investigação — LEI-02 clave de Fá (Fá2–Dó4)",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Sondagem clave de Fá. Âncora: Fá3 = 4ª linha (entre os dois pontos da clave).",
+ "aceite": [
+  "Investigação — LEI-02 clave de Fá (Fá2–Dó4): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T15:52:38",
+ "duracao_s": 42,
+ "estimado_s": 60,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "Investigação — LEI-02 clave de Fá (Fá2–Dó4)",
+   "exercicio": {
+    "modo": "notas",
+    "faixa": "fa-basica",
+    "n": 25
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "D3/q E3/q D3/q C3/q | B2/q C3/q D3/q E3/q | D3/q F3/q E3/q F3/q | G3/q F3/q E3/q D3/q | D3/q E3/q D3/q E3/q | D3/q C3/q D3/q C3/q | D3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-13/155344_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 21,
+     "notas_total": 25,
+     "erros": 4,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.69,
+     "params": {
+      "modo": "notas",
+      "faixa": "fa-basica",
+      "n": 25
+     }
+    }
+   ],
+   "duracao_s": 42,
+   "estimado_s": 60,
+   "estimado_modelo_s": 56
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Investigação — LEI-02 clave de Fá (Fá2–Dó4)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 84.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.69,
+  "aprovado": false
+ }
+}

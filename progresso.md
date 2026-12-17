@@ -2,101 +2,118 @@
 
 > Gerado por `scripts/progresso.py` a partir de `progresso.json` e `exercicios/habilidades.json`. Não edite à mão.
 
-- Atualizado em: 2026-12-13
-- Início do curso: —
-- Aulas registradas: 0
-- Habilidades: **0 dominadas** · 0 em revisão · 0 em estudo · 54 novas
+- Atualizado em: 2026-12-17
+- Início do curso: 2026-12-13
+- Ementa: em vigor desde 2026-12-14 · semana atual: 1
+- Aulas registradas: 2 · última: 2026-12-17
+- Habilidades: **0 dominadas** · 5 em revisão · 10 em estudo · 40 novas
+
+## Próximas revisões
+
+- 2026-12-14: ESC-06 — Escala de Sol maior, 1 oitava, mãos juntas
+- 2026-12-14: ESC-08 — Dó e Sol maior, 2 oitavas, mãos juntas
+- 2026-12-14: LEI-01 — Leitura — clave de Sol, Dó4 a Sol5
+- 2026-12-14: LEI-08 — Notas juntas na pauta: duplas (intervalos harmônicos) e triplas (tríades e inversões)
+- 2026-12-14: RIT-00 — Pulso interno: manter o andamento depois que o metrônomo para
+- 2026-12-14: RIT-04 — Ritmo nível 4 — colcheias
+- 2026-12-18: ESC-02 — Escala de Sol maior, 1 oitava, mãos separadas
+- 2026-12-18: LEI-PV1 — Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas)
+- 2026-12-18: RIT-01 — Ritmo nível 1 — semibreve, mínima, semínima (4/4)
+- 2026-12-18: RIT-03 — Ritmo nível 3 — mínima pontuada; 3/4 e 2/4
+- 2026-12-19: LEI-02 — Leitura — clave de Fá, Fá2 a Dó4
+- 2026-12-19: LEI-03 — Leitura — pauta dupla (Fá2 a Sol5) e notas-guia
 
 ## Leitura de notas
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| LEI-01 | Leitura — clave de Sol, Dó4 a Sol5 | 1 | novo | 0 |  |  |  |
-| LEI-NOMES | Teclas pelo nome (qualquer oitava), sem olhar o desenho do teclado | 1 | novo | 0 |  |  |  |
-| LEI-02 | Leitura — clave de Fá, Fá2 a Dó4 | 2 | novo | 0 |  |  |  |
-| LEI-03 | Leitura — pauta dupla (Fá2 a Sol5) e notas-guia | 3 | novo | 0 |  |  |  |
-| LEI-PV1 | Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas) | 3 | novo | 0 |  |  |  |
-| LEI-07 | Leitura por intervalos (2ª a 5ª): ler o desenho, não nota a nota | 4 | novo | 0 |  |  |  |
-| LEI-04 | Linhas suplementares — Lá3 a Dó6 (Sol) e Dó2 a Mi4 (Fá) | 5 | novo | 0 |  |  |  |
-| LEI-PV2 | Leitura à primeira vista com ritmo — clave de Fá (Dó3–Sol3) e Sol (Dó4–Dó5), com colcheias | 5 | novo | 0 |  |  |  |
-| LEI-05 | Acidentes (# e b) e armaduras de Sol, Ré e Fá maior | 6 | novo | 0 |  |  |  |
-| LEI-06 | Leitura de sequências (4 notas por vez, à primeira vista) | 7 | novo | 0 |  |  |  |
-| LEI-PV3 | Leitura à primeira vista com ritmo — 4 compassos, pontuadas e saltos até 5ª | 7 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| LEI-01 | Leitura — clave de Sol, Dó4 a Sol5 | 1 | 1 | em estudo | 1 | 2026-12-13 | 2026-12-14 | parcial — 25 notas: 88% (22/25), 1,49 s/nota (1ª: 76%, 3,34 s); na pauta dupla, clave de Sol sem erro |
+| LEI-NOMES | Teclas pelo nome (qualquer oitava), sem olhar o desenho do teclado | 1 | 1 | novo | 0 |  |  |  |
+| LEI-02 | Leitura — clave de Fá, Fá2 a Dó4 | 2 |  | revisão | 2 | 2026-12-17 | 2026-12-19 | reprovado — a frio: 20/25 (80%), 3,04 s/nota |
+| LEI-03 | Leitura — pauta dupla (Fá2 a Sol5) e notas-guia | 3 | 1 | revisão | 2 | 2026-12-17 | 2026-12-19 | aprovado — 30/30 (100%), 1,47 s/nota; antes 93,3% duas vezes |
+| LEI-PV1 | Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas) | 3 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | parcial — Au Clair c.1-4 melodia: 11/11, 90,9% no tempo, conduta ok |
+| LEI-07 | Leitura por intervalos (2ª a 5ª): ler o desenho, não nota a nota | 4 | 2 | novo | 0 |  |  |  |
+| LEI-08 | Notas juntas na pauta: duplas (intervalos harmônicos) e triplas (tríades e inversões) | 5 | 3 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — 12 grupos duplas+triplas Sol: 67% 7,4 s; 50% 6,2 s |
+| LEI-04 | Linhas suplementares — Lá3 a Dó6 (Sol) e Dó2 a Mi4 (Fá) | 6 | 5 | novo | 0 |  |  |  |
+| LEI-PV2 | Leitura à primeira vista com ritmo — clave de Fá (Dó3–Sol3) e Sol (Dó4–Dó5), com colcheias | 6 | 5 | novo | 0 |  |  |  |
+| LEI-05 | Acidentes (# e b) e armaduras de Sol, Ré e Fá maior | 7 | 6 | novo | 0 |  |  |  |
+| LEI-06 | Leitura de sequências (4 notas por vez, à primeira vista) | 8 | 9 | novo | 0 |  |  |  |
+| LEI-PV3 | Leitura à primeira vista com ritmo — 4 compassos, pontuadas e saltos até 5ª | 8 | 10 | novo | 0 |  |  |  |
 
 ## Ritmo
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| RIT-00 | Pulso interno: manter o andamento depois que o metrônomo para | 1 | novo | 0 |  |  |  |
-| RIT-01 | Ritmo nível 1 — semibreve, mínima, semínima (4/4) | 1 | novo | 0 |  |  |  |
-| RIT-02 | Ritmo nível 2 — pausas de semínima e mínima | 2 | novo | 0 |  |  |  |
-| RIT-03 | Ritmo nível 3 — mínima pontuada; 3/4 e 2/4 | 3 | novo | 0 |  |  |  |
-| RIT-04 | Ritmo nível 4 — colcheias | 4 | novo | 0 |  |  |  |
-| RIT-05 | Ritmo nível 5 — semínima pontuada + colcheia | 5 | novo | 0 |  |  |  |
-| RIT-06 | Ritmo nível 6 — pausa de colcheia, contratempo e síncope | 7 | novo | 0 |  |  |  |
-| RIT-ECO | Ditado rítmico (eco): ouvir 1 compasso e repetir | 8 | novo | 0 |  |  |  |
-| RIT-07 | Ritmo nível 7 — semicolcheias | 9 | novo | 0 |  |  |  |
-| RIT-08 | Ritmo nível 8 — colcheia pontuada + semicolcheia; tercinas | 11 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| RIT-00 | Pulso interno: manter o andamento depois que o metrônomo para | 1 | 1 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — ♩72 só contagem: ♩ real 74,6–79,6 (+4 a +10%), 19–25% a ±80 ms; regularidade dp 15–26 ms |
+| RIT-01 | Ritmo nível 1 — semibreve, mínima, semínima (4/4) | 1 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | parcial — 3/5 rodadas a 70, as 3 últimas limpas |
+| RIT-02 | Ritmo nível 2 — pausas de semínima e mínima | 2 |  | revisão | 3 | 2026-12-17 | 2026-12-21 | parcial — 1 rodada a 70: 4/4 notas, 75% no tempo (uma a 81 ms) |
+| RIT-03 | Ritmo nível 3 — mínima pontuada; 3/4 e 2/4 | 3 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | reprovado — 4/8 rodadas; a 72: 1/4 |
+| RIT-04 | Ritmo nível 4 — colcheias | 4 | 2 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — ♩72: 1/3 rodadas, 50% no tempo, correu até ♩80 |
+| RIT-05 | Ritmo nível 5 — semínima pontuada + colcheia | 5 | 4 | novo | 0 |  |  |  |
+| RIT-06 | Ritmo nível 6 — pausa de colcheia, contratempo e síncope | 6 | 6 | novo | 0 |  |  |  |
+| RIT-ECO | Ditado rítmico (eco): ouvir 1 compasso e repetir | 7 | 7 | novo | 0 |  |  |  |
+| RIT-07 | Ritmo nível 7 — semicolcheias | 8 | 9 | novo | 0 |  |  |  |
+| RIT-08 | Ritmo nível 8 — colcheia pontuada + semicolcheia; tercinas | 9 | 11 | novo | 0 |  |  |  |
 
 ## Teoria no piano
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| TEO-01 | Tom e semitom no teclado (responder tocando) | 1 | novo | 0 |  |  |  |
-| TEO-02 | Tríade maior e menor (4+3 / 3+4) em qualquer tom, responder tocando | 2 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| TEO-01 | Tom e semitom no teclado (responder tocando) | 1 | 1 | novo | 0 |  |  |  |
+| TEO-02 | Tríade maior e menor (4+3 / 3+4) em qualquer tom, responder tocando | 2 | 3 | novo | 0 |  |  |  |
 
 ## Técnica (5 dedos)
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| TEC-01 | Pentacordes (5 dedos) de Dó e Sol, legato, mãos separadas | 1 | novo | 0 |  |  |  |
-| TEC-02 | Pentacordes de Fá, Ré e Lá menor, mãos juntas | 5 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| TEC-01 | Pentacordes (5 dedos) de Dó e Sol, legato, mãos separadas | 1 | 1 | novo | 0 |  |  |  |
+| TEC-02 | Pentacordes de Fá, Ré e Lá menor, mãos juntas | 2 | 3 | novo | 0 |  |  |  |
 
 ## Escalas e arpejos
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| ESC-01 | Escala de Dó maior, 1 oitava, mãos separadas | 1 | novo | 0 |  |  |  |
-| ESC-02 | Escala de Sol maior, 1 oitava, mãos separadas | 3 | novo | 0 |  |  |  |
-| ESC-03 | Escala de Dó maior, 1 oitava, mãos juntas | 4 | novo | 0 |  |  |  |
-| ESC-04 | Escalas de Ré e Fá maior, 1 oitava, mãos separadas | 5 | novo | 0 |  |  |  |
-| ESC-05 | Lá menor (natural e harmônica), 1 oitava, mãos separadas | 6 | novo | 0 |  |  |  |
-| ARP-01 | Arpejos de Dó e Sol maior, 1 oitava, mãos separadas | 7 | novo | 0 |  |  |  |
-| ESC-06 | Escala de Sol maior, 1 oitava, mãos juntas | 7 | novo | 0 |  |  |  |
-| ESC-07 | Dó e Sol maior, 2 oitavas, mãos separadas | 8 | novo | 0 |  |  |  |
-| ARP-02 | Arpejos de Fá maior e Lá menor, 1 oitava, mãos separadas | 9 | novo | 0 |  |  |  |
-| ESC-08 | Dó e Sol maior, 2 oitavas, mãos juntas | 10 | novo | 0 |  |  |  |
-| ARP-03 | Arpejos de Dó e Sol maior, 2 oitavas, mãos separadas | 11 | novo | 0 |  |  |  |
-| ESC-09 | Ré e Fá maior e Lá menor harmônica, 1 oitava, mãos juntas | 11 | novo | 0 |  |  |  |
-| ESC-META | META DO TRIMESTRE — Dó maior, 2 oitavas, mãos juntas, ♩=80 em colcheias | 12 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| ESC-01 | Escala de Dó maior, 1 oitava, mãos separadas | 1 |  | revisão | 5 | 2026-12-17 | 2026-12-31 | estado→revisao |
+| ESC-02 | Escala de Sol maior, 1 oitava, mãos separadas | 2 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | reprovado — MD 60 BPM 0 erros 25 ms ok; ME 0/8, melhor 48 BPM 0 erros 44 ms |
+| ESC-03 | Escala de Dó maior, 1 oitava, mãos juntas | 3 |  | revisão | 5 | 2026-12-17 | 2026-12-31 | estado→revisao |
+| ESC-04 | Escalas de Ré e Fá maior, 1 oitava, mãos separadas | 4 | 4 | novo | 0 |  |  |  |
+| ESC-05 | Lá menor (natural e harmônica), 1 oitava, mãos separadas | 5 | 5 | novo | 0 |  |  |  |
+| ARP-01 | Arpejos de Dó e Sol maior, 1 oitava, mãos separadas | 6 | 4 | novo | 0 |  |  |  |
+| ESC-06 | Escala de Sol maior, 1 oitava, mãos juntas | 6 | 2 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — MJ ♩66: 15/30 e 8/30 notas |
+| ESC-07 | Dó e Sol maior, 2 oitavas, mãos separadas | 7 | 6 | novo | 0 |  |  |  |
+| ARP-02 | Arpejos de Fá maior e Lá menor, 1 oitava, mãos separadas | 8 | 7 | novo | 0 |  |  |  |
+| ESC-08 | Dó e Sol maior, 2 oitavas, mãos juntas | 9 | 8 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — Dó 2 oit. MJ ♩72: 23/58 e 0/58 |
+| ARP-03 | Arpejos de Dó e Sol maior, 2 oitavas, mãos separadas | 10 | 10 | novo | 0 |  |  |  |
+| ESC-09 | Ré e Fá maior e Lá menor harmônica, 1 oitava, mãos juntas | 10 | 9 | novo | 0 |  |  |  |
+| ESC-META | Dó maior, 2 oitavas, mãos juntas, ♩=80 em colcheias | 11 | 11 | novo | 0 |  |  |  |
 
 ## Acordes e cadências
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| ACO-01 | Tríades da escala de Dó (I, ii, iii, IV, V, vi) em bloco | 2 | novo | 0 |  |  |  |
-| ACO-02 | Inversões das tríades de Dó, Fá e Sol (MD) | 5 | novo | 0 |  |  |  |
-| ACO-03 | Cadência I–IV–V–I em Dó (MD com inversões + baixo na ME) | 6 | novo | 0 |  |  |  |
-| ACO-04 | Cadência I–IV–V7–I em Dó, Sol e Fá (mãos juntas) | 9 | novo | 0 |  |  |  |
-| ACO-05 | Acompanhamento em acorde quebrado na ME (I–IV–V7–I) | 10 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| ACO-01 | Tríades da escala de Dó (I, ii, iii, IV, V, vi) em bloco | 1 | 2 | novo | 0 |  |  |  |
+| ACO-02 | Inversões das tríades de Dó, Fá e Sol (MD) | 2 | 4 | novo | 0 |  |  |  |
+| ACO-03 | Cadência I–IV–V–I em Dó (MD com inversões + baixo na ME) | 3 | 6 | novo | 0 |  |  |  |
+| ACO-04 | Cadência I–IV–V7–I em Dó, Sol e Fá (mãos juntas) | 4 | 8 | novo | 0 |  |  |  |
+| ACO-05 | Acompanhamento em acorde quebrado na ME (I–IV–V7–I) | 5 | 10 | novo | 0 |  |  |  |
 
 ## Independência, dinâmica e articulação
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| IND-01 | Independência: legato numa mão, staccato na outra | 3 | novo | 0 |  |  |  |
-| IND-02 | Movimento contrário (pentacordes de Dó e Sol) | 4 | novo | 0 |  |  |  |
-| IND-03 | Dinâmica: p × f e crescendo/diminuendo audíveis | 6 | novo | 0 |  |  |  |
-| IND-04 | Equilíbrio: melodia (MD) forte, acompanhamento (ME) suave | 7 | novo | 0 |  |  |  |
-| IND-05 | Ritmos diferentes entre as mãos (colcheias × notas longas) | 8 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| IND-01 | Independência: legato numa mão, staccato na outra | 1 | 5 | novo | 0 |  |  |  |
+| IND-02 | Movimento contrário (pentacordes de Dó e Sol) | 2 | 3 | novo | 0 |  |  |  |
+| IND-03 | Dinâmica: p × f e crescendo/diminuendo audíveis | 3 | 2 | novo | 0 |  |  |  |
+| IND-04 | Equilíbrio: melodia (MD) forte, acompanhamento (ME) suave | 4 | 6 | novo | 0 |  |  |  |
+| IND-05 | Ritmos diferentes entre as mãos (colcheias × notas longas) | 5 | 8 | novo | 0 |  |  |  |
 
 ## Repertório
 
-| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
-|---|---|---|---|---|---|---|---|
-| REP-01 | Leila Fletcher, Livro 1 — concluir as últimas peças | 1 | novo | 0 |  |  |  |
-| REP-02 | Ode à Alegria (Beethoven) — MD, depois mãos juntas | 2 | novo | 0 |  |  |  |
-| REP-03 | Leila Fletcher, Livro 2 — primeiras peças (escolhidas em aula) | 5 | novo | 0 |  |  |  |
-| REP-04 | Peça com anacruse e síncope simples (sugestão: 'When the Saints', tradicional) | 7 | novo | 0 |  |  |  |
-| REP-05 | Minueto em Sol (Petzold) — c. 1–8 MD → mãos juntas c. 1–16 (meta do trimestre) | 9 | novo | 0 |  |  |  |
-| REP-06 | Peça livre escolhida pelo aluno (motivação) | 10 | novo | 0 |  |  |  |
+| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
+|---|---|---|---|---|---|---|---|---|
+| REP-01 | Leila Fletcher, Livro 1 — concluir as últimas peças | 1 | 4 | novo | 0 |  |  |  |
+| REP-02 | Ode à Alegria (Beethoven) — MD, depois mãos juntas | 2 | 1 | novo | 0 |  |  |  |
+| REP-03 | Leila Fletcher, Livro 2 — primeiras peças (escolhidas em aula) | 3 | 7 | novo | 0 |  |  |  |
+| REP-04 | Peça com anacruse e síncope simples (sugestão: 'When the Saints', tradicional) | 4 | 5 | novo | 0 |  |  |  |
+| REP-05 | Minueto em Sol (Petzold) — c. 1–8 MD → mãos juntas c. 1–16 | 5 | 9 | novo | 0 |  |  |  |
+| REP-06 | Peça livre escolhida pelo aluno (motivação) | 6 | 11 | novo | 0 |  |  |  |

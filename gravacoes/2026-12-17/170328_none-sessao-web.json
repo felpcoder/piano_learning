@@ -1,0 +1,55 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:03:28",
+ "comando": "web --aula",
+ "tipo": "leitura-sessao",
+ "origem": "web",
+ "modo": null,
+ "aula": "aula 2 - 20261217",
+ "duracao_s": null,
+ "habilidade": null,
+ "nivel": null,
+ "faixa": [],
+ "bpm": null,
+ "inicio": null,
+ "titulo": null,
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 0.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": null,
+  "aprovado": false
+ },
+ "rodadas": [
+  {
+   "partitura": "E3/q F3/q A3/q B3/q | A3/q B3/q G3/q F3/q | E3/q F3/q E3/q D3/q | C3/q E3/q D3/q E3/q | D3/q C3/q B2/q C3/q | D3/q C3/q B2/q D3/q | C3/q B2/q A2/q B2/q | G2/q F2/q",
+   "compasso": "4/4",
+   "bpm": null,
+   "arquivo": "gravacoes/2026-12-17/170327_notas-web.json",
+   "aprovado": false,
+   "notas_certas": 0,
+   "notas_total": 30,
+   "erros": 0,
+   "pct_bom": null,
+   "desvio_medio_ms": null,
+   "tempo_medio_s": null,
+   "params": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30,
+    "conduta": "ensino",
+    "lembretes": [
+     "Olhe a clave antes da nota"
+    ]
+   },
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   }
+  }
+ ]
+}

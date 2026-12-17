@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-inv-primeira-vista",
+  "titulo": "Investigação — leitura à primeira vista",
+  "aula": "aula 1 - 20261213",
+  "comentario": "Sondagem final: leitura à primeira vista com clique. Não use o Ouvir. Se errar, não pare: entre de novo no próximo tempo.",
+  "etapas": [
+    {"titulo": "LEI-PV1 gerada: Dó4–Sol4, semínimas e mínimas (♩=60)", "habilidade": "LEI-PV1",
+     "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "saltos": 2, "bpm": 60},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2},
+    {"titulo": "Música da pasta: Mary Had a Little Lamb, melodia c.1–4 (♩=60)", "habilidade": "LEI-PV1",
+     "exercicio": {"modo": "leitura", "bpm": 60, "fonte": {"musica": "iniciante-02-mary-had-a-little-lamb", "voz": "melodia", "compassos": "1-4"}},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "Primeira vista: leia antes de apertar Espaço, sem ouvir."},
+    {"titulo": "Mary Had a Little Lamb, melodia + baixo c.1–4 (♩=50)", "habilidade": "LEI-PV1",
+     "exercicio": {"modo": "leitura", "bpm": 50, "fonte": {"musica": "iniciante-02-mary-had-a-little-lamb", "voz": "melodia+baixo", "compassos": "1-4"}},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "Mãos juntas. Leia a clave de Fá primeiro: quantas notas a ME tem?"}
+  ],
+  "aceite": {"min_etapas": 1}
+}

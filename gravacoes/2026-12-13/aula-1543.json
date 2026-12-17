@@ -1,0 +1,318 @@
+{
+"versao": 1,
+"tipo": "aula",
+"estado": "interrompida",
+"inicio": "2026-12-13T15:43:18.996",
+"fim": null,
+"duracao_s": 171.5,
+"porta": "Digital Piano 0",
+"resumo": {
+"notas": 20,
+"exercicios": 0,
+"vel_media": 59.8,
+"extensao": [
+"Dó4",
+"Dó5"
+],
+"arquivos_exercicios": []
+},
+"ancoras": [
+[
+0.0,
+"2026-12-13T15:43:18.996"
+]
+],
+"marcas": [
+{
+"t": 0.003,
+"hora": "15:43:18.99",
+"tipo": "aula_inicio",
+"origem": "./piano web --aula"
+}
+],
+"eventos": [
+{
+"t": 126.715,
+"tipo": "on",
+"nota": 60,
+"vel": 58,
+"canal": 0
+},
+{
+"t": 127.0816,
+"tipo": "on",
+"nota": 62,
+"vel": 51,
+"canal": 0
+},
+{
+"t": 127.1186,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 127.4426,
+"tipo": "on",
+"nota": 64,
+"vel": 56,
+"canal": 0
+},
+{
+"t": 127.4527,
+"tipo": "off",
+"nota": 62,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 127.7664,
+"tipo": "off",
+"nota": 64,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 127.7817,
+"tipo": "on",
+"nota": 65,
+"vel": 53,
+"canal": 0
+},
+{
+"t": 128.1504,
+"tipo": "off",
+"nota": 65,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 128.1693,
+"tipo": "on",
+"nota": 67,
+"vel": 57,
+"canal": 0
+},
+{
+"t": 128.5545,
+"tipo": "off",
+"nota": 67,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 128.5596,
+"tipo": "on",
+"nota": 69,
+"vel": 57,
+"canal": 0
+},
+{
+"t": 128.9355,
+"tipo": "on",
+"nota": 71,
+"vel": 60,
+"canal": 0
+},
+{
+"t": 128.9384,
+"tipo": "off",
+"nota": 69,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 129.2816,
+"tipo": "on",
+"nota": 72,
+"vel": 68,
+"canal": 0
+},
+{
+"t": 129.2919,
+"tipo": "off",
+"nota": 71,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 129.6177,
+"tipo": "off",
+"nota": 72,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 156.7859,
+"tipo": "on",
+"nota": 64,
+"vel": 64,
+"canal": 0
+},
+{
+"t": 157.1865,
+"tipo": "off",
+"nota": 64,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 157.5291,
+"tipo": "on",
+"nota": 64,
+"vel": 64,
+"canal": 0
+},
+{
+"t": 158.0045,
+"tipo": "off",
+"nota": 64,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 158.2911,
+"tipo": "on",
+"nota": 64,
+"vel": 64,
+"canal": 0
+},
+{
+"t": 158.7273,
+"tipo": "off",
+"nota": 64,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 159.0613,
+"tipo": "on",
+"nota": 64,
+"vel": 69,
+"canal": 0
+},
+{
+"t": 159.4354,
+"tipo": "off",
+"nota": 64,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 162.7949,
+"tipo": "on",
+"nota": 60,
+"vel": 55,
+"canal": 0
+},
+{
+"t": 163.2156,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 163.568,
+"tipo": "on",
+"nota": 60,
+"vel": 67,
+"canal": 0
+},
+{
+"t": 163.9925,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 164.3091,
+"tipo": "on",
+"nota": 60,
+"vel": 61,
+"canal": 0
+},
+{
+"t": 164.7262,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 165.0352,
+"tipo": "on",
+"nota": 60,
+"vel": 54,
+"canal": 0
+},
+{
+"t": 165.4833,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 168.8328,
+"tipo": "on",
+"nota": 60,
+"vel": 57,
+"canal": 0
+},
+{
+"t": 169.2889,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 169.6002,
+"tipo": "on",
+"nota": 60,
+"vel": 57,
+"canal": 0
+},
+{
+"t": 170.0561,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 170.3621,
+"tipo": "on",
+"nota": 60,
+"vel": 62,
+"canal": 0
+},
+{
+"t": 170.7712,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+},
+{
+"t": 171.0912,
+"tipo": "on",
+"nota": 60,
+"vel": 62,
+"canal": 0
+},
+{
+"t": 171.4917,
+"tipo": "off",
+"nota": 60,
+"vel": 0,
+"canal": 0
+}
+],
+"motivo": "a página foi fechada sem encerrar a aula (processo caiu ou foi morto)",
+"descartada": true,
+"motivo_descarte": "tentativa antes da aula: 2ª página aberta por engano; a aula 1 é aula-1547 (ver historico/2026-12-13.md)"
+}

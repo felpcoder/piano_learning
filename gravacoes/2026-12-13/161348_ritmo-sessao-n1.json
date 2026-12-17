@@ -1,0 +1,56 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:13:48",
+ "comando": "treino RIT-00",
+ "tipo": "ritmo-sessao",
+ "habilidade": "RIT-00",
+ "nivel": 1,
+ "modo_ritmo": "ler",
+ "bpm": 72.0,
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "desvio_medio_ms": 193.9,
+  "tendencia_ms": -109.8,
+  "faltas": 0,
+  "extras": 46,
+  "aprovado": false
+ },
+ "rodadas": [
+  {
+   "padrao": "x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q",
+   "compasso": "4/4",
+   "arquivo": "gravacoes/2026-12-13/161138_ritmo-n1.json",
+   "aprovado": false,
+   "pct_bom": 25.0,
+   "desvio_medio_ms": 181.6,
+   "tendencia_ms": -107.6,
+   "faltas": 0,
+   "extras": 8
+  },
+  {
+   "padrao": "x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q",
+   "compasso": "4/4",
+   "arquivo": "gravacoes/2026-12-13/161301_ritmo-n1.json",
+   "aprovado": false,
+   "pct_bom": 25.0,
+   "desvio_medio_ms": 206.6,
+   "tendencia_ms": -125.0,
+   "faltas": 0,
+   "extras": 18
+  },
+  {
+   "padrao": "x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q | x/q x/q x/q x/q",
+   "compasso": "4/4",
+   "arquivo": "gravacoes/2026-12-13/161348_ritmo-n1.json",
+   "aprovado": false,
+   "pct_bom": 18.8,
+   "desvio_medio_ms": 193.4,
+   "tendencia_ms": -96.7,
+   "faltas": 0,
+   "extras": 20
+  }
+ ],
+ "aula": "aula 1 - 20261213"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-17-fa-grave",
+  "titulo": "Fá grave e pauta dupla",
+  "comentario": "Primeiro só a região que falhou na aula 1, depois a pauta inteira.",
+  "etapas": [
+    {
+      "titulo": "Só o grave: Fá2 a Ré3",
+      "habilidade": "LEI-02",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "D3",
+        "n": 12
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 2,
+      "max_rodadas": 4,
+      "criterios": {
+        "acerto_min_pct": 90,
+        "tempo_medio_max_s": 2.0
+      },
+      "lembretes": [
+        "Fá2 = abaixo da 1ª linha",
+        "Sol2 = 1ª linha · Si2 = 2ª · Ré3 = 3ª"
+      ],
+      "comentario": "Ache a nota pela linha de referência, sem contar desde o começo."
+    },
+    {
+      "titulo": "Pauta dupla, 30 notas",
+      "habilidade": "LEI-03",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "G5",
+        "n": 30
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "Olhe a clave antes da nota"
+      ],
+      "comentario": "Na aula 1: 93,3%. Alvo: 95%, até 2,0 s."
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

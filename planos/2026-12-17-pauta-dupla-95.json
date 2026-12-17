@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-17-pauta-dupla-95",
+  "titulo": "Pauta dupla: fechar os 95%",
+  "comentario": "Você fez 93,3% hoje. Com 29 de 30, passa.",
+  "etapas": [
+    {
+      "titulo": "Pauta dupla, 30 notas",
+      "habilidade": "LEI-03",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "G5",
+        "n": 30
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 2,
+      "criterios": {
+        "acerto_min_pct": 95,
+        "tempo_medio_max_s": 2.0
+      },
+      "lembretes": [
+        "Ré3 = linha do meio da clave de Fá",
+        "Dó3 = espaço logo abaixo"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

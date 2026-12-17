@@ -1,0 +1,91 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T15:59:58",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "avulso-20261213-155810",
+ "titulo": "Investigação — LEI-08 notas juntas (duplas e triplas, Sol)",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Sondagem notas juntas: leia de baixo para cima e toque o grupo junto.",
+ "aceite": [
+  "Investigação — LEI-08 notas juntas (duplas e triplas, Sol): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T15:58:10",
+ "duracao_s": 89,
+ "estimado_s": 26,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "Investigação — LEI-08 notas juntas (duplas e triplas, Sol)",
+   "exercicio": {
+    "modo": "notas",
+    "faixa": "sol-basica",
+    "juntas": "23",
+    "n": 12
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "[G4,D5]/q [A4,C5]/q [G4,B4,D5]/q [E4,G4,C5]/q | [D4,G4,B4]/q [E4,G4,C5]/q [F4,A4,D5]/q [E4,G4,B4]/q | [G4,D5]/q [A4,C5,E5]/q [B4,E5,G5]/q [A4,C5,E5]/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-13/155958_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 8,
+     "notas_total": 12,
+     "erros": 4,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 7.43,
+     "params": {
+      "modo": "notas",
+      "faixa": "sol-basica",
+      "juntas": "23",
+      "n": 12
+     }
+    }
+   ],
+   "duracao_s": 89,
+   "estimado_s": 26,
+   "estimado_modelo_s": 35
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Investigação — LEI-08 notas juntas (duplas e triplas, Sol)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 66.7,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 7.43,
+  "aprovado": false
+ }
+}

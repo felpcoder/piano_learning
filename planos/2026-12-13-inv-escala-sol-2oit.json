@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-13-inv-escala-sol-2oit",
+  "titulo": "Investigação — Sol maior e Dó 2 oitavas",
+  "aula": "aula 1 - 20261213",
+  "comentario": "Sondagem: Sol maior (Fá#!) MD, ME e juntas; depois Dó 2 oitavas mãos juntas. Até 2 rodadas por etapa. Espere a contagem.",
+  "etapas": [
+    {"titulo": "ESC-02 Sol MD (♩=60 colcheias)", "habilidade": "ESC-02",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos MD --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2, "comentario": "Fá# com o dedo 4."},
+    {"titulo": "ESC-02 Sol ME (♩=60 colcheias)", "habilidade": "ESC-02",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2, "comentario": "Fá# com o dedo 2 na ME."},
+    {"titulo": "ESC-06 Sol mãos juntas (♩=66 colcheias)", "habilidade": "ESC-06",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos MJ --figura e --bpm 66"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2},
+    {"titulo": "ESC-09 Dó 2 oitavas mãos juntas (♩=72 colcheias)", "habilidade": "ESC-09",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "2 oitavas: o polegar passa duas vezes em cada sentido."}
+  ],
+  "aceite": {"min_etapas": 1}
+}

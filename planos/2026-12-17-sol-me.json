@@ -1,0 +1,89 @@
+{
+  "id": "2026-12-17-sol-me",
+  "titulo": "Escalas: Dó mão direita e Sol maior",
+  "comentario": "A mão direita passou na aula 1. A esquerda saiu uma oitava acima. Confira a posição inicial antes do Espaço.",
+  "etapas": [
+    {
+      "titulo": "Escala de Dó, mão direita (♩=60)",
+      "habilidade": "ESC-01",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom C --maos MD --figura e --bpm 60"
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "São 8 notas: vá até o Dó5",
+        "Dedos 1-2-3, polegar por baixo no Fá"
+      ],
+      "comentario": "No teste a frio você voltou no Sol. A escala vai até o Dó5.",
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "desvio_max_ms": 100,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "legato_min_pct": 80,
+        "vel_cv_max_pct": 20
+      }
+    },
+    {
+      "titulo": "Escala de Sol, mão esquerda (♩=48 → 60)",
+      "habilidade": "ESC-02",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos ME --figura e --bpm 60"
+      },
+      "andamento": {
+        "ini": 48,
+        "alvo": 60,
+        "passo": 6,
+        "limpas": 1,
+        "falhas": 2
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 8,
+      "lembretes": [
+        "Confira a oitava da 1ª nota",
+        "Fá♯"
+      ],
+      "comentario": "Na descida, deixe o polegar leve na passagem 3→1.",
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "desvio_max_ms": 100,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "legato_min_pct": 80,
+        "vel_cv_max_pct": 20
+      }
+    },
+    {
+      "titulo": "Escala de Sol, mão direita (♩=60)",
+      "habilidade": "ESC-02",
+      "degrau": "D1",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos MD --figura e --bpm 60"
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "desvio_max_ms": 100,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "legato_min_pct": 80,
+        "vel_cv_max_pct": 20
+      }
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

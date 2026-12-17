@@ -1,0 +1,143 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:03:51",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "avulso-20261213-160159",
+ "titulo": "Investigação — RIT-01 ritmo nível 1 (♩=70)",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Sondagem de ritmo: toque qualquer tecla no ritmo escrito, junto com o clique. Segure cada nota pelo valor inteiro.",
+ "aceite": [
+  "Investigação — RIT-01 ritmo nível 1 (♩=70): 3 de 4 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T16:01:59",
+ "duracao_s": 101,
+ "estimado_s": 74,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "Investigação — RIT-01 ritmo nível 1 (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 1,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "x/w | x/h x/q x/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160226_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 1,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 25.1,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/h x/h | x/w",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160257_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 27.0,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/h x/q x/q | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160323_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 22.9,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    },
+    {
+     "partitura": "x/q x/q x/q x/q | x/w",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-13/160351_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 80.0,
+     "desvio_medio_ms": 27.3,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70
+     }
+    }
+   ],
+   "duracao_s": 101,
+   "estimado_s": 74,
+   "estimado_modelo_s": 77
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Investigação — RIT-01 ritmo nível 1 (♩=70)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 4,
+  "aprovadas": 2,
+  "pct_aprovadas": 50,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 25.6,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

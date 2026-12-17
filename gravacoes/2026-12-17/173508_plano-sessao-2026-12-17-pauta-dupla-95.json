@@ -1,0 +1,138 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:35:08",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-pauta-dupla-95",
+ "titulo": "Pauta dupla: fechar os 95%",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "Você fez 93,3% hoje. Com 29 de 30, passa.",
+ "aceite": [
+  "Pauta dupla, 30 notas: 1 aprovadas (até 2 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T17:30:55",
+ "duracao_s": 198,
+ "estimado_s": 189,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Pauta dupla, 30 notas",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "F3/q G3/q F3/q G3/q | B3/q C4/q B3/q C4/q | C4/q B3/q B3/q C4/q | C4/q D4/q C4/q B3/q | A3/q C4/q B3/q C4/q | E4/q D4/q C4/q D4/q | C4/q D4/q F4/q E4/q | F4/q G4/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/173242_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 28,
+     "notas_total": 30,
+     "erros": 2,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.7,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "conduta": "ensino",
+      "lembretes": [
+       "Ré3 = linha do meio da clave de Fá",
+       "Dó3 = espaço logo abaixo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "E4/q D4/q E4/q D4/q | C4/q C4/q D4/q F4/q | E4/q F4/q E4/q G4/q | A4/q B4/q C5/q B4/q | G4/q B4/q A4/q F4/q | E4/q G4/q A4/q G4/q | F4/q F4/q E4/q F4/q | G4/q F4/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-17/173508_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.47,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "conduta": "ensino",
+      "lembretes": [
+       "Ré3 = linha do meio da clave de Fá",
+       "Dó3 = espaço logo abaixo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 198,
+   "estimado_s": 189,
+   "estimado_modelo_s": 132
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 1,
+  "pct_aprovadas": 50,
+  "pct_notas_certas": 96.7,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.58,
+  "aprovado": true
+ }
+}

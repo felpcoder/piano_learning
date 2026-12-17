@@ -1,0 +1,907 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:35:57",
+ "comando": "web --aula",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": null,
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Iniciante - 03 Au Clair de la Lune — c.1–4 — melodia + baixo (MJ simples) — ♩=50",
+  "compasso": "4/4",
+  "bpm": 50.0,
+  "notas": [
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 0.0,
+    "d": 4.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "ME",
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 0.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 1.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 2.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 3.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 4.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 2.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 6.0,
+    "d": 2.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 8.0,
+    "d": 4.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 8.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 9.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 10.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 11.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 4.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 12.0,
+    "d": 4.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "ME",
+    "comp": 4,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 12.0,
+    "d": 4.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 4,
+    "tempo": 1.0
+   }
+  ],
+  "avisos": [],
+  "armadura": "C",
+  "nivel": null,
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 16.0,
+  "fonte": {
+   "musica": "iniciante-03-au-clair-de-la-lune",
+   "voz": "melodia+baixo",
+   "compassos": "1-4"
+  },
+  "bpm_original": 90.0,
+  "conduta": "ensino",
+  "lembretes": [
+   "ME: prepare o Sol3 no tempo 4 do c.1",
+   "Semibreve: 4 tempos"
+  ],
+  "_plano_etapa": [
+   "2026-12-17-au-clair-mj2",
+   0
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 2749.557976,
+  "spb": 1.2,
+  "latencia_s": 0.018,
+  "contagem_b": 8.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 2749.50479,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 2749.52477,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 52,
+   "canal": 0
+  },
+  {
+   "t": 2750.50794,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2750.6994,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 2751.62911,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2751.89916,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 2752.81133,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2753.08038,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 2754.26855,
+   "tipo": "off",
+   "nota": 48,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2754.27046,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2754.45058,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 53,
+   "canal": 0
+  },
+  {
+   "t": 2754.45252,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 2756.50689,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2756.7454,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 2758.88332,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2758.90029,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2759.1174,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 2759.1293,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 2760.28695,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 2760.30866,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2761.49373,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 59,
+   "canal": 0
+  },
+  {
+   "t": 2761.51171,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2762.44592,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2762.72692,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 2763.89911,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2763.9142,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2763.91706,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 51,
+   "canal": 0
+  },
+  {
+   "t": 2763.9311,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 53,
+   "canal": 0
+  },
+  {
+   "t": 2768.45686,
+   "tipo": "off",
+   "nota": 48,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2768.45879,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Iniciante - 03 Au Clair de la Lune — c.1–4 — melodia + baixo (MJ simples) — ♩=50",
+  "tipo": "leitura",
+  "habilidade": null,
+  "notas": {
+   "esperadas": 15,
+   "corretas": 15,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 15,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 50.0,
+   "bpm_real": 50.0,
+   "bpm_dif_pct": 0.1,
+   "desvio_medio_ms": 65.5,
+   "desvio_max_ms": 95.6,
+   "regularidade_dp_ms": 50.4,
+   "interno": {
+    "n": 15,
+    "medio_abs": 33.1,
+    "max_abs": 131.0,
+    "dp": 50.4,
+    "media_com_sinal": 11.2,
+    "pct_ate_40ms": 80.0,
+    "pct_ate_80ms": 86.7,
+    "pct_ate_120ms": 86.7
+   },
+   "metronomo": {
+    "n": 15,
+    "medio_abs": 65.5,
+    "max_abs": 95.6,
+    "dp": 50.5,
+    "media_com_sinal": -45.3,
+    "pct_ate_40ms": 6.7,
+    "pct_ate_80ms": 80.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": -45.3,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": {
+    "bpm_inicio": 48.8,
+    "bpm_fim": 50.1,
+    "variacao_pct": 2.6
+   },
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 1,
+   "bom": 11,
+   "ok": 3,
+   "fora": 0,
+   "pct_bom": 80.0
+  },
+  "dinamica": {
+   "vel_media": 54.4,
+   "vel_min": 45,
+   "vel_max": 60,
+   "vel_dp": 4.3,
+   "cv_pct": 7.9,
+   "vel_media_MD": 55.6,
+   "vel_media_ME": 51.0,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 15,
+   "ok": 15,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "maos": {
+   "assincronia_media_ms": 12.0,
+   "assincronia_max_ms": 20.0,
+   "md_menos_me_ms": 12.0,
+   "n": 4
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Dó3",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó3",
+    "vel": 55,
+    "t": 2749.5048,
+    "desvio_ms": -20.8,
+    "vs_metronomo_ms": -71.2,
+    "dur_razao": 0.99,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.97,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 52,
+    "t": 2749.5248,
+    "desvio_ms": -0.8,
+    "vs_metronomo_ms": -51.2,
+    "dur_razao": 0.82,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.82,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 55,
+    "t": 2750.6994,
+    "desvio_ms": -25.2,
+    "vs_metronomo_ms": -76.6,
+    "dur_razao": 0.77,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.77,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 55,
+    "t": 2751.8992,
+    "desvio_ms": -24.4,
+    "vs_metronomo_ms": -76.8,
+    "dur_razao": 0.76,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.76,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 4,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 47,
+    "t": 2753.0804,
+    "desvio_ms": -42.1,
+    "vs_metronomo_ms": -95.6,
+    "dur_razao": 0.99,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.99,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 5,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 53,
+    "t": 2754.4506,
+    "desvio_ms": 129.1,
+    "vs_metronomo_ms": 74.6,
+    "dur_razao": 0.92,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.69,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 6,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 58,
+    "t": 2754.4525,
+    "desvio_ms": 131.0,
+    "vs_metronomo_ms": 76.5,
+    "dur_razao": 0.86,
+    "pedal": false,
+    "valor_b": 2.0,
+    "dur_tocada_b": 1.71,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 7,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 60,
+    "t": 2756.7454,
+    "desvio_ms": 26.0,
+    "vs_metronomo_ms": -30.6,
+    "dur_razao": 0.9,
+    "pedal": false,
+    "valor_b": 2.0,
+    "dur_tocada_b": 1.8,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 8,
+    "comp": 3,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 45,
+    "t": 2759.1174,
+    "desvio_ms": 0.0,
+    "vs_metronomo_ms": -58.6,
+    "dur_razao": 1.0,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.98,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 9,
+    "comp": 3,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 55,
+    "t": 2759.1293,
+    "desvio_ms": 11.9,
+    "vs_metronomo_ms": -46.7,
+    "dur_razao": 0.98,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.98,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 10,
+    "comp": 3,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 60,
+    "t": 2760.287,
+    "desvio_ms": -29.4,
+    "vs_metronomo_ms": -89.0,
+    "dur_razao": 1.02,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 1.02,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 11,
+    "comp": 3,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 59,
+    "t": 2761.4937,
+    "desvio_ms": -21.6,
+    "vs_metronomo_ms": -82.2,
+    "dur_razao": 0.79,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.79,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 12,
+    "comp": 3,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 58,
+    "t": 2762.7269,
+    "desvio_ms": 12.6,
+    "vs_metronomo_ms": -49.1,
+    "dur_razao": 0.99,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.99,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 13,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Dó3",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó3",
+    "vel": 51,
+    "t": 2763.9171,
+    "desvio_ms": 3.7,
+    "vs_metronomo_ms": -58.9,
+    "dur_razao": 0.95,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.78,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 14,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 53,
+    "t": 2763.9311,
+    "desvio_ms": 17.8,
+    "vs_metronomo_ms": -44.9,
+    "dur_razao": 0.94,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.77,
+    "duracao": "ok",
+    "classe": "bom"
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Dó4 Dó4 Dó4 Ré4 Mi4 Ré4 Dó4 Mi4 Ré4 Ré4 Dó4",
+   "ME": "Dó3 Sol3 Sol3 Dó3"
+  },
+  "pontuacao": 80,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 80.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Em média 45.3 ms adiantado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`)."
+  ]
+ },
+ "aula": "aula 2 - 20261217"
+}

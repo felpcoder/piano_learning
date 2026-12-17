@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-13-inv-escala-do",
+  "titulo": "Investigação — escala de Dó maior",
+  "aula": "aula 1 - 20261213",
+  "comentario": "Sondagem: escala de Dó, 1 oitava, colcheias a ♩=60. MD, ME e depois mãos juntas. Até 2 rodadas por etapa. Siga os dedos da partitura.",
+  "etapas": [
+    {"titulo": "ESC-01 Dó MD (♩=60 colcheias)", "habilidade": "ESC-01",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "MD: 1-2-3, polegar passa por baixo, 1-2-3-4-5. Na volta, o 3 passa por cima."},
+    {"titulo": "ESC-01 Dó ME (♩=60 colcheias)", "habilidade": "ESC-01",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos ME --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "ME subindo: 5-4-3-2-1, o 3 passa por cima, 3-2-1."},
+    {"titulo": "ESC-03 Dó mãos juntas (♩=60 colcheias)", "habilidade": "ESC-03",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "comentario": "Mãos juntas: as passagens de dedo NÃO acontecem ao mesmo tempo nas duas mãos."}
+  ],
+  "aceite": {"min_etapas": 1}
+}

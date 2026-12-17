@@ -1,0 +1,190 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:07:34",
+ "comando": "web --aula",
+ "tipo": "ritmo",
+ "modo": "ritmo",
+ "origem": "web",
+ "habilidade": null,
+ "nivel": 3,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 3/4 — ♩=72",
+  "compasso": "3/4",
+  "bpm": 72.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 2.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 2.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 5.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   }
+  ],
+  "padrao": "x/h x/q | r/q r/q x/q",
+  "avisos": [],
+  "nivel": 3,
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "duracao_min_pct": 85
+  },
+  "texto": [],
+  "modo": "ritmo",
+  "duracao_b": 6.0,
+  "_plano_etapa": [
+   "2026-12-13-inv-ritmo-3-4",
+   0
+  ]
+ },
+ "grade": {
+  "t0": 1178.2198551000038,
+  "spb": 0.8333333333333334,
+  "latencia_s": 0.0,
+  "contagem_b": 6.0,
+  "clique": "som"
+ },
+ "eventos": [],
+ "avaliacao": {
+  "modo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 3/4 — ♩=72",
+  "tipo": "ritmo",
+  "habilidade": null,
+  "notas": {
+   "esperadas": 3,
+   "corretas": 0,
+   "erradas": 0,
+   "faltando": 3,
+   "extras": 0,
+   "tocadas": 0,
+   "precisao_pct": 0.0
+  },
+  "tempo": {
+   "bpm_alvo": 72.0,
+   "bpm_real": null,
+   "bpm_dif_pct": null,
+   "desvio_medio_ms": null,
+   "desvio_max_ms": null,
+   "regularidade_dp_ms": null,
+   "interno": null,
+   "metronomo": null,
+   "tendencia_vs_metronomo_ms": null,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "pulso_proprio"
+  },
+  "ritmo": {
+   "perfeito": 0,
+   "bom": 0,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 0.0
+  },
+  "dinamica": {},
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 2,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "faltou"
+   }
+  ],
+  "pontuacao": 0,
+  "criterios": {
+   "faltas_max": {
+    "valor": 3,
+    "alvo": 0,
+    "ok": false,
+    "desc": "notas faltando ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 0.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques a ±80 ms ≥ 85%"
+   },
+   "duracao_min_pct": {
+    "valor": null,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Faltaram 3 nota(s): x c.1 t.1, x c.1 t.3, x c.2 t.3"
+  ]
+ },
+ "aula": "aula 1 - 20261213"
+}

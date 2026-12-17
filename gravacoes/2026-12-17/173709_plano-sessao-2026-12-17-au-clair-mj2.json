@@ -1,0 +1,179 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:37:09",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-au-clair-mj2",
+ "titulo": "Au Clair de la Lune: mãos juntas, de novo",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "Na última você fez 15 de 15 notas e faltou 1 no tempo.",
+ "aceite": [
+  "Mãos juntas, c.1–4 (♩=50): 1 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T17:35:12",
+ "duracao_s": 103,
+ "estimado_s": 67,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Mãos juntas, c.1–4 (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-03-au-clair-de-la-lune",
+     "voz": "melodia+baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/173557_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": 80.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 65.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: prepare o Sol3 no tempo 4 do c.1",
+       "Semibreve: 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/173633_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 13,
+     "notas_total": 15,
+     "erros": 2,
+     "pct_bom": 93.3,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 28.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: prepare o Sol3 no tempo 4 do c.1",
+       "Semibreve: 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/173709_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 30.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: prepare o Sol3 no tempo 4 do c.1",
+       "Semibreve: 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 103,
+   "estimado_s": 67,
+   "estimado_modelo_s": 47
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 1,
+  "pct_aprovadas": 33,
+  "pct_notas_certas": 95.6,
+  "desvio_medio_ms": 41.6,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

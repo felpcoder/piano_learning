@@ -1,0 +1,562 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:25:54",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-sol-me",
+ "titulo": "Escalas: Dó mão direita e Sol maior",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "A mão direita passou na aula 1. A esquerda saiu uma oitava acima. Confira a posição inicial antes do Espaço.",
+ "aceite": [
+  "Escala de Dó, mão direita (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Escala de Sol, mão esquerda (♩=48 → 60): 2 aprovadas no ♩=60 (começa em ♩=48; 1 limpas seguidas → +6, 2 falhas → −6; até 8 rodadas)",
+  "Escala de Sol, mão direita (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T17:12:02",
+ "duracao_s": 776,
+ "estimado_s": 221,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Escala de Dó, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/171316_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 6,
+     "notas_total": 15,
+     "erros": 10,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 111.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "São 8 notas: vá até o Dó5",
+       "Dedos 1-2-3, polegar por baixo no Fá"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/171357_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 106.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "São 8 notas: vá até o Dó5",
+       "Dedos 1-2-3, polegar por baixo no Fá"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/171506_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 30.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "São 8 notas: vá até o Dó5",
+       "Dedos 1-2-3, polegar por baixo no Fá"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 128,
+   "estimado_s": 47,
+   "estimado_modelo_s": 36
+  },
+  {
+   "titulo": "Escala de Sol, mão esquerda (♩=48 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 8,
+    "aprovadas": 0,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 30.0,
+     "alvo": 60.0,
+     "ini": 48.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      48.0,
+      42.0,
+      42.0,
+      36.0,
+      36.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": null
+    }
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-17/171706_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 44.1,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 48.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-17/171740_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 14,
+     "notas_total": 15,
+     "erros": 1,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 88.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 48.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 42.0,
+     "arquivo": "gravacoes/2026-12-17/172048_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 3,
+     "notas_total": 15,
+     "erros": 12,
+     "pct_bom": null,
+     "duracao_pct": 66.7,
+     "desvio_medio_ms": 178.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 42.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 42.0,
+     "arquivo": "gravacoes/2026-12-17/172121_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 90.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 42.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 36.0,
+     "arquivo": "gravacoes/2026-12-17/172201_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 48.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 36.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 36.0,
+     "arquivo": "gravacoes/2026-12-17/172241_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 3,
+     "notas_total": 15,
+     "erros": 12,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 40.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 36.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 30.0,
+     "arquivo": "gravacoes/2026-12-17/172325_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 91.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 30.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 30.0,
+     "arquivo": "gravacoes/2026-12-17/172413_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 14,
+     "notas_total": 15,
+     "erros": 2,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 47.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Confira a oitava da 1ª nota",
+       "Fá♯"
+      ],
+      "bpm": 30.0
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 547,
+   "estimado_s": 127,
+   "estimado_modelo_s": 97
+  },
+  {
+   "titulo": "Escala de Sol, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/172511_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 12,
+     "notas_total": 15,
+     "erros": 3,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 149.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/172533_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 1,
+     "notas_total": 15,
+     "erros": 14,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 17.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/172554_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 25.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 102,
+   "estimado_s": 47,
+   "estimado_modelo_s": 36
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 8,
+    "aprovadas": 0,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 30.0,
+     "alvo": 60.0,
+     "ini": 48.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      48.0,
+      42.0,
+      42.0,
+      36.0,
+      36.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": null
+    }
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Escala de Sol, mão esquerda (♩=48 → 60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 14,
+  "aprovadas": 2,
+  "pct_aprovadas": 14,
+  "pct_notas_certas": 75.2,
+  "desvio_medio_ms": 76.4,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

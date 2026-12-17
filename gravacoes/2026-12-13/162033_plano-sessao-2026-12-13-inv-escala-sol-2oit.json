@@ -1,0 +1,294 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T16:20:33",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-13-inv-escala-sol-2oit",
+ "titulo": "Investigação — Sol maior e Dó 2 oitavas",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Sondagem: Sol maior (Fá#!) MD, ME e juntas; depois Dó 2 oitavas mãos juntas. Até 2 rodadas por etapa. Espere a contagem.",
+ "aceite": [
+  "ESC-02 Sol MD (♩=60 colcheias): 1 aprovadas (até 2 rodadas)",
+  "ESC-02 Sol ME (♩=60 colcheias): 1 aprovadas (até 2 rodadas)",
+  "ESC-06 Sol mãos juntas (♩=66 colcheias): 1 aprovadas (até 2 rodadas)",
+  "ESC-09 Dó 2 oitavas mãos juntas (♩=72 colcheias): 1 aprovadas (até 2 rodadas)",
+  "Sessão: pelo menos 1 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T16:16:54",
+ "duracao_s": 207,
+ "estimado_s": 164,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "ESC-02 Sol MD (♩=60 colcheias)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-13/161724_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 1,
+     "pct_bom": null,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 26.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60"
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-13/161758_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 24.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60"
+     }
+    }
+   ],
+   "duracao_s": 52,
+   "estimado_s": 39,
+   "estimado_modelo_s": 36
+  },
+  {
+   "titulo": "ESC-02 Sol ME (♩=60 colcheias)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-13/161832_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 6,
+     "notas_total": 15,
+     "erros": 25,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 549.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60"
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-13/161854_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 0,
+     "notas_total": 15,
+     "erros": 46,
+     "pct_bom": null,
+     "duracao_pct": 33.3,
+     "desvio_medio_ms": null,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60"
+     }
+    }
+   ],
+   "duracao_s": 57,
+   "estimado_s": 39,
+   "estimado_modelo_s": 36
+  },
+  {
+   "titulo": "ESC-06 Sol mãos juntas (♩=66 colcheias)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MJ --figura e --bpm 66"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 66.0,
+     "arquivo": "gravacoes/2026-12-13/161916_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 30,
+     "erros": 32,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 665.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MJ --figura e --bpm 66"
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 66.0,
+     "arquivo": "gravacoes/2026-12-13/161938_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 8,
+     "notas_total": 30,
+     "erros": 43,
+     "pct_bom": null,
+     "duracao_pct": 92.9,
+     "desvio_medio_ms": 83.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MJ --figura e --bpm 66"
+     }
+    }
+   ],
+   "duracao_s": 44,
+   "estimado_s": 37,
+   "estimado_modelo_s": 34
+  },
+  {
+   "titulo": "ESC-09 Dó 2 oitavas mãos juntas (♩=72 colcheias)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/162007_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 23,
+     "notas_total": 58,
+     "erros": 46,
+     "pct_bom": null,
+     "duracao_pct": 96.7,
+     "desvio_medio_ms": 781.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72"
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-13/162033_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 0,
+     "notas_total": 58,
+     "erros": 58,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": null,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --oitavas 2 --maos MJ --figura e --bpm 72"
+     }
+    }
+   ],
+   "duracao_s": 55,
+   "estimado_s": 49,
+   "estimado_modelo_s": 45
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 8,
+  "aprovadas": 1,
+  "pct_aprovadas": 12,
+  "pct_notas_certas": 34.7,
+  "desvio_medio_ms": 355.0,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

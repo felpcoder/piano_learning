@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-17-a-frio",
+  "titulo": "Testes a frio: o que ficou da aula 1",
+  "comentario": "Uma tentativa em cada, sem ensaiar e sem Ouvir. Errou, segue. Quero ver o que ficou depois de 4 dias.",
+  "etapas": [
+    {
+      "titulo": "Clave de Fá, 25 notas",
+      "habilidade": "LEI-02",
+      "degrau": "D5",
+      "conduta": "a_frio",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "C4",
+        "n": 25
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "Alvo: 95% de acerto, até 2,0 s por nota. Ré3 é a linha do meio."
+    },
+    {
+      "titulo": "Ritmo com pausas (♩=70)",
+      "habilidade": "RIT-02",
+      "degrau": "D5",
+      "conduta": "a_frio",
+      "exercicio": {
+        "modo": "ritmo",
+        "nivel": 2,
+        "bpm": 70
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "Conte as pausas em voz alta."
+    },
+    {
+      "titulo": "Escala de Dó, mão direita (♩=60)",
+      "habilidade": "ESC-01",
+      "degrau": "D5",
+      "conduta": "a_frio",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom C --maos MD --figura e --bpm 60"
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "Dedos: 1-2-3, polegar por baixo, 1-2-3-4-5."
+    },
+    {
+      "titulo": "Escala de Dó, mão esquerda (♩=60)",
+      "habilidade": "ESC-01",
+      "degrau": "D5",
+      "conduta": "a_frio",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom C --maos ME --figura e --bpm 60"
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "Dedos: 5-4-3-2-1, o 3 passa por cima, 3-2-1."
+    },
+    {
+      "titulo": "Escala de Dó, mãos juntas (♩=60)",
+      "habilidade": "ESC-03",
+      "degrau": "D5",
+      "conduta": "a_frio",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom C --maos MJ --figura e --bpm 60"
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "comentario": "As passagens de dedo não caem juntas nas duas mãos."
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-17-au-clair-mj2",
+  "titulo": "Au Clair de la Lune: mãos juntas, de novo",
+  "comentario": "Na última você fez 15 de 15 notas e faltou 1 no tempo.",
+  "etapas": [
+    {
+      "titulo": "Mãos juntas, c.1–4 (♩=50)",
+      "conduta": "ensino",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 50,
+        "fonte": {
+          "musica": "iniciante-03-au-clair-de-la-lune",
+          "voz": "melodia+baixo",
+          "compassos": "1-4"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "ME: prepare o Sol3 no tempo 4 do c.1",
+        "Semibreve: 4 tempos"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

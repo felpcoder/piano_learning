@@ -1,0 +1,346 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:30:40",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-17-au-clair",
+ "titulo": "Au Clair de la Lune, c.1–4",
+ "aula": "aula 2 - 20261217",
+ "habilidade": null,
+ "comentario": "Música nova para ler. A primeira etapa é à primeira vista: só olhe, não toque antes.",
+ "aceite": [
+  "Melodia à primeira vista (♩=60): 1 de 1 rodadas aprovadas",
+  "Mão esquerda (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Mãos juntas (♩=50): 1 aprovadas (até 4 rodadas)",
+  "Sessão: pelo menos 2 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-17T17:26:04",
+ "duracao_s": 258,
+ "estimado_s": 152,
+ "degrau": null,
+ "conduta": {
+  "tipo": "primeira_vista",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Melodia à primeira vista (♩=60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-03-au-clair-de-la-lune",
+     "voz": "melodia",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/172649_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 11,
+     "notas_total": 11,
+     "erros": 0,
+     "pct_bom": 90.9,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 49.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia",
+       "compassos": "1-4"
+      },
+      "conduta": "primeira_vista"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 27,
+   "estimado_s": 29,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-03-au-clair-de-la-lune",
+     "voz": "baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-17/172755_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 38.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 4 tempos inteiros"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 67,
+   "estimado_s": 58,
+   "estimado_modelo_s": 42
+  },
+  {
+   "titulo": "Mãos juntas (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-03-au-clair-de-la-lune",
+     "voz": "melodia+baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/172845_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": 46.7,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 76.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Segure a esquerda enquanto a direita anda"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/172926_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 13,
+     "notas_total": 15,
+     "erros": 5,
+     "pct_bom": 86.7,
+     "duracao_pct": 86.7,
+     "desvio_medio_ms": 37.9,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Segure a esquerda enquanto a direita anda"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/173005_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 11,
+     "notas_total": 15,
+     "erros": 4,
+     "pct_bom": 73.3,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 63.6,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Segure a esquerda enquanto a direita anda"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-17/173040_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": 80.0,
+     "duracao_pct": 93.3,
+     "desvio_medio_ms": 47.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-03-au-clair-de-la-lune",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Segure a esquerda enquanto a direita anda"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 164,
+   "estimado_s": 65,
+   "estimado_modelo_s": 47
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 2,
+  "pct_aprovadas": 33,
+  "pct_notas_certas": 92.0,
+  "desvio_medio_ms": 52.3,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

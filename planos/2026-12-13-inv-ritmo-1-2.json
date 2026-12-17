@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-inv-ritmo-1-2",
+  "titulo": "Investigação — ritmo níveis 1 e 2",
+  "aula": "aula 1 - 20261213",
+  "comentario": "Confirmação do nível 1 e sondagem do nível 2 (pausas). Mãos fora do teclado na contagem; segure as notas longas até o tempo seguinte.",
+  "etapas": [
+    {"titulo": "RIT-01 confirmação (♩=70)", "habilidade": "RIT-01",
+     "exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 70}, "rodadas": 3, "min_aprovadas": 3,
+     "comentario": "Conte em voz baixa e solte a nota longa só no tempo seguinte."},
+    {"titulo": "RIT-02 pausas (♩=70)", "habilidade": "RIT-02",
+     "exercicio": {"modo": "ritmo", "nivel": 2, "bpm": 70}, "rodadas": 3, "min_aprovadas": 3,
+     "comentario": "Na pausa, a mão sai da tecla e você continua contando."}
+  ],
+  "aceite": {"min_etapas": 1}
+}

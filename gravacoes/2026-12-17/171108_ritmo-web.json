@@ -1,0 +1,361 @@
+{
+ "versao": 1,
+ "quando": "2026-12-17T17:11:08",
+ "comando": "web --aula",
+ "tipo": "ritmo",
+ "modo": "ritmo",
+ "origem": "web",
+ "habilidade": null,
+ "nivel": 3,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 2/4 — ♩=72",
+  "compasso": "2/4",
+  "bpm": 72.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 1.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 2.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 3.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 2.0
+   }
+  ],
+  "padrao": "x/q x/q | x/q x/q",
+  "avisos": [],
+  "nivel": 3,
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "duracao_min_pct": 85
+  },
+  "texto": [],
+  "modo": "ritmo",
+  "duracao_b": 4.0,
+  "conduta": "ensino",
+  "lembretes": [
+   "Mínima pontuada: 1-2-3 e solta",
+   "Um toque só por nota longa"
+  ],
+  "_plano_etapa": [
+   "2026-12-17-ritmo-longas",
+   1
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1277.8747133333345,
+  "spb": 0.8333333333333334,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1277.96962,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 66,
+   "canal": 0
+  },
+  {
+   "t": 1278.61473,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1278.75973,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1279.40486,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1279.64487,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 62,
+   "canal": 0
+  },
+  {
+   "t": 1280.20698,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1280.36,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 66,
+   "canal": 0
+  },
+  {
+   "t": 1280.94811,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 2/4 — ♩=72",
+  "tipo": "ritmo",
+  "habilidade": null,
+  "notas": {
+   "esperadas": 4,
+   "corretas": 4,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 4,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 72.0,
+   "bpm_real": 74.5,
+   "bpm_dif_pct": 3.4,
+   "desvio_medio_ms": 57.2,
+   "desvio_max_ms": 85.5,
+   "regularidade_dp_ms": 35.1,
+   "interno": {
+    "n": 4,
+    "medio_abs": 26.5,
+    "max_abs": 71.8,
+    "dp": 35.1,
+    "media_com_sinal": 13.3,
+    "pct_ate_40ms": 75.0,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 4,
+    "medio_abs": 57.2,
+    "max_abs": 85.5,
+    "dp": 46.8,
+    "media_com_sinal": 40.8,
+    "pct_ate_40ms": 50.0,
+    "pct_ate_80ms": 75.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": 40.8,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 2,
+   "bom": 1,
+   "ok": 1,
+   "fora": 0,
+   "pct_bom": 75.0
+  },
+  "dinamica": {
+   "vel_media": 63.8,
+   "vel_min": 61,
+   "vel_max": 66,
+   "vel_dp": 2.3,
+   "cv_pct": 3.6,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 4,
+   "ok": 4,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 66,
+    "t": 1277.9696,
+    "desvio_ms": 7.8,
+    "vs_metronomo_ms": 76.9,
+    "dur_razao": 0.77,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.77,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 61,
+    "t": 1278.7597,
+    "desvio_ms": -7.8,
+    "vs_metronomo_ms": 33.7,
+    "dur_razao": 0.77,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.77,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 62,
+    "t": 1279.6449,
+    "desvio_ms": 71.8,
+    "vs_metronomo_ms": 85.5,
+    "dur_razao": 0.67,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.67,
+    "duracao": "ok",
+    "classe": "ok"
+   },
+   {
+    "i": 3,
+    "comp": 2,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 66,
+    "t": 1280.36,
+    "desvio_ms": -18.7,
+    "vs_metronomo_ms": -32.7,
+    "dur_razao": 0.71,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.71,
+    "duracao": "ok",
+    "classe": "perfeito"
+   }
+  ],
+  "pontuacao": 81,
+  "criterios": {
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 75.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   },
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Em média 40.8 ms atrasado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`)."
+  ]
+ },
+ "aula": "aula 2 - 20261217"
+}

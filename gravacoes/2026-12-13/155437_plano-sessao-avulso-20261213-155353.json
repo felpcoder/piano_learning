@@ -1,0 +1,87 @@
+{
+ "versao": 1,
+ "quando": "2026-12-13T15:54:37",
+ "comando": "web --aula",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "avulso-20261213-155353",
+ "titulo": "Investigação — LEI-02 clave de Fá (confirmação)",
+ "aula": "aula 1 - 20261213",
+ "habilidade": null,
+ "comentario": "Confirmação. 4ª linha = Fá3; 3ª linha = Ré3.",
+ "aceite": [
+  "Investigação — LEI-02 clave de Fá (confirmação): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-13T15:53:53",
+ "duracao_s": 33,
+ "estimado_s": 42,
+ "degrau": null,
+ "etapas": [
+  {
+   "titulo": "Investigação — LEI-02 clave de Fá (confirmação)",
+   "exercicio": {
+    "modo": "notas",
+    "faixa": "fa-basica",
+    "n": 25
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "degrau": null,
+   "rodadas": [
+    {
+     "partitura": "C3/q D3/q E3/q D3/q | E3/q D3/q C3/q B2/q | C3/q E3/q D3/q E3/q | D3/q C3/q C3/q A2/q | F2/q G2/q A2/q G2/q | A2/q G2/q G2/q A2/q | G2/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-13/155437_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 24,
+     "notas_total": 25,
+     "erros": 1,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.32,
+     "params": {
+      "modo": "notas",
+      "faixa": "fa-basica",
+      "n": 25
+     }
+    }
+   ],
+   "duracao_s": 33,
+   "estimado_s": 42,
+   "estimado_modelo_s": 56
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 1,
+  "pct_aprovadas": 100,
+  "pct_notas_certas": 96.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.32,
+  "aprovado": true
+ }
+}
