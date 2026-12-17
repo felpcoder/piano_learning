@@ -22,6 +22,12 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   --compasso 3/4 [--grade 0.5] [--divisao C4] [--anacruse 1] [--tom G]` gera o JSON marcado
   "transcrito do aluno — conferir com o livro", com a lista do que ficou ambíguo. Sem clique, recusa.
   Depois ele confere com `./piano ver <peça>` e você corrige o JSON com ele.
+- **Toda tarefa de código termina com o próprio commit** (pedido do aluno, 2026-12-17): uma correção ou feature
+  = um commit, só com os arquivos dela, depois de `./verificar.sh` passar. Não precisa pedir licença para isso,
+  e não junte duas tarefas no mesmo commit. Se a árvore já tiver mudanças de outra coisa, não as misture: commite
+  só as suas e diga o que ficou de fora (no mesmo arquivo, mostre ao aluno antes). Dados de aula (gravações,
+  histórico, planos, progresso) vão em commit próprio, separado do código. Sem push (não há remoto). Se o
+  pedido disser "não commitar", vale o pedido.
 
 ## Mapa da pasta
 | Caminho | Para quê |
