@@ -3069,6 +3069,81 @@ def t_a_frio_em_serie_nao_aquece_com_o_teste_anterior():
         assert violacoes(req)["aquecido_antes"] > antes_do_plano
 
 
+@teste
+def t_aba_aulas_lista_e_detalhe():
+    """Aba Aulas: só as aulas que contam; o detalhe junta sessões da aula, notas por minuto, histórico e resumo."""
+    import json as _j
+    import aulas_vista as AV
+    import web as W
+    with _raiz_temporaria() as P:
+        dia = P.GRAV / "2026-12-20"
+        dia.mkdir()
+        (P.GRAV / "_testes").mkdir()
+
+        def aula(nome, pasta=dia, **extra):
+            ev = [{"t": 5 + i * 0.5, "tipo": "on", "nota": 60 + i % 5, "vel": 50, "canal": 0} for i in range(10)]
+            ev += [{"t": 70.0, "tipo": "on", "nota": 72, "vel": 40, "canal": 0},
+                   {"t": 70.3, "tipo": "off", "nota": 72, "vel": 0, "canal": 0}]
+            d = {"versao": 1, "tipo": "aula", "estado": "encerrada", "inicio": "2026-12-20T10:00:00.000",
+                 "fim": "2026-12-20T10:03:00", "duracao_s": 180.0, "resumo": {"notas": 11}, "eventos": ev,
+                 "marcas": [{"t": 0, "hora": "10:00:00.00", "tipo": "aula_inicio"},
+                            {"t": 4, "hora": "10:00:04.00", "tipo": "exercicio_inicio", "rotulo": "Escala", "plano": "p1"},
+                            {"t": 20, "hora": "10:00:20.00", "tipo": "exercicio_fim",
+                             "arquivo": "gravacoes/2026-12-20/100020_escala-web.json", "aprovado": True},
+                            {"t": 30, "hora": "10:00:30.00", "tipo": "exercicio_inicio", "rotulo": "Ritmo"},
+                            {"t": 50, "hora": "10:00:50.00", "tipo": "exercicio_fim",
+                             "arquivo": "gravacoes/2026-12-20/100050_ritmo-web.json", "aprovado": False},
+                            {"t": 55, "hora": "10:00:55.00", "tipo": "registro",
+                             "arquivo": "gravacoes/2026-12-20/100055_plano-sessao-p1.json", "aprovado": False},
+                            {"t": 60, "hora": "10:01:00.00", "tipo": "mensagem", "de": "professor", "rotulo": "fala",
+                             "texto": "Bem-vindo"},
+                            {"t": 90, "hora": "10:01:30.00", "tipo": "exercicio_inicio", "rotulo": "descartado"},
+                            {"t": 180, "hora": "10:03:00.00", "tipo": "aula_fim"}]}
+            d.update(extra)
+            (pasta / nome).write_text(_j.dumps(d), encoding="utf-8")
+
+        aula("aula-1000.json", id="aula 1 - 20261220")
+        aula("aula-0900.json", vazia=True)                       # não conta
+        aula("aula-0930.json", descartada=True)                  # não conta
+        aula("aula-1000.json", pasta=P.GRAV / "_testes")         # teste do sistema: fora
+        ses = {"tipo": "plano-sessao", "quando": "2026-12-20T10:00:55", "titulo": "Bloco 1", "plano": "p1",
+               "aula": "aula 1 - 20261220", "status": "concluida", "duracao_s": 50, "veredito": {"aprovado": False},
+               "resumo": {}, "etapas": [{"titulo": "e1", "veredito": {"passou": False}, "rodadas": [
+                   {"arquivo": "gravacoes/2026-12-20/100020_escala-web.json", "aprovado": True},
+                   {"arquivo": "gravacoes/2026-12-20/100050_ritmo-web.json", "aprovado": False}]}]}
+        (dia / "100055_plano-sessao-p1.json").write_text(_j.dumps(ses), encoding="utf-8")
+        outra = dict(ses, aula="aula 9 - 20261201", titulo="De outra aula")
+        (dia / "100056_plano-sessao-p2.json").write_text(_j.dumps(outra), encoding="utf-8")
+        (P.RAIZ / "historico" / "resumos").mkdir(parents=True)
+        (P.RAIZ / "historico" / "2026-12-20.md").write_text("# Aula de 2026-12-20 — Aula 1\n- ok\n", encoding="utf-8")
+        (P.RAIZ / "historico" / "resumos" / "2026-12-20-1000.md").write_text("# Resumo\n", encoding="utf-8")
+
+        sessoes = W.listar_sessoes(limite=10**6)
+        lista = AV.listar(sessoes, P.GRAV, P.RAIZ)
+        assert [a["arquivo"] for a in lista] == ["gravacoes/2026-12-20/aula-1000.json"], lista
+        a = lista[0]
+        assert (a["numero"], a["sessoes"], a["sessoes_ok"], a["exercicios"], a["exercicios_ok"]) == (1, 1, 0, 2, 1), a
+        assert a["titulo"].startswith("Aula de 2026-12-20") and a["dia_semana"] == "dom"
+
+        d = AV.detalhe(a["arquivo"], sessoes, P.GRAV, P.RAIZ)
+        assert [s["titulo"] for s in d["sessoes"]] == ["Bloco 1"]             # só a sessão desta aula
+        s = d["sessoes"][0]
+        assert (s["t_ini"], s["t_fim"], s["situacao"]) == (4, 55, "reprovada"), s   # 1ª rodada → registro
+        assert d["notas_por_minuto"] == [10, 1, 0], d["notas_por_minuto"]          # note-off não conta
+        assert [e["aprovado"] for e in d["exercicios"]] == [True, False, None]
+        assert d["exercicios"][2]["sem_fim"] and d["numeros"]["exercicios"] == 2
+        assert d["numeros"]["notas"] == 11 and d["numeros"]["mensagens"] == 1
+        assert d["historico_arquivo"] == "historico/2026-12-20.md" and d["resumo"] == "# Resumo\n"
+        assert "eventos" not in d                                             # não manda o MIDI cru
+        for ruim in ("../config.json", "gravacoes/2026-12-20/100055_plano-sessao-p1.json",
+                     "gravacoes/_testes/aula-1000.json", "gravacoes/2026-12-20/aula-1111.json", ""):
+            try:
+                AV.detalhe(ruim, sessoes, P.GRAV, P.RAIZ)
+            except ValueError:
+                continue
+            raise AssertionError(f"aceitou {ruim!r}")
+
+
 def main():
     falhas = 0
     for fn in TESTES:

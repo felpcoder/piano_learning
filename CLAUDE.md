@@ -202,6 +202,10 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   dele: link `#comparar=<A>,<B>` (caminhos `gravacoes/...`). No terminal: `./piano comparar <A> <B> [--json]`.
   Usa a avaliação gravada (o mesmo avaliador); exercícios diferentes → aviso; captura livre → medidas sem
   gabarito. Margens de "igual": 4 ms no desvio, 1% nas notas, 2 pontos; ♩ e volume são neutros (sem juízo).
+- **Aba Aulas** (página, só leitura): lista das aulas que contam e, por aula, linha do tempo (sessões por veredito,
+  exercícios ✓/✗ clicáveis, notas/min, mensagens), `historico/<dia>.md` renderizado, blocos com as rodadas (mesmo visor
+  de Sessões salvas), conversa e resumo automático. API: `GET /api/aulas` e `/api/aulas/detalhe?arquivo=…`
+  (`scripts/aulas_vista.py`). Para mostrar uma aula ao aluno: link `#aula=gravacoes/AAAA-MM-DD/aula-HHMM.json`.
 - **Exercícios só de tocar** (escala, acordes, peça): você pode rodar direto pelo Bash com
   `--ja --uma-vez --curto` (sem esperar Enter; o metrônomo `som` ou `piano` é audível). Avise antes:
   "Mãos em posição; a contagem começa em 2 segundos". Use timeout de 180000 ms. A saída já traz o relatório.

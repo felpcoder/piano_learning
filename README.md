@@ -32,6 +32,10 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 - **Sessões salvas**: toda rodada e toda sessão ficam em `gravacoes/`; na aba "Sessões salvas" você reabre
   qualquer rodada e vê a partitura com o resultado. "Encerrar sessão e salvar" fecha o resumo da sessão
   (trocar de exercício ou desligar a página também salva).
+- **Aulas** (aba): cada aula feita, mais nova primeiro. Clique numa e veja o que rolou: números da aula, a
+  **linha do tempo** (sessões coloridas por veredito, cada exercício ✓/✗ — clique abre a partitura com o resultado —,
+  notas por minuto e mensagens), o **registro do professor** (`historico/AAAA-MM-DD.md`), os **blocos** com as
+  rodadas, a conversa e o resumo automático. Só leitura. Link direto: `#aula=gravacoes/AAAA-MM-DD/aula-HHMM.json`.
 - Desligar: botão **Encerrar** na página (ou Ctrl+C no terminal).
 - **Gravação da aula**: com a aula ligada, o topo da página mostra "● Gravando a aula". Tudo o que você toca
   fica gravado do começo ao fim (inclusive entre os exercícios). Os exercícios de terminal (`escala`, `tocar`,

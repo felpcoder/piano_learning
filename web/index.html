@@ -11,6 +11,7 @@
   <h1>🎹 Piano — leitura</h1>
   <nav>
     <button class="aba ativa" data-aba="praticar">Praticar</button>
+    <button class="aba" data-aba="aulas">Aulas</button>
     <button class="aba" data-aba="sessoes">Sessões salvas</button>
   </nav>
   <div id="aula-rec" class="aula-rec escondido" title="Gravação da aula inteira (o professor liga e desliga)"></div>
@@ -204,13 +205,23 @@
   </div>
 </section>
 
+<section id="aba-aulas" hidden>
+  <div class="aulas-layout">
+    <div>
+      <div class="acoes"><b>Aulas feitas</b><span class="espaco"></span><button id="aulas-recarregar" class="discreto" title="Atualizar a lista">↻</button></div>
+      <div id="lista-aulas" class="lista-aulas"></div>
+    </div>
+    <div id="aula-detalhe" class="aula-detalhe"><div class="vazio-aula">Escolha uma aula à esquerda.</div></div>
+  </div>
+</section>
+
 <section id="aba-sessoes" hidden>
-  <div class="sessoes-layout">
+  <div class="sessoes-layout" id="sessoes-layout">
     <div>
       <div class="acoes"><button id="recarregar">Atualizar lista</button></div>
       <div id="lista-sessoes" class="lista-sessoes"></div>
     </div>
-    <div class="visor">
+    <div class="visor" id="visor">
       <div id="visor-titulo" class="titulo-ex">Clique numa rodada para ver a partitura com o resultado.</div>
       <div class="visor-botoes">
         <button id="visor-ouvir" disabled title="Toca o que você gravou (não conta rodada)">▶ Ouvir a gravação</button>

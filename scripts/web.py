@@ -1772,6 +1772,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(out)
             if u.path == "/api/sessoes":
                 return self._json({"sessoes": listar_sessoes()})
+            if u.path == "/api/aulas":                  # aba Aulas: as aulas feitas (só leitura)
+                import aulas_vista as AV
+                return self._json({"aulas": AV.listar(listar_sessoes(limite=10**6), P.GRAV, P.RAIZ)})
+            if u.path == "/api/aulas/detalhe":
+                import aulas_vista as AV
+                return self._json(AV.detalhe(q.get("arquivo", ""), listar_sessoes(limite=10**6), P.GRAV, P.RAIZ))
             if u.path == "/api/pecas":
                 return self._json({"pecas": listar_pecas()})
             if u.path == "/api/planos":

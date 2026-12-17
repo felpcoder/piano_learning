@@ -225,3 +225,67 @@ body.em-rodada .explica-ex details { display: none; }       /* tocando: só selo
 .prof-abrir { position: fixed; right: 0; top: 64px; border-radius: 8px 0 0 8px; z-index: 5; }
 .prof-abrir span:not(:empty) { background: var(--vermelho); color: #fff; border-radius: 10px; padding: 0 6px; font-size: 12px; }
 @media (max-width: 1100px) { .com-professor { grid-template-columns: minmax(0, 1fr) 290px; } }
+
+/* ---------------------------------------------------------------- aba Aulas */
+.aulas-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.aulas-layout > div:first-child .acoes { margin-top: 0; }
+.lista-aulas { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 150px); overflow: auto; }
+.cartao-aula { text-align: left; background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.cartao-aula:hover { border-color: #c9c6bd; }
+.cartao-aula.ativa { border-color: var(--azul); box-shadow: 0 0 0 2px rgba(28,111,214,.15); }
+.cartao-aula .n { font-size: 16px; font-weight: 700; }
+.cartao-aula .tit { font-size: 13px; }
+.cartao-aula .meta { font-size: 12px; color: var(--suave); }
+.barrinha { height: 5px; border-radius: 3px; background: #f1d7d7; overflow: hidden; margin-top: 5px; }
+.barrinha span { display: block; height: 100%; background: var(--verde); }
+.aula-detalhe { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.vazio-aula { color: var(--suave); padding: 30px 0; }
+.aula-cab { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 16px; }
+.aula-cab h2 { margin: 0; font-size: 20px; }
+.aula-cab .sub { font-size: 13px; color: var(--suave); }
+.aula-cab .estado { font-size: 12px; border-radius: 5px; padding: 1px 7px; margin-left: 6px; background: #fff3d6; color: #8a5a00; vertical-align: middle; }
+.tiles { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 10px; }
+.tiles div { display: flex; flex-direction: column; }
+.tiles b { font-size: 22px; line-height: 1.1; }
+.tiles small { font-size: 12px; color: var(--suave); }
+.painel-aula { background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 16px; }
+.painel-aula > h3, .painel-aula > summary { margin: 0 0 6px; font-size: 15px; }
+.painel-aula > summary { cursor: pointer; margin: 0; }
+.painel-aula[open] > summary { margin-bottom: 8px; }
+.painel-aula .fonte { font-size: 11px; color: var(--suave); font-weight: 400; margin-left: 6px; }
+svg.linha-tempo { display: block; width: 100%; }
+svg.linha-tempo text { font: 11px "Segoe UI", system-ui, sans-serif; fill: var(--suave); }
+svg.linha-tempo .faixa { cursor: pointer; }
+svg.linha-tempo .faixa rect { stroke-width: 1; }
+svg.linha-tempo .faixa.aprovada rect { fill: #e3f4e9; stroke: var(--verde); }
+svg.linha-tempo .faixa.reprovada rect { fill: #fbe6e6; stroke: var(--vermelho); }
+svg.linha-tempo .faixa.interrompida rect { fill: #fdf1d4; stroke: var(--amarelo); }
+svg.linha-tempo .faixa text { fill: var(--texto); font-size: 11px; }
+svg.linha-tempo .faixa:hover rect { stroke-width: 2; }
+svg.linha-tempo .tique { cursor: pointer; }
+svg.linha-tempo .tique.ok { fill: var(--verde); } svg.linha-tempo .tique.nao { fill: var(--vermelho); } svg.linha-tempo .tique.sem { fill: #b9b6ad; cursor: default; }
+svg.linha-tempo .tique:hover { opacity: .7; }
+svg.linha-tempo .barra { fill: #9fbfe6; }
+svg.linha-tempo .msg.professor { fill: var(--azul); } svg.linha-tempo .msg.aluno { fill: var(--laranja); }
+svg.linha-tempo .eixo { stroke: var(--borda); }
+.legenda-tempo { font-size: 12px; color: var(--suave); display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.legenda-tempo i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.md { font-size: 14px; }
+.md h1 { font-size: 17px; margin: 0 0 6px; } .md h2 { font-size: 15px; margin: 14px 0 4px; } .md h3, .md h4 { font-size: 14px; margin: 10px 0 4px; }
+.md p { margin: 4px 0; } .md ul, .md ol { margin: 4px 0; padding-left: 20px; }
+.md blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid var(--borda); color: var(--suave); }
+.md code { font-size: 12.5px; background: #f1f0ec; border-radius: 4px; padding: 0 4px; }
+.md table { border-collapse: collapse; margin: 6px 0; font-size: 13px; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--borda); padding: 3px 8px; text-align: left; vertical-align: top; }
+.md th { background: #f6f5f2; }
+.blocos-aula { max-height: none; overflow: visible; }
+.blocos-aula .bloco-hora { font-size: 12px; color: var(--suave); margin: 2px 0 -6px 2px; }
+.blocos-aula .cartao.foco { border-color: var(--azul); box-shadow: 0 0 0 2px rgba(28,111,214,.18); }
+.conversa-aula { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+.conversa-aula .m { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.conversa-aula .m .h { color: var(--suave); font-size: 12px; padding-top: 1px; }
+.conversa-aula .m.professor .txt { border-left: 3px solid var(--azul); padding-left: 8px; }
+.conversa-aula .m.aluno .txt { border-left: 3px solid var(--laranja); padding-left: 8px; }
+.conversa-aula .det { color: var(--suave); font-size: 12.5px; white-space: pre-wrap; }
+.visor-aula .visor { border-color: var(--azul); }
+.visor-fechar { float: right; }

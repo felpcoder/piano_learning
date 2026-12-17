@@ -607,7 +607,7 @@ function botoesRodadas(rods) {
 function seletorAula(s) {
   return `<label class="plano-meta">aula <select class="aula-sel" data-arq="${esc(s.arquivo)}" data-aula="${esc(s.aula || "")}"></select></label>`;
 }
-function cartaoLivre(s) {
+function cartaoLivre(s, op = {}) {
   const z = s.resumo || {};
   const quando = (s.quando || "").replace("T", " ").slice(0, 16);
   const det = [s.nivel && s.modo !== "notas" ? `ritmo nível ${s.nivel}` : null, (s.faixa || []).join("–") || null,
@@ -615,16 +615,16 @@ function cartaoLivre(s) {
   return `<div class="cartao"><div class="cab"><b>${NOME_MODO[s.modo] || s.modo}${s.titulo ? ": " + esc(s.titulo) : ""}</b><span class="${z.aprovado ? "sim" : "nao"}">${z.aprovado ? "aprovada" : "não aprovada"}</span></div>
     <div class="meta">${quando} · ${det}${s.duracao_s ? ` · ⏱ ${minutos(s.duracao_s)}` : ""}</div>
     <div class="meta">${z.aprovadas ?? "?"}/${z.rodadas ?? "?"} rodadas · ${z.pct_notas_certas ?? "–"}% notas${z.desvio_medio_ms != null ? ` · desvio ${z.desvio_medio_ms} ms` : ""}${z.tempo_medio_s != null ? ` · ${z.tempo_medio_s} s/nota` : ""}</div>
-    ${seletorAula(s)}
+    ${op.semAula ? "" : seletorAula(s)}
     ${s.comentario_professor ? `<div class="coment-prof">${esc(s.comentario_professor)}</div>` : ""}
     <div class="rod">${botoesRodadas(s.rodadas)}</div></div>`;
 }
-function cartaoPlano(s) {
+function cartaoPlano(s, op = {}) {
   const v = s.veredito || {};
   const quando = (s.quando || "").replace("T", " ").slice(0, 16);
   return `<div class="cartao"><div class="cab"><b>📋 ${esc(s.titulo || s.plano)}</b><span class="${v.aprovado ? "sim" : "nao"}">${v.aprovado ? "APROVADA" : "REPROVADA"}${s.status === "interrompida" ? " (interrompida)" : ""}</span></div>
     <div class="meta">${quando} · sessão do professor${s.habilidade ? " · " + esc(s.habilidade) : ""}${s.duracao_s ? ` · ⏱ ${minutos(s.duracao_s)}${s.estimado_s ? ` (est. ~${minutos(s.estimado_s)})` : ""}` : ""}</div>
-    ${seletorAula(s)}
+    ${op.semAula ? "" : seletorAula(s)}
     ${(s.etapas || []).map(e => `<div class="etapa-linha">${e.veredito.passou ? "✓" : "✗"} <b>${esc(e.titulo)}</b> — ${e.veredito.aprovadas}/${e.veredito.feitas} (mín. ${e.veredito.min_aprovadas}) <span class="rod">${botoesRodadas(e.rodadas)}</span></div>`).join("")}
     ${v.motivos && v.motivos.length ? `<div class="meta">Por quê: ${v.motivos.map(esc).join("; ")}</div>` : ""}
     ${s.comentario_professor ? `<div class="coment-prof">${esc(s.comentario_professor)}</div>` : ""}</div>`;
@@ -706,12 +706,205 @@ async function ouvirGravacao() {
   requestAnimationFrame(passo);
 }
 
+// ----------------------------------------------------------------- aba Aulas (o que rolou em cada aula; só leitura)
+const aulasSt = { carregada: false, atual: null, det: null };
+const escA = t => esc(t).replace(/"/g, "&quot;");
+function dataBR(iso) { const [a, m, d] = (iso || "").slice(0, 10).split("-"); return d ? `${d}/${m}/${a}` : ""; }
+function horaDe(iso) { return (iso || "").slice(11, 16); }
+function horaMais(iso, seg) {                      // hora do relógio = início da aula + seg
+  if (seg === null || seg === undefined || !iso) return "";
+  const t = new Date(iso.slice(0, 19)); t.setSeconds(t.getSeconds() + Math.round(seg));
+  return `${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
+}
+function tituloHist(t) { return (t || "").replace(/^Aula de \d{4}-\d\d-\d\d\s*[—–-]\s*/, ""); }
+
+async function carregarAulas(abrir) {
+  const alvo = $("#lista-aulas");
+  alvo.textContent = "Carregando…";
+  try {
+    const { aulas } = await api("/api/aulas");
+    aulasSt.carregada = true;
+    if (!aulas.length) { alvo.textContent = "Nenhuma aula gravada ainda."; return; }
+    alvo.innerHTML = aulas.map(a => {
+      const pct = a.exercicios ? Math.round(100 * a.exercicios_ok / a.exercicios) : 0;
+      return `<button class="cartao-aula" data-arq="${escA(a.arquivo)}">
+        <span class="n">${a.numero ? "Aula " + a.numero : esc(a.id)}</span>
+        <span class="meta">${a.dia_semana} ${dataBR(a.inicio)} · ${horaDe(a.inicio)} · ${minutos(a.duracao_s)}${a.estado && a.estado !== "encerrada" ? " · " + esc(a.estado) : ""}</span>
+        ${a.titulo ? `<span class="tit">${esc(tituloHist(a.titulo))}</span>` : ""}
+        <span class="meta">${a.sessoes_ok}/${a.sessoes} sessões ✓ · ${a.exercicios_ok}/${a.exercicios} exercícios ✓ · ${a.notas} notas</span>
+        <span class="barrinha" title="${pct}% dos exercícios aprovados"><span style="width:${pct}%"></span></span></button>`;
+    }).join("");
+    alvo.querySelectorAll(".cartao-aula").forEach(b => b.addEventListener("click", () => abrirAula(b.dataset.arq)));
+    const ini = abrir || aulasSt.atual || aulas[0].arquivo;
+    if (ini) abrirAula(ini);
+  } catch (e) { alvo.textContent = "Erro: " + e.message; }
+}
+
+async function abrirAula(arq) {
+  aulasSt.atual = arq;
+  document.querySelectorAll(".cartao-aula").forEach(b => b.classList.toggle("ativa", b.dataset.arq === arq));
+  history.replaceState(null, "", "#aula=" + encodeURIComponent(arq));
+  const el = $("#aula-detalhe");
+  $("#sessoes-layout").appendChild($("#visor"));     // tira o visor antes de redesenhar o detalhe
+  el.innerHTML = `<div class="vazio-aula">Carregando…</div>`;
+  let d;
+  try { d = await api("/api/aulas/detalhe?arquivo=" + encodeURIComponent(arq)); }
+  catch (e) { el.innerHTML = `<div class="vazio-aula">Erro: ${esc(e.message)}</div>`; return; }
+  if (aulasSt.atual !== arq) return;
+  aulasSt.det = d;
+  const n = d.numeros;
+  const tile = (v, rot) => `<div><b>${v}</b><small>${rot}</small></div>`;
+  el.innerHTML = `
+    <div class="aula-cab">
+      <h2>${d.numero ? "Aula " + d.numero : esc(d.id || "Aula")}${d.estado && d.estado !== "encerrada" ? `<span class="estado">${esc(d.estado)}</span>` : ""}</h2>
+      <div class="sub">${d.dia_semana} ${dataBR(d.inicio)} · ${horaDe(d.inicio)}–${d.fim ? horaDe(d.fim) : horaMais(d.inicio, d.duracao_s)}${d.id ? " · " + esc(d.id) : ""}</div>
+      <div class="tiles">
+        ${tile(minutos(d.duracao_s), "duração")}
+        ${tile(`${n.sessoes_ok}/${n.sessoes}`, "sessões aprovadas")}
+        ${tile(`${n.exercicios_ok}/${n.exercicios}`, "exercícios aprovados")}
+        ${tile(n.notas, "notas tocadas")}
+        ${n.extensao ? tile(`${esc(n.extensao[0])}–${esc(n.extensao[1])}`, "extensão") : ""}
+        ${n.mensagens ? tile(n.mensagens, "mensagens") : ""}
+      </div>
+    </div>
+    <div class="painel-aula"><h3>Linha do tempo</h3><div id="linha-tempo"></div>
+      <div class="legenda-tempo"><span><i style="background:#e3f4e9;border:1px solid var(--verde)"></i>sessão aprovada</span>
+        <span><i style="background:#fbe6e6;border:1px solid var(--vermelho)"></i>reprovada</span>
+        <span><i style="background:#fdf1d4;border:1px solid var(--amarelo)"></i>interrompida</span>
+        <span><i style="background:var(--verde)"></i><i style="background:var(--vermelho)"></i>exercício (clique abre)</span>
+        <span><i style="background:#9fbfe6"></i>notas por minuto</span>
+        <span><i style="background:var(--azul);border-radius:5px"></i><i style="background:var(--laranja);border-radius:5px"></i>mensagem professor / aluno</span></div>
+    </div>
+    <div class="visor-aula" id="visor-slot" hidden><button class="discreto visor-fechar" id="visor-fechar" title="Fechar">✕</button></div>
+    ${d.historico ? `<details class="painel-aula" open><summary>Registro do professor <span class="fonte">${esc(d.historico_arquivo)}</span></summary><div class="md">${md(d.historico)}</div></details>`
+                  : `<div class="painel-aula"><h3>Registro do professor</h3><div class="vazio-aula" style="padding:4px 0">Sem histórico escrito para este dia.</div></div>`}
+    <details class="painel-aula" open><summary>Blocos (${d.sessoes.length} sessões)</summary>
+      <div class="lista-sessoes blocos-aula">${d.sessoes.length ? d.sessoes.map((s, k) => `<div class="bloco-hora">${horaMais(d.inicio, s.t_ini ?? s.t_fim)}${s.t_ini != null && s.t_fim != null ? `–${horaMais(d.inicio, s.t_fim)} · ${minutos(s.t_fim - s.t_ini)}` : ""}</div>
+        <div id="bloco-${k}">${s.modo === "plano" ? cartaoPlano(s, { semAula: true }) : cartaoLivre(s, { semAula: true })}</div>`).join("")
+        : `<div class="vazio-aula" style="padding:4px 0">Nenhuma sessão marcada nesta aula.</div>`}</div></details>
+    ${d.mensagens.length ? `<details class="painel-aula"><summary>Conversa (${d.mensagens.length} mensagens)</summary><div class="conversa-aula">${d.mensagens.map(m =>
+        `<div class="m ${escA(m.de)}"><span class="h">${esc((m.hora || "").slice(0, 5))}</span><div class="txt"><b>${m.de === "aluno" ? "Você" : "Professor"}</b>${m.rotulo && m.rotulo !== "fala" && m.rotulo !== "resposta" ? ` <small>(${esc(m.rotulo)})</small>` : ""}: ${esc(m.texto)}${m.detalhe ? `<div class="det">${esc(m.detalhe)}</div>` : ""}</div></div>`).join("")}</div></details>` : ""}
+    ${d.resumo ? `<details class="painel-aula"><summary>Resumo automático <span class="fonte">${esc(d.resumo_arquivo)}</span></summary><div class="md">${md(d.resumo)}</div></details>` : ""}`;
+  desenharLinhaTempo($("#linha-tempo"), d);
+  el.querySelectorAll(".blocos-aula button[data-arq]").forEach(b => b.addEventListener("click", () => abrirNoVisorDaAula(b.dataset.arq)));
+  $("#visor-fechar").addEventListener("click", () => { $("#sessoes-layout").appendChild($("#visor")); $("#visor-slot").hidden = true; });
+}
+
+function abrirNoVisorDaAula(arq) {
+  const slot = $("#visor-slot");
+  if (!slot) return;
+  slot.appendChild($("#visor"));
+  slot.hidden = false;
+  verGravacao(arq);
+  slot.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function desenharLinhaTempo(alvo, d) {
+  const L = Math.max(560, alvo.clientWidth || 900), esq = 6, dir = 6, W = L - esq - dir;
+  const dur = Math.max(60, d.duracao_s || 60), x = t => esq + W * Math.min(1, Math.max(0, t / dur));
+  const ySes = 4, hSes = 26, yEx = 38, yBar = 62, hBar = 54, yMsg = yBar + hBar + 10, yEixo = yMsg + 10, H = yEixo + 32;
+  const p = [];
+  // notas por minuto
+  const npm = d.notas_por_minuto || [], max = Math.max(1, ...npm);
+  npm.forEach((v, k) => {
+    if (!v) return;
+    const x0 = x(k * 60), x1 = x(Math.min(dur, (k + 1) * 60)), h = Math.max(1.5, hBar * v / max);
+    p.push(`<rect class="barra" x="${x0 + 0.5}" y="${yBar + hBar - h}" width="${Math.max(1, x1 - x0 - 1)}" height="${h}"><title>min ${k}–${k + 1} (${horaMais(d.inicio, k * 60)}): ${v} notas</title></rect>`);
+  });
+  // sessões
+  d.sessoes.forEach((s, k) => {
+    const a = s.t_ini ?? s.t_fim, b = s.t_fim ?? s.t_ini;
+    if (a === null || a === undefined) return;
+    const x0 = x(a), w = Math.max(4, x(b) - x0), nome = s.titulo || NOME_MODO[s.modo] || s.modo || "sessão";
+    const cabe = Math.floor((w - 8) / 6.2), rot = cabe >= 4 ? (nome.length > cabe ? nome.slice(0, cabe - 1) + "…" : nome) : "";
+    p.push(`<g class="faixa ${escA(s.situacao)}" data-k="${k}"><rect x="${x0}" y="${ySes}" width="${w}" height="${hSes}" rx="4"></rect>
+      ${rot ? `<text x="${x0 + 5}" y="${ySes + 17}">${esc(rot)}</text>` : ""}
+      <title>${esc(nome)} — ${s.situacao} · ${horaMais(d.inicio, a)}–${horaMais(d.inicio, b)}</title></g>`);
+  });
+  // exercícios
+  d.exercicios.forEach(e => {
+    const cls = e.sem_fim ? "sem" : e.aprovado ? "ok" : "nao", t = e.t_fim ?? e.t_ini;
+    p.push(`<rect class="tique ${cls}" ${e.arquivo ? `data-arq="${escA(e.arquivo)}"` : ""} x="${x(t) - 2}" y="${yEx}" width="4" height="16" rx="1.5">
+      <title>${esc(e.rotulo || "exercício")} · ${esc((e.hora || "").slice(0, 5))} · ${e.sem_fim ? "sem fim (descartado/parado)" : e.aprovado ? "aprovado ✓" : "não aprovado ✗"}</title></rect>`);
+  });
+  // mensagens
+  d.mensagens.forEach(m => p.push(`<circle class="msg ${escA(m.de)}" cx="${x(m.t)}" cy="${yMsg}" r="3.5"><title>${esc((m.hora || "").slice(0, 5))} ${m.de === "aluno" ? "você" : "professor"}: ${esc((m.texto || "").slice(0, 140))}</title></circle>`));
+  // eixo
+  p.push(`<line class="eixo" x1="${esq}" x2="${esq + W}" y1="${yEixo}" y2="${yEixo}"></line>`);
+  const passo = dur > 3600 ? 10 : 5;
+  for (let mnt = 0; mnt * 60 <= dur; mnt += passo) {
+    const xx = x(mnt * 60), anc = mnt === 0 ? "start" : (mnt * 60 > dur - 90 ? "end" : "middle");
+    p.push(`<line class="eixo" x1="${xx}" x2="${xx}" y1="${yEixo}" y2="${yEixo + 4}"></line><text x="${xx}" y="${yEixo + 15}" text-anchor="${anc}">${mnt} min</text><text x="${xx}" y="${yEixo + 28}" text-anchor="${anc}">${horaMais(d.inicio, mnt * 60)}</text>`);
+  }
+  alvo.innerHTML = `<svg class="linha-tempo" viewBox="0 0 ${L} ${H}" width="${L}" height="${H}">${p.join("")}</svg>`;
+  alvo.querySelectorAll(".tique[data-arq]").forEach(r => r.addEventListener("click", () => abrirNoVisorDaAula(r.dataset.arq)));
+  alvo.querySelectorAll(".faixa").forEach(g => g.addEventListener("click", () => {
+    const c = $("#bloco-" + g.dataset.k);
+    if (!c) return;
+    c.closest("details").open = true;
+    document.querySelectorAll(".blocos-aula .cartao.foco").forEach(x => x.classList.remove("foco"));
+    const card = c.querySelector(".cartao"); if (card) card.classList.add("foco");
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+}
+
+// markdown mínimo (títulos, listas, tabelas, citações, **negrito**, `código`) — o texto é escapado antes
+function md(texto) {
+  const inl = t => escA(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const linhas = String(texto || "").replace(/\r/g, "").split("\n"), out = [];
+  let i = 0;
+  while (i < linhas.length) {
+    const l = linhas[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { out.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (l.trim().startsWith("|")) {
+      const rows = [];
+      while (i < linhas.length && linhas[i].trim().startsWith("|")) rows.push(linhas[i++].trim());
+      const cel = r => r.replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+      const sep = rows.length > 1 && /^\|?\s*:?-{2,}/.test(rows[1]);
+      const cab = sep ? `<thead><tr>${cel(rows[0]).map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead>` : "";
+      const corpo = rows.slice(sep ? 2 : 0).map(r => `<tr>${cel(r).map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("");
+      out.push(`<table>${cab}<tbody>${corpo}</tbody></table>`);
+      continue;
+    }
+    if (l.startsWith(">")) {
+      const q = [];
+      while (i < linhas.length && linhas[i].startsWith(">")) q.push(linhas[i++].replace(/^>\s?/, ""));
+      out.push(`<blockquote>${q.map(inl).join("<br>")}</blockquote>`);
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {          // lista (aninha pelo recuo; linha recuada sem marcador continua o item)
+      const pilha = [];
+      let html = "";
+      while (i < linhas.length && linhas[i].trim() && (/^\s*([-*]|\d+\.)\s+/.test(linhas[i]) || /^\s+\S/.test(linhas[i]))) {
+        const li = linhas[i++], mm = li.match(/^(\s*)([-*]|\d+\.)\s+(.*)/);
+        if (!mm) { html += " " + inl(li.trim()); continue; }
+        const nivel = Math.floor(mm[1].length / 2), tag = /\d/.test(mm[2]) ? "ol" : "ul";
+        while (pilha.length > nivel + 1 || (pilha.length === nivel + 1 && pilha[nivel] !== tag)) html += `</li></${pilha.pop()}>`;
+        if (pilha.length === nivel + 1) html += "</li>";
+        while (pilha.length < nivel + 1) { pilha.push(tag); html += `<${tag}>`; }
+        html += `<li>${inl(mm[3])}`;
+      }
+      while (pilha.length) html += `</li></${pilha.pop()}>`;
+      out.push(html);
+      continue;
+    }
+    const par = [];
+    while (i < linhas.length && linhas[i].trim() && !/^(#{1,4}\s|\||>|\s*([-*]|\d+\.)\s+)/.test(linhas[i])) par.push(linhas[i++]);
+    out.push(`<p>${par.map(inl).join("<br>")}</p>`);
+  }
+  return out.join("\n");
+}
+
 // ----------------------------------------------------------------- eventos
 document.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".aba").forEach(x => x.classList.toggle("ativa", x === b));
   $("#aba-praticar").hidden = b.dataset.aba !== "praticar";
   $("#aba-sessoes").hidden = b.dataset.aba !== "sessoes";
-  if (b.dataset.aba === "sessoes") carregarSessoes();
+  $("#aba-aulas").hidden = b.dataset.aba !== "aulas";
+  if (b.dataset.aba === "sessoes") { $("#sessoes-layout").appendChild($("#visor")); carregarSessoes(); }
+  if (b.dataset.aba === "aulas" && !aulasSt.carregada) carregarAulas();
 }));
 $("#modo").addEventListener("change", () => { ajustarCampos(); desenharLegenda(); salvarPrefs(); });
 $("#t_tipo").addEventListener("change", () => { ajustarCampos(); salvarPrefs(); });
@@ -729,6 +922,7 @@ $("#aula").addEventListener("change", async () => {
   catch (e) { aviso(e.message, true); }
 });
 $("#recarregar").addEventListener("click", carregarSessoes);
+$("#aulas-recarregar").addEventListener("click", () => carregarAulas(aulasSt.atual));
 $("#visor-ouvir").addEventListener("click", ouvirGravacao);
 $("#visor-comparar").addEventListener("click", () => compararModo(st.compararA ? null : st.visorArq));
 $("#visor-parar").addEventListener("click", parar);
@@ -769,6 +963,8 @@ iniciar().then(() => {
     $("#tocar").title = `Espaço, Enter ou a tecla ${st.info.tecla_comando} do piano`;
   }
   const h = decodeURIComponent(location.hash || "");
+  if (h.startsWith("#aulas")) document.querySelector('.aba[data-aba="aulas"]').click();
+  if (h.startsWith("#aula=")) { document.querySelector('.aba[data-aba="aulas"]').click(); abrirAula(h.slice(6)); }
   if (h.startsWith("#sessoes") || h.startsWith("#ver=") || h.startsWith("#comparar=")) document.querySelector('.aba[data-aba="sessoes"]').click();
   if (h.startsWith("#ver=")) verGravacao(h.slice(5));
   if (h.startsWith("#comparar=")) {                 // #comparar=<A>,<B>: abre B já comparado com A
