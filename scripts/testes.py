@@ -96,12 +96,19 @@ def t_nota_errada_e_faltando_e_extra():
 def t_hesitacao_nao_estraga_alinhamento():
     ex = construir_escala("C", maos="MD", bpm=60, oitavas=2)
     ev, gr = simular(ex, hesitacao=(9, 1.3))
-    av = avaliar(ex, ev, gr)
+    # sem clique (pulso próprio): o desvio é medido por trecho, as notas continuam certas
+    av = avaliar(ex, ev, None)
     mostra(av)
     assert av["notas"]["corretas"] == len(ex["notas"])
     assert av["tempo"]["hesitacoes"] == 1, av["tempo"]
-    assert av["tempo"]["desvio_medio_ms"] < 25          # o desvio é medido por trecho
+    assert av["tempo"]["desvio_medio_ms"] < 25
     assert not av["aprovado"]
+    # com clique (a régua): parou 1,3 tempo e seguiu deslocado → o resto é nota certa FORA DO LUGAR
+    av = avaliar(ex, ev, gr)
+    n = av["notas"]
+    assert n["corretas"] == 9 and n["fora_do_lugar"] == len(ex["notas"]) - 9 and n["erradas"] == 0, n
+    assert av["tempo"]["hesitacoes"] == 1 and not av["aprovado"]
+    assert any(o.startswith("De c.") and "fora do lugar" in o for o in av["observacoes"]), av["observacoes"]
 
 
 @teste
@@ -204,13 +211,14 @@ def t_dó_repetido_no_topo_reprova_e_diz_por_que():
     ex = construir_escala("C", maos="MD", figura="q", bpm=72)
     spb = 60 / 72
     ev, gr = simular(ex, jitter_ms=8, extras=[(8, 72)], hesitacao=(8, spb))   # Dó5 de novo, descida 1 tempo depois
-    av = avaliar(ex, ev, gr)
+    av = avaliar(ex, ev, gr)                    # o Dó5 a mais empurrou a descida inteira 1 tempo fora do clique
     mostra(av)
-    assert not av["aprovado"]
+    assert not av["aprovado"] and av["notas"]["fora_do_lugar"] == 7, av["notas"]
     assert av["notas"]["extras"] == 1 and av["extras"][0]["repetida"]
     assert av["tempo"]["hesitacoes"] == 0 and av["tempo"]["insercoes"] == 1, av["tempo"]
     assert any(o.startswith("Repetiu") for o in av["observacoes"]), av["observacoes"]
     assert any("empurraram" in o for o in av["observacoes"])
+    assert not any(o.startswith("De c.") for o in av["observacoes"])            # sem repetir a mesma explicação
     assert not any("parada" in o or "Hesitou" in o for o in av["observacoes"])
 
 
@@ -249,6 +257,86 @@ def t_ritmo_com_metronomo():
     av = avaliar(ex, ev, gr)
     assert av["notas"]["faltando"] == 1 and av["notas"]["extras"] == 1, av["notas"]
     assert av["detalhe"][2]["status"] == "faltou"
+
+
+@teste
+def t_duracao_das_notas():
+    """Mínima solta na metade = curta; semínima segurada por cima da pausa = longa; staccato, pedal e a
+    última nota ainda presa não são cobrados; ritmo, leitura, peça e técnica cobram por padrão."""
+    from avaliador import julgar_duracao
+    from exercicios import construir_leitura
+    assert julgar_duracao(2, 1.0) == "curta" and julgar_duracao(2, 1.6) == "ok" and julgar_duracao(1, 0.65) == "ok"
+    assert julgar_duracao(1, 0.5) == "curta" and julgar_duracao(1, 1.4) == "longa" and julgar_duracao(0.5, 0.3) == "ok"
+    assert julgar_duracao(4, 3.4) == "curta" and julgar_duracao(4, 3.6) == "ok"
+    assert julgar_duracao(1, 0.3, art="st") is None and julgar_duracao(1, 0.3, pedal=True) is None
+    assert julgar_duracao(1, 1.5, art="leg") == "ok" and julgar_duracao(1, 0.5, art="leg") == "curta"
+    assert julgar_duracao(1, 3.0, presa=True) == "ok"
+
+    def mexer(ev, i, nova_dur_s):            # muda quando a i-ésima nota (ordem dos ataques) é solta
+        ons = [e for e in ev if e["tipo"] == "on"]
+        on = ons[i]
+        off = next(e for e in ev if e["tipo"] == "off" and e["nota"] == on["nota"] and e["t"] > on["t"])
+        off["t"] = round(on["t"] + nova_dur_s, 5)
+        ev.sort(key=lambda e: (e["t"], e["tipo"] == "on"))
+
+    ex = construir_leitura("C4/q D4/q E4/h | F4/q r/q G4/h |", "4/4", 60)
+    ev, gr = simular(ex, jitter_ms=5, legato=0.92)
+    av = avaliar(ex, ev, gr)
+    assert av["duracao"]["pct_ok"] == 100 and av["aprovado"], relatorio_texto(av)
+    assert av["criterios"]["duracao_min_pct"]["ok"]
+    mexer(ev, 2, 0.9)                        # mínima (2 t a ♩=60) solta em 0,9 s
+    mexer(ev, 3, 1.9)                        # semínima segurada por cima da pausa
+    av = avaliar(ex, ev, gr)
+    du = av["duracao"]
+    assert du["curtas"] == 1 and du["longas"] == 1 and not av["aprovado"], du
+    assert av["detalhe"][2]["duracao"] == "curta" and av["detalhe"][3]["duracao"] == "longa"
+    assert not av["criterios"]["duracao_min_pct"]["ok"]
+    assert any(o.startswith("Duração:") and "c.1 t.3" in o and "mínima" in o for o in av["observacoes"]), av["observacoes"]
+    assert " Duração: " in relatorio_texto(av)
+    # gravação antiga (sem o critério): reavaliar sem cobrar o critério novo
+    av2 = avaliar(ex, ev, gr, so_criterios=set(av["criterios"]) - {"duracao_min_pct"})
+    assert "duracao_min_pct" not in av2["criterios"] and av2["aprovado"]
+
+    # ritmo: o mesmo, com "qualquer tecla"
+    exr = construir_ritmo("x/h x/q x/q | x/w |", "4/4", 60)
+    ev, gr = simular(exr, jitter_ms=5, legato=0.9)
+    assert avaliar(exr, ev, gr)["aprovado"]
+    mexer(ev, 0, 0.8)
+    av = avaliar(exr, ev, gr)
+    assert av["detalhe"][0]["duracao"] == "curta" and not av["aprovado"]
+    assert "x " not in next(o for o in av["observacoes"] if o.startswith("Duração:"))
+
+    # última nota ainda segurada quando a gravação acaba: não é "longa"
+    ev, gr = simular(exr, jitter_ms=5, legato=0.9)
+    ult = max(e["t"] for e in ev if e["tipo"] == "on")
+    ev = [e for e in ev if not (e["tipo"] == "off" and e["t"] > ult)] + [{"t": ult + 3.9, "tipo": "cc", "cc": 1, "valor": 0, "canal": 0}]
+    assert avaliar(exr, ev, gr)["detalhe"][-1]["duracao"] == "ok"
+
+    # staccato não entra; pedal não entra
+    ex = carregar_peca("legato-staccato-C")
+    ev, gr = simular(ex, legato=0.95, staccato=0.35)
+    av = avaliar(ex, ev, gr)
+    st_idx = [i for i, n in enumerate(ex["notas"]) if n.get("art") == "st"]
+    assert st_idx and all("duracao" not in av["detalhe"][i] for i in st_idx)
+    # pedal: mede o que SOA (até soltar a tecla ou o pedal). Pedal preso: as notas soam → ok, nunca "longa".
+    ev, gr = simular(exr, jitter_ms=5, legato=0.3)
+    ev += [{"t": 0.0, "tipo": "cc", "cc": 64, "valor": 127, "canal": 0}]
+    av = avaliar(exr, ev, gr)
+    assert av["duracao"]["com_pedal"] == 3 and av["duracao"]["pct_ok"] == 100 and av["criterios"]["duracao_min_pct"]["ok"]
+    assert "duracao" not in av["detalhe"][-1]          # a última ainda soava (pedal) quando a gravação parou
+    # pedal solto junto com a tecla (não segurou nada): a mínima e a semibreve curtas continuam curtas
+    ev, gr = simular(exr, jitter_ms=5, legato=0.3)
+    ons = sorted(e["t"] for e in ev if e["tipo"] == "on")
+    for t in ons:
+        ev += [{"t": t + 0.01, "tipo": "cc", "cc": 64, "valor": 127, "canal": 0},
+               {"t": t + 0.2, "tipo": "cc", "cc": 64, "valor": 0, "canal": 0}]
+    av = avaliar(exr, ev, gr)
+    assert av["detalhe"][0]["duracao"] == "curta" and not av["criterios"]["duracao_min_pct"]["ok"], av["duracao"]
+
+    # o critério vale por padrão em todos os tipos tocados (menos "Só notas" e teoria, que não passam por aqui)
+    from avaliador import CRITERIOS_PADRAO
+    for tipo in ("escala", "acordes", "peca", "tecnica", "ritmo", "leitura"):
+        assert CRITERIOS_PADRAO[tipo].get("duracao_min_pct") == 85, tipo
 
 
 @teste
@@ -414,13 +502,14 @@ import tempfile as _tmp  # noqa: E402
 from pathlib import Path  # noqa: E402
 import threading as _th  # noqa: E402
 import time as _time  # noqa: E402
+from datetime import date as _date  # noqa: E402
 
 
 @_ctx.contextmanager
 def _raiz_temporaria():
     """Aponta piano.RAIZ/GRAV para uma pasta temporária (não suja gravacoes/ de verdade)."""
     import piano as P
-    antigo = (P.RAIZ, P.GRAV, list(P.AO_SALVAR))
+    antigo = (P.RAIZ, P.GRAV, list(P.AO_SALVAR), list(P.AULA_DE))
     with _tmp.TemporaryDirectory() as d:
         P.RAIZ, P.GRAV = Path(d), Path(d) / "gravacoes"
         P.GRAV.mkdir()
@@ -429,6 +518,7 @@ def _raiz_temporaria():
         finally:
             P.RAIZ, P.GRAV = antigo[0], antigo[1]
             P.AO_SALVAR[:] = antigo[2]
+            P.AULA_DE[:] = antigo[3]
 
 
 def _esperar(cond, s=3.0):
@@ -1077,6 +1167,103 @@ def t_pagina_teoria_simulada():
 
 
 @teste
+def t_notas_juntas_gerador():
+    import random as _r
+    from exercicios import juntar_notas, sortear_nomes, construir_leitura, gerar_leitura, notas_da_faixa
+    rng = _r.Random(7)
+    for arm in ("C", "G", "D", "A", "E", "F", "Bb", "Eb"):
+        escala = {m for m, _n in notas_da_faixa(60, 79, arm)}
+        for juntas, tam in (("2", {2}), ("3", {3}), ("23", {2, 3}), ("123", {1, 2, 3})):
+            nomes, a = sortear_nomes(12, 60, 79, 2, arm, rng)
+            toks = juntar_notas(nomes, juntas, 60, 79, a, rng)
+            ex = construir_leitura(" ".join(t + "/q" for t in toks), "4/4", 60, armadura=a)
+            assert not ex["avisos"], ex["avisos"]
+            por_b = {}
+            for n in ex["notas"]:
+                por_b.setdefault(n["b"], []).append(n["p"])
+            assert {len(v) for v in por_b.values()} <= tam, (arm, juntas, toks)
+            assert all(59 <= p <= 80 and p in escala for v in por_b.values() for p in v), (arm, toks)  # armadura: ±1 semitom
+            if juntas != "123":
+                assert {len(v) for v in por_b.values()} == tam or juntas == "23", (juntas, toks)
+    toks = juntar_notas(["C4"] * 6, "123", 60, 79, "C", _r.Random(1))
+    assert any(t.startswith("[") for t in toks), toks          # mistura garante ao menos um grupo
+    assert juntar_notas(["C4", "D4"], "1", 60, 79) == ["C4", "D4"]
+    linha, _c = gerar_leitura(2, 60, 79, "4/4", 2, 2, _r.Random(3), "Bb", "3")
+    assert all(t.startswith(("[", "r/", "|")) for t in linha.split()), linha
+
+
+@teste
+def t_pagina_notas_duplas_e_triplas_simulada():
+    with _pagina_simulada(18771) as (P, url, req):
+        assert "juntas inválido" in req("/api/novo", {"modo": "notas", "juntas": "9"}).get("erro", "")
+        r = req("/api/novo", {"modo": "notas", "faixa": "sol-basica", "n": 4, "juntas": "3", "acidentes": "G"})
+        ex = r["ex"]
+        assert "só triplas" in ex["titulo"] and "Sol maior" in ex["titulo"], ex["titulo"]
+        grupos = {}
+        for n in ex["notas"]:
+            grupos.setdefault(n["b"], []).append(n["p"])
+        gs = list(grupos.values())
+        assert len(gs) == 4 and all(len(g) == 3 for g in gs), gs
+        res = _rodada(req, {"notas": [["certa"]] * 4, "pausa_s": 0.3})
+        assert res["aprovado"] and res["acerto_pct"] == 100 and res["notas"]["total"] == 4, res
+        assert all(m["status"] == "ok" for m in res["marcas"])
+        errada = gs[1][:2] + [gs[1][2] + 1]
+        res = _rodada(req, {"notas": [["certa"], [gs[1][:2], errada, "certa"], ["certa"], ["certa"]], "pausa_s": 0.3})
+        assert not res["aprovado"] and res["acerto_pct"] == 75, res
+        m = res["marcas"]
+        assert [x["status"] for x in m[3:6]] == ["corrigida"] * 3 and m[4]["parte_de"] == 3 and m[5]["parte_de"] == 3
+        assert len(m[3]["tentativas"]) == 2 and m[3]["tentativas"][0].count("+") == 1, m[3]
+        assert m[3]["alvo"].count("+") == 2 and m[4]["tempo_s"] is None
+        assert any(o.startswith("Errou:") and "+" in o for o in res["observacoes"]), res["observacoes"]
+        import memoria as M
+        d = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        e = M.extrair(d)
+        assert len(e["erros"]) == 1 and e["erros"][0]["esperada"] == m[3]["alvo"], e["erros"]
+        r = req("/api/novo", {"modo": "leitura", "faixa": "sol-basica", "juntas": "12", "nivel": 1, "compassos": 2})
+        assert "algumas duplas" in r["ex"]["titulo"], r["ex"]["titulo"]
+
+
+@teste
+def t_catalogo_sem_semana_e_ementa_so_aprovada():
+    """O catálogo não tem calendário; a semana vem do ementa.json e só vale depois da aprovação do aluno."""
+    import io
+    import shutil
+    import tempfile
+    from contextlib import redirect_stdout
+    import progresso as PR
+    cat = PR.catalogo()
+    assert all("semana" not in c and isinstance(c.get("nivel"), int) for c in cat.values())
+    assert "LEI-08" in cat and cat["LEI-08"]["pagina"]["juntas"] == "23"
+    d = Path(tempfile.mkdtemp(prefix="ementa-"))
+    velhos = (PR.EMENTA, PR.ARQ, PR.MD, PR.CAT_MD)
+    try:
+        PR.EMENTA, PR.ARQ, PR.MD, PR.CAT_MD = d / "ementa.json", d / "progresso.json", d / "progresso.md", d / "cat.md"
+        shutil.copy2(velhos[3], PR.CAT_MD)
+        st = PR.carregar()
+        assert PR.semana_atual(st, "2026-12-20") is None and PR.semana_da("LEI-02") is None
+        PR.gerar_md(st)
+        assert "ainda não existe" in PR.MD.read_text(encoding="utf-8")
+        assert "| 5 | LEI-08 |" in PR.CAT_MD.read_text(encoding="utf-8")
+        PR.EMENTA.write_text(_json.dumps({"inicio": "2026-12-15", "aprovada_em": None,
+                                          "semanas": {"LEI-02": 1, "ESC-03": 2, "XXX-99": 3}}), encoding="utf-8")
+        assert PR.carregar_ementa() is None                                  # rascunho não vale
+        assert any("XXX-99" in p for p in PR.problemas_ementa(_json.loads(PR.EMENTA.read_text()), cat))
+        e = {"inicio": "2026-12-15", "aprovada_em": "2026-12-14", "semanas": {"LEI-02": 1, "ESC-03": 2}}
+        PR.EMENTA.write_text(_json.dumps(e), encoding="utf-8")
+        assert PR.problemas_ementa(e, cat) == []
+        assert PR.semana_atual(st, "2026-12-15") == 1 and PR.semana_atual(st, "2026-12-23") == 2
+        st["aulas"] = [{"data": "2026-12-14"}]
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            PR.cmd_hoje(st, type("A", (), {"data": "2026-12-23"})())
+        out = buf.getvalue()
+        assert "semana 2" in out and "S1 LEI-02" in out and "S2 ESC-03" in out, out
+    finally:
+        PR.EMENTA, PR.ARQ, PR.MD, PR.CAT_MD = velhos
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL
@@ -1500,19 +1687,26 @@ def t_ouvir_gravacao_ordem_tempos_e_parar():
                                  "avaliacao": {"aprovado": True}}, "pentacorde")
         rel = arq.relative_to(P.RAIZ).as_posix()
         antes = sorted(p.name for p in P.GRAV.rglob("*"))
-        r = req("/api/ouvir_gravacao", {"arquivo": rel})
+        r = req("/api/ouvir_gravacao", {"arquivo": rel, "click": "som"})
         assert r["ok"] and r["spb"] == gr["spb"] and abs(r["b0"]) < 0.1, r
+        assert r["clique"] and r["contagem"] == 4, r                                     # 1 compasso de 4/4 antes
         assert req("/api/ouvir_gravacao", {"arquivo": rel})["_http"] == 409             # um de cada vez
         assert _esperar(lambda: req("/api/status")["fase"] != "ouvindo", 15)
         msgs = req("/api/simular/saida", {})["mensagens"]
         esperado = sorted((e for e in evs if e.get("canal") != 9), key=lambda e: e["t"])
-        tocou = [m for m in msgs][:len(esperado)]
+        tocou = [m for m in msgs if m[1][0] & 0x0F != 9][:len(esperado)]              # sem o clique (canal 10)
         tipo = {"on": 0x90, "off": 0x80, "cc": 0xB0}
         assert [m[1][0] for m in tocou] == [tipo[e["tipo"]] for e in esperado], "ordem"
         assert [m[1][1] for m in tocou] == [e.get("nota", e.get("cc")) for e in esperado], "notas"
         t1, m1 = esperado[0]["t"], tocou[0][0]
         desvios = [abs((m[0] - m1) - (e["t"] - t1)) * 1000 for m, e in zip(tocou, esperado)]
         assert max(desvios) <= 5, max(desvios)                                          # mesmos tempos (±5 ms)
+        # metrônomo: contagem 1-2-3-4 (forte no 1), depois o clique segue no ♩ da rodada, no lugar onde soou
+        cl = [m for m in msgs if m[1][0] == 0x99]
+        assert [m[1][1] for m in cl[:5]] == [76, 77, 77, 77, 76], [m[1][1] for m in cl[:5]]
+        assert max(abs((b[0] - a[0]) - gr["spb"]) for a, b in zip(cl, cl[1:])) * 1000 <= 5
+        assert len(cl) >= 4 + int(ex["duracao_b"])
+        assert abs((m1 - cl[0][0]) - (4 + r["b0"]) * gr["spb"]) * 1000 <= 5             # 1ª nota onde ela caiu
         assert msgs[-1][1] == [0xB0, 123, 0] and [0xB0, 64, 0] in [m[1] for m in msgs[-3:]]
         assert sorted(p.name for p in P.GRAV.rglob("*")) == antes                       # não grava nada
         assert req("/api/info")["sessao"]["rodadas"] == []                              # nem conta rodada
@@ -1523,7 +1717,8 @@ def t_ouvir_gravacao_ordem_tempos_e_parar():
                  {"t": 9.0, "tipo": "off", "nota": 60, "vel": 0, "canal": 0},
                  {"t": 9.0, "tipo": "off", "nota": 64, "vel": 0, "canal": 0}]
         arq2 = P.salvar_gravacao({"tipo": "livre", "eventos": longo}, "longo")
-        assert req("/api/ouvir_gravacao", {"arquivo": arq2.relative_to(P.RAIZ).as_posix()})["ok"]
+        r2 = req("/api/ouvir_gravacao", {"arquivo": arq2.relative_to(P.RAIZ).as_posix()})
+        assert r2["ok"] and not r2["clique"] and r2["contagem"] == 0 and r2["pre_s"] == 0     # sem grade: sem clique
         _time.sleep(0.8)
         t_parar = _time.perf_counter()
         req("/api/parar", {})
@@ -1676,8 +1871,8 @@ def t_memoria_backfill_regressao_idempotente_reconstruir():
         # trecho a mais contou como hesitação). Vale o gravado; fica no relatório.
         divs = [tuple(x) for x in con.execute("SELECT e.arquivo, d.campo FROM divergencia d JOIN execucao e "
                                                "ON e.id=d.execucao_id")]
-        assert {c for a, c in divs} <= {"pontuacao", "tempo.hesitacoes"} and \
-            all(a.endswith("173939_pentacorde-5-dedos-de-do-maior-mao-direita-72-em.json") for a, c in divs), divs
+        # (com o avaliador de 13/12 — clique como régua — ela diverge em mais campos; continua sendo a única)
+        assert all(a.endswith("173939_pentacorde-5-dedos-de-do-maior-mao-direita-72-em.json") for a, c in divs), divs
         assert "vale o gravado" in M.relatorio_sincronizacao(con, st)
         assert st["novas"] > 15 and st["removidas"] == 0, st
         rows = {r["arquivo"]: r for r in con.execute("SELECT * FROM execucao")}
@@ -1800,7 +1995,7 @@ def _dias_de_treino(P, dias=5):
         for j in range(2):
             ex = dict(mj, bpm=60 + 4 * k)
             ex["titulo"] = mj["titulo"].replace("♩=60", f"♩={60 + 4 * k}")
-            evs, gr = simular(ex, jitter_ms=35 - 5 * k, assinc_me_ms=-50, semente=10 * k + j)   # −50 = ME atrasada
+            evs, gr = simular(ex, jitter_ms=55 - 10 * k, assinc_me_ms=-50, semente=10 * k + j)   # −50 = ME atrasada
             _gravar_em(P, f"2026-12-{10 + k:02d}T10:0{j}:00", "escala-mj",
                        {"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs, "avaliacao": avaliar(ex, evs, gr)})
     sol = construir_escala(tom="G", maos="MD", figura="q", bpm=60)
@@ -2046,6 +2241,832 @@ def t_maos_juntas_dividindo_nota_me_atrasada_nao_vira_nota_errada():
     # Dó4 tocado pela "outra mão" na hora da ME: conta para a ME (a altura comum vai para quem a espera ali)
     evs, gr = simular(ex, jitter_ms=5, semente=4)
     assert avaliar(ex, evs, gr)["notas"]["corretas"] == len(ex["notas"])
+
+
+# ---------------------------------------------------------------- sessões ligadas à aula (prompts/sessoes-ligadas-a-aula.md)
+def _sessoes(P, prefixo):
+    return [_json.loads(f.read_text(encoding="utf-8")) for f in sorted(P.GRAV.glob(f"*/*_{prefixo}*.json"))]
+
+
+def _avulso_teoria(req, **extra):
+    corpo = {"etapa": dict({"titulo": "Semitom", "rodadas": 1, "min_aprovadas": 1,
+                            "exercicio": {"modo": "teoria", "tipos": "passo", "n": 1, "raizes": "E"}},
+                           **extra.pop("etapa_extra", {}))}
+    corpo.update(extra)
+    return req("/api/professor/abrir", corpo)
+
+
+@teste
+def t_aula_avulso_com_aula_gravando_liga_tudo():
+    """(a) avulso, sessão livre, --substituir e terminal pela página, com aula gravando → "aula" = data da aula."""
+    import aula as A
+    hoje = f"aula 1 - {_date.today():%Y%m%d}"                       # id da 1ª aula (nenhuma antes no teste)
+    with _pagina_com_planos(18790) as (P, url, req, PL):
+        assert req("/api/aula/iniciar", {})["ok"]
+        r = _avulso_teoria(req)
+        assert r["ok"] and r["aula"] == hoje and r["avisos"] == [], r
+        assert req("/api/professor/status")["plano"] and req("/api/info")["plano"]["aula"] == hoje
+        _tocar_teoria(req)
+        s = _sessoes(P, "plano-sessao-avulso")
+        assert len(s) == 1 and s[0]["aula"] == hoje, s
+        assert all(d.get("aula") == hoje for d in _sessoes(P, "teoria") if d["tipo"] == "teoria")   # rodada também
+        # --substituir: o interrompido também vai para a aula
+        assert _avulso_teoria(req, etapa_extra={"rodadas": 3})["ok"]
+        _tocar_teoria(req)
+        r = _avulso_teoria(req, substituir=True)
+        assert r["ok"], r
+        req("/api/plano/abandonar", {})
+        s = _sessoes(P, "plano-sessao-avulso")
+        assert [d["aula"] for d in s] == [hoje] * 2 and {d["status"] for d in s} == {"concluida", "interrompida"}, s
+        # sessão que o aluno começa sozinho (livre)
+        req("/api/novo", {"modo": "teoria", "tipos": "passo", "n": 1, "raizes": "E"})
+        _tocar_teoria(req)
+        assert req("/api/sessao/fim", {})["arquivo"]
+        assert _sessoes(P, "teoria-sessao-web")[-1]["aula"] == hoje
+        # comando de terminal pela página
+        rem = A.EntradaRemota(url, "escala --tom C")
+        try:
+            assert rem.aula_data == hoje
+            P.salvar_gravacao({"tipo": "escala", "eventos": [], "avaliacao": {"aprovado": False}}, "escala-terminal")
+        finally:
+            rem.fechar()
+        assert _sessoes(P, "escala-terminal")[-1]["aula"] == hoje
+        st = A._req(url + "/api/aula")
+        assert st["data_aula"] == hoje and "ficam na aula " + hoje in A._formatar_status(st)
+
+
+@teste
+def t_aula_sem_gravacao_fica_null():
+    """(b) sem aula gravando: como antes (aula null, a não ser a do seletor)."""
+    with _pagina_com_planos(18791) as (P, url, req, PL):
+        r = _avulso_teoria(req)
+        assert r["ok"] and r["aula"] is None, r
+        _tocar_teoria(req)
+        s = _sessoes(P, "plano-sessao-avulso")
+        assert len(s) == 1 and s[0]["aula"] is None, s
+        assert all("aula" not in d for d in _sessoes(P, "teoria") if d["tipo"] == "teoria")
+        req("/api/aula", {"aula": "aula 3 - 20261210"})                       # seletor da página: continua valendo
+        _avulso_teoria(req)
+        _tocar_teoria(req)
+        assert sorted(str(d["aula"]) for d in _sessoes(P, "plano-sessao-avulso")) == ["None", "aula 3 - 20261210"]
+
+
+@teste
+def t_aula_plano_com_outra_data_vale_a_do_plano():
+    """(c) plano com data diferente da aula gravando → vale a do plano, com aviso no professor abrir."""
+    with _pagina_com_planos(18792) as (P, url, req, PL):
+        _plano_teoria(PL, "p-antigo")
+        d = _json.loads((PL.PLANOS / "p-antigo.json").read_text(encoding="utf-8"))
+        d["aula"] = "aula 1 - 20261201"
+        (PL.PLANOS / "p-antigo.json").write_text(_json.dumps(d), encoding="utf-8")
+        assert req("/api/aula/iniciar", {})["ok"]
+        r = req("/api/professor/abrir", {"plano": "p-antigo"})
+        assert r["ok"] and r["aula"] == "aula 1 - 20261201", r
+        assert len(r["avisos"]) == 1 and "aula 1 - 20261201" in r["avisos"][0] and "vale a do plano" in r["avisos"][0]
+        _tocar_teoria(req)
+        assert _sessoes(P, "plano-sessao-p-antigo")[-1]["aula"] == "aula 1 - 20261201"
+        _plano_teoria(PL, "p-sem-data")                                   # plano sem data: a da aula gravando
+        r = req("/api/professor/abrir", {"plano": "p-sem-data"})
+        assert r["ok"] and r["avisos"] == [] and r["aula"] == f"aula 1 - {_date.today():%Y%m%d}"
+
+
+@teste
+def t_id_da_aula_numera_so_as_que_contam():
+    """id "aula N - AAAAMMDD": N conta só as aulas que valem (vazia/descartada não); antigas sem id pela ordem."""
+    import tempfile
+    import planos as PL
+    with tempfile.TemporaryDirectory() as d:
+        raiz = Path(d); grav = raiz / "gravacoes"
+
+        def aula(dia, hhmm, **x):
+            (grav / dia).mkdir(parents=True, exist_ok=True)
+            corpo = dict({"tipo": "aula", "estado": "encerrada", "inicio": f"{dia}T{hhmm[:2]}:{hhmm[2:]}:00",
+                          "resumo": {"notas": 10}}, **x)
+            (grav / dia / f"aula-{hhmm}.json").write_text(_json.dumps(corpo), encoding="utf-8")
+
+        assert PL.proximo_id_aula(_date(2026, 12, 13), grav, raiz) == "aula 1 - 20261213"
+        aula("2026-12-13", "1543", estado="interrompida", descartada=True)
+        aula("2026-12-13", "1544", estado="interrompida", resumo={"notas": 0})
+        aula("2026-12-13", "1547")                                       # antiga, sem id: 1ª que conta
+        assert [a["id"] for a in PL.aulas_gravadas(grav, raiz)] == ["aula 1 - 20261213"]
+        assert PL.proximo_id_aula(_date(2026, 12, 14), grav, raiz) == "aula 2 - 20261214"
+        aula("2026-12-14", "0900", id="aula 2 - 20261214")
+        aula("2026-12-14", "1800", id="aula 3 - 20261214")             # 2ª aula no mesmo dia: id diferente
+        assert PL.aulas(grav, raiz)[:2] == ["aula 3 - 20261214", "aula 2 - 20261214"] or \
+            PL.aulas(grav, raiz)[1:3] == ["aula 3 - 20261214", "aula 2 - 20261214"]
+        assert PL.aula_ok("aula 12 - 20261231") and not PL.aula_ok("2026-12-13") and not PL.aula_ok("aula 1 - 20261332")
+        assert PL.numero_aula("aula 12 - 20261231") == 12
+
+
+@teste
+def t_avulso_habilidade_e_degrau_no_json():
+    """(d) "habilidade"/"degrau" dentro do JSON do --exercicio chegam à sessão; flag diferente → recusa."""
+    with _pagina_com_planos(18793) as (P, url, req, PL):
+        r = _avulso_teoria(req, etapa_extra={"habilidade": "TEO-01", "degrau": "D2"})
+        assert r["ok"] and r["habilidade"] == "TEO-01" and r["degrau"] == "D2", r
+        _tocar_teoria(req)
+        s = _sessoes(P, "plano-sessao-avulso")[-1]
+        assert s["habilidade"] == "TEO-01" and s["degrau"] == "D2" and s["etapas"][0]["degrau"] == "D2", s
+        r = _avulso_teoria(req, etapa_extra={"habilidade": "TEO-01"}, habilidade="TEO-02")
+        assert r["_http"] == 400 and "habilidade diferente" in r["erro"], r
+        r = _avulso_teoria(req, etapa_extra={"habilidade": "TEO-01"}, habilidade="TEO-01")      # iguais: ok
+        assert r["ok"] and r["habilidade"] == "TEO-01", r
+        req("/api/plano/abandonar", {})
+        r = req("/api/professor/abrir", {"etapa": {"modo": "teoria", "tipos": "passo", "n": 1,
+                                                   "habilidade": "TEO-01"}})                  # só o exercício
+        assert r["ok"] and r["habilidade"] == "TEO-01", r
+
+
+@teste
+def t_web_com_pagina_viva_nao_abre_outra():
+    """(e) 2º ./piano web --aula com página viva: não abre porta nem piano; liga a gravação na existente."""
+    import socket
+    import aula as A
+    import web as W
+    with _pagina_simulada(18794) as (P, url, req):
+        E1 = W.E
+        assert not req("/api/aula")["ativa"]
+        saida = io.StringIO()
+        with _ctx.redirect_stdout(saida):
+            assert W.servir({}, porta=18795, abrir=False, simular=True, aula=True) == 0
+        assert W.E is E1                                                   # o estado da 1ª não foi trocado
+        assert req("/api/aula")["ativa"] and "Gravando a aula na página existente" in saida.getvalue()
+        assert url in saida.getvalue()
+        with socket.socket() as so:
+            assert so.connect_ex(("127.0.0.1", 18795)) != 0                # não abriu porta nova
+        saida = io.StringIO()
+        with _ctx.redirect_stdout(saida):
+            assert W.servir({}, porta=18795, abrir=False, simular=True, aula=True) == 0
+        assert "já estava gravando" in saida.getvalue()
+        assert len(list(P.GRAV.glob("*/aula-*.json"))) == 1                  # uma aula só
+        try:
+            W.criar_servidor({}, porta=18795, simular=True)
+            raise AssertionError("criou a 2ª página")
+        except W.PaginaJaAberta as e:
+            assert e.url == url
+    # estado apontando para processo morto: limpa e segue normal
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+        A.estado_servidor().write_text(_json.dumps({"porta": 18797, "pid": 999999}), encoding="utf-8")
+        srv, url = W.criar_servidor({}, porta=18796, simular=True)
+        try:
+            assert _json.loads(A.estado_servidor().read_text(encoding="utf-8"))["pid"] == os.getpid()
+        finally:
+            W.encerrar_servidor(srv)
+
+
+@teste
+def t_piano_sem_sinal_no_status():
+    """Página aberta sem nenhuma nota recebida → status diz "piano: sem sinal desde HH:MM"."""
+    import aula as A
+    import piano as P_
+    with _pagina_simulada(18798) as (P, url, req):
+        sp = req("/api/aula")["piano_sinal"]
+        assert not sp["ok"] and sp["texto"].startswith("piano: sem sinal desde "), sp
+        assert "⚠ piano: sem sinal desde" in A._formatar_status(req("/api/aula"))
+        assert "⚠ piano: sem sinal desde" in P_._texto_status(req("/api/professor/status"))
+        req("/api/simular/tocar", {"eventos": [{"dt": 0.0, "tipo": "on", "nota": 60}]})
+        assert _esperar(lambda: req("/api/aula")["piano_sinal"]["ok"], 5)
+        assert "última nota" in req("/api/aula")["piano_sinal"]["texto"]
+
+
+@teste
+def t_aula_vazia_fora_de_aulas_e_memoria():
+    """(f) aula interrompida com 0 notas: arquivo fica ("vazia": true), mas não conta como aula."""
+    import aula as A
+    import memoria as M
+    import web as W
+    with _pagina_simulada(18799) as (P, url, req):
+        assert req("/api/aula/iniciar", {})["ok"]
+        W.E.hub.encerrar_aula("interrompida", "teste")
+        vazia = next(P.GRAV.glob("*/aula-*.json"))
+        assert _json.loads(vazia.read_text(encoding="utf-8"))["vazia"] is True
+        assert A.ultima_aula() is None and req("/api/aula")["ultima"] is None
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        assert con.execute("SELECT COUNT(*) FROM aula").fetchone()[0] == 0
+        # gravação antiga (sem o campo) que já estava no banco: sai na próxima sincronização
+        d = _json.loads(vazia.read_text(encoding="utf-8"))
+        d.pop("vazia")
+        vazia.write_text(_json.dumps(d), encoding="utf-8")
+        con.execute("INSERT INTO aula (arquivo, hash, estado, notas) VALUES (?, ?, 'interrompida', 0)",
+                    (vazia.relative_to(P.RAIZ).as_posix(), M._hash(vazia.read_bytes())))
+        M.sincronizar(con, P.RAIZ)
+        assert con.execute("SELECT COUNT(*) FROM aula").fetchone()[0] == 0
+        # aula com notas conta normalmente (mesmo interrompida)
+        assert req("/api/aula/iniciar", {})["ok"]
+        req("/api/simular/tocar", {"eventos": [{"dt": 0.0, "tipo": "on", "nota": 60}]})
+        assert _esperar(lambda: req("/api/aula")["aula"]["notas"] == 1, 5)
+        W.E.hub.encerrar_aula("interrompida", "teste")
+        M.sincronizar(con, P.RAIZ)
+        assert con.execute("SELECT COUNT(*) FROM aula").fetchone()[0] == 1
+        assert A.ultima_aula() is not None and A.ultima_aula() != vazia
+        con.close()
+
+
+@teste
+def t_explicacao_do_exercicio():
+    """Explicação + instruções (ensaiar antes de valer) em cada modo; o professor pode trocar e marcar prova."""
+    with _pagina_com_planos(18800) as (P, url, req, PL):
+        for par in ({"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 1, "bpm": 60},
+                    {"modo": "notas", "de": "C4", "ate": "G4", "n": 4}, {"modo": "ritmo", "nivel": 1, "bpm": 60},
+                    {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura q --bpm 60"},
+                    {"modo": "teoria", "tipos": "passo", "n": 1}):
+            e = req("/api/novo", par)["ex"]["explicacao"]
+            assert e["o_que"] and len(e["passos"]) >= 3, (par, e)
+            if par["modo"] in ("leitura", "tecnica"):
+                assert any("antes de apertar Espaço não conta" in p for p in e["passos"]), e
+        req("/api/sessao/fim", {})
+        r = req("/api/professor/abrir", {"etapa": {
+            "titulo": "Prova", "primeira_vista": True, "rodadas": 1,
+            "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 1, "bpm": 60}}})
+        assert r["ok"], r
+        e = req("/api/info")["ex"]["explicacao"]
+        assert e["conduta"] == "primeira_vista" and any("Não toque nada" in p for p in e["passos"])   # guia de conduta
+        assert any("Sem Ouvir" in p for p in e["passos"]) and not any("🔊" in p for p in e["passos"])
+        req("/api/plano/abandonar", {})
+        r = req("/api/professor/abrir", {"etapa": {
+            "titulo": "Meu texto", "explicacao": "Só a mão direita.", "instrucoes": ["Um", "Dois"], "rodadas": 1,
+            "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 1, "bpm": 60}}})
+        e = req("/api/info")["ex"]["explicacao"]
+        assert (e["o_que"], e["passos"], e["conduta"]) == ("Só a mão direita.", ["Um", "Dois"], "ensino"), e
+
+
+# ---------------------------------------------------------------- conduta do exercício (conduta-exercicios.md)
+LEIT_RAPIDA = {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 1, "bpm": 200, "compassos": 1}
+
+
+def _abrir_conduta(req, conduta=None, **extra):
+    et = {"titulo": "Teste conduta", "rodadas": 1, "min_aprovadas": 1, "exercicio": dict(LEIT_RAPIDA)}
+    if conduta:
+        et["conduta"] = conduta
+    et.update(extra.pop("etapa", {}))
+    return req("/api/professor/abrir", dict({"etapa": et}, **extra))
+
+
+def _notas_antes(req, n):
+    import web as W
+    s0 = W.E.hub.seq
+    req("/api/simular/tocar", {"eventos": [{"dt": 0.05 * i, "tipo": "on", "nota": 60 + i} for i in range(n)]})
+    assert _esperar(lambda: W.E.hub.seq >= s0 + n, 5)
+
+
+@teste
+def t_conduta_validacao():
+    """(a) a_frio com 2 rodadas → erro; primeira_vista fora de leitura/notas/ritmo, com semente ou trecho fixo
+    repetido → erro; D5 sem a_frio → aviso; (e) "primeira_vista": true antigo vira conduta primeira_vista."""
+    import planos as PL
+    import web as W
+    construir = lambda q: W.novo_exercicio(q, __import__("random").Random(0))      # noqa: E731
+
+    def erros(etapa, **topo):
+        return PL.validar(PL.normalizar(dict({"titulo": "t", "etapas": [etapa]}, **topo), "t"), construir)
+    e = erros({"conduta": "a_frio", "rodadas": 2, "exercicio": dict(LEIT_RAPIDA)})
+    assert any("a_frio é UMA tentativa" in x for x in e), e
+    assert erros({"conduta": "a_frio", "exercicio": dict(LEIT_RAPIDA)}) == []                 # padrão: 1 rodada
+    assert any("a_frio" in x for x in erros({"conduta": "a_frio", "ate_aprovar": True, "exercicio": dict(LEIT_RAPIDA)}))
+    assert any("a_frio" in x for x in erros({"conduta": "a_frio", "rodadas": 1, "andamento": {"alvo": 60},
+                                             "exercicio": dict(LEIT_RAPIDA)}))
+    e = erros({"conduta": "primeira_vista", "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD"}})
+    assert any("primeira_vista só em" in x for x in e), e
+    assert any("semente" in x for x in erros({"conduta": "primeira_vista", "exercicio": dict(LEIT_RAPIDA, semente=3)}))
+    e = erros({"conduta": "primeira_vista", "rodadas": 3, "exercicio": dict(LEIT_RAPIDA, partitura="C4/q D4/q E4/q F4/q")})
+    assert any("trecho fixo" in x for x in e), e
+    assert erros({"conduta": "primeira_vista", "rodadas": 3, "exercicio": dict(LEIT_RAPIDA)}) == []
+    assert any("conduta 'xis' inválida" in x for x in erros({"conduta": "xis", "exercicio": dict(LEIT_RAPIDA)}))
+    d = PL.normalizar({"titulo": "t", "degrau": "D5", "etapas": [{"exercicio": dict(LEIT_RAPIDA)}]}, "t")
+    assert len(PL.avisos(d)) == 1 and "D5 sem conduta a_frio" in PL.avisos(d)[0]
+    d = PL.normalizar({"titulo": "t", "etapas": [{"degrau": "D5", "conduta": "a_frio", "exercicio": dict(LEIT_RAPIDA)}]}, "t")
+    assert PL.avisos(d) == []
+    # (e) sinônimo antigo
+    d = PL.normalizar({"titulo": "t", "etapas": [{"primeira_vista": True, "exercicio": dict(LEIT_RAPIDA)},
+                                                 {"exercicio": dict(LEIT_RAPIDA, primeira_vista=True)},
+                                                 {"exercicio": dict(LEIT_RAPIDA)}]}, "t")
+    assert [e["conduta"] for e in d["etapas"]] == ["primeira_vista", "primeira_vista", "ensino"]
+
+
+@teste
+def t_conduta_ouvir_bloqueado_e_selo():
+    """(b) Ouvir recusado em primeira_vista e a_frio (liberado em ensino); selo e passos do guia; (e) na página."""
+    import web as W
+    with _pagina_com_planos(18801) as (P, url, req, PL):
+        for c, selo in (("primeira_vista", "👁 Primeira vista"), ("a_frio", "🧊 A frio")):
+            assert _abrir_conduta(req, c, substituir=True)["ok"]
+            e = req("/api/info")["ex"]["explicacao"]
+            assert e["conduta"] == c and e["selo"].startswith(selo) and e["ouvir_bloqueado"], e
+            assert any("Não toque nada" in p for p in e["passos"]), e
+            r = req("/api/ouvir", {})
+            assert r["_http"] == 409 and "sem Ouvir" in r["erro"], r
+        assert _abrir_conduta(req, None, substituir=True)["ok"]
+        e = req("/api/info")["ex"]["explicacao"]
+        assert e["conduta"] == "ensino" and not e["ouvir_bloqueado"] and e["selo"] is None
+        assert req("/api/ouvir", {}).get("ok")
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] != "ouvindo", 10)
+        assert _abrir_conduta(req, None, substituir=True, etapa={"primeira_vista": True})["ok"]     # (e) antigo
+        assert req("/api/info")["ex"]["explicacao"]["conduta"] == "primeira_vista"
+        assert req("/api/ouvir", {})["_http"] == 409
+        assert W.E.ex["conduta"] == "primeira_vista"
+
+
+@teste
+def t_conduta_tocou_antes_registrado_veredito_igual():
+    """(c) notas antes do Espaço → tocou_antes gravado; veredito do avaliador inalterado; a frio sem "de novo"."""
+    with _pagina_com_planos(18802) as (P, url, req, PL):
+        assert _abrir_conduta(req, "a_frio", etapa={"degrau": "D5"}, habilidade="LEI-01")["ok"]
+        _notas_antes(req, 3)
+        res = _rodada(req, {"jitter_ms": 4})
+        c = res["conduta"]
+        assert c["tipo"] == "a_frio" and not c["respeitada"], c
+        v = c["violacoes"][0]
+        assert v["tipo"] == "tocou_antes" and v["notas"] == 3 and v["primeiras"][:2] == ["Dó4", "Dó#4"], v
+        assert "a frio ✗: tocou 3 nota(s) antes" in res["conduta_texto"]
+        assert res["aprovado"] is True                          # o veredito é o do avaliador, não muda
+        s = _sessoes(P, "plano-sessao-avulso")[-1]
+        assert s["conduta"]["tipo"] == "a_frio" and s["conduta"]["respeitada"] is False
+        assert s["etapas"][0]["conduta"]["violacoes"][0]["tipo"] == "tocou_antes"
+        assert s["veredito"]["aprovado"] is True
+        r = req("/api/tocar", {})                               # a frio: não há "de novo"
+        assert r["_http"] == 409 and "uma tentativa só" in r["erro"], r
+        import piano as P_
+        txt = P_._texto_registro(s)
+        assert "APROVADA (a frio ✗: tocou 3 nota(s) antes)" in txt, txt
+        # mesma coisa sem tocar antes: respeitada
+        assert _abrir_conduta(req, "primeira_vista")["ok"]
+        res = _rodada(req, {"jitter_ms": 4})
+        assert res["conduta"] == {"tipo": "primeira_vista", "respeitada": True, "violacoes": []}, res["conduta"]
+        assert res["conduta_texto"] == "primeira vista ✓"
+        # ensino: tocar antes é livre
+        assert _abrir_conduta(req, None)["ok"]
+        _notas_antes(req, 2)
+        res = _rodada(req, {"jitter_ms": 4})
+        assert res["conduta"]["respeitada"] and res.get("conduta_texto") is None
+
+
+@teste
+def t_conduta_a_frio_aquecido_antes():
+    """(d) a frio com notas tocadas antes na aula → aquecido_antes (não bloqueia); sem aula → não conferido."""
+    with _pagina_com_planos(18803) as (P, url, req, PL):
+        assert _abrir_conduta(req, "a_frio")["ok"]
+        res = _rodada(req, {"jitter_ms": 4})
+        assert res["conduta"]["respeitada"] and res["conduta"]["nao_verificado"], res["conduta"]
+        assert req("/api/aula/iniciar", {})["ok"]
+        _notas_antes(req, 5)
+        _time.sleep(0.2)
+        assert _abrir_conduta(req, "a_frio")["ok"]
+        res = _rodada(req, {"jitter_ms": 4})
+        vs = res["conduta"]["violacoes"]
+        assert [v["tipo"] for v in vs] == ["aquecido_antes"] and vs[0]["notas"] >= 5, vs
+        assert "aqueceu antes" in res["conduta_texto"]
+
+
+@teste
+def t_conduta_memoria_nao_conta_d5_violado():
+    """(f) memória: a frio com a conduta violada não conta como D5 ("dados insuficientes para retenção")."""
+    import consultas as C
+    import memoria as M
+    with _pagina_com_planos(18804) as (P, url, req, PL):
+        assert _abrir_conduta(req, "a_frio", etapa={"degrau": "D5"}, habilidade="LEI-01")["ok"]
+        _notas_antes(req, 4)
+        _rodada(req, {"jitter_ms": 4})
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        s = con.execute("SELECT conduta, conduta_ok, conduta_motivo FROM sessao").fetchone()
+        assert (s["conduta"], s["conduta_ok"]) == ("a_frio", 0) and "tocou 4 nota(s) antes" in s["conduta_motivo"]
+        h = C.historico(con, habilidade="LEI-01")
+        rt = h["retencao"]
+        assert rt["status"] == "dados insuficientes para retenção" and rt["validas"] == 0 and len(rt["fora"]) == 1, rt
+        txt = C.texto_historico(h)
+        assert "dados insuficientes para retenção" in txt and "não conta como D5" in txt, txt
+        # outro a frio, agora respeitado → conta
+        assert _abrir_conduta(req, "a_frio", etapa={"degrau": "D5"}, habilidade="LEI-01")["ok"]
+        _rodada(req, {"jitter_ms": 4})
+        M.sincronizar(con, P.RAIZ)
+        rt = C.historico(con, habilidade="LEI-01")["retencao"]
+        assert rt["status"] == "ok" and rt["validas"] == 1 and len(rt["fora"]) == 1, rt
+        con.close()
+
+
+def _tocar_ex(ex, spb, ajustes=None, t0=1.0, dur=0.95):
+    """Toca o exercício 'perfeito' no ♩ do spb; ajustes[i] = {'dt': s, 'dur': fração, 'p': altura, 'skip': True}."""
+    ev = []
+    for i, n in enumerate(ex["notas"]):
+        a = (ajustes or {}).get(i, {})
+        if a.get("skip") or n["p"] is None:
+            continue
+        t = t0 + n["b"] * spb + a.get("dt", 0.0)
+        p = a.get("p", n["p"])
+        ev += [{"t": t, "tipo": "on", "nota": p, "vel": 70, "canal": 0},
+               {"t": t + n["d"] * spb * a.get("dur", dur), "tipo": "off", "nota": p, "vel": 0, "canal": 0}]
+    return sorted(ev, key=lambda e: e["t"])
+
+
+@teste
+def t_avaliador_tempo_manda_no_lugar():
+    """Revisão de 13/12: com clique, o lugar no tempo manda; nota certa fora do lugar = erro."""
+    from exercicios import construir_leitura
+    # gravação real (12/13 16:22): leu uma linha acima (Mi Fá Lá … Mi) com o ritmo certo
+    ex = construir_leitura("r/h D4/q E4/q | G4/h r/q E4/q", "4/4", 60)
+    ev = [{"t": 1.9844, "tipo": "on", "nota": 64, "vel": 49, "canal": 0}, {"t": 2.9085, "tipo": "on", "nota": 65, "vel": 59, "canal": 0},
+          {"t": 2.9255, "tipo": "off", "nota": 64, "vel": 0, "canal": 0}, {"t": 3.9791, "tipo": "off", "nota": 65, "vel": 0, "canal": 0},
+          {"t": 4.0031, "tipo": "on", "nota": 69, "vel": 71, "canal": 0}, {"t": 5.8339, "tipo": "off", "nota": 69, "vel": 0, "canal": 0},
+          {"t": 7.0861, "tipo": "on", "nota": 64, "vel": 61, "canal": 0}, {"t": 7.8683, "tipo": "off", "nota": 64, "vel": 0, "canal": 0}]
+    av = avaliar(ex, ev, {"t0": 0.0, "spb": 1.0, "latencia_s": 0.0, "clique": "som"})
+    n = av["notas"]
+    assert (n["corretas"], n["erradas"], n["faltando"], n["extras"]) == (1, 3, 0, 0), n
+    assert [d["tocada"] for d in av["detalhe"][:3]] == ["Mi4", "Fá4", "Lá4"]
+    assert av["ritmo"]["pct_bom"] >= 50                  # o ritmo das erradas no lugar conta como ritmo
+
+    L = construir_leitura("C4/q D4/q E4/h | F4/q E4/q D4/q C4/q | E4/h G4/h | C4/w", "4/4", 60)
+    gr = {"t0": 1.0, "spb": 1.0, "latencia_s": 0.0, "clique": "som"}
+    assert avaliar(L, _tocar_ex(L, 1.0), gr)["aprovado"]
+    av = avaliar(L, _tocar_ex(L, 1.0, {3: {"dt": 0.9}}), gr)          # Fá entra 0,9 tempo depois
+    f = av["detalhe"][3]
+    assert f["status"] == "faltou" and f["fora_do_lugar"]["desloc_b"] == 0.9 and av["notas"]["fora_do_lugar"] == 1
+    assert not av["aprovado"] and av["notas"]["extras"] == 0
+    assert any("FORA DO LUGAR" in o and "Fá4 entrou 0,9 tempo depois" in o for o in av["observacoes"]), av["observacoes"]
+    assert "fora do lugar 1" in relatorio_texto(av)
+    av = avaliar(L, _tocar_ex(L, 1.0, {9: {"dt": 1.5}}), gr)          # semibreve final 1,5 tempo atrasada
+    assert not av["aprovado"] and av["notas"]["fora_do_lugar"] == 1
+    # sem clique (pulso próprio) a mesma nota não vira "fora do lugar"
+    assert avaliar(L, _tocar_ex(L, 1.0, {3: {"dt": 0.9}}), None)["notas"].get("fora_do_lugar") == 0
+    # a página recebe o deslocamento
+    import web as W
+    m, _ = W.marcas_de(avaliar(L, _tocar_ex(L, 1.0, {3: {"dt": 0.9}}), gr), L)
+    assert m[3]["fora_do_lugar"] == 0.9
+
+
+@teste
+def t_avaliador_clique_e_a_regua_em_peca_e_escala():
+    pc = carregar_peca("ode-alegria-md")
+    spb = 60 / pc["bpm"]
+    gr = {"t0": 1.0, "spb": spb, "latencia_s": 0.0, "clique": "som"}
+    atras = _tocar_ex(pc, spb, {i: {"dt": 0.15} for i in range(len(pc["notas"]))})
+    av = avaliar(pc, atras, gr)                                   # 150 ms atrás do clique, regular
+    assert not av["aprovado"] and av["tempo"]["referencia"] == "metronomo" and av["tempo"]["desvio_medio_ms"] == 150
+    av = avaliar(pc, atras, dict(gr, so_contagem=True))           # clique só na contagem: a grade continua a régua
+    assert not av["aprovado"] and av["tempo"]["referencia"] == "metronomo"
+    av = avaliar(pc, atras, None)                                 # sem grade (metrônomo do celular): não há régua
+    assert av["aprovado"] and av["tempo"]["referencia"] == "pulso_proprio" and "SEM clique" in relatorio_texto(av)
+    ex = construir_escala("C", maos="MD", figura="q", bpm=60)
+    av = avaliar(ex, _tocar_ex(ex, 1.0, {i: {"dt": 0.09} for i in range(30)}), {"t0": 1.0, "spb": 1.0, "latencia_s": 0.0})
+    assert not av["aprovado"] and "desvio_medio_max_ms" in [k for k, c in av["criterios"].items() if not c["ok"]]
+
+
+@teste
+def t_avaliador_nota_atrasada_nao_contamina():
+    pc = carregar_peca("ode-alegria-md")
+    spb = 60 / pc["bpm"]
+    av = avaliar(pc, _tocar_ex(pc, spb, {5: {"dt": 0.9 * spb}}), None)      # sem clique: uma nota atrasada só
+    devs = {d["i"]: d.get("desvio_ms") for d in av["detalhe"]}
+    assert devs[5] > 500 and all(abs(v) < 5 for i, v in devs.items() if i != 5 and v is not None), devs
+    assert av["tempo"]["hesitacoes"] == 0
+
+
+@teste
+def t_avaliador_janelas_pelo_andamento():
+    from avaliador import classificar_ms, janelas_ms
+    from exercicios import construir_leitura
+    assert classificar_ms(70, 250) == "fora" and classificar_ms(30, 250) == "bom"      # colcheia a ♩=120
+    assert classificar_ms(70, 1000) == "bom" and classificar_ms(70) == "bom"           # semínima a ♩=60 (= antes)
+    assert janelas_ms(100)["perfeito"] == 25                                            # piso
+    R1 = construir_leitura("C4/e D4/e E4/e F4/e G4/e F4/e E4/e D4/e | C4/h r/h", "4/4", 120)
+    av = avaliar(R1, _tocar_ex(R1, 0.5, {i: {"dt": (-0.07, 0.07)[i % 2]} for i in range(9)}),
+                 {"t0": 1.0, "spb": 0.5, "latencia_s": 0.0})
+    assert not av["aprovado"] and av["ritmo"]["pct_bom"] < 50
+
+
+@teste
+def t_avaliador_contagem_e_depois_do_fim():
+    ex = construir_ritmo("x/q x/q x/q x/q | x/w |", "4/4", 60)
+    gr = {"t0": 1.0, "spb": 1.0, "latencia_s": 0.0, "clique": "som"}
+    ev = _tocar_ex(dict(ex, notas=[dict(n, p=60) for n in ex["notas"]]), 1.0)
+    assert avaliar(ex, ev, gr)["aprovado"]
+    na_contagem = ev + [{"t": -1.0, "tipo": "on", "nota": 60, "vel": 60, "canal": 0},
+                        {"t": -0.6, "tipo": "off", "nota": 60, "vel": 0, "canal": 0}]
+    av = avaliar(ex, sorted(na_contagem, key=lambda e: e["t"]), gr)
+    assert av["fora_da_musica"]["contagem"] == 1 and av["notas"]["extras"] == 0 and av["aprovado"]
+    assert any("durante a contagem" in o for o in av["observacoes"])
+    depois = list(ev)
+    for k in range(6):
+        depois += [{"t": 1.0 + 9 + k, "tipo": "on", "nota": 60, "vel": 60, "canal": 0},
+                   {"t": 1.0 + 9.5 + k, "tipo": "off", "nota": 60, "vel": 0, "canal": 0}]
+    av = avaliar(ex, sorted(depois, key=lambda e: e["t"]), gr)
+    assert av["fora_da_musica"]["depois_do_fim"] == 6 and av["notas"]["nao_parou"] == 1 and av["notas"]["extras"] == 0
+    assert not av["aprovado"] and av["criterios"]["extras_max"]["valor"] == 1          # 1 erro, não 6
+    assert any("depois do fim" in o for o in av["observacoes"])
+
+
+@teste
+def t_avaliador_duracao_notas_longas():
+    from avaliador import julgar_duracao
+    # mínima a ♩=60: até 0,35 s de silêncio (antes eram 0,5 s); semibreve: ½ tempo continua o teto
+    assert julgar_duracao(2, 1.6, spb=1.0) == "curta" and julgar_duracao(2, 1.7, spb=1.0) == "ok"
+    assert julgar_duracao(2, 1.6) == "ok"                                   # sem spb: regra antiga (compatível)
+    assert julgar_duracao(4, 3.55, spb=1.0) == "ok" and julgar_duracao(4, 3.45, spb=1.0) == "curta"
+    assert julgar_duracao(2, 1.75, spb=1.5) == "ok" and julgar_duracao(2, 1.65, spb=1.5) == "curta"   # ♩=40: 0,3 t = 0,45 s
+    assert julgar_duracao(1, 0.62, spb=1.0) == "ok"                         # semínima: igual a antes
+
+@teste
+def t_tecla_do_piano_vale_espaco_e_enter():
+    """Tecla de comando (padrão Lá0): página → Espaço (/api/tecla); terminal pela página → Enter. Não é nota:
+    fora da rodada, da gravação da aula e do "tocou antes"."""
+    import aula as A
+    import midi_io as MI
+    import web as W
+    with _pagina_com_planos(18805) as (P, url, req, PL):
+        assert req("/api/info")["tecla_comando"] == "Lá0" and MI.COMANDO_E_ENTER is False
+        assert req("/api/aula/iniciar", {})["ok"]
+        assert _abrir_conduta(req, "a_frio")["ok"]
+        s0 = req("/api/tecla?desde=0&espera=0")["seq"]
+        caixa = {}
+        th = _th.Thread(target=lambda: caixa.update(req(f"/api/tecla?desde={s0}&espera=10")), daemon=True)
+        th.start()
+        req("/api/simular/tocar", {"eventos": [{"dt": 0.0, "tipo": "on", "nota": 21}, {"dt": 0.1, "tipo": "off", "nota": 21}]})
+        th.join(10)
+        assert caixa.get("seq") == s0 + 1, caixa                          # a página recebe o "Espaço"
+        res = _rodada(req, {"jitter_ms": 4})
+        assert res["conduta"]["respeitada"], res["conduta"]                # tecla de comando não é "tocou antes"
+        aula = W.E.hub.aula
+        assert not any(e.get("nota") == 21 for e in aula.eventos)          # nem entra na gravação da aula
+        # terminal pela página: a mesma tecla é Enter (e não é nota do exercício); a página não age
+        MI.COMANDO_E_ENTER = True
+        try:
+            MI.limpar_stdin()
+            rem = A.EntradaRemota(url, "escala --tom C")
+            try:
+                s1 = req("/api/tecla?desde=0&espera=0")["seq"]
+                req("/api/simular/tocar", {"eventos": [{"dt": 0.0, "tipo": "on", "nota": 21},
+                                                       {"dt": 0.2, "tipo": "on", "nota": 60}]})
+                assert _esperar(lambda: rem.n_ataques() == 1, 5)
+                assert [e["nota"] for e in rem.copiar_eventos() if e["tipo"] == "on"] == [60]
+                assert MI.enter_pressionado()
+                assert req("/api/tecla?desde=0&espera=0")["seq"] == s1        # terminal ativo: não é Espaço
+            finally:
+                rem.fechar()
+        finally:
+            MI.COMANDO_E_ENTER = False
+            MI.limpar_stdin()
+    # desligada no config: Lá0 volta a ser nota
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+        srv, url = W.criar_servidor({"tecla_comando": None}, porta=18806, simular=True)
+        try:
+            assert MI.TECLA_COMANDO is None and not MI.eh_comando({"tipo": "on", "nota": 21, "canal": 0})
+        finally:
+            W.encerrar_servidor(srv)
+            MI.configurar_tecla_comando({})
+
+
+@teste
+def t_conversa_professor_aluno():
+    """Conversa pela página: professor diz (pergunta, lembrete, detalhe), aluno responde pela tecla do piano
+    (Si♭0/Si0/Dó1: não é nota, não vai à aula nem ao exercício), pelo botão ou digitando; o `aguardar` acorda com
+    a resposta; log local em gravacoes/<dia>/conversa-HHMM.jsonl e marca "mensagem" na aula."""
+    import conversa as C
+    import midi_io as MI
+    import web as W
+    with _pagina_com_planos(18807) as (P, url, req, PL):
+        assert MI.TECLAS_RESPOSTA == {22: "nao_entendi", 23: "de_novo", 24: "pausa"}
+        assert req("/api/aula/iniciar", {})["ok"]
+        r = req("/api/professor/dizer", {"texto": "Hoje: **ritmo**.\n- conte\n- segure", "tipo": "fala",
+                                         "detalhe": "desvio 62 ms", "pergunta": True})
+        assert r["ok"] and r["mensagem"]["pergunta"] and r["log"]
+        assert req("/api/professor/dizer", {"texto": "x", "tipo": "bobagem"}).get("_http") == 400
+        assert req("/api/professor/dizer", {"texto": "  "}).get("_http") == 400
+        c = req("/api/conversa?desde=0&espera=0")
+        assert c["pendente"] == r["mensagem"]["id"] and len(c["mensagens"]) == 1 and c["teclas_ativas"]
+        assert sorted(c["teclas"].values()) == ["de_novo", "nao_entendi", "pausa"], c["teclas"]
+        # o aguardar (de fim de sessão) acorda com a resposta do aluno pela tecla Si♭0
+        caixa = {}
+        th = _th.Thread(target=lambda: caixa.update(req("/api/professor/aguardar?timeout=10")), daemon=True)
+        th.start()
+        _time.sleep(0.2)
+        s0 = W.E.hub.seq
+        req("/api/simular/tocar", {"eventos": [{"dt": 0.0, "tipo": "on", "nota": 22}, {"dt": 0.1, "tipo": "off", "nota": 22}]})
+        th.join(10)
+        assert caixa.get("evento") == "mensagem_aluno", caixa
+        m = caixa["mensagem"]
+        assert m["resposta"] == "nao_entendi" and m["via"] == "tecla" and m["responde_a"] == r["mensagem"]["id"]
+        assert "Não entendi" in C.texto_mensagem(m) and "tecla" in C.texto_mensagem(m)
+        assert req("/api/conversa?desde=0&espera=0")["pendente"] is None
+        assert W.E.hub.seq == s0                                           # não foi ao buffer (terminal)
+        assert not any(e.get("nota") == 22 for e in W.E.hub.aula.eventos)   # nem à gravação da aula
+        # botão e texto; 'ate=resposta' espera só mensagem do aluno
+        assert req("/api/conversa/responder", {"resposta": "pronto"})["ok"]
+        assert req("/api/conversa/responder", {"resposta": "xyz"}).get("_http") == 400
+        assert req("/api/conversa/responder", {"texto": "a mínima eu solto antes?", "via": "texto"})["ok"]
+        ev = req("/api/professor/aguardar?ate=resposta&timeout=2")
+        assert ev["evento"] == "mensagem_aluno" and ev["mensagem"]["resposta"] == "pronto", ev
+        ev = req("/api/professor/aguardar?ate=resposta&timeout=2")
+        assert ev["mensagem"]["texto"] == "a mínima eu solto antes?", ev
+        assert req("/api/professor/aguardar?ate=resposta&timeout=0.3")["evento"] == "timeout"
+        # sem-respostas: mensagem do aluno não acorda a espera de rodada
+        req("/api/conversa/responder", {"resposta": "pausa"})
+        assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.3&respostas=0")["evento"] == "timeout"
+        # lembrete fica fixo até o professor abrir outro exercício; lembretes/teoria da etapa vão ao cartão
+        req("/api/professor/dizer", {"texto": "Conte 1 e 2 e", "tipo": "lembrete"})
+        assert [x["texto"] for x in req("/api/conversa?desde=0&espera=0")["lembretes"]] == ["Conte 1 e 2 e"]
+        assert _abrir_conduta(req, etapa={"lembretes": ["Errou? Não pare"], "teoria": "Mínima = 2 tempos."})["ok"]
+        assert req("/api/conversa?desde=0&espera=0")["lembretes"] == []
+        e = req("/api/info")["ex"]["explicacao"]
+        assert e["lembretes"] == ["Errou? Não pare"] and e["teoria"] == "Mínima = 2 tempos.", e
+        # partitura que usa uma tecla de resposta: ela volta a ser nota
+        antes = W.E.ex
+        W.E.ex = {"notas": [{"p": 23, "b": 0, "d": 1}]}
+        try:
+            assert MI.resposta_de({"tipo": "on", "nota": 23, "canal": 0}) is None
+            assert req("/api/conversa?desde=0&espera=0")["teclas_ativas"] is False
+        finally:
+            W.E.ex = antes
+        assert MI.resposta_de({"tipo": "on", "nota": 23, "canal": 0}) == "de_novo"
+        # log local (uma linha por mensagem) e marcas na aula
+        st_ = req("/api/professor/status")
+        log = P.RAIZ / st_["conversa"]["log"]
+        linhas = C.ler_log(log)
+        assert log.name.startswith("conversa-") and log.suffix == ".jsonl" and len(linhas) == 6, linhas
+        assert [x["de"] for x in linhas[:2]] == ["professor", "aluno"]
+        assert sum(1 for mk in W.E.hub.aula.marcas if mk["tipo"] == "mensagem") == 6
+        rec = req("/api/aula/recente?s=600")
+        import aula as A
+        assert "💬 aluno (resposta): ❓ Não entendi" in A.texto_trecho(rec)
+    # desligadas no config: Si♭0 volta a ser nota
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+        srv, url = W.criar_servidor({"teclas_resposta": None}, porta=18808, simular=True)
+        try:
+            assert MI.TECLAS_RESPOSTA == {} and MI.resposta_de({"tipo": "on", "nota": 22, "canal": 0}) is None
+        finally:
+            W.encerrar_servidor(srv)
+            MI.configurar_teclas_resposta({})
+
+
+# ---------------------------------------------------------------- falhas vistas na aula 2 (2026-12-17)
+@_ctx.contextmanager
+def _piano_de_verdade(portas):
+    """Dentro do `with`, a página simulada se comporta como com o piano real: sem notas automáticas e com a lista
+    de portas do rtmidi (falso) dada por `portas` = {"in": [...], "out": [...]}, que o teste pode mudar."""
+    import midi_io as MI
+    import web as W
+
+    class _Porta:
+        def __init__(self, lado):
+            self.lado = lado
+
+        def get_ports(self):
+            return list(portas[self.lado])
+
+    class _RtMidi:
+        MidiIn = staticmethod(lambda: _Porta("in"))
+        MidiOut = staticmethod(lambda: _Porta("out"))
+    antes = MI._rtmidi
+    MI._rtmidi = lambda: _RtMidi
+    W.E.simular, W.E.ent.nome = False, "Digital Piano 0"
+    try:
+        yield
+    finally:
+        MI._rtmidi = antes
+        W.E.simular = True
+
+
+def _tocar_agora(*notas):
+    import web as W
+    s0 = W.E.hub.seq
+    for n in notas:
+        W.E.ent.injetar({"tipo": "on", "nota": n, "vel": 60, "canal": 0})
+    assert W.E.hub.seq >= s0 + len(notas)
+
+
+@teste
+def t_piano_porta_aberta_nao_e_porta_sumida():
+    """Aula 2: com o piano funcionando, o status dizia "a porta sumiu". Três casos: porta aberta sem nota, piano
+    tocando, cabo desligado. Nomes de porta = os medidos no Windows (entrada "… 0", saída "… 1")."""
+    import aula as A
+    portas = {"in": ["Digital Piano 0"], "out": ["Microsoft GS Wavetable Synth 0", "Digital Piano 1"]}
+    with _pagina_simulada(18809) as (P, url, req), _piano_de_verdade(portas):
+        sp = req("/api/aula")["piano_sinal"]
+        assert not sp["ok"] and "porta aberta, nenhuma nota recebida" in sp["texto"] and "sumiu" not in sp["texto"], sp
+        _tocar_agora(60)
+        sp = req("/api/aula")["piano_sinal"]
+        assert sp["ok"] and sp["texto"].startswith("piano: ok · última nota "), sp
+        assert "⚠ piano" not in A._formatar_status(req("/api/aula"))
+        portas["in"] = []                                  # cabo/piano desligado (a saída não conta como entrada)
+        portas["out"] = ["Microsoft GS Wavetable Synth 0", "Digital Piano 0"]
+        sp = req("/api/aula")["piano_sinal"]
+        assert not sp["ok"] and "a porta 'Digital Piano 0' sumiu" in sp["texto"], sp
+
+
+def _plano_notas(PL, ident, n=1, **etapa):
+    (PL.PLANOS / f"{ident}.json").write_text(_json.dumps({"titulo": ident, "etapas": [dict(
+        {"titulo": "Notas", "rodadas": 1, "min_aprovadas": 1,
+         "exercicio": {"modo": "notas", "de": "C4", "ate": "G4", "n": n}}, **etapa)]}), encoding="utf-8")
+
+
+def _terminar_plano_de_notas(req):
+    import web as W
+    assert req("/api/professor/abrir", {"plano": "p1"})["ok"]
+    assert req("/api/tocar", {"via": "tecla"})["ok"]               # com plano aberto, Lá0/Espaço começa normalmente
+    assert _esperar(lambda: req("/api/status")["fase"] == "tocando", 5)
+    _tocar_agora(next(n["p"] for n in W.E.ex["notas"] if n.get("p") is not None))
+    assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+    assert W.E.plano is None and W.E.plano_fim["id"] == "p1"
+
+
+_PORTAS_OK = {"in": ["Digital Piano 0"], "out": []}
+
+
+@teste
+def t_tecla_depois_do_plano_nao_inicia_avulsa():
+    """Aula 2: Lá0 na tela de resultado do plano terminado recomeçou o exercício fora de plano."""
+    with _pagina_com_planos(18810) as (P, url, req, PL), _piano_de_verdade(_PORTAS_OK):
+        assert req("/api/aula/iniciar", {})["ok"]
+        _plano_notas(PL, "p1")
+        _terminar_plano_de_notas(req)
+        r = req("/api/tocar", {"via": "tecla"})
+        assert r.get("_http") == 409 and r["aguarde"] and "Aguarde o próximo exercício do professor" in r["erro"], r
+        assert req("/api/status")["fase"] == "resultado"
+        # pelo botão continua possível
+        assert req("/api/tocar", {"via": "botao"})["ok"]
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+        # exercício que o próprio aluno gerou: a tecla vale
+        assert req("/api/novo", {"modo": "notas", "de": "C4", "ate": "G4", "n": 1}).get("ex")
+        assert req("/api/tocar", {"via": "tecla"})["ok"]
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+        # sem aula gravando (treino por conta própria): a tecla repete, como antes
+        _terminar_plano_de_notas(req)
+        assert req("/api/aula/encerrar", {})["ok"]
+        assert req("/api/tocar", {"via": "tecla"})["ok"]
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+
+
+@teste
+def t_professor_abrir_substitui_avulsa_sem_notas():
+    """Aula 2: rodada avulsa aberta e vazia recusava o `professor abrir` até alguém parar a rodada na mão."""
+    with _pagina_com_planos(18811) as (P, url, req, PL), _piano_de_verdade(_PORTAS_OK):
+        assert req("/api/aula/iniciar", {})["ok"]
+        _plano_notas(PL, "p1")
+        _plano_notas(PL, "p2", n=3)
+        gravadas = lambda: sorted(f.name for f in P.GRAV.glob("*/*.json") if not f.name.startswith("aula-"))  # noqa: E731
+        for par in ({"modo": "notas", "de": "C4", "ate": "G4", "n": 5},
+                    {"modo": "ritmo", "nivel": 1, "bpm": 40, "compassos": 2}):           # sem tempo e com clique
+            assert req("/api/novo", par).get("ex")
+            assert req("/api/tocar", {"via": "botao"})["ok"]
+            assert _esperar(lambda: req("/api/status")["fase"] in ("contagem", "tocando"), 5)
+            antes = gravadas()
+            _tocar_agora(21)                                        # Lá0 é comando, não nota: continua vazia
+            r = req("/api/professor/abrir", {"plano": "p2"})
+            assert r.get("ok") and r["plano"]["id"] == "p2", r
+            assert req("/api/status")["fase"] == "pronto" and gravadas() == antes        # rodada vazia não é gravada
+            assert req("/api/plano/abandonar", {})["plano_fim"]["arquivo"] is None
+        # com uma nota tocada: protegida
+        assert req("/api/novo", {"modo": "notas", "de": "C4", "ate": "G4", "n": 5}).get("ex")
+        assert req("/api/tocar", {"via": "botao"})["ok"]
+        _tocar_agora(90)
+        r = req("/api/professor/abrir", {"plano": "p2"})
+        assert r.get("_http") == 409 and "meio de uma rodada" in r["erro"], r
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+        # rodada de plano em andamento, mesmo vazia e com --substituir: protegida
+        assert req("/api/professor/abrir", {"plano": "p1"})["ok"] and req("/api/tocar", {"via": "tecla"})["ok"]
+        r = req("/api/professor/abrir", {"plano": "p2", "substituir": True})
+        assert r.get("_http") == 409 and "meio de uma rodada" in r["erro"], r
+        req("/api/parar", {})
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
+
+
+@teste
+def t_a_frio_em_serie_nao_aquece_com_o_teste_anterior():
+    """Aula 2: no plano com 5 etapas a frio, as notas de um teste contavam como aquecimento do seguinte."""
+    frio = {"conduta": "a_frio", "degrau": "D5", "exercicio": dict(LEIT_RAPIDA)}
+
+    def abrir(req, *etapas):
+        (PL.PLANOS / "serie.json").write_text(_json.dumps({"titulo": "serie", "etapas": [
+            dict({"titulo": f"E{k + 1}", "rodadas": 1, "min_aprovadas": 1}, **e) for k, e in enumerate(etapas)]}),
+            encoding="utf-8")
+        assert req("/api/professor/abrir", {"plano": "serie", "substituir": True})["ok"]
+
+    def violacoes(req):
+        return {v["tipo"]: v["notas"] for v in _rodada(req, {"jitter_ms": 4})["conduta"]["violacoes"]}
+    with _pagina_com_planos(18812) as (P, url, req, PL):
+        assert req("/api/aula/iniciar", {})["ok"]
+        abrir(req, frio, frio, frio, frio)
+        assert violacoes(req) == {}
+        assert req("/api/novo", {}).get("ex")
+        assert violacoes(req) == {}                                 # só o teste 1 tocou antes: vale como a frio
+        _notas_antes(req, 3)                                        # entre as etapas, antes de a 3ª aparecer
+        assert req("/api/novo", {}).get("ex")
+        assert violacoes(req) == {"aquecido_antes": 3}
+        assert req("/api/novo", {}).get("ex")
+        _notas_antes(req, 2)                                        # com a 4ª já na tela
+        assert violacoes(req) == {"tocou_antes": 2, "aquecido_antes": 3}
+        # tudo o que foi tocado antes do plano (inclusive testes de outro plano) e em etapa de ensino conta
+        abrir(req, frio, {"exercicio": dict(LEIT_RAPIDA)}, frio)
+        antes_do_plano = violacoes(req)["aquecido_antes"]
+        assert antes_do_plano > 5
+        assert req("/api/novo", {}).get("ex")
+        _rodada(req, {"jitter_ms": 4})                              # etapa 2: ensino
+        assert req("/api/novo", {}).get("ex")
+        assert violacoes(req)["aquecido_antes"] > antes_do_plano
 
 
 def main():

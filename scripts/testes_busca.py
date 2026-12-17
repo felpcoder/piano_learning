@@ -51,7 +51,7 @@ def _raiz():
     raiz, mus = d / "tutor", d / "musicas"
     (raiz / "historico" / "resumos").mkdir(parents=True)
     (raiz / "modelos").symlink_to(TUTOR / "modelos")
-    for nome in ("ementa.md", "processo-aula.md"):
+    for nome in ("catalogo-habilidades.md", "processo-aula.md"):
         shutil.copy2(TUTOR / nome, raiz / nome)
     (raiz / "historico" / "resumos" / "2026-12-20-1000.md").write_text(
         "# Resumo da aula de 2026-12-20\n\n- [métrica] Escala de Sol MD: polegar atrasa 60 ms no Dó da subida #dificuldade\n",

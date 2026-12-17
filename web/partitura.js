@@ -209,6 +209,21 @@ function desenharPartitura(alvo, ex, op = {}) {
   const pautasComDin = new Set(dins.map(pautaDaDin));
   const temDedos = !ritmo && op.modo !== "ritmo" && ex.notas.some(n => n.dedo !== null && n.dedo !== undefined && n.dedo !== "");
   const compIni = ex.compasso_inicial || 1;
+  // nota acertada → o nome dela aparece embaixo (as erradas continuam em cima, em vermelho)
+  const NAO_ACERTOU = new Set(["errada", "faltou", "pendente"]);
+  const acertou = (n, m) => !!(m && m.status && !NAO_ACERTOU.has(m.status) && n.p !== null && n.p !== undefined);
+  const mostraNomes = !ritmo && op.modo !== "ritmo";
+  const linhasNomes = {};   // pauta → máximo de nomes empilhados numa coluna (para reservar espaço embaixo)
+  if (mostraNomes) {
+    const porCol = {};
+    ex.notas.forEach((n, i) => {
+      if (!acertou(n, marcas[i])) return;
+      const pa = pautaDaNota(n), k = `${n.b}|${pa}`;
+      porCol[k] = (porCol[k] || 0) + 1;
+      linhasNomes[pa] = Math.max(linhasNomes[pa] || 0, porCol[k]);
+    });
+  }
+  const ALT_NOME = 12;
 
   // posição vertical (grau) de cada nota
   const grau = n => {
@@ -277,7 +292,8 @@ function desenharPartitura(alvo, ex, op = {}) {
       y += margemCima;
       topos[pa] = y;
       const abaixo = Math.max(0, ...gs.map(g => cl.base - g)) * HS;
-      y += 4 * LS + Math.max(k === pautas.length - 1 ? 40 : 18, abaixo + 34) + (temDedos && pa === "fa" ? 14 : 0);
+      y += 4 * LS + Math.max(k === pautas.length - 1 ? 40 : 18, abaixo + 34) + (temDedos && pa === "fa" ? 14 : 0)
+        + (linhasNomes[pa] || 0) * ALT_NOME;
       if (pautasComDin.has(pa)) { faixaDin[pa] = y + 16; y += 34; }   // abaixo dos números de ms
     });
     infoSis.push({ topos, y0: yCursor, y1: y, faixaDin });
@@ -470,6 +486,23 @@ function desenharPartitura(alvo, ex, op = {}) {
     const dev = m.status === "errada" || m.status === "faltou" ? Infinity : Math.abs(m.desvio_ms ?? -1);
     if (!(k in pior) || dev > pior[k].dev) pior[k] = { i, dev };
   });
+  // nomes das notas acertadas por coluna (a mais aguda em cima), desenhados embaixo; o resto (ms, tempo, ✗,
+  // "faltou") desce o tanto de linhas de nomes daquela coluna. Base = a nota mais grave da coluna.
+  const nomesCol = {}, baseCol = {};
+  ex.notas.forEach((n, i) => {
+    const g = glifos[i]; const m = marcas[i];
+    if (!g || !m) return;
+    const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
+    const topoP = infoSis[g.sis].topos[g.pa];
+    const yb = Math.max(g.y + 3.6 * LS, topoP + (ritmo ? 3 : 4) * LS + 26) + (g.dedoEmbaixo ? 14 : 0);
+    baseCol[k] = Math.max(baseCol[k] || -Infinity, yb);
+    if (mostraNomes && acertou(n, m)) (nomesCol[k] = nomesCol[k] || []).push({ p: n.p, nome: nomePt(n.nome || nomeDeMidi(n.p)), cor: g.cor });
+  });
+  Object.entries(nomesCol).forEach(([k, lst]) => {
+    const x = Number(k.split(":")[2]);
+    lst.sort((a, b) => b.p - a.p).forEach((it, j) =>
+      (camadaMarcas += texto(x, baseCol[k] + j * ALT_NOME, it.nome, { class: "rotulo nome", "text-anchor": "middle" })));
+  });
   ex.notas.forEach((n, i) => {
     const g = glifos[i]; const m = marcas[i];
     if (!g || !m) return;
@@ -478,22 +511,38 @@ function desenharPartitura(alvo, ex, op = {}) {
     if (op.modo !== "notas" && m.status !== "errada" && pior[k].i !== i) return;
     const sisInfo = infoSis[g.sis];
     const topoP = sisInfo.topos[g.pa];
-    const yAbaixo = Math.max(g.y + 3.6 * LS, topoP + (ritmo ? 3 : 4) * LS + 26) + (g.dedoEmbaixo ? 14 : 0);
+    const yAbaixo = baseCol[k] + (nomesCol[k] ? nomesCol[k].length : 0) * ALT_NOME;
     const yAcima = Math.min(g.y - 2.6 * LS, topoP - 14, yDedoTopo[n.b] !== undefined ? yDedoTopo[n.b] - 13 : Infinity);
     if (op.modo === "notas") {
-      if (m.tentativas && m.tentativas.length) camadaMarcas += texto(g.x, yAcima, m.tentativas.map(nomePt).join(" "), { class: "rotulo erro", "text-anchor": "middle" });
+      if (m.tentativas && m.tentativas.length) camadaMarcas += texto(g.x, yAcima, m.tentativas.map(t => String(t).split("+").map(nomePt).join("+")).join(" "), { class: "rotulo erro", "text-anchor": "middle" });
       if (m.tempo_s !== null && m.tempo_s !== undefined) camadaMarcas += texto(g.x, yAbaixo, m.tempo_s.toFixed(1) + "s", { class: "rotulo", fill: g.cor, "text-anchor": "middle" });
       return;
     }
     if (m.status === "errada") {
       camadaMarcas += texto(g.x, yAcima - (nCol - 1) * 12, "tocou " + nomePt(m.tocada), { class: "rotulo erro", "text-anchor": "middle" });
       if (pior[k].i === i) camadaMarcas += texto(g.x, yAbaixo, "✗", { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
+    } else if (m.status === "faltou" && m.fora_do_lugar !== undefined && m.fora_do_lugar !== null) {
+      const t = (m.fora_do_lugar > 0 ? "+" : "−") + Math.abs(m.fora_do_lugar).toFixed(1).replace(".", ",") + " t";
+      camadaMarcas += texto(g.x, yAbaixo, t, { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
     } else if (m.status === "faltou") {
       camadaMarcas += texto(g.x, yAbaixo, "faltou", { class: "rotulo", fill: COR.errada, "text-anchor": "middle" });
     } else if (m.desvio_ms !== null && m.desvio_ms !== undefined) {
       const v = Math.round(m.desvio_ms);
       camadaMarcas += texto(g.x, yAbaixo, (v > 0 ? "+" : "") + v, { class: "rotulo", fill: g.cor, "text-anchor": "middle" });
     }
+  });
+  // duração: nota solta cedo ("curta") ou segurada demais ("longa"), em cima da nota (1 por coluna)
+  const durFeita = {};
+  ex.notas.forEach((n, i) => {
+    const g = glifos[i]; const m = marcas[i];
+    if (!g || !m || op.modo === "notas" || (m.duracao !== "curta" && m.duracao !== "longa") || m.status === "errada") return;
+    const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
+    if (durFeita[k]) return;
+    durFeita[k] = true;
+    const topoP = infoSis[g.sis].topos[g.pa];
+    const y = Math.min(g.y - 2.6 * LS, topoP - 14, yDedoTopo[n.b] !== undefined ? yDedoTopo[n.b] - 13 : Infinity);
+    const seg = m.dur_tocada_b != null ? ` ${String(Math.round(m.dur_tocada_b * 10) / 10).replace(".", ",")}t` : "";
+    camadaMarcas += texto(g.x, y, m.duracao + seg, { class: "rotulo erro", "text-anchor": "middle" });
   });
 
   const H = yCursor + 6;
@@ -534,7 +583,10 @@ function desenharPartitura(alvo, ex, op = {}) {
       texto(q.x + 8, q.y - 8, "a mais" + (t.nome ? " " + nomePt(t.nome) : ""), { class: "rotulo erro" }));
   });
   let camadaTocadas = "";
-  (op.tocadas || []).forEach(t => {
+  // com o resultado na tela (marcas), as bolinhas do que foi tocado saem: ficavam na barra/um degrau fora e
+  // pareciam erros numa rodada boa. O resultado já diz tudo (cor, ms, "tocou", ✕ a mais). Ao vivo continuam.
+  const comResultado = marcas.some(Boolean);
+  (comResultado ? [] : op.tocadas || []).forEach(t => {
     const q = yDaNota(t.b, t.p); if (!q) return;
     camadaTocadas += el("circle", { cx: q.x, cy: q.y, r: 3, class: "tocada" });
   });
@@ -588,7 +640,7 @@ function desenharPartitura(alvo, ex, op = {}) {
 function corDaNota(i, marcas, op) {
   if (op.modo === "notas") {
     const m = marcas[i];
-    if (op.atual === i) return COR.atual;
+    if (op.grupo && op.grupo.length ? op.grupo.includes(i) : op.atual === i) return COR.atual;
     if (!m) return COR.normal;
     if (m.status === "ok") return COR.perfeito;
     if (m.status === "corrigida") return COR.corrigida;

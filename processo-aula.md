@@ -5,11 +5,15 @@
 
 ## Ideia central
 
-1. **A ementa é a programação** (`ementa.md`). Ela diz o que precisa ser cumprido e quando cada assunto é liberado.
+1. **Primeiro a investigação, depois a ementa.** O **catálogo de habilidades** (`catalogo-habilidades.md`) diz
+   *o que* pode ser cobrado, por área e nível, sem calendário. A **ementa** (`ementa.md` + `ementa.json`) diz
+   *quando* cada assunto entra e quais são as metas do trimestre. Ela só é escrita **depois da Aula 1
+   (investigação)**, a partir da fronteira medida, e só vale quando o aluno aprova. Daí em diante a ementa é a
+   programação.
 2. **Aula todo dia, ~1 h. Tudo acontece dentro da aula** — não existe dever de casa separado. Se algo precisa
    de mais tempo, ele ocupa as próximas aulas.
 3. **Objetivos em dois níveis**:
-   - **micro** = uma habilidade da ementa (`LEI-01`, `ESC-01`…) num degrau da escada de saturação;
+   - **micro** = uma habilidade do catálogo que está na ementa (`LEI-01`, `ESC-01`…) num degrau da escada de saturação;
    - **macro** = o núcleo de uma semana / o critério de saída do mês na ementa.
 4. **Avançar rápido não pula assunto: aprofunda o assunto.** Se passa fácil, o exercício do mesmo assunto fica
    mais difícil até achar o limite.
@@ -56,10 +60,27 @@ O aluno abre o Claude Code em `tutor/` e diz **"estou pronto pra aula"** (ou "au
    tela do aluno (sem F5), pronta; o aluno só aperta Espaço. O professor espera o fim com
    `./piano professor aguardar` (em segundo plano), que devolve o veredito e o relatório: o aluno não precisa
    dizer "pronto". `./piano professor status` mostra onde a página está.
-5. Fechamento: `./piano aula encerrar` (estado **encerrada**), antes de fechar a página.
-6. Se a página fechar com a aula gravando (Encerrar, Ctrl+C) a aula vira **interrompida**; se o processo cair,
+   Terminado o plano, com a aula gravando, Lá0/Espaço não começa nada ("Aguarde o próximo exercício do professor");
+   só o botão Tocar repete o exercício. Uma rodada fora de plano sem nenhuma nota não impede o `professor abrir`.
+5. **A conversa da aula acontece na página** (pedido do aluno, 2026-12-14): depois do "estou pronto pra aula"
+   no chat, tudo o que o professor diria ao aluno — abertura, instruções, teoria, lembretes, feedback de bloco,
+   detalhe, fechamento — vai pelo `./piano professor dizer` (painel "Professor" à direita). O aluno responde
+   **pelo piano** (Lá0 = ✅ Pronto quando há pergunta pendente, senão Espaço · Si♭0 = ❓ Não entendi · Si0 = 🔁
+   Repete/explica · Dó1 = ⏸ Pausa), pelos botões ou digitando. Mantenha sempre um `./piano professor aguardar`
+   rodando em segundo plano: ele acorda com qualquer mensagem do aluno (e com fim de rodada/sessão). O chat fica
+   para começar a aula e para emergências (página caída etc.). Log: `gravacoes/AAAA-MM-DD/conversa-HHMM.jsonl`.
+6. Fechamento: `./piano aula encerrar` (estado **encerrada**), antes de fechar a página.
+7. **Uma página só**: `./piano web` com outra página viva não abre a segunda nem toca no piano; com `--aula`
+   liga a gravação na página existente. **Sessões ligadas sozinhas**: enquanto a aula grava, tudo o que termina
+   (planos, avulsos, sessões livres, rodadas, exercícios de terminal pela página) grava `"aula"` = id da aula gravando (`"aula N - AAAAMMDD"`: N = nº da aula, dado ao ligar a gravação; aula
+   vazia ou `"descartada": true` não ganha número);
+   plano com outra data escrita mantém a dele (o `professor abrir` avisa). `aula status` / `professor status`
+   mostram a linha do piano: "piano: ok · última nota HH:MM"; "sem sinal desde HH:MM (porta aberta, nenhuma nota
+   recebida)"; ou "a porta … sumiu" (cabo ou piano desligado).
+8. Se a página fechar com a aula gravando (Encerrar, Ctrl+C) a aula vira **interrompida**; se o processo cair,
    o que estava gravado é recuperado e marcado **interrompida** na próxima vez que a página abrir. Em ambos os
-   casos a próxima é **uma aula nova** (arquivo novo).
+   casos a próxima é **uma aula nova** (arquivo novo). Interrompida **sem nenhuma nota** fica marcada `"vazia": true`
+   e não conta como aula (nem em `./piano aulas`, memória ou "nenhuma aula registrada → investigação").
 
 Arquivos em `gravacoes/AAAA-MM-DD/`: `aula-HHMM.json` (eventos com tempo desde o início da aula, marcas,
 resumo; reescrito a cada ~15 s), `aula-HHMM.jsonl` (salvo a cada ~1 s enquanto grava; some ao fechar) e
@@ -74,16 +95,39 @@ Duração esperada **30–40 min** (aluno iniciante, com o Livro 1 feito há ~1 
 
 | # | Etapa | O que acontece | Saída |
 |---|---|---|---|
-| 1 | Conversa (3 min) | Como as aulas funcionam; fone/clique; o que acha mais difícil hoje | Preferências registradas |
-| 2 | Equipamento (3 min) | `portas --teste`, `calibrar` no clique escolhido | Latência calibrada |
-| 3 | Sondagem adaptativa (~20–25 min) | Em cada área, começa no nível da semana 1. **Passou → sobe um nível. Falhou → confirma uma vez.** Para na 2ª falha do mesmo nível. Rodadas curtas | **Fronteira** por área |
-| 4 | Decisão (3 min) | Mapa: o que já sabe, onde está a fronteira, de que semana da ementa começa cada área | Ementa ajustada, registrada no histórico |
+| 1 | Conversa (3 min) | Como as aulas funcionam; o que acha mais difícil hoje (**não perguntar o clique**: é sempre o do PC, `som`) | Preferências registradas |
+| 2 | Equipamento (3 min) | `portas --teste`, `calibrar` (clique do PC) | Latência calibrada |
+| 3 | Sondagem adaptativa (~20–25 min) | Em cada área, começa no **nível 1 do catálogo**. **Passou → sobe um nível. Falhou → confirma uma vez.** Para na 2ª falha do mesmo nível. Rodadas curtas | **Fronteira** por área |
+| 4 | Mapa (3 min) | O que já sabe (dominado provisório), onde está a fronteira de cada área, o que mais pesou | Mapa registrado no histórico |
+| 5 | Ementa (depois da aula) | O professor escreve a ementa **a partir do mapa** (ver abaixo) e apresenta ao aluno | `ementa.md` + `ementa.json`, aprovados pelo aluno |
 
-**Áreas sondadas:** clave de Sol · clave de Fá · ritmo (níveis 1→8) · pulso interno · pentacorde/escala de Dó
+Sondagem de leitura à primeira vista: etapas com `"conduta": "primeira_vista"` (`conduta-exercicios.md`).
+
+**Áreas sondadas:** clave de Sol · clave de Fá · notas juntas (duplas/triplas, LEI-08) · ritmo (níveis 1→8) · pulso interno · pentacorde/escala de Dó
 (mãos separadas → juntas, ♩ subindo) · leitura à primeira vista com trecho da pasta `../musicas/`.
 
 O que a investigação mostrar como já sabido fica **"dominado provisório"**: vira dominado só depois de passar
 **a frio** numa aula seguinte. Falhou a frio → volta para "em estudo", sem drama.
+
+### Escrever a ementa (depois da investigação)
+
+- **Ponto de partida de cada área = a fronteira medida**, não o nível 1. Abaixo da fronteira: só confirmação a
+  frio (D5) nas primeiras aulas, não semanas de conteúdo.
+- **Ritmo das semanas**: 12 semanas + 1 de folga. Distribua os níveis do catálogo a partir da fronteira,
+  respeitando a ordem de níveis dentro de cada área e o que uma área precisa da outra (ex.: escala mãos juntas
+  depois de mãos separadas; leitura à primeira vista com colcheias depois do ritmo nível 4).
+- **Metas do trimestre**: escolhidas pelo que a investigação mostrou (nem fáceis demais, nem impossíveis). Cada
+  meta aponta para IDs do catálogo e tem critério numérico.
+- **Repertório**: peças do nível que ele mostrou (pasta `../musicas/` e livros), não do nível presumido.
+- Formato: `ementa.md` (texto: metas, semana a semana, critérios de saída de cada mês; o rascunho antigo em
+  `referencia/ementa-rascunho-pre-investigacao.md` serve de modelo de formato) e `ementa.json`
+  (`{"inicio", "aprovada_em": null, "base": "historico/<data da investigação>.md", "semanas": {"<ID>": N}}`).
+  Confira com `./piano progresso ementa`.
+- **Só vale quando o aluno aprova**: apresente a ementa (resumo por área: de onde parte, aonde chega, metas) e,
+  com o "ok" dele, rode `./piano progresso ementa --aprovar`. Até lá, a Aula 2 é revisão a frio do que ficou
+  "dominado provisório" e continuação da sondagem onde ficou incompleta.
+- Habilidade que falta no catálogo (ex.: algo que a investigação mostrou): acrescente com
+  `./piano progresso adicionar` antes de usá-la na ementa.
 
 ---
 
@@ -115,6 +159,10 @@ Uma linha sobre ontem (o que ficou aberto) e a agenda de hoje com os objetivos m
 
 ### 3. Revisão de dificuldades (até ~30% da aula)
 1. **Testes a frio** (D5) do que passou de D4 na aula anterior e do "dominado provisório": **uma** tentativa, sem aquecer.
+   Etapa com `"conduta": "a_frio"` e `"degrau": "D5"` (regras em **`conduta-exercicios.md`**): a página bloqueia o
+   Ouvir e o "de novo" e grava se ele tocou antes (ou aqueceu na aula). A frio com a conduta violada **não conta
+   como D5** (fica "dados insuficientes para retenção"; repita a frio noutra aula). Vários testes a frio podem ir no
+   mesmo plano: um não conta como aquecimento do outro, mas notas tocadas entre eles contam.
 2. **Dificuldades abertas**: isola o ponto exato (2 compassos, 3 notas, uma figura), corrige devagar, devolve ao contexto.
 3. **Revisões espaçadas** vencidas (1, 2, 4, 7, 14, 30 dias).
 
@@ -126,7 +174,7 @@ Cada objetivo micro sobe por 5 degraus. A velocidade é do aluno; a régua não 
 
 | Degrau | Nome | O que muda | Ex.: leitura clave de Sol | Ex.: escala de Dó |
 |---|---|---|---|---|
-| D1 | Básico | Critério da ementa no exercício padrão | 25 notas Dó4–Sol5, ≥ 95%, ≤ 2,0 s | MS ♩=60 colcheias, 0 erros, ≤ 40 ms |
+| D1 | Básico | Critério do catálogo no exercício padrão | 25 notas Dó4–Sol5, ≥ 95%, ≤ 2,0 s | MS ♩=60 colcheias, 0 erros, ≤ 40 ms |
 | D2 | Variação | Mesmo conteúdo, **material novo** | Sequências de 4 notas; trecho de música da pasta | Começar do meio; staccato; outra oitava |
 | D3 | Pressão | **Mais rápido / menos apoio** | ≤ 1,3 s/nota | ♩ +20%; clique só na contagem |
 | D4 | Integração | **Misturado com outro assunto** — o exercício mais difícil do nível | Notas + ritmo à primeira vista num trecho de música | Mãos juntas, com crescendo |
@@ -172,8 +220,12 @@ O professor escolhe a peça (nesta fase). Um trecho de 2–4 compassos por vez; 
   Nada de comentário a cada tentativa. Antes de falar, `./piano historico --exercicio "<parte do título>"` para
   comparar com as tentativas anteriores ("desvio 62 → 38 ms desde terça"); com menos de 3 tentativas não há
   tendência — diga só o de hoje.
-- **Detalhe só quando o aluno pedir** no meio da aula ("o que eu errei agora?"): o professor lê a gravação do
-  exercício (`./piano ultimo --json`) e/ou o trecho da aula (`./piano aula recente`) e responde com a evidência exata.
+- **Detalhe só quando o aluno pedir** no meio da aula ("o que eu errei agora?", ou ❓ Não entendi logo depois de
+  um feedback): o professor lê a gravação do exercício (`./piano ultimo --json`) e/ou o trecho da aula
+  (`./piano aula recente`) e responde com a evidência exata.
+- **Na página**: feedback de bloco = `./piano professor dizer "<2–4 linhas>" --tipo feedback`, com o detalhe já
+  pronto em `--detalhe "..."` (o aluno abre "ver detalhe" se quiser). Explicação de conceito = `--tipo teoria`;
+  lembrete curto que deve ficar à vista durante a rodada = `--tipo lembrete` (fixa no cartão do exercício).
 - **No fechamento, um feedback por objetivo**:
   - **micro** — `ESC-01 · D3 → passou`: número, o que falta, próximo degrau/alvo;
   - **macro** — `Semana 2 · 3/5 objetivos centrais fechados`: o que falta para fechar a semana e a previsão.

@@ -21,20 +21,55 @@ from __future__ import annotations
 import math
 import statistics as st
 
-from teoria import DINAMICAS, ler_nota, localizar, nome_pt
+from teoria import DINAMICAS, ler_nota, localizar, nome_duracao, nome_pt
 
 JANELAS_MS = {"perfeito": 40, "bom": 80, "ok": 120}
+# As janelas também encolhem com o andamento: no máximo esta fração do intervalo até a nota vizinha (colcheia a
+# ♩=120 = 250 ms → "bom" até 37 ms), nunca abaixo do piso (abaixo de ~25 ms o ouvido não separa).
+FRACAO_IOI = {"perfeito": 0.08, "bom": 0.15, "ok": 0.25}
+PISO_MS = {"perfeito": 25, "bom": 35, "ok": 50}
+# "Lugar" de cada nota, com clique: uma tocada só é aquela nota se cair a menos de metade do intervalo até a
+# nota vizinha da mesma mão (semínimas ±½ tempo, colcheias ±¼). Mais longe = nota certa FORA DO LUGAR (erro).
+LUGAR_MAX_B = 0.5
+FORA_DO_LUGAR_MAX_B = 2.0     # até onde procurar a tocada de uma nota fora do lugar (ritmo: 1 tempo)
 
 CRITERIOS_PADRAO = {
     "escala": {"erros_max": 0, "desvio_medio_max_ms": 50, "desvio_max_ms": 120, "hesitacoes_max": 0,
-               "bpm_tolerancia_pct": 6},
+               "bpm_tolerancia_pct": 6, "duracao_min_pct": 85},
     "acordes": {"erros_max": 0, "desvio_medio_max_ms": 60, "hesitacoes_max": 0, "espalhamento_max_ms": 40,
-                "bpm_tolerancia_pct": 8},
+                "bpm_tolerancia_pct": 8, "duracao_min_pct": 85},
     "peca": {"precisao_min_pct": 95, "extras_max": 0, "desvio_medio_max_ms": 60, "hesitacoes_max": 0,
-             "bpm_tolerancia_pct": 8},
-    "tecnica": {"erros_max": 0, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "bpm_tolerancia_pct": 6},
-    "ritmo": {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85},
+             "bpm_tolerancia_pct": 8, "duracao_min_pct": 85},
+    "tecnica": {"erros_max": 0, "desvio_medio_max_ms": 50, "hesitacoes_max": 0, "bpm_tolerancia_pct": 6,
+                "duracao_min_pct": 85},
+    "ritmo": {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85},
+    "leitura": {"duracao_min_pct": 85},
 }
+
+# Duração de cada nota (em tempos, no ♩ real do aluno). Pode soltar até min(40% do valor, ½ tempo) antes
+# (mínima ≥ 1,5 tempo; semibreve ≥ 3,5; semínima ≥ 0,6) e segurar até min(35% do valor, ¼ de tempo) depois.
+# Staccato e notas com pedal ficam fora; legato só é cobrado do lado "curta" (encavalar é da articulação);
+# nota ainda presa quando a gravação acabou não é cobrada do lado "longa".
+DURACAO_CEDO, DURACAO_CEDO_MAX_B = 0.40, 0.5
+DURACAO_TARDE, DURACAO_TARDE_MAX_B = 0.35, 0.25
+DURACAO_LONGA_MAX_S, DURACAO_LONGA_FRAC = 0.35, 0.15   # mínima ou mais: silêncio antes da próxima até
+# max(0,35 s, 15% do valor) — e nunca mais que ½ tempo (mínima a ♩=60 solta ½ tempo antes já se ouve)
+
+
+def julgar_duracao(valor_b, tocada_b, art=None, pedal=False, presa=False, spb=None):
+    """'ok' | 'curta' | 'longa' | None (não se mede: staccato; `pedal`=True = sem medida).
+    Com pedal o avaliador mede a duração que SOA (até soltar a tecla ou o pedal) e passa presa=True (não cobra
+    "longa": segurar com pedal é do pedal). `spb` (s por tempo) liga o teto em segundos das notas longas."""
+    if art == "st" or pedal or not valor_b:
+        return None
+    cedo = min(DURACAO_CEDO * valor_b, DURACAO_CEDO_MAX_B)
+    if spb and valor_b >= 2 - 1e-6:
+        cedo = min(cedo, max(DURACAO_LONGA_MAX_S / spb, DURACAO_LONGA_FRAC * valor_b))
+    if tocada_b < valor_b - cedo:
+        return "curta"
+    if art != "leg" and not presa and tocada_b > valor_b + min(DURACAO_TARDE * valor_b, DURACAO_TARDE_MAX_B):
+        return "longa"
+    return "ok"
 
 
 # ----------------------------------------------------------------- utilidades
@@ -76,12 +111,35 @@ def _bemol(n):
     return bool(n.get("nome")) and "b" in n["nome"][1:]
 
 
-def classificar_ms(dev):
+def janelas_ms(ioi_ms=None):
+    """Limites (ms) de perfeito/bom/ok para uma nota cujo intervalo até a vizinha é `ioi_ms`."""
+    if not ioi_ms:
+        return dict(JANELAS_MS)
+    return {k: round(max(PISO_MS[k], min(v, FRACAO_IOI[k] * ioi_ms)), 1) for k, v in JANELAS_MS.items()}
+
+
+def classificar_ms(dev, ioi_ms=None):
     a = abs(dev)
-    for nome, lim in JANELAS_MS.items():
+    for nome, lim in janelas_ms(ioi_ms).items():
         if a <= lim:
             return nome
     return "fora"
+
+
+def intervalos_b(esp):
+    """Para cada nota esperada: o intervalo (tempos) até o ataque vizinho mais próximo da mesma mão."""
+    por_mao = {}
+    for n in esp:
+        por_mao.setdefault(n.get("mao"), set()).add(round(n["b"], 6))
+    ord_ = {m: sorted(v) for m, v in por_mao.items()}
+    out = []
+    for n in esp:
+        bs, b = ord_[n.get("mao")], round(n["b"], 6)
+        k = bs.index(b)
+        viz = [b - bs[k - 1]] if k else []
+        viz += [bs[k + 1] - b] if k + 1 < len(bs) else []
+        out.append(min(viz) if viz else (n.get("d") or 1.0))
+    return out
 
 
 # ----------------------------------------------------------------- notas tocadas
@@ -111,12 +169,18 @@ def extrair_notas(eventos):
             elif not baixo and pedal:
                 pedal = False
                 trechos.append((ini, e["t"]))
+    pedal_no_fim = pedal
     if pedal:
         trechos.append((ini, t_fim))
     for i in ativos.values():
         notas[i]["off"] = max(t_fim, notas[i]["t"])
+        notas[i]["presa"] = True             # ainda segurada quando a gravação acabou
     for n in notas:
         n["pedal"] = any(a < n["off"] and b > n["t"] for a, b in trechos)
+        # quanto tempo SOA: se o pedal estava abaixado quando a tecla subiu, até o pedal subir
+        n["soa"] = max([b for a, b in trechos if a <= n["off"] < b] or [n["off"]])
+        if pedal_no_fim and n["pedal"] and n["soa"] >= t_fim:
+            n["soando_no_fim"] = True          # pedal ainda abaixado quando a gravação acabou: o fim é desconhecido
     return notas, trechos
 
 
@@ -211,7 +275,9 @@ def _fluxos(esp, toc, modo, mapa=None):
     return [(list(range(len(esp))), list(range(len(toc))))]
 
 
-def _alinhar(esp, toc, ie, it, modo, mapa):
+def _alinhar(esp, toc, ie, it, modo, mapa, lugar=None):
+    """`lugar` (com clique): janela em tempos de cada nota esperada — fora dela a tocada NÃO é aquela nota,
+    mesmo com a altura certa (o tempo manda; a altura só desempata dentro do lugar)."""
     ie = sorted(ie, key=lambda i: (esp[i]["b"], esp[i]["p"] or 0))
     it = _ordenar_tocadas(it, toc)
     bt = {j: mapa(toc[j]["t"]) for j in it} if mapa else None
@@ -219,6 +285,8 @@ def _alinhar(esp, toc, ie, it, modo, mapa):
     def sc(a, c):
         e, x = esp[ie[a]], toc[it[c]]
         certo = e["p"] is None or e["p"] == x["p"]
+        if lugar is not None and bt is not None and abs(bt[it[c]] - e["b"]) > lugar[ie[a]]:
+            return None
         if modo == "ritmo":
             db = abs(bt[it[c]] - e["b"])
             return None if db > 0.5 else 4.0 - 8.0 * db
@@ -236,14 +304,65 @@ def _alinhar(esp, toc, ie, it, modo, mapa):
             for a, c in _nw(len(ie), len(it), sc)]
 
 
-def _alinhar_todos(esp, toc, fluxos, modo, mapa):
+def _alinhar_todos(esp, toc, fluxos, modo, mapa, lugar=None):
     pares = []
     for ie, it in fluxos:
-        pares += _alinhar(esp, toc, ie, it, modo, mapa)
+        pares += _alinhar(esp, toc, ie, it, modo, mapa, lugar)
     return pares
 
 
-def _reparar(pares, esp, toc, mapa, janela=0.5):
+def _fora_do_lugar(pares, esp, toc, mapa, modo):
+    """Com clique: 'faltou' + 'extra' da mesma altura perto (≤ 2 tempos; ritmo ≤ 1) = a nota foi tocada, mas
+    fora do lugar. Devolve {i: j} — a nota continua sem par (é erro), a tocada sai das extras."""
+    faltas = sorted((i for i, j in pares if j is None and i is not None), key=lambda i: esp[i]["b"])
+    extras = [j for i, j in pares if i is None and j is not None]
+    lim = 1.0 if modo == "ritmo" else FORA_DO_LUGAR_MAX_B
+    bt = {j: mapa(toc[j]["t"]) for j in extras}
+    usados, out = set(), {}
+    for i in faltas:
+        cand = [j for j in extras if j not in usados and (esp[i]["p"] is None or toc[j]["p"] == esp[i]["p"])
+                and abs(bt[j] - esp[i]["b"]) <= lim]
+        if cand:
+            j = min(cand, key=lambda j: abs(bt[j] - esp[i]["b"]))
+            usados.add(j)
+            out[i] = j
+    return out
+
+
+def _pelo_pulso(esp, toc, fluxos, modo, mapa_g, spb_alvo):
+    """Alinhamento pela altura e pelo pulso próprio (segmentos a cada hesitação), sem a janela do clique."""
+    pares = _alinhar_todos(esp, toc, fluxos, modo, mapa_g)
+    aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo)
+    if aj:
+        pares = _alinhar_todos(esp, toc, fluxos, modo, aj["mapa"])
+        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
+    return _reparar(pares, esp, toc, aj["mapa"] if aj else mapa_g)
+
+
+def _custo(pares, fora_de, esp, toc, mapa=None):
+    """(erros, −alturas certas) de uma leitura: erradas + faltas (fora do lugar incluídas) + extras.
+    Com `mapa`: uma corrida de ≥ 3 notas fora do lugar com o mesmo deslocamento (parou e voltou deslocado)
+    custa 1 — é um acontecimento só; nota fora do lugar solta custa 1 cada (só para escolher a leitura)."""
+    usados = set(fora_de.values())
+    err = sum(1 for i, j in pares if i is not None and j is not None and esp[i]["p"] != toc[j]["p"])
+    falt = sum(1 for i, j in pares if i is not None and j is None)
+    if mapa is not None and fora_de:
+        ds = [mapa(toc[fora_de[i]]["t"]) - esp[i]["b"] for i in sorted(fora_de, key=lambda i: esp[i]["b"])]
+        corridas, atual = [], [ds[0]]
+        for d in ds[1:]:
+            if abs(d - atual[-1]) <= 0.3:
+                atual.append(d)
+            else:
+                corridas.append(atual)
+                atual = [d]
+        corridas.append(atual)
+        falt -= sum(len(c) - 1 for c in corridas if len(c) >= 3)
+    ext = sum(1 for i, j in pares if i is None and j is not None and j not in usados)
+    ok = sum(1 for i, j in pares if i is not None and j is not None and esp[i]["p"] == toc[j]["p"])
+    return (err + falt + ext, -(ok + len(fora_de)))
+
+
+def _reparar(pares, esp, toc, mapa, janela=0.5, lugar=None):
     """Casa 'faltou' + 'extra' da mesma altura e próximos no tempo (ex.: acorde tocado em outra ordem)."""
     faltas = [i for i, j in pares if j is None and i is not None]
     extras = [j for i, j in pares if i is None and j is not None]
@@ -253,7 +372,7 @@ def _reparar(pares, esp, toc, mapa, janela=0.5):
     usados, novos = set(), {}
     for i in sorted(faltas, key=lambda i: esp[i]["b"]):
         cand = [j for j in extras if j not in usados and toc[j]["p"] == esp[i]["p"]
-                and abs(bt[j] - esp[i]["b"]) <= janela]
+                and abs(bt[j] - esp[i]["b"]) <= (lugar[i] if lugar else janela)]
         if cand:
             j = min(cand, key=lambda j: abs(bt[j] - esp[i]["b"]))
             usados.add(j)
@@ -281,15 +400,27 @@ def ajustar_tempo(pontos, spb_alvo):
             razoes.append((c[1] - a[1]) / (c[0] - a[0]))
     spb0 = st.median(razoes) if razoes else spb_alvo
     spb0 = min(max(spb0, 0.4 * spb_alvo), 2.5 * spb_alvo)
-    segs, hes = [[pts[0]]], []
-    for a, c in zip(pts, pts[1:]):
-        extra = (c[1] - a[1]) - (c[0] - a[0]) * spb0
-        if extra > max(0.75 * spb0, 0.35):
-            hes.append({"b": c[0], "pausa_s": round(extra, 2), "t_antes": round(a[1], 4), "t_depois": round(c[1], 4)})
+    lim = max(0.75 * spb0, 0.35)
+    # Hesitação = parou e SEGUIU deslocado. Uma nota só atrasada, com a seguinte de volta no lugar, é nota fora
+    # do pulso (isolada): fica fora do ajuste e não abre segmento — senão ela "puxa" as notas certas seguintes.
+    segs, hes, isoladas = [[pts[0]]], [], set()
+    ref = pts[0]
+    for k in range(1, len(pts)):
+        c = pts[k]
+        extra = (c[1] - ref[1]) - (c[0] - ref[0]) * spb0
+        if extra > lim:
+            prox = next((p for p in pts[k + 1:] if p[0] > c[0] + 1e-6), None)
+            if prox is not None and (prox[1] - ref[1]) - (prox[0] - ref[0]) * spb0 <= lim / 2:
+                isoladas.add(c[2])
+                segs[-1].append(c)
+                continue
+            hes.append({"b": c[0], "pausa_s": round(extra, 2), "t_antes": round(ref[1], 4), "t_depois": round(c[1], 4)})
             segs.append([])
         segs[-1].append(c)
+        ref = c
     num = den = 0.0
     for s in segs:
+        s = [p for p in s if p[2] not in isoladas] or s
         mb = _media([p[0] for p in s])
         mt = _media([p[1] for p in s])
         num += sum((p[0] - mb) * (p[1] - mt) for p in s)
@@ -299,7 +430,7 @@ def ajustar_tempo(pontos, spb_alvo):
         spb = spb0
     info, residuos = [], {}
     for s in segs:
-        off = _media([p[1] - spb * p[0] for p in s])
+        off = st.median([p[1] - spb * p[0] for p in s if p[2] not in isoladas] or [p[1] - spb * p[0] for p in s])
         info.append((min(p[1] for p in s), off))
         for p in s:
             residuos[p[2]] = p[1] - (off + spb * p[0])
@@ -311,12 +442,15 @@ def ajustar_tempo(pontos, spb_alvo):
                 off = o
         return (t - off) / spb
 
-    return {"spb": spb, "hesitacoes": hes, "residuos": residuos, "mapa": mapa, "n_segmentos": len(segs)}
+    return {"spb": spb, "hesitacoes": hes, "residuos": residuos, "mapa": mapa, "n_segmentos": len(segs),
+            "isoladas": isoladas}
 
 
 # ----------------------------------------------------------------- avaliação principal
-def avaliar(ex, eventos, grade=None):
-    """Compara. `grade` (opcional): {t0, spb, latencia_s} quando o metrônomo do script tocou."""
+def avaliar(ex, eventos, grade=None, so_criterios=None):
+    """Compara. `grade` (opcional): {t0, spb, latencia_s} quando o metrônomo do script tocou.
+    `so_criterios` (opcional): só estes critérios entram no veredito (reavaliar gravação antiga sem cobrar
+    critério que não existia quando ela foi gravada)."""
     esp = ex["notas"]
     modo = ex.get("modo") or ("ritmo" if all(n["p"] is None for n in esp) else "altura")
     toc, pedal = extrair_notas(eventos)
@@ -331,7 +465,30 @@ def avaliar(ex, eventos, grade=None):
         def mapa_g(t):
             return (t - lat - t0) / spbg
 
-    fluxos = _fluxos(esp, toc, modo, mapa_g)
+    # O clique é SEMPRE a régua (numa banda ninguém espera o pianista): o lugar de cada nota é o tempo do clique,
+    # não o pulso que o aluno inventou. Vale também com clique só na contagem (--so-contagem): a grade continua,
+    # em silêncio — é ela que mede se ele segurou o andamento. Só sem grade nenhuma (metrônomo do celular,
+    # --click nenhum) não há como medir contra o clique: aí o relatório usa o pulso próprio e diz isso.
+    pelo_clique = mapa_g is not None
+    spb_ref = grade.get("spb", spb_alvo) if pelo_clique else None
+    ioi_b = intervalos_b(esp) if esp else []
+    lugar = [min(LUGAR_MAX_B, 0.5 * v) for v in ioi_b] if pelo_clique else None
+
+    # notas na contagem e depois do fim: não são da música (relatadas à parte)
+    na_contagem, depois_do_fim = [], []
+    if pelo_clique and esp and toc:
+        b_ini = min(n["b"] for n in esp)
+        b_ult = max(n["b"] for n in esp)
+        b_fim = max(ex.get("duracao_b") or 0, max(n["b"] + (n.get("d") or 0) for n in esp))
+        for j, x in enumerate(toc):
+            b = mapa_g(x["t"])
+            if b < b_ini - LUGAR_MAX_B:
+                na_contagem.append(j)
+            elif b > b_ult + LUGAR_MAX_B and b > b_fim + 0.25:
+                depois_do_fim.append(j)
+    fora_musica = set(na_contagem) | set(depois_do_fim)
+
+    fluxos = [(ie, [j for j in it if j not in fora_musica]) for ie, it in _fluxos(esp, toc, modo, mapa_g)]
     mapa = mapa_g
     if modo == "ritmo" and mapa is None and toc and esp:
         t1 = min(x["t"] for x in toc)
@@ -340,20 +497,51 @@ def avaliar(ex, eventos, grade=None):
         def mapa(t):
             return b1 + (t - t1) / spb_alvo
 
-    pares = _alinhar_todos(esp, toc, fluxos, modo, mapa)
-    aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo)
-    if aj:
-        pares = _alinhar_todos(esp, toc, fluxos, modo, aj["mapa"])
-        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
-
-    mapa_final = aj["mapa"] if aj else mapa_g
-    if modo == "altura" and mapa_final:
-        pares = _reparar(pares, esp, toc, mapa_final)
-        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
+    fora_de = {}
+    if pelo_clique:
+        # 1) o tempo manda: cada tocada só casa dentro do lugar da nota no clique
+        pares = _alinhar_todos(esp, toc, fluxos, modo, mapa_g, lugar)
+        if modo == "altura":
+            pares = _reparar(pares, esp, toc, mapa_g, lugar=lugar)
+        fora_de = _fora_do_lugar(pares, esp, toc, mapa_g, modo)
+        # 2) a leitura "pelo pulso do aluno" (parou e voltou deslocado: as notas são as certas, fora do lugar).
+        #    Fica com ela só se explicar o que foi tocado com MENOS erros (empate: a que acerta mais alturas).
+        if modo == "altura":
+            alt = _pelo_pulso(esp, toc, fluxos, modo, mapa_g, spb_alvo)
+            alt_pares, alt_fora = [], {}
+            for i, j in alt:
+                if i is not None and j is not None and abs(mapa_g(toc[j]["t"]) - esp[i]["b"]) > lugar[i]:
+                    alt_pares += [(i, None), (None, j)]
+                    if esp[i]["p"] == toc[j]["p"]:
+                        alt_fora[i] = j
+                else:
+                    alt_pares.append((i, j))
+            if _custo(alt_pares, alt_fora, esp, toc, mapa_g) < _custo(pares, fora_de, esp, toc):
+                pares, fora_de = alt_pares, alt_fora
+        pts = _pontos(pares, esp, toc, modo) + sorted((esp[i]["b"], toc[j]["t"], (i, j)) for i, j in fora_de.items())
+        aj = ajustar_tempo(sorted(pts), spb_alvo)          # andamento e hesitações (as fora do lugar entram)
+    else:
+        pares = _alinhar_todos(esp, toc, fluxos, modo, mapa)
+        aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo)
+        if aj:
+            pares = _alinhar_todos(esp, toc, fluxos, modo, aj["mapa"])
+            aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
+        mapa_final = aj["mapa"] if aj else mapa_g
+        if modo == "altura" and mapa_final:
+            pares = _reparar(pares, esp, toc, mapa_final)
+            aj = ajustar_tempo(_pontos(pares, esp, toc, modo), spb_alvo) or aj
 
     par_de = {i: j for i, j in pares if i is not None}
-    extras = sorted(j for i, j in pares if i is None and j is not None)
+    extras = sorted(j for i, j in pares if i is None and j is not None and j not in fora_de.values())
     spb_real = aj["spb"] if aj else spb_alvo
+    spb_dur = spb_ref or spb_real            # duração no ♩ que o aluno tinha de seguir (o clique, se houve)
+
+    # valor "tocável" de cada nota: não dá para segurar uma tecla depois que ela (ou, no ritmo, qualquer
+    # tecla) é tocada de novo — corta no próximo ataque da mesma tecla
+    valor_b = []
+    for n in esp:
+        prox = [m["b"] for m in esp if m["b"] > n["b"] + 1e-6 and (modo == "ritmo" or m["p"] == n["p"])]
+        valor_b.append(min(n.get("d") or 0, min(prox) - n["b"]) if prox else n.get("d"))
 
     # --- detalhe por nota esperada
     det, n_ok, n_err, n_falta = [], 0, 0, 0
@@ -365,6 +553,11 @@ def avaliar(ex, eventos, grade=None):
         if j is None:
             item["status"] = "faltou"
             n_falta += 1
+            if i in fora_de:                          # tocou a nota, mas fora do lugar: erro de ritmo
+                x = toc[fora_de[i]]
+                db = mapa_g(x["t"]) - n["b"]
+                item["fora_do_lugar"] = {"tocada": nome_pt(x["p"], _bemol(n)), "desloc_b": round(db, 2),
+                                         "ms": round(db * spb_ref * 1000), "t": round(x["t"], 4)}
         else:
             x = toc[j]
             certo = n["p"] is None or n["p"] == x["p"]
@@ -382,16 +575,31 @@ def avaliar(ex, eventos, grade=None):
                     dev_met.append(d)
             else:
                 n_err += 1
+                if mapa_g and pelo_clique:            # altura errada NO LUGAR: o ritmo dela ainda se mede
+                    d = (x["t"] - (grade.get("latencia_s") or 0.0) - (grade["t0"] + n["b"] * grade.get("spb", spb_alvo))) * 1000
+                    item["vs_metronomo_ms"] = round(d, 1)
             if x["off"] is not None and n.get("d"):
-                item["dur_razao"] = round((x["off"] - x["t"]) / (n["d"] * spb_real), 2)
+                item["dur_razao"] = round((x["off"] - x["t"]) / (n["d"] * spb_dur), 2)
                 item["pedal"] = x["pedal"]
+                item["valor_b"] = valor_b[i]
+                fim = x.get("soa", x["off"]) if x["pedal"] else x["off"]      # com pedal: o que SOA
+                item["dur_tocada_b"] = round((fim - x["t"]) / spb_dur, 2)
+                jd = julgar_duracao(valor_b[i], (fim - x["t"]) / spb_dur, n.get("art") or ex.get("art_padrao"),
+                                    False, x.get("presa", False) or x["pedal"], spb=spb_dur)
+                if jd == "curta" and x.get("soando_no_fim"):
+                    jd = None                         # ainda soava (pedal) quando a gravação parou: não dá para medir
+                if jd:
+                    item["duracao"] = jd
         det.append(item)
 
     total = len(esp)
     res = {"modo": modo, "titulo": ex.get("titulo"), "tipo": ex.get("tipo"), "habilidade": ex.get("habilidade"),
            "notas": {"esperadas": total, "corretas": n_ok, "erradas": n_err, "faltando": n_falta,
-                     "extras": len(extras), "tocadas": len(toc),
-                     "precisao_pct": _r(100 * n_ok / total) if total else None}}
+                     "extras": len(extras), "tocadas": len(toc), "fora_do_lugar": len(fora_de),
+                     "nao_parou": 1 if depois_do_fim else 0,
+                     "precisao_pct": _r(100 * n_ok / total) if total else None},
+           "fora_da_musica": {"contagem": len(na_contagem), "depois_do_fim": len(depois_do_fim),
+                              "notas_depois": [nome_pt(toc[j]["p"]) for j in depois_do_fim[:8]]}}
 
     # --- tempo
     d_tipica = st.median([n["d"] for n in esp]) if esp else 1.0
@@ -415,7 +623,7 @@ def avaliar(ex, eventos, grade=None):
         if a1 and a2:
             deriva = {"bpm_inicio": _r(60 / a1["spb"]), "bpm_fim": _r(60 / a2["spb"]),
                       "variacao_pct": _r(100 * (a1["spb"] / a2["spb"] - 1))}
-    pelo_clique = (modo == "ritmo" or ex.get("tipo") == "leitura") and bool(t_met)
+    pelo_clique = pelo_clique and bool(t_met)
     primario = t_met if pelo_clique else t_int
     res["tempo"] = {
         "bpm_alvo": bpm_alvo, "bpm_real": _r(bpm_real),
@@ -435,13 +643,15 @@ def avaliar(ex, eventos, grade=None):
     if modo == "ritmo" or ex.get("tipo") == "leitura":
         devs = [d.get("vs_metronomo_ms", d.get("desvio_ms")) for d in det if d["status"] == "ok"]
         devs = [d for d in devs if d is not None]
-        cl = [classificar_ms(d) for d in devs]
+        spb_cl = spb_ref or spb_real
+        cl = [classificar_ms(d.get("vs_metronomo_ms", d.get("desvio_ms")), ioi_b[d["i"]] * spb_cl * 1000)
+              for d in det if d["status"] in ("ok", "errada") and d.get("vs_metronomo_ms", d.get("desvio_ms")) is not None]
         res["ritmo"] = {k: cl.count(k) for k in ("perfeito", "bom", "ok", "fora")}
         res["ritmo"]["pct_bom"] = _r(100 * sum(c in ("perfeito", "bom") for c in cl) / total) if total else None
         for d in det:
             v = d.get("vs_metronomo_ms", d.get("desvio_ms"))
             if d["status"] == "ok" and v is not None:
-                d["classe"] = classificar_ms(v)
+                d["classe"] = classificar_ms(v, ioi_b[d["i"]] * spb_cl * 1000)
 
     # --- dinâmica
     tocadas_casadas = [(esp[i], toc[j]) for i, j in pares if i is not None and j is not None]
@@ -482,6 +692,14 @@ def avaliar(ex, eventos, grade=None):
                 art[nome]["pct_encavaladas"] = _r(100 * sum(r > 1.35 for r in rz) / len(rz))
     art["pedal_usado"] = bool(pedal)
     res["articulacao"] = art
+
+    # --- duração das notas (quanto tempo cada uma ficou segurada × o valor escrito)
+    jd = [d["duracao"] for d in det if d.get("duracao")]
+    if jd:
+        res["duracao"] = {"n": len(jd), "ok": jd.count("ok"), "curtas": jd.count("curta"),
+                          "longas": jd.count("longa"), "pct_ok": _r(100 * jd.count("ok") / len(jd)),
+                          "com_pedal": sum(1 for d in det if d.get("pedal") and d.get("duracao")),
+                          "nao_medidas_pedal": 0}
 
     # --- mãos e acordes
     por_b = {}
@@ -537,6 +755,8 @@ def avaliar(ex, eventos, grade=None):
     res["pontuacao"] = _pontuacao(res)
     crit = dict(CRITERIOS_PADRAO.get(ex.get("tipo"), {}))
     crit.update(ex.get("criterios") or {})
+    if so_criterios is not None:
+        crit = {k: v for k, v in crit.items() if k in so_criterios}
     res["criterios"] = _checar(crit, res)
     res["aprovado"] = bool(res["criterios"]) and all(c["ok"] for c in res["criterios"].values())
     res["observacoes"] = _observacoes(res)
@@ -639,12 +859,13 @@ def _checar(crit, r):
         if k == "precisao_min_pct":
             add(k, n["precisao_pct"], alvo, (n["precisao_pct"] or 0) >= alvo, f"notas certas ≥ {alvo}%")
         elif k == "erros_max":
-            v = n["erradas"] + n["faltando"] + n["extras"]
-            add(k, v, alvo, v <= alvo, f"erros (erradas+faltando+extras) ≤ {alvo}")
+            v = n["erradas"] + n["faltando"] + n["extras"] + n.get("nao_parou", 0)
+            add(k, v, alvo, v <= alvo, f"erros (erradas+faltando/fora do lugar+extras) ≤ {alvo}")
         elif k == "faltas_max":
-            add(k, n["faltando"], alvo, n["faltando"] <= alvo, f"notas faltando ≤ {alvo}")
+            add(k, n["faltando"], alvo, n["faltando"] <= alvo, f"notas faltando ou fora do lugar ≤ {alvo}")
         elif k == "extras_max":
-            add(k, n["extras"], alvo, n["extras"] <= alvo, f"notas extras ≤ {alvo}")
+            v = n["extras"] + n.get("nao_parou", 0)
+            add(k, v, alvo, v <= alvo, f"notas extras ≤ {alvo}" + (" (inclui 'não parou no fim')" if n.get("nao_parou") else ""))
         elif k == "desvio_medio_max_ms":
             v = t["desvio_medio_ms"]
             add(k, v, alvo, v is not None and v <= alvo, f"desvio médio ≤ {alvo} ms")
@@ -675,11 +896,18 @@ def _checar(crit, r):
                 out[k]["ok"] = True
         elif k == "pct_bom_min":
             v = r.get("ritmo", {}).get("pct_bom")
-            add(k, v, alvo, v is not None and v >= alvo, f"ataques a ±80 ms ≥ {alvo}%")
+            add(k, v, alvo, v is not None and v >= alvo, f"ataques no tempo (±80 ms; menos nas notas rápidas) ≥ {alvo}%")
         elif k in ("legato_min_pct", "staccato_min_pct"):
             nome = "legato" if k.startswith("legato") else "staccato"
             v = r["articulacao"].get(nome, {}).get("pct_ok")
             add(k, v, alvo, v is not None and v >= alvo, f"{nome} correto ≥ {alvo}%")
+        elif k == "duracao_min_pct":
+            du = r.get("duracao")
+            v = du["pct_ok"] if du else None
+            add(k, v, alvo, v is None or v >= alvo, f"durações certas (segurou o valor da nota) ≥ {alvo}%"
+                if v is not None else "duração: nada para medir (só staccato ou nenhuma nota certa)")
+            if v is None:
+                out[k]["ok"] = True              # nada para medir (só staccato ou nenhuma nota tocada)
         elif k == "dinamica_ok":
             ch = [c for c in d.get("checagens", []) if "ok" in c]
             v = sum(c["ok"] for c in ch)
@@ -706,21 +934,53 @@ def _observacoes(r):
     ext = r["extras"]
     fora = [e for e in ext if e.get("fora_do_exercicio")]
     n_esp = r["notas"]["esperadas"]
-    outro_exercicio = r["modo"] == "altura" and (len(fora) >= 3 or (n_esp and len(ext) >= 0.5 * n_esp))
+    fm = r.get("fora_da_musica") or {}
+    n_ext = len(ext) + fm.get("depois_do_fim", 0)          # o que tocou depois do fim também é "outra coisa"
+    outro_exercicio = r["modo"] == "altura" and (len(fora) >= 3 or (n_esp and n_ext >= 0.5 * n_esp))
     if outro_exercicio:
         seq = "; ".join(f"{m}: {s}" if m != "-" else s for m, s in r.get("sequencia_esperada", {}).items())
-        txt = f"NÃO foi o exercício pedido: {len(ext)} nota(s) a mais"
+        txt = f"NÃO foi o exercício pedido: {n_ext} nota(s) a mais"
         if fora:
             txt += f", {len(fora)} delas fora do exercício ({', '.join(sorted({e['tocada'] for e in fora}))})"
         obs.append(txt + f". O exercício é: {seq}. Refaça tocando exatamente isso.")
     err = [d for d in det if d["status"] == "errada"]
-    falt = [d for d in det if d["status"] == "faltou"]
+    lugar = [d for d in det if d.get("fora_do_lugar")]
+    falt = [d for d in det if d["status"] == "faltou" and not d.get("fora_do_lugar")]
+    if lugar:
+        def quanto(x):
+            return f"{abs(x):.1f}".replace(".", ",") + (" tempo depois" if x > 0 else " tempo antes")
+        corridas, atual = [], [lugar[0]]               # notas seguidas com o mesmo deslocamento = voltou deslocado
+        for d in lugar[1:]:
+            if d["i"] == atual[-1]["i"] + 1 and abs(d["fora_do_lugar"]["desloc_b"] - atual[-1]["fora_do_lugar"]["desloc_b"]) <= 0.3:
+                atual.append(d)
+            else:
+                corridas.append(atual)
+                atual = [d]
+        corridas.append(atual)
+        soltas = [c[0] for c in corridas if len(c) < 3] + [d for c in corridas if len(c) < 3 for d in c[1:]]
+        for c in ([] if r["tempo"].get("insercoes") else [c for c in corridas if len(c) >= 3][:2]):   # a inserção já explica
+            med = st.median([d["fora_do_lugar"]["desloc_b"] for d in c])
+            obs.append(f"De {_onde(c[0])} em diante ({len(c)} notas, alturas certas) você seguiu {quanto(med)} do "
+                       "clique: todas fora do lugar (contam como erro). Com metrônomo, se perder o lugar, "
+                       "espere e entre de novo no próximo tempo 1.")
+        if soltas:
+            soltas.sort(key=lambda d: d["i"])
+            obs.append(f"{len(soltas)} nota(s) certa(s) FORA DO LUGAR (conta como erro): " + "; ".join(
+                f"{_onde(d)} {d['esperada']} entrou {quanto(d['fora_do_lugar']['desloc_b'])}" for d in soltas[:4])
+                + ("…" if len(soltas) > 4 else "") + ". Conte em voz alta e espere o tempo dela.")
     if err:
         obs.append(f"{len(err)} nota(s) errada(s): " + "; ".join(
             f"{_onde(d)} tocou {d['tocada']} em vez de {d['esperada']}" for d in err[:4]) + ("…" if len(err) > 4 else ""))
     if falt:
         obs.append(f"Faltaram {len(falt)} nota(s): " + ", ".join(f"{d['esperada']} {_onde(d)}" for d in falt[:5])
                    + ("…" if len(falt) > 5 else ""))
+    if fm.get("contagem"):
+        obs.append(f"Tocou {fm['contagem']} nota(s) durante a contagem (não entram na avaliação). "
+                   "Na contagem, só ouça e prepare a mão.")
+    if fm.get("depois_do_fim") and not outro_exercicio:
+        obs.append(f"Continuou tocando depois do fim ({fm['depois_do_fim']} nota(s): "
+                   f"{' '.join(fm['notas_depois'])}{'…' if fm['depois_do_fim'] > 8 else ''}): conta 1 erro. "
+                   "Pare na última nota escrita.")
     rep = [e for e in ext if e.get("repetida")]
     if rep and not outro_exercicio:
         obs.append("Repetiu nota que o exercício não repete: " + ", ".join(
@@ -787,6 +1047,22 @@ def _observacoes(r):
         obs.append("Notas encavaladas (dedo solta tarde): solte cada tecla quando a próxima descer.")
     if a.get("staccato") and a["staccato"]["pct_ok"] < 80:
         obs.append(f"Staccato longo demais: {a['staccato']['pct_ok']:g}% curtos o suficiente.")
+    du = r.get("duracao")
+    if du and (du["curtas"] or du["longas"]):
+        ruins = [d for d in det if d.get("duracao") in ("curta", "longa")]
+        def valor(v):
+            nome = nome_duracao(v)
+            return nome if nome.endswith("tempos") else f"{nome} ({_t(v)} t)"
+        itens = [f"{_onde(d)}{'' if d['esperada'] == 'x' else ' ' + d['esperada']} {valor(d['valor_b'])} segurada {_t(d['dur_tocada_b'])} t"
+                 for d in ruins[:4]]
+        partes = []
+        if du["curtas"]:
+            partes.append(f"{du['curtas']} curta(s) (soltou antes)")
+        if du["longas"]:
+            partes.append(f"{du['longas']} longa(s) (segurou por cima da pausa/da próxima)")
+        obs.append(f"Duração: {du['pct_ok']:g}% das notas no valor certo; " + ", ".join(partes) + ": "
+                   + "; ".join(itens) + ("…" if len(ruins) > 4 else "")
+                   + ". Conte o valor inteiro e solte no tempo seguinte.")
     m = r.get("maos")
     if m and m["assincronia_media_ms"] > 30:
         quem = "MD atrasada" if m["md_menos_me_ms"] > 0 else "ME atrasada"
@@ -808,11 +1084,15 @@ def relatorio_texto(r, cabecalho: str | None = None) -> str:
     L.append(f"══ {titulo} ══")
     n, t = r["notas"], r["tempo"]
     L.append(f" Notas: {n['corretas']}/{n['esperadas']} certas ({n['precisao_pct']}%) · erradas {n['erradas']}"
-             f" · faltaram {n['faltando']} · extras {n['extras']}")
+             f" · faltaram {n['faltando'] - n.get('fora_do_lugar', 0)}"
+             + (f" · fora do lugar {n['fora_do_lugar']}" if n.get("fora_do_lugar") else "")
+             + f" · extras {n['extras']}" + (" · não parou no fim" if n.get("nao_parou") else ""))
     if t["bpm_real"] is not None:
         dif = f"{t['bpm_dif_pct']:+g}%" if t["bpm_dif_pct"] is not None else ""
         L.append(f" Tempo: BPM real {t['bpm_real']:g} (alvo {t['bpm_alvo']:g}, {dif}) · desvio médio "
-                 f"{t['desvio_medio_ms']} ms · máx {t['desvio_max_ms']} ms · regularidade (dp) {t['regularidade_dp_ms']} ms")
+                 f"{t['desvio_medio_ms']} ms · máx {t['desvio_max_ms']} ms"
+                 f"{' (vs clique)' if t.get('referencia') == 'metronomo' else ' (SEM clique: pulso próprio, não dá para medir contra o clique)'}"
+                 f" · regularidade (dp) {t['regularidade_dp_ms']} ms")
         extra = []
         if t.get("deriva"):
             extra.append(f"início {t['deriva']['bpm_inicio']:g} → fim {t['deriva']['bpm_fim']:g} BPM")
@@ -827,7 +1107,7 @@ def relatorio_texto(r, cabecalho: str | None = None) -> str:
     if r.get("ritmo"):
         rt = r["ritmo"]
         L.append(f" Ritmo: perfeito {rt['perfeito']} · bom {rt['bom']} · ok {rt['ok']} · fora {rt['fora']}"
-                 f" · {rt['pct_bom']}% a ±80 ms")
+                 f" · {rt['pct_bom']}% no tempo")
     d = r.get("dinamica", {})
     if d.get("vel_media") is not None:
         s = f" Dinâmica: velocity média {d['vel_media']:g} (mín {d['vel_min']}, máx {d['vel_max']}) · irregularidade (CV) {d['cv_pct']:g}%"
@@ -843,6 +1123,10 @@ def relatorio_texto(r, cabecalho: str | None = None) -> str:
         partes.append("pedal usado (articulação não medida nas notas com pedal)")
     if partes:
         L.append(" Articulação: " + " · ".join(partes))
+    if r.get("duracao"):
+        du = r["duracao"]
+        L.append(f" Duração: {du['ok']}/{du['n']} no valor ({du['pct_ok']:g}%) · curtas {du['curtas']} · longas {du['longas']}"
+                 + (f" · {du['com_pedal']} com pedal (medido o que soa)" if du.get("com_pedal") else ""))
     if r.get("maos"):
         m = r["maos"]
         L.append(f" Mãos juntas: assincronia média {m['assincronia_media_ms']:g} ms (máx {m['assincronia_max_ms']:g})")

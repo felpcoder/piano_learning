@@ -18,6 +18,7 @@
   <button id="sair" class="discreto" title="Salva a sessão e desliga a página">Encerrar</button>
 </header>
 
+<div class="com-professor">
 <main>
 <section id="aba-praticar">
   <div class="planos-barra" id="planos-barra">
@@ -122,7 +123,21 @@
         <option value="alguns">alguns ♯ e ♭ soltos</option>
         <option value="G">Sol maior (Fá♯ na armadura)</option>
         <option value="D">Ré maior (Fá♯ e Dó♯)</option>
+        <option value="A">Lá maior (Fá♯, Dó♯, Sol♯)</option>
+        <option value="E">Mi maior (4♯)</option>
         <option value="F">Fá maior (Si♭)</option>
+        <option value="Bb">Si♭ maior (Si♭, Mi♭)</option>
+        <option value="Eb">Mi♭ maior (3♭)</option>
+      </select>
+    </label>
+    <label class="so-leitura">Juntas
+      <select id="juntas">
+        <option value="1">só notas soltas</option>
+        <option value="12">algumas duplas</option>
+        <option value="123">algumas duplas e triplas</option>
+        <option value="2">só duplas</option>
+        <option value="23">duplas e triplas</option>
+        <option value="3">só triplas</option>
       </select>
     </label>
     <label class="so-gerado">Ritmo
@@ -134,6 +149,8 @@
         <option value="2" selected>até 3ª</option>
         <option value="3">até 4ª</option>
         <option value="4">até 5ª</option>
+        <option value="5">até 6ª</option>
+        <option value="7">até 8ª</option>
       </select>
     </label>
     <label class="so-gerado">Compasso
@@ -169,6 +186,7 @@
   <div class="palco">
     <div class="partitura-box">
       <div class="titulo-ex" id="titulo-ex">Escolha o exercício e clique em <b>Nova partitura</b>.</div>
+      <div id="explica-ex" class="explica-ex" hidden></div>
       <div id="dicas-ex" class="dicas-ex"></div>
       <div id="batidas" class="batidas"></div>
       <div id="contagem-grande" class="contagem-grande"></div>
@@ -206,6 +224,23 @@
   </div>
 </section>
 </main>
+
+<aside id="professor" class="prof-painel">
+  <div class="prof-topo">
+    <b>Professor</b>
+    <span id="prof-estado" class="prof-estado"></span>
+    <button id="prof-sino" class="discreto" title="Som quando chega mensagem (nunca durante a rodada)">🔔</button>
+    <button id="prof-recolher" class="discreto" title="Recolher o painel">⟩</button>
+  </div>
+  <div id="prof-feed" class="prof-feed"><div class="prof-vazio">As mensagens do professor aparecem aqui.</div></div>
+  <div id="prof-rapidas" class="prof-rapidas"></div>
+  <form id="prof-form" class="prof-escrever" autocomplete="off">
+    <input id="prof-texto" placeholder="Escreva para o professor…" maxlength="2000">
+    <button type="submit">Enviar</button>
+  </form>
+</aside>
+<button id="prof-abrir" class="prof-abrir" hidden title="Mostrar o painel do professor">⟨ Professor <span id="prof-badge"></span></button>
+</div>
 
 <div id="aviso" class="aviso" hidden></div>
 <script src="/web/partitura.js"></script>

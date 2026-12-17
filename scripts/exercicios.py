@@ -359,15 +359,18 @@ def construir_leitura(linha: str, compasso="4/4", bpm=60, mao="MD", titulo=None,
                                                 f" — {compasso} — ♩={bpm:g}",
           "compasso": compasso, "bpm": bpm, "notas": notas, "dinamicas": dinamicas, "avisos": avisos,
           "partitura": linha, "nivel": nivel, "armadura": armadura,
-          "criterios": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85}}
+          "criterios": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}}
     ex = _finalizar(ex)
     bpc = tempos_por_compasso(compasso)
     ex["duracao_b"] = math.ceil(fim / bpc - 1e-9) * bpc
     return ex
 
 
-ARMADURAS = {"C": {}, "G": {"F": "#"}, "D": {"F": "#", "C": "#"}, "F": {"B": "b"}}
-NOME_ARMADURA = {"C": "Dó maior", "G": "Sol maior (1♯)", "D": "Ré maior (2♯)", "F": "Fá maior (1♭)"}
+ARMADURAS = {"C": {}, "G": {"F": "#"}, "D": {"F": "#", "C": "#"}, "A": {"F": "#", "C": "#", "G": "#"},
+             "E": {"F": "#", "C": "#", "G": "#", "D": "#"},
+             "F": {"B": "b"}, "Bb": {"B": "b", "E": "b"}, "Eb": {"B": "b", "E": "b", "A": "b"}}
+NOME_ARMADURA = {"C": "Dó maior", "G": "Sol maior (1♯)", "D": "Ré maior (2♯)", "A": "Lá maior (3♯)",
+                 "E": "Mi maior (4♯)", "F": "Fá maior (1♭)", "Bb": "Si♭ maior (2♭)", "Eb": "Mi♭ maior (3♭)"}
 _SEMI = {"#": 1, "b": -1, "": 0}
 
 
@@ -398,7 +401,7 @@ def _alterar(nome: str, rng) -> str:
 def sortear_nomes(n: int, de: int, ate: int, saltos: int = 2, acidentes: str = "nenhum", rng=None,
                   prob_acidente: float = 0.22) -> tuple[list[str], str]:
     """n notas em caminhada por graus (saltos até `saltos` graus). acidentes: nenhum · alguns (♯/♭ soltos)
-    · G · D · F (tonalidade com armadura). Devolve (nomes, armadura)."""
+    · G · D · A · E · F · Bb · Eb (tonalidade com armadura). Devolve (nomes, armadura)."""
     rng = rng or random.Random()
     armadura = acidentes if acidentes in ARMADURAS else "C"
     escala = notas_da_faixa(de, ate, armadura)
@@ -423,22 +426,75 @@ def sortear_nomes(n: int, de: int, ate: int, saltos: int = 2, acidentes: str = "
 
 
 def gerar_leitura(nivel: int = 1, de: int = 60, ate: int = 67, compasso: str | None = None, compassos: int = 2,
-                  saltos: int = 2, rng=None, acidentes: str = "nenhum") -> tuple[str, str]:
+                  saltos: int = 2, rng=None, acidentes: str = "nenhum", juntas: str = "1") -> tuple[str, str]:
     """Melodia aleatória: o ritmo vem do nível rítmico; as notas andam por grau conjunto e saltos
     de até `saltos` graus (2 = terças, 4 = quintas) dentro da faixa. Acidentes: ver `sortear_nomes`.
-    A armadura usada fica em gerar_leitura.ultima_armadura."""
+    juntas: duplas/triplas (ver `juntar_notas`). A armadura usada fica em gerar_leitura.ultima_armadura."""
     rng = rng or random.Random()
     padrao, comp = gerar_ritmo(nivel, compasso, compassos, rng)
     toks = padrao.split()
     n = sum(1 for t in toks if t.startswith("x/"))
     nomes, armadura = sortear_nomes(n, de, ate, saltos, acidentes, rng)
     gerar_leitura.ultima_armadura = armadura
+    nomes = juntar_notas(nomes, juntas, de, ate, armadura, rng)
     it = iter(nomes)
     out = [next(it) + t[1:] if t.startswith("x/") else t for t in toks]
     return " ".join(out), comp
 
 
 gerar_leitura.ultima_armadura = "C"
+
+
+# ----------------------------------------------------------------- notas juntas (duplas e triplas)
+# juntas: "1" só notas soltas · "12" soltas + algumas duplas · "123" soltas + duplas + triplas
+#         "2" só duplas · "3" só triplas · "23" duplas e triplas
+JUNTAS = {"1": "só notas soltas", "12": "algumas duplas", "123": "algumas duplas e triplas",
+          "2": "só duplas", "23": "duplas e triplas", "3": "só triplas"}
+_PROB_JUNTAS = {"1": (1, 0, 0), "12": (0.6, 0.4, 0), "123": (0.5, 0.3, 0.2), "2": (0, 1, 0), "23": (0, 0.5, 0.5),
+                "3": (0, 0, 1)}
+# dupla: distância em graus da escala (2 = 3ª, 4 = 5ª, 5 = 6ª, 7 = 8ª…) e peso
+_DUPLAS = {2: 3.0, 4: 2.0, 5: 1.5, 7: 1.2, 3: 1.0, 1: 0.5, 6: 0.4}
+# tripla: tríade da escala no estado fundamental (0-2-4), 1ª inversão (0-2-5) e 2ª inversão (0-3-5)
+_TRIPLAS = {(0, 2, 4): 3.0, (0, 2, 5): 1.5, (0, 3, 5): 1.5}
+
+
+def juntar_notas(nomes: list[str], juntas: str, de: int, ate: int, armadura: str = "C", rng=None) -> list[str]:
+    """Transforma parte das notas sorteadas em duplas/triplas (notas tocadas juntas), sempre dentro da
+    escala da armadura e da faixa. A nota sorteada é a de baixo do grupo (ou a de cima, se não couber).
+    Devolve tokens sem duração: "C4" ou "[C4,E4]" / "[C4,E4,G4]". Nota com acidente solto fica sozinha."""
+    juntas = juntas if juntas in _PROB_JUNTAS else "1"
+    if juntas == "1":
+        return list(nomes)
+    rng = rng or random.Random()
+    escala = notas_da_faixa(de, ate, armadura)
+    idx = {nome: k for k, (_m, nome) in enumerate(escala)}
+    p1, p2, p3 = _PROB_JUNTAS[juntas]
+
+    def grupo(i, offs):
+        for sinal in (1, -1):                       # para cima a partir da sorteada; se não couber, para baixo
+            ks = sorted(i + sinal * o for o in offs) if sinal > 0 else sorted(i - (max(offs) - o) for o in offs)
+            if ks[0] >= 0 and ks[-1] < len(escala):
+                return "[" + ",".join(escala[k][1] for k in ks) + "]"
+        return None
+
+    out, juntou = [], False
+    for k, nome in enumerate(nomes):
+        tam = rng.choices((1, 2, 3), (p1, p2, p3))[0]
+        if not juntou and k == len(nomes) - 1 and p1 < 1:      # garante ao menos um grupo
+            tam = 2 if p2 >= p3 else 3
+        tok = None
+        if tam > 1 and nome in idx:
+            formas = {(0, d): w for d, w in _DUPLAS.items()} if tam == 2 else dict(_TRIPLAS)
+            while formas and not tok:                # sorteia outra forma se esta não couber na faixa
+                offs = rng.choices(list(formas), list(formas.values()))[0]
+                tok = grupo(idx[nome], offs)
+                formas.pop(offs)
+        if tok and p1 == 0 and tok == (out[-1] if out else None):  # evita repetir o mesmo grupo seguido
+            alt = grupo(idx[nome], (0, 2)) if tam == 2 else grupo(idx[nome], (0, 2, 4))
+            tok = alt or tok
+        juntou = juntou or bool(tok)
+        out.append(tok or nome)
+    return out
 
 
 # ----------------------------------------------------------------- exercício tirado de música do catálogo
@@ -475,7 +531,7 @@ def exercicio_da_musica(fonte: dict, modo: str = "leitura", bpm: float = 60) -> 
         ns = [dict(base, b=n["b"], d=n["d"], p=n["p"], nome=n["nome"], mao=n["mao"]) for n in notas]
         ex = _finalizar({"tipo": "leitura", "titulo": f"{t['titulo']} — ♩={bpm:g}", "compasso": t["compasso"],
                          "bpm": bpm, "notas": ns, "avisos": [], "armadura": t["armadura"], "nivel": None,
-                         "criterios": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85}})
+                         "criterios": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}})
     ex["duracao_b"] = max(ex.get("duracao_b") or 0, t["n_compassos"] * bpc) if modo != "notas" else ex["duracao_b"]
     ex["fonte"] = dict(fonte)
     ex["bpm_original"] = t["bpm_original"]

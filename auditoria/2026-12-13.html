@@ -1,0 +1,63 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Auditoria do tutor — 2026-12-13</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;line-height:1.4}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5em;font-size:.92em}td,th{border:1px solid #bbb;padding:.4em;vertical-align:top}
+th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color:#c60}.g{color:#070}</style></head><body>
+<h1>Auditoria de conformidade — 2ª etapa — 2026-12-13</h1>
+<p>Escopo: as mudanças desde a auditoria anterior (commits <code>e5702b9..de58296</code>: 16 commits, 41 arquivos, +7131 linhas: teoria no piano, canal professor→página, transcrever, comparar, memória <code>memoria.db</code>, resumo da aula, busca local) e uma nova passada no resto.
+<b>A pedido do aluno, nada foi corrigido nesta etapa: só listado.</b> Nenhum arquivo do tutor, de <code>musicas/</code> ou das memórias foi alterado; nenhum commit.</p>
+<p><b>Resumo:</b> <span class="r">🔴 Urgente: 2</span> · <span class="o">🟠 Importante: 4</span> · <span class="g">🟢 Melhoria: 6</span></p>
+
+<h2>O que está conforme (verificado)</h2>
+<ul>
+<li><code>./verificar.sh</code>: <code>testes.py</code> <b>67/67</b>, <code>node web/testes.js</code> <b>17/17</b>, <code>./piano planos --validar</code> → "planos válidos" (4 planos).</li>
+<li><code>.venv-busca/bin/python scripts/testes_busca.py</code> → <b>5/5</b>, inclusive <code>t_rede_bloqueada_indexar_e_buscar</code> e <code>t_nada_proibido_no_indice</code>.</li>
+<li><b>Nada sai da máquina:</b> <code>scripts/busca.py:21-25</code> liga <code>HF_HUB_OFFLINE</code>, <code>TRANSFORMERS_OFFLINE</code>, <code>HF_HUB_DISABLE_TELEMETRY</code>, <code>DO_NOT_TRACK</code> antes de qualquer import; modelo carregado com <code>local_files_only=True</code> (busca.py:222). Nenhuma URL nem chamada de rede no código novo. Servidor só em <code>127.0.0.1</code> com checagem de <code>Host</code> (web.py:1239-1267, 1580). Página sem CDN/fontes externas.</li>
+<li><b>Docs × código:</b> todos os <code>./piano &lt;cmd&gt; [sub] --opção</code> citados em CLAUDE.md, README.md, processo-aula.md, ementa.md, _modelo.md e memórias existem no <code>-h</code> correspondente (checagem automática, 0 divergências). Todos os comandos novos (<code>memoria reconstruir historico perfil-erros aulas resumo-aula comparar transcrever professor teoria indexar buscar</code>) estão documentados.</li>
+<li><b>Catálogo × musicas/:</b> 65 MIDIs, 65 no catálogo, 65 em <code>catalogo/pecas/</code>, 0 faltando, 0 órfãos.</li>
+<li><b>ementa × habilidades.json × planos:</b> toda habilidade aparece na semana certa da ementa (incl. TEO-01/02 novos); a ementa não cita ID inexistente; nenhuma habilidade usada em planos, peças, scripts ou página falta.</li>
+<li><b><code>progresso.md</code></b> é idêntico ao que <code>progresso.py md</code> gera (regenerado numa cópia, <code>diff</code> vazio).</li>
+<li><b>Gravações de teste:</b> <code>memoria.py:29</code> ignora <code>_testes</code>; <code>gravacoes/</code> só tem <code>_testes/</code>. Nenhuma aula registrada ainda (progresso sem aulas, <code>historico/</code> só com o modelo): conforme.</li>
+<li><code>historico/_modelo.md</code> fora do índice da busca (busca.py:86); documentos do software ficam como <code>--tipo projeto</code>, fora da busca padrão (conforme CLAUDE.md).</li>
+<li>Python do Windows em config.json existe; <code>MEMORY.md</code> tem 6 entradas para 6 arquivos.</li>
+</ul>
+
+<h2 class="r">🔴 Urgente (não corrigido — só listado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
+<tr><td>U1</td><td>O resumo automático da aula grava o <b>texto do modelo</b> como se fosse "dito na aula" quando uma linha do histórico não é preenchida → registro errado em <code>historico/resumos/</code>, na memória e no índice da busca.</td>
+<td>Rodei <code>resumo_aula._do_historico</code> numa cópia do <code>_modelo.md</code> sem preencher: <code>"macro": "`Semana N · X/Y objetivos centrais fechados` — o que falta e a previsão."</code>, <code>"ritmo": "no ritmo | adiantado | atrasado 1 semana | …"</code>, <code>"decisoes": "manter a semana, subir ♩, trocar peça):"</code>. O filtro só descarta "..." e "o que fechou"; em "Decisões (ex.: …):" a regex corta no ":" de "ex.:".</td>
+<td>scripts/resumo_aula.py:43-54; historico/_modelo.md (seções Objetivos e Observações)</td>
+<td>Ou o parser ignora linhas iguais às do modelo (comparar com <code>_modelo.md</code>) e corta no último ":" do rótulo; ou o modelo usa linhas vazias (<code>- Macro:</code>) com a explicação num comentário <code>&lt;!-- --&gt;</code>. Teste novo: modelo não preenchido → resumo sem campos.</td></tr>
+<tr><td>U2</td><td><code>./piano progresso hoje</code> ainda procura e imprime <b>"Dever de casa passado"</b> — conceito que o processo aboliu; e não mostra o que o processo quer no começo da aula (testes a frio previstos na "Próxima aula" do histórico). Hoje está latente (o modelo não tem mais a seção), por isso não quebra a aula; mas contradiz <code>processo-aula.md</code>:9.</td>
+<td><code>def dever_de_casa(p)</code> com regex <code>^##\s*Dever de casa</code>; <code>print(f"\n## Dever de casa passado ({h.name})…")</code>.</td>
+<td>scripts/progresso.py:123-146</td>
+<td>Trocar por <code>proxima_aula(p)</code> que extrai a seção "## Próxima aula" (testes a frio previstos, assunto previsto) e imprime "Previsto na última aula".</td></tr>
+</table>
+
+<h2 class="o">🟠 Importante</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
+<tr><td>I1</td><td>Latência continua não calibrada (combinado: <code>./piano calibrar</code> no começo da 1ª aula, que ainda não houve).</td><td><code>"latencia_ms": {"som": 0, "piano": 0, "visual": 0}</code></td><td>config.json:7-11</td><td>Manter o combinado.</td></tr>
+<tr><td>I2</td><td>Piano não aparece no Windows; <code>./piano portas --teste 5</code> impossível.</td><td><code>./piano portas</code> → ENTRADA "(nenhuma — o piano está ligado…)"; SAÍDA só "[0] Microsoft GS Wavetable Synth 0".</td><td>config.json:3-4 ("Digital Piano")</td><td>Ligar o piano/USB antes de abrir a página.</td></tr>
+<tr><td>I3</td><td><code>.servidor.json</code> velho: aponta para uma página que não responde mais.</td><td><code>{"porta": 8765, "pid": 7156, "simulado": false}</code>; <code>curl 127.0.0.1:8765/api/info</code> → sem resposta.</td><td>tutor/.servidor.json</td><td>Os comandos saíram direto (funcionou), mas vale a página apagar o marcador ao sair e os comandos descartarem marcador cujo servidor não responde, com aviso.</td></tr>
+<tr><td>I4</td><td><code>prompts/gravacao-da-aula.md</code> manda ler a seção "⚠️ A implementar" e implementar a gravação — já implementada; se for reusado leva a refazer o que existe. O mapa da pasta o lista como prompt de manutenção vigente.</td><td>"…(seção "Gravação da aula", marcada como "⚠️ A implementar")"</td><td>prompts/gravacao-da-aula.md:4,48; CLAUDE.md (mapa, linha <code>prompts/</code>)</td><td>Mover para <code>prompts/feitos/</code> ou marcar "executado em 2026-12-12" no topo.</td></tr>
+</table>
+
+<h2 class="g">🟢 Melhoria</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Sugestão</th></tr>
+<tr><td>M1</td><td>CLAUDE.md lista os comandos que rodam no Windows sem <code>professor</code>.</td><td>CLAUDE.md "(<code>portas calibrar … aula teoria</code>)" × <code>piano</code>:12 inclui <code>professor</code>.</td><td>CLAUDE.md (seção "Como os exercícios rodam"); piano:12</td><td>Acrescentar <code>professor</code>.</td></tr>
+<tr><td>M2</td><td>CLAUDE.md "Problemas comuns" manda rodar dois testes; existe <code>./verificar.sh</code> que roda tudo, não citado.</td><td>verificar.sh:1-8</td><td>CLAUDE.md (Problemas comuns)</td><td>Citar <code>./verificar.sh</code> e os testes da busca na venv.</td></tr>
+<tr><td>M3</td><td><code>python3 scripts/testes_busca.py</code> (Python do sistema) dá <b>0/5</b> sem dizer que precisa da venv; com a venv, 5/5.</td><td>"FALHOU t_reconstruir_indice_da_o_mesmo_resultado … 0/5 testes da busca passaram."</td><td>scripts/testes_busca.py:2</td><td>Abortar com "rode com .venv-busca/bin/python" quando faltar sentence-transformers.</td></tr>
+<tr><td>M4</td><td>Mapa da pasta cita <code>anotacoes/</code> (não existe ainda) e não cita <code>verificar.sh</code>, <code>analise-lacunas-2026-12-12.md</code>, <code>plano-implementacao-semanas-1-4.md</code>, <code>plano-memoria-rag.md</code>, <code>requirements-busca.txt</code>.</td><td><code>ls tutor/</code></td><td>CLAUDE.md (Mapa da pasta)</td><td>Acrescentar; ou mover os planos de software para <code>docs/</code>.</td></tr>
+<tr><td>M5</td><td>Memórias não falam das novidades (canal <code>professor</code>, memória/busca, venv da busca, <code>perfil-erros</code>); não contradizem, só estão incompletas.</td><td>memory/tutor-piano-gotchas.md, processo-aula.md (sem menção)</td><td>~/.claude/projects/…/memory/</td><td>Acrescentar uma linha em <code>tutor-piano-gotchas</code>: busca só na <code>.venv-busca</code>; página precisa do piano ligado antes; <code>professor aguardar</code> em segundo plano.</td></tr>
+<tr><td>M6</td><td>Planos de exemplo e <code>primeira-leitura-do-sol</code> sem <code>id</code>/<code>aula</code> (o formato permite: id = nome do arquivo, aula null).</td><td><code>exemplo-esc-01-do-maior</code>, <code>exemplo-tec-01-pentacordes</code>: id None, aula None.</td><td>planos/</td><td>Conforme; ao usar numa aula, criar cópia com id datado.</td></tr>
+</table>
+
+<h2>Não verificado</h2>
+<ul>
+<li><b><code>./piano portas --teste 5</code></b> e qualquer coisa com o piano: piano não detectado pelo Windows (ver I2).</li>
+<li><b>Página no navegador</b> (telas novas: teoria, técnica/peça, ouvir/comparar): só pelos testes simulados (67/67 e 17/17); não abri a página.</li>
+<li><b>Pós-aula real</b> (<code>aula encerrar</code> → memória, resumo, índice): só pelos testes; não há aula gravada para conferir de ponta a ponta.</li>
+<li><b>Correção das métricas do avaliador</b> no commit <code>de58296</code> (separar mãos): coberta pelos testes, sem gravação real para comparar.</li>
+<li><b>Origem do modelo</b> em <code>modelos/multilingual-e5-small</code> (471 MB): baixado antes desta auditoria; o uso é offline, mas não conferi como foi baixado.</li>
+<li><code>musicas/</code>: não houve mudança de MIDIs desde a última auditoria segundo o catálogo; o backup anterior (scratchpad) não existe mais, então não deu para fazer <code>diff</code> de LEIAME/_fontes.</li>
+</ul>
+</body></html>

@@ -48,15 +48,9 @@ PASTAS_NUNCA = {"gravacoes", "backups", "logs", "modelos", ".venv-busca", "__pyc
                 "auditoria"}
 TIPOS = ("resumo", "anotacao", "ementa", "musica", "plano", "projeto")
 
-MIGRACAO_INDICE = (3, """
-    CREATE TABLE doc (arquivo TEXT PRIMARY KEY, hash TEXT NOT NULL, tipo TEXT, n_trechos INTEGER);
-    CREATE TABLE trecho (
-        id INTEGER PRIMARY KEY, arquivo TEXT NOT NULL REFERENCES doc(arquivo) ON DELETE CASCADE,
-        secao TEXT, tipo TEXT, nivel INTEGER, data TEXT, texto TEXT NOT NULL);
-    CREATE VIRTUAL TABLE trecho_fts USING fts5(texto, secao, tokenize = 'unicode61 remove_diacritics 2');
-    CREATE TABLE trecho_vec (trecho_id INTEGER PRIMARY KEY REFERENCES trecho(id) ON DELETE CASCADE, vec BLOB);
-""")
-MIGRACOES = M.MIGRACOES + [MIGRACAO_INDICE]
+MIGRACAO_INDICE = next(m for m in M.MIGRACOES if m[0] == 3)   # o índice da busca (vive na lista única)
+MIGRACOES = M.MIGRACOES
+
 
 
 def conectar(raiz: Path):
@@ -87,12 +81,12 @@ def fontes(raiz: Path, musicas: Path):
             out.append((f, "anotacao", None))
     for f in sorted((raiz / "anotacoes").rglob("*.md")) if (raiz / "anotacoes").exists() else []:
         out.append((f, "anotacao", None))
-    for nome, tipo in (("ementa.md", "ementa"), ("processo-aula.md", "ementa"), ("exercicios/habilidades.json", "ementa"),
-                       ("progresso.md", "ementa")):
+    for nome, tipo in (("ementa.md", "ementa"), ("catalogo-habilidades.md", "ementa"), ("processo-aula.md", "ementa"),
+                       ("exercicios/habilidades.json", "ementa"), ("progresso.md", "ementa")):
         if (raiz / nome).exists():
             out.append((raiz / nome, tipo, None))
     for f in sorted(raiz.glob("*.md")):
-        if f.name not in ("ementa.md", "processo-aula.md", "progresso.md"):
+        if f.name not in ("ementa.md", "catalogo-habilidades.md", "processo-aula.md", "progresso.md"):
             out.append((f, "projeto", None))
     for f in sorted((raiz / "planos").glob("*.json")) if (raiz / "planos").exists() else []:
         out.append((f, "plano", None))
@@ -174,7 +168,7 @@ def trechos_de(f: Path, tipo: str):
     d = json.loads(f.read_text(encoding="utf-8"))
     if nome == "habilidades.json":
         return [(f"{k} — {v.get('nome', '')}",
-                 f"{k}: {v.get('nome', '')}. Área {v.get('area', '?')}, semana {v.get('semana', '?')}. "
+                 f"{k}: {v.get('nome', '')}. Área {v.get('area', '?')}, nível {v.get('nivel', '?')}. "
                  f"Critério: {v.get('criterio', '')}. Treino: {'; '.join(v.get('treino') or [])}.")
                 for k, v in d.items() if isinstance(v, dict)]
     if nome == "catalogo.json":

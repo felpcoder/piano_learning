@@ -10,7 +10,7 @@ você só reporta.
 - O exercício pedido é a régua (ver memória `avaliador-rigoroso`): nada de "quase" ao julgar se algo está conforme.
 
 ## Escopo
-1. **`tutor/`** inteiro: `CLAUDE.md`, `processo-aula.md`, `README.md`, `ementa.md`, `config.json`, `piano`,
+1. **`tutor/`** inteiro: `CLAUDE.md`, `processo-aula.md`, `README.md`, `catalogo-habilidades.md`, `ementa.md`/`ementa.json` (se já existirem), `config.json`, `piano`,
    `scripts/*.py`, `web/*`, `exercicios/` (habilidades, peças, técnica), `planos/`, `catalogo/`,
    `progresso.json`/`progresso.md`, `historico/` (incl. `_modelo.md`), `gravacoes/`, `prompts/`.
 2. **`musicas/`** (só leitura): níveis `0_iniciante 1_facil 2_medio 3_dificil 4_especialista`, `LEIAME.md`,
@@ -30,7 +30,7 @@ você só reporta.
 - `catalogo/catalogo.json` + `catalogo/pecas/` refletem a pasta `musicas/` **atual** (todas as peças, todos os
   níveis, sem órfãos). **`0_iniciante` é nível oficial** e deve ser reconhecido pelo catálogo, pelos filtros
   (`--nivel`), pelos docs e pela escadinha (começar por ele).
-- `exercicios/habilidades.json` × `ementa.md` × `progresso.json`/`progresso.md`: mesmos IDs, semanas e
+- `exercicios/habilidades.json` × `catalogo-habilidades.md` × `ementa.json` × `progresso.json`/`progresso.md`: mesmos IDs, níveis/semanas e
   critérios; toda `habilidade` citada em planos e peças existe (ex.: `LEI-PV1` usada nos planos).
 - `planos/*.json` validam (`./piano planos --validar`), apontam para fontes/trechos que existem e seguem o formato
   descrito no topo de `scripts/planos.py` (campo `aula`, ids).

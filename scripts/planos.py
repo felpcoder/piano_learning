@@ -4,13 +4,21 @@ Arquivo `planos/<id>.json`:
 {
   "id": "2026-12-15-leitura-do-sol",          (opcional: padrão = nome do arquivo)
   "titulo": "Leitura Dó–Sol com semínimas",
-  "aula": "2026-12-15",                       (data da aula em historico/; null = sem aula)
+  "aula": "aula 2 - 20261215",                (opcional: id da aula, "aula N - AAAAMMDD"; sem ela, a sessão vai
+                                               para a aula gravando na hora; com ela, vale esta mesmo com outra gravando)
   "habilidade": "LEI-PV1",                    (opcional)
   "degrau": "D2",                             (opcional: D1–D5 da escada de saturação; vale para as etapas
                                                que não tiverem o seu; sem ele fica "não informado")
   "comentario": "Texto do professor mostrado antes de começar.",
   "etapas": [
     {"titulo": "Aquecimento", "comentario": "...",
+     "conduta": "ensino",                     (ensino | primeira_vista | a_frio | aquecimento — conduta-exercicios.md;
+                                               padrão ensino; "primeira_vista": true = sinônimo antigo)
+     "explicacao": "...", "instrucoes": ["...", "..."],   (opcionais: troca o texto
+                                               "O que é / Como fazer" que aparece antes da partitura)
+     "lembretes": ["...", "..."],             (opcional: frases curtas que ficam à vista até durante a rodada)
+     "teoria": "...",                         (opcional: explicação teórica, recolhida em "📖 Teoria";
+                                               aceita **negrito**, linhas "- item" e quebras de linha)
      "exercicio": {"modo": "notas", "de": "C4", "ate": "G4", "n": 8},
      "rodadas": 2, "min_aprovadas": 1},
     {"titulo": "Leitura", "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "bpm": 60},
@@ -21,8 +29,9 @@ Arquivo `planos/<id>.json`:
   ],
   "aceite": {"todas_etapas": true}            (ou {"min_etapas": 2}; opcional "pct_rodadas_min": 80)
 }
-`exercicio` usa os mesmos campos da página: modo (leitura|notas|ritmo), faixa ou de/ate, acidentes,
-nivel, saltos, compasso, compassos, n, bpm, partitura, armadura.
+`exercicio` usa os mesmos campos da página: modo (leitura|notas|ritmo), faixa ou de/ate, acidentes
+(nenhum|alguns|G|D|A|E|F|Bb|Eb), juntas (1 soltas|12 algumas duplas|123 duplas e triplas|2 só duplas|23|3 só triplas),
+nivel, saltos (1–7 graus: 2 = 3ª, 4 = 5ª, 7 = 8ª), compasso, compassos, n, bpm, partitura, armadura.
 Exercícios de tocar (os mesmos do terminal):
   {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"}   (escala … | acordes …)
   {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD", "bpm": 60}
@@ -36,6 +45,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import date
 from pathlib import Path
 
@@ -58,6 +68,9 @@ def normalizar(p: dict, ident: str | None = None) -> dict:
         e.setdefault("titulo", f"Etapa {k + 1}")
         e.setdefault("comentario", "")
         e["exercicio"] = dict(e.get("exercicio") or {})
+        e["conduta"] = conduta_de(e)
+        if e["conduta"] == "a_frio":
+            e.setdefault("rodadas", 1)                   # a frio: uma tentativa (validar recusa outra coisa)
         if e.get("andamento"):
             problemas = erros_andamento(e["andamento"])
             if problemas:
@@ -137,6 +150,49 @@ def carregar(ident: str) -> dict:
 
 
 DEGRAUS = ("D1", "D2", "D3", "D4", "D5")
+CONDUTAS = ("ensino", "primeira_vista", "a_frio", "aquecimento")     # conduta-exercicios.md
+MODOS_PRIMEIRA_VISTA = ("leitura", "notas", "ritmo")
+
+
+def conduta_de(e: dict) -> str:
+    """Conduta de uma etapa (ou do exercício dentro dela). Sem nada → ensino. "primeira_vista": true = sinônimo."""
+    ex = e.get("exercicio") if isinstance(e.get("exercicio"), dict) else {}
+    c = e.get("conduta") or ex.get("conduta")
+    if c:
+        return str(c)
+    if e.get("primeira_vista") or ex.get("primeira_vista"):
+        return "primeira_vista"
+    return "ensino"
+
+
+def erros_conduta(e: dict, k: int) -> list[str]:
+    c, modo, ex = e["conduta"], e["exercicio"].get("modo", "leitura"), e["exercicio"]
+    if c not in CONDUTAS:
+        return [f"etapa {k + 1}: conduta '{c}' inválida (use {', '.join(CONDUTAS)})"]
+    erros = []
+    if c == "a_frio":
+        if e.get("ate_aprovar") or e.get("andamento") or e.get("rodadas") != 1:
+            erros.append(f"etapa {k + 1}: conduta a_frio é UMA tentativa — rodadas = 1, sem ate_aprovar nem andamento")
+    if c == "primeira_vista":
+        if modo not in MODOS_PRIMEIRA_VISTA:
+            erros.append(f"etapa {k + 1}: primeira_vista só em {', '.join(MODOS_PRIMEIRA_VISTA)} (partitura gerada "
+                         f"ou trecho de música), não em '{modo}'")
+        if ex.get("semente") is not None:
+            erros.append(f"etapa {k + 1}: primeira_vista não aceita 'semente' fixa (cada rodada sorteia partitura nova)")
+        if (ex.get("fonte") or ex.get("partitura")) and (e.get("ate_aprovar") or e.get("max_rodadas", 1) > 1):
+            erros.append(f"etapa {k + 1}: primeira_vista com trecho fixo ('fonte'/'partitura') repete a mesma "
+                         "partitura entre rodadas — use 1 rodada (ou uma etapa por trecho)")
+    return erros
+
+
+def avisos(p: dict) -> list[str]:
+    """Avisos da validação (não impedem o plano)."""
+    out = []
+    for k, e in enumerate(p["etapas"]):
+        if (e.get("degrau") or p.get("degrau")) == "D5" and e.get("conduta") != "a_frio":
+            out.append(f"etapa {k + 1} ({e['titulo']}): degrau D5 sem conduta a_frio — o teste de retenção vale "
+                       "a frio (conduta-exercicios.md)")
+    return out
 
 
 def validar(p: dict, construir) -> list[str]:
@@ -144,8 +200,8 @@ def validar(p: dict, construir) -> list[str]:
     erros = []
     if not p["etapas"]:
         erros.append("sem etapas")
-    if p.get("aula") and not _data_ok(p["aula"]):
-        erros.append(f"aula '{p['aula']}' não é uma data AAAA-MM-DD")
+    if p.get("aula") and not aula_ok(p["aula"]):
+        erros.append(f"aula '{p['aula']}' não é um id de aula ({FORMATO_AULA})")
     if p.get("degrau") is not None and p["degrau"] not in DEGRAUS:
         erros.append(f"degrau '{p['degrau']}' inválido (use {', '.join(DEGRAUS)})")
     for k, e in enumerate(p["etapas"]):
@@ -165,6 +221,7 @@ def validar(p: dict, construir) -> list[str]:
             erros += [f"etapa {k + 1}: {m}" for m in erros_andamento(e["andamento"])]
         if e.get("degrau") is not None and e["degrau"] not in DEGRAUS:
             erros.append(f"etapa {k + 1}: degrau '{e['degrau']}' inválido (use {', '.join(DEGRAUS)})")
+        erros += erros_conduta(e, k)
         if e["min_aprovadas"] > e["max_rodadas"]:
             erros.append(f"etapa {k + 1}: min_aprovadas > rodadas")
     return erros
@@ -199,7 +256,9 @@ def dificuldade(ex: dict) -> float:
     d = 1.0
     nivel = int(ex.get("nivel") or 1)
     d += 0.05 * (nivel - 1)
-    d += {"alguns": 0.25, "G": 0.15, "F": 0.15, "D": 0.2}.get(ex.get("acidentes") or "nenhum", 0.0)
+    d += {"alguns": 0.25, "G": 0.15, "F": 0.15, "D": 0.2, "A": 0.25, "Bb": 0.25, "E": 0.3, "Eb": 0.3}.get(
+        ex.get("acidentes") or "nenhum", 0.0)
+    d += {"12": 0.15, "123": 0.25, "2": 0.3, "23": 0.4, "3": 0.45}.get(str(ex.get("juntas") or "1"), 0.0)
     d += 0.08 * max(0, int(ex.get("saltos") or 2) - 2)
     faixa = ex.get("faixa") or ""
     if "dupla" in faixa or "ampla" in faixa:
@@ -410,12 +469,89 @@ def listar() -> list[dict]:
                                     None),
                     "aprovado_alguma_vez": any(x["aprovado"] for x in ex_p)})
     # pendentes primeiro, depois por aula (mais nova primeiro)
-    out.sort(key=lambda x: (bool(x.get("aprovado_alguma_vez")), -(int((x.get("aula") or "0").replace("-", "")
-                                                                         or 0)), x["id"]))
+    out.sort(key=lambda x: (bool(x.get("aprovado_alguma_vez")), -(numero_aula(x.get("aula")) or 0), x["id"]))
     return out
 
 
-def aulas() -> list[str]:
-    datas = {f.stem for f in HIST.glob("*.md") if _data_ok(f.stem)}
-    datas.add(date.today().isoformat())
-    return sorted(datas, reverse=True)
+# ----------------------------------------------------------------- id da aula
+# Cada aula tem um id "aula N - AAAAMMDD": N = nº da aula (1ª, 2ª…, contando só as que valem como aula) e a data
+# em que ela começou. É o que vai no campo "aula" de sessões, rodadas e planos. Fica no .json da gravação da aula
+# (gravacoes/AAAA-MM-DD/aula-HHMM.json, campo "id"), dado na hora em que ela começa a gravar.
+FORMATO_AULA = '"aula N - AAAAMMDD"'
+_ID_AULA = re.compile(r"^aula (\d+) - (\d{8})$")
+
+
+def aula_ok(s) -> bool:
+    m = _ID_AULA.match(s or "") if isinstance(s, str) else None
+    if not m:
+        return False
+    try:
+        date(int(m[2][:4]), int(m[2][4:6]), int(m[2][6:]))
+        return True
+    except ValueError:
+        return False
+
+
+def numero_aula(s) -> int | None:
+    m = _ID_AULA.match(s or "") if isinstance(s, str) else None
+    return int(m[1]) if m else None
+
+
+def id_aula(n: int, dia) -> str:
+    return f"aula {n} - {dia:%Y%m%d}"
+
+
+def aula_nao_conta(d: dict) -> bool:
+    """Aula que não conta como aula (não ganha número, nem entra em aulas/memória/resumo/"última aula"):
+    interrompida sem nenhuma nota ("vazia") ou descartada pelo professor (tentativa que não era a aula)."""
+    if d.get("vazia") or d.get("descartada"):
+        return True
+    return d.get("estado") == "interrompida" and (d.get("resumo") or {}).get("notas") == 0
+
+
+def aulas_gravadas(grav: Path | None = None, raiz: Path | None = None) -> list[dict]:
+    """As aulas que contam, da mais antiga para a mais nova: [{"id", "arquivo", "inicio"}]. A gravando conta.
+    `grav`/`raiz`: as pastas do piano.py (P.GRAV/P.RAIZ), que os testes trocam."""
+    grav, raiz = grav or GRAV, raiz or RAIZ
+    arqs = set(grav.glob("*/aula-*.json")) | {j.with_suffix(".json") for j in grav.glob("*/aula-*.jsonl")}
+    out = []
+    for f in arqs:
+        if f.parent.name.startswith("_"):
+            continue
+        d = None
+        if f.exists():
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                d = None
+        if d is None:                                   # só o .jsonl (aula que acabou de começar): o cabeçalho
+            try:
+                d = json.loads(f.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()[0])
+                d.setdefault("estado", "gravando")
+            except Exception:
+                continue
+        if d.get("tipo", "aula") != "aula" or aula_nao_conta(d):
+            continue
+        out.append({"id": d.get("id"), "arquivo": f.relative_to(raiz).as_posix(),
+                    "inicio": d.get("inicio") or f"{f.parent.name}T{f.stem[5:7]}:{f.stem[7:9]}"})
+    out.sort(key=lambda a: a["inicio"])
+    for k, a in enumerate(out, 1):                     # gravações antigas sem "id": numeradas pela ordem
+        if not a["id"]:
+            a["id"] = id_aula(k, date.fromisoformat(a["inicio"][:10]))
+    return out
+
+
+def proximo_id_aula(dia=None, grav: Path | None = None, raiz: Path | None = None) -> str:
+    gs = aulas_gravadas(grav, raiz)
+    n = max([numero_aula(a["id"]) or 0 for a in gs] + [len(gs)]) + 1
+    return id_aula(n, dia or date.today())
+
+
+def aulas(grav: Path | None = None, raiz: Path | None = None) -> list[str]:
+    """Opções do seletor "aula" da página: as aulas gravadas (mais nova primeiro) + a próxima, se não for hoje
+    a mais nova (para marcar algo antes de ligar a gravação)."""
+    ids = [a["id"] for a in aulas_gravadas(grav, raiz)][::-1]
+    hoje = f"{date.today():%Y%m%d}"
+    if not ids or not ids[0].endswith(hoje):
+        ids.insert(0, proximo_id_aula(None, grav, raiz))
+    return ids

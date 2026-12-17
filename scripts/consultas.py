@@ -69,7 +69,8 @@ def historico(con, exercicio=None, habilidade=None, n=10) -> dict:
     tent = [{"quando": r["quando"], "arquivo": r["arquivo"], "aprovado": bool(r["aprovado"]), "bpm": r["bpm_alvo"],
              "precisao_pct": r["precisao_pct"], "desvio_medio_ms": r["desvio_medio_ms"],
              "assincronia_ms": r["assincronia_ms"], "hesitacoes": r["hesitacoes"], "acerto_pct": r["acerto_pct"],
-             "degrau": r["degrau"], "exercicio": r["exercicio"]} for r in rows]
+             "degrau": r["degrau"], "exercicio": r["exercicio"], "conduta": _col(r, "conduta"),
+             "conduta_ok": _col(r, "conduta_ok"), "conduta_motivo": _col(r, "conduta_motivo")} for r in rows]
     aprov = [t for t in tent if t["aprovado"]]
     melhor = max(aprov, key=lambda t: (t["bpm"] or 0, -(t["desvio_medio_ms"] or 1e9))) if aprov else None
     tend = [_tendencia([t["precisao_pct"] for t in tent], "precisao_pct", False),
@@ -90,7 +91,28 @@ def historico(con, exercicio=None, habilidade=None, n=10) -> dict:
             onde.append({"compasso": r["compasso"], "mao": r["mao"], "tipo": r["tipo"], "contexto": r["contexto"],
                          "tentativas": r["n"], "de": len(ids)})
     return {"titulo": titulo, "n": len(tent), "aprovadas": len(aprov), "melhor": melhor, "tendencias": tend,
-            "onde_erra": onde, "tentativas": tent[-n:], "suficiente": len(tent) >= MIN_AMOSTRAS}
+            "onde_erra": onde, "tentativas": tent[-n:], "suficiente": len(tent) >= MIN_AMOSTRAS,
+            "retencao": retencao(tent)}
+
+
+def _col(r, k):
+    try:
+        return r[k]
+    except (IndexError, KeyError):
+        return None
+
+
+def retencao(tent) -> dict | None:
+    """Testes de retenção (D5 / conduta a_frio). A frio com a conduta violada NÃO conta como D5."""
+    d5 = [t for t in tent if t.get("degrau") == "D5" or t.get("conduta") == "a_frio"]
+    if not d5:
+        return None
+    fora = [{"quando": t["quando"], "motivo": t["conduta_motivo"] or "conduta a frio violada"}
+            for t in d5 if t.get("conduta") == "a_frio" and t.get("conduta_ok") == 0]
+    validas = [t for t in d5 if not (t.get("conduta") == "a_frio" and t.get("conduta_ok") == 0)]
+    return {"validas": len(validas), "aprovadas": sum(1 for t in validas if t["aprovado"]), "fora": fora,
+            "sem_conduta": sum(1 for t in validas if not t.get("conduta")),
+            "status": "ok" if validas else "dados insuficientes para retenção"}
 
 
 def texto_historico(h: dict) -> str:
@@ -117,6 +139,15 @@ def texto_historico(h: dict) -> str:
         ctx = o["contexto"] if o["contexto"] and o["contexto"] not in tipo else ""
         L.append(f"  onde: {lugar} {o['mao'] or ''} {tipo}{' (' + ctx + ')' if ctx else ''}"
                  f" — em {o['tentativas']} de {o['de']} tentativas")
+    rt = h.get("retencao")
+    if rt:
+        if rt["validas"]:
+            L.append(f"  retenção (D5 a frio): {rt['aprovadas']}/{rt['validas']} aprovada(s)"
+                     + (f" ({rt['sem_conduta']} sem conduta informada)" if rt["sem_conduta"] else ""))
+        else:
+            L.append("  retenção (D5): dados insuficientes para retenção")
+        for f in rt["fora"]:
+            L.append(f"  não conta como D5: {f['quando'][:16].replace('T', ' ')} — {f['motivo']}")
     L.append("  últimas: " + " ".join(("✓" if t["aprovado"] else "✗") + (f"{t['bpm']:g}" if t["bpm"] else "")
                                       for t in h["tentativas"]))
     return "\n".join(L)

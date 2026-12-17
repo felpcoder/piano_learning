@@ -16,7 +16,8 @@ Arquivos da aula (`gravacoes/AAAA-MM-DD/`):
 - `aula-HHMM.jsonl` — escrito a cada ~1 s enquanto a aula grava (1ª linha = cabeçalho; depois
   `{"k": "ev", ...}` e `{"k": "marca", ...}`). É o que salva a aula se o processo cair. Some no fechamento.
 - `aula-HHMM.json` — a aula consolidada (reescrita a cada ~15 s e no fim):
-  `{"tipo": "aula", "estado": "gravando|encerrada|interrompida", "inicio", "fim", "duracao_s", "porta",
+  `{"tipo": "aula", "id": "aula N - AAAAMMDD", "estado": "gravando|encerrada|interrompida", "inicio", "fim",
+    "duracao_s", "porta",
     "eventos": [{"t", "tipo", "nota", "vel", "canal"} | {"t", "tipo": "cc", "cc", "valor"}],
     "marcas": [{"t", "hora", "tipo", ...}], "resumo": {...}}` com `t` = segundos desde o início da aula.
   Marcas: `aula_inicio`, `exercicio_inicio` (rotulo, origem), `exercicio_fim` (arquivo, aprovado),
@@ -44,6 +45,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import piano as P  # noqa: E402
+import planos as PL  # noqa: E402
 from midi_io import BaseEntrada, SemPiano  # noqa: E402
 from teoria import nome_pt  # noqa: E402
 
@@ -51,6 +53,12 @@ FLUSH_S = 1.0          # jsonl
 JSON_S = 15.0          # reescreve o .json consolidado
 TERMINAL_VIVO_S = 5.0  # sem long-poll por mais que isso = o comando de terminal sumiu
 ACORDE_S = 0.035       # ataques mais próximos que isso = um acorde (na leitura do trecho)
+
+
+def aula_vazia(d: dict) -> bool:
+    """Aula interrompida sem nenhuma nota (ou descartada pelo professor): o arquivo fica, mas não conta como aula
+    (./piano aulas, memória, resumo, "última aula", número da aula). Vale também para gravações antigas."""
+    return PL.aula_nao_conta(d)
 
 
 def estado_servidor() -> Path:
@@ -111,6 +119,7 @@ class GravacaoAula:
             k += 1
         self.base = base
         self.inicio = agora
+        self.id = PL.proximo_id_aula(agora.date(), P.GRAV, P.RAIZ)       # "aula N - AAAAMMDD": vai no "aula" das sessões
         self.perf0 = time.perf_counter()
         self.porta = porta
         self.estado = "gravando"
@@ -122,7 +131,7 @@ class GravacaoAula:
         self._ult_json = 0.0
         self._parar = threading.Event()
         self._jsonl = open(base.with_suffix(".jsonl"), "a", encoding="utf-8", newline="\n")
-        self._jsonl.write(json.dumps({"k": "cabecalho", "versao": 1, "tipo": "aula",
+        self._jsonl.write(json.dumps({"k": "cabecalho", "versao": 1, "tipo": "aula", "id": self.id,
                                       "inicio": agora.isoformat(timespec="milliseconds"), "porta": porta,
                                       "pid": os.getpid()}, ensure_ascii=False) + "\n")
         self._jsonl.flush()
@@ -192,7 +201,7 @@ class GravacaoAula:
             ev, mc, an = list(self.eventos), list(self.marcas), self._ancoras_iso()
         return montar_dados(self.inicio, self.porta, ev, mc, self.estado,
                             fim=None if self.estado == "gravando" else datetime.now(),
-                            duracao_s=self.t(), ancoras=an)
+                            duracao_s=self.t(), ancoras=an, id=self.id)
 
     def salvar_json(self, dados: dict | None = None):
         dados = dados or self.dados()
@@ -211,6 +220,8 @@ class GravacaoAula:
         d = self.dados()
         if motivo:
             d["motivo"] = motivo
+        if aula_vazia(d):
+            d["vazia"] = True
         self.salvar_json(d)
         P.salvar_mid(d["eventos"], self.base.with_suffix(".mid"), None, t_base=0.0)
         self._jsonl.close()
@@ -226,7 +237,8 @@ class GravacaoAula:
             ult = next((e["t"] for e in reversed(self.eventos) if e["tipo"] == "on"), None)
             ult = None if ult is None else self.relogio.hora(ult)
             n_ex = sum(1 for m in self.marcas if m["tipo"] == "exercicio_fim")
-        return {"arquivo": self.arquivo, "inicio": self.inicio.isoformat(timespec="seconds"), "estado": self.estado,
+        return {"arquivo": self.arquivo, "id": self.id, "inicio": self.inicio.isoformat(timespec="seconds"),
+                "estado": self.estado,
                 "decorrido_s": round(self.t(), 1), "notas": n, "exercicios": n_ex,
                 "ultima_nota": ult}
 
@@ -240,7 +252,8 @@ def _gravar_atomico(caminho: Path, dados: dict):
     os.replace(tmp, caminho)
 
 
-def montar_dados(inicio: datetime, porta, eventos, marcas, estado, fim=None, duracao_s=None, ancoras=None) -> dict:
+def montar_dados(inicio: datetime, porta, eventos, marcas, estado, fim=None, duracao_s=None, ancoras=None,
+                 id=None) -> dict:
     ons = [e for e in eventos if e["tipo"] == "on" and e.get("canal") != 9]
     vels = [e["vel"] for e in ons]
     resumo = {"notas": len(ons), "exercicios": sum(1 for m in marcas if m["tipo"] == "exercicio_fim"),
@@ -249,7 +262,7 @@ def montar_dados(inicio: datetime, porta, eventos, marcas, estado, fim=None, dur
               "arquivos_exercicios": [m["arquivo"] for m in marcas if m["tipo"] == "exercicio_fim" and m.get("arquivo")]}
     if duracao_s is None:
         duracao_s = max([e["t"] for e in eventos] + [m["t"] for m in marcas] + [0.0])
-    return {"versao": 1, "tipo": "aula", "estado": estado, "inicio": inicio.isoformat(timespec="milliseconds"),
+    return {"versao": 1, "tipo": "aula", "id": id, "estado": estado, "inicio": inicio.isoformat(timespec="milliseconds"),
             "fim": fim.isoformat(timespec="seconds") if fim else None, "duracao_s": round(duracao_s, 1),
             "porta": porta, "resumo": resumo,
             "ancoras": ancoras or [[0.0, inicio.isoformat(timespec="milliseconds")]],
@@ -275,7 +288,7 @@ def ler_jsonl(caminho: Path) -> dict:
             an.append([x["t"], x["hora"]])
     inicio = datetime.fromisoformat(cab["inicio"]) if cab.get("inicio") else datetime.now()
     return montar_dados(inicio, cab.get("porta"), ev, mc, "gravando",
-                        ancoras=[[0.0, inicio.isoformat(timespec="milliseconds")]] + an)
+                        ancoras=[[0.0, inicio.isoformat(timespec="milliseconds")]] + an, id=cab.get("id"))
 
 
 def carregar_aula(caminho: Path) -> dict:
@@ -305,6 +318,8 @@ def recuperar_interrompidas() -> list[str]:
             d["estado"] = "interrompida"
             d["motivo"] = "a página foi fechada sem encerrar a aula (processo caiu ou foi morto)"
             d["fim"] = None
+            if aula_vazia(d):
+                d["vazia"] = True
             _gravar_atomico(js, d)
             P.salvar_mid(d["eventos"], js.with_suffix(".mid"), None, t_base=0.0)
             jl.unlink()
@@ -320,15 +335,27 @@ def recuperar_interrompidas() -> list[str]:
             continue
         if d.get("estado") == "gravando":
             d["estado"], d["motivo"] = "interrompida", "a página foi fechada sem encerrar a aula"
+            if aula_vazia(d):
+                d["vazia"] = True
             _gravar_atomico(js, d)
             out.append(js.relative_to(P.RAIZ).as_posix())
     return out
 
 
 def ultima_aula() -> Path | None:
-    arqs = sorted(set(P.GRAV.glob("*/aula-*.json")) | {j.with_suffix(".json") for j in P.GRAV.glob("*/aula-*.jsonl")},
-                  key=lambda p: (p.parent.name, p.stem))
-    return arqs[-1] if arqs else None
+    """Última aula gravada (a que está gravando conta; aula vazia não)."""
+    gravando = {j.with_suffix(".json") for j in P.GRAV.glob("*/aula-*.jsonl")}
+    arqs = sorted(set(P.GRAV.glob("*/aula-*.json")) | gravando, key=lambda p: (p.parent.name, p.stem))
+    for a in reversed(arqs):
+        if a in gravando:
+            return a
+        try:
+            if aula_vazia(json.loads(a.read_text(encoding="utf-8"))):
+                continue
+        except Exception:
+            pass
+        return a
+    return None
 
 
 # ================================================================= trecho recente (o que o professor lê)
@@ -403,7 +430,7 @@ def trecho(d: dict, s: float | None = None, desde: str | None = None, ate: str |
               "intervalo_mediano_ms": round(st.median(iois)) if iois else None,
               "extensao": [nome_pt(min(n["nota"] for n in notas)), nome_pt(max(n["nota"] for n in notas))] if notas else None,
               "pedal_baixou": sum(1 for e in pedal if e["valor"] >= 64)}
-    return {"aula": {"arquivo": d.get("arquivo"), "inicio": d["inicio"], "estado": d.get("estado"),
+    return {"aula": {"arquivo": d.get("arquivo"), "id": d.get("id"), "inicio": d["inicio"], "estado": d.get("estado"),
                      "decorrido_s": round(fim_t, 1), "notas_total": sum(1 for e in d["eventos"] if e["tipo"] == "on")},
             "de": hora(de_t), "ate": hora(ate_t), "de_t": round(de_t, 3), "ate_t": round(ate_t, 3),
             "resumo": resumo, "ataques": ataques, "marcas": marcas,
@@ -413,7 +440,7 @@ def trecho(d: dict, s: float | None = None, desde: str | None = None, ate: str |
 def texto_trecho(r: dict) -> str:
     a, rs = r["aula"], r["resumo"]
     ini = datetime.fromisoformat(a["inicio"])
-    lin = [f"Aula {ini:%Y-%m-%d %H:%M} · {a['estado']} · {a['decorrido_s'] / 60:.1f} min · {a['notas_total']} notas no total"
+    lin = [f"{(a.get('id') or 'Aula').capitalize()} · {ini:%Y-%m-%d %H:%M} · {a['estado']} · {a['decorrido_s'] / 60:.1f} min · {a['notas_total']} notas no total"
            + (f" · {a['arquivo']}" if a.get("arquivo") else ""),
            f"Trecho {r['de']} → {r['ate']} ({r['ate_t'] - r['de_t']:.0f} s): {rs['notas']} notas em {rs['ataques']} ataques"]
     if rs["notas"]:
@@ -429,10 +456,14 @@ def texto_trecho(r: dict) -> str:
     if itens:
         lin.append("  hora           Δ ms  notas (velocity, duração s)")
     rotulos = {"aula_inicio": "▶ AULA COMEÇOU", "aula_fim": "■ AULA TERMINOU", "exercicio_inicio": "▶ exercício",
-               "exercicio_fim": "■ exercício salvo", "registro": "· registro salvo", "terminal_abriu": "▷ terminal",
-               "terminal_fechou": "◁ terminal"}
+               "exercicio_fim": "■ exercício salvo", "exercicio_descartado": "□ exercício descartado", "registro": "· registro salvo", "terminal_abriu": "▷ terminal",
+               "terminal_fechou": "◁ terminal", "mensagem": "💬"}
     for _, k, x in itens:
         if k == 0:
+            if x["tipo"] == "mensagem":
+                lin.append(f"  {x['hora']}        💬 {'aluno' if x.get('de') == 'aluno' else 'professor'}"
+                           f" ({x.get('rotulo')}): {x.get('texto')}")
+                continue
             info = " ".join(str(x[c]) for c in ("rotulo", "comando", "origem", "arquivo") if x.get(c))
             ok = x.get("aprovado")
             info += "" if ok is None else (" · ✓ aprovado" if ok else " · ✗ não aprovado")
@@ -460,10 +491,26 @@ class Hub:
         self.seq = 0
         self.aula: GravacaoAula | None = None
         self.terminal: dict | None = None
+        self.ultimo_evento: float | None = None      # time.time() do último evento do piano (sinal)
+        self.tecla_seq = 0                           # quantas vezes a tecla de comando foi tocada (página: Espaço)
+        self.ao_responder = None                     # fn(nome): tecla de resposta ao professor (conversa.py)
 
     def receber(self, ev: dict, perf: float):
+        self.ultimo_evento = time.time()
         a = self.aula
-        if a is not None:
+        if ev.get("resposta"):                       # tecla de resposta ao professor: não é música nem vai ao terminal
+            if ev.get("tipo") == "on" and self.ao_responder:
+                try:
+                    self.ao_responder(ev["resposta"])
+                except Exception:
+                    pass
+            return
+        if ev.get("comando"):                        # tecla de comando: não é música, não entra na aula
+            if ev.get("tipo") == "on" and self.terminal_ativo() is None:
+                with self.cond:
+                    self.tecla_seq += 1              # (com terminal usando o piano, ela é o Enter dele)
+                    self.cond.notify_all()
+        elif a is not None:
             a.evento(ev, perf)
         with self.cond:
             self.seq += 1
@@ -471,6 +518,12 @@ class Hub:
             x.update(seq=self.seq, perf=perf)
             self.buf.append(x)
             self.cond.notify_all()
+
+    def tecla_desde(self, seq: int, espera: float) -> int:
+        """Long-poll da página: espera a tecla de comando passar de `seq` (ou o tempo acabar)."""
+        with self.cond:
+            self.cond.wait_for(lambda: self.tecla_seq > seq, timeout=max(0.0, min(espera, 25.0)))
+            return self.tecla_seq
 
     def desde(self, seq: int, espera: float) -> tuple[int, list[dict]]:
         with self.cond:
@@ -590,6 +643,7 @@ class EntradaRemota(BaseEntrada):
         self.cliente, self.seq = r["cliente"], r["seq"]
         self.nome = f"{r['piano']} (pela página)"
         self.aula = r.get("aula")
+        self.aula_data = r.get("aula_data")     # id da aula gravando na página: vai no "aula" das gravações deste comando
         off = r["perf"] - (a + b) / 2          # mesmo relógio no Windows → ~0
         self.offset = 0.0 if abs(off) < 0.05 else off
         self.erro = None
@@ -600,6 +654,8 @@ class EntradaRemota(BaseEntrada):
         _REMOTA_ATUAL = self
         if _avisar_servidor not in P.AO_SALVAR:
             P.AO_SALVAR.append(_avisar_servidor)
+        if _aula_remota not in P.AULA_DE:
+            P.AULA_DE.append(_aula_remota)
 
     def _laco(self):
         falhas = 0
@@ -650,6 +706,11 @@ class EntradaRemota(BaseEntrada):
 _REMOTA_ATUAL: EntradaRemota | None = None
 
 
+def _aula_remota():
+    r = _REMOTA_ATUAL
+    return r.aula_data if r is not None else None
+
+
 def _avisar_servidor(rel, dados):
     """Gancho de piano.salvar_gravacao no processo de terminal: a aula marca o arquivo do exercício
     (vale também depois de fechar a entrada — o `capturar` salva depois de fechar)."""
@@ -662,13 +723,20 @@ def _avisar_servidor(rel, dados):
 
 
 # ================================================================= ./piano aula …
+def _linha_sinal(s: dict) -> str:
+    sp = s.get("piano_sinal")
+    return f"\n{'' if sp['ok'] else '⚠ '}{sp['texto']}" if sp else ""
+
+
 def _formatar_status(s: dict) -> str:
     if not s.get("ativa"):
-        return "Nenhuma aula gravando." + (f" Última: {s['ultima']}" if s.get("ultima") else "")
+        return ("Nenhuma aula gravando." + (f" Última: {s['ultima']}" if s.get("ultima") else "")) + _linha_sinal(s)
     a = s["aula"]
-    return (f"● Aula gravando desde {a['inicio'][11:16]} ({a['decorrido_s'] / 60:.1f} min) · {a['notas']} notas · "
+    return (f"● {(a.get('id') or 'Aula').capitalize()} gravando desde {a['inicio'][11:16]} ({a['decorrido_s'] / 60:.1f} min) · {a['notas']} notas · "
             f"{a['exercicios']} exercício(s) salvo(s) · última nota {a['ultima_nota'] or '—'}\n  {a['arquivo']}"
-            + (f"\n  Terminal usando o piano agora: {s['terminal']}" if s.get("terminal") else ""))
+            + (f"\n  Terminal usando o piano agora: {s['terminal']}" if s.get("terminal") else "")
+            + (f"\n  Sessões que terminarem agora ficam na aula {s['data_aula']}" if s.get("data_aula") else "")
+            + _linha_sinal(s))
 
 
 def cmd_aula(args, cfg):

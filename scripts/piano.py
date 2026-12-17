@@ -47,6 +47,8 @@ CONFIG_PADRAO = {
 }
 LIMPA = "\033[2J\033[H"
 AO_SALVAR: list = []      # ganchos fn(rel, dados) chamados a cada gravação salva (gravação da aula: scripts/aula.py)
+AULA_DE: list = []        # ganchos fn() -> "aula N - AAAAMMDD" | None: a aula a que a gravação pertence (página / terminal
+                          # pela página; regra em web.aula_atual). Só preenche se a gravação não trouxer "aula".
 
 
 def carregar_config() -> dict:
@@ -104,6 +106,15 @@ def salvar_gravacao(dados: dict, rotulo: str, eventos=None, bpm=None) -> Path:
         base = pasta / f"{agora:%H%M%S}_{slug(rotulo)}-{k}"
         k += 1
     dados = dict(versao=1, quando=agora.isoformat(timespec="seconds"), comando=" ".join(sys.argv[1:]), **dados)
+    if "aula" not in dados:
+        for fn in list(AULA_DE):
+            try:
+                a = fn()
+            except Exception:
+                a = None
+            if a:
+                dados["aula"] = a
+                break
     base.with_suffix(".json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     if eventos:
         salvar_mid(eventos, base.with_suffix(".mid"), bpm)
@@ -121,8 +132,9 @@ def salvar_gravacao(dados: dict, rotulo: str, eventos=None, bpm=None) -> Path:
 def abrir_entrada(cfg):
     """Piano para os comandos de terminal. Se a página (./piano web) está aberta, ela é quem segura o piano:
     os eventos vêm dela (EntradaRemota) e o que for tocado entra também na gravação da aula."""
-    from midi_io import Entrada, SemPiano
+    from midi_io import Entrada, SemPiano, configurar_tecla_comando
     import aula as A
+    configurar_tecla_comando(cfg)
     url = A.servidor_url()
     if url:
         try:
@@ -201,7 +213,7 @@ def capturar_exercicio(ent, ex, clique, bpm, contagem, so_contagem, cfg, silenci
     ag = Agenda(acoes)
     ag.start()
     grade = {"t0": t_zero - ent.t0, "spb": spb, "latencia_s": latencia_s(cfg, clique.modo),
-             "contagem_b": n_cont, "clique": clique.modo}
+             "contagem_b": n_cont, "clique": clique.modo, "so_contagem": bool(so_contagem)}
     if ao_iniciar:
         ao_iniciar(grade)
     while True:
@@ -716,7 +728,7 @@ def cmd_ritmo(args, cfg):
     rng = random.Random(args.semente)
     ent = abrir_entrada(cfg)
     clique = Clique(modo_click, cfg.get("porta_saida"))
-    crit = {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85}
+    crit = {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}
     if args.criterios:
         crit.update(json.loads(args.criterios))
     contagem = args.contagem if args.contagem is not None else cfg.get("contagem_padrao", 1)
@@ -825,7 +837,7 @@ def cmd_leitura(args, cfg):
         print("(leitura com ritmo precisa do clique do script: usando clique visual)")
         modo_click = "visual"
     rng = random.Random(args.semente)
-    crit = {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85}
+    crit = {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}
     if args.criterios:
         crit.update(json.loads(args.criterios))
     ent = abrir_entrada(cfg)
@@ -937,6 +949,8 @@ def cmd_planos(args, cfg):
             erros = PL.validar(d, lambda par: web.novo_exercicio(par, random.Random(0)))
             for e in erros:
                 print(cor(f"  ✗ {e}", "vermelho"))
+            for a in PL.avisos(d):
+                print(cor(f"  ⚠ {a}", "amarelo"))
             falhas += bool(erros)
             if not erros:
                 print(cor("  ✓ válido", "verde"))
@@ -952,8 +966,8 @@ def cmd_sessao(args, cfg):
         sys.exit("Arquivo precisa estar em gravacoes/.")
     d = json.loads(caminho.read_text(encoding="utf-8"))
     if args.aula is not None:
-        if args.aula and not PL._data_ok(args.aula):
-            sys.exit("--aula precisa ser AAAA-MM-DD (ou \"\" para tirar)")
+        if args.aula and not PL.aula_ok(args.aula):
+            sys.exit(f"--aula precisa ser {PL.FORMATO_AULA}, ex.: \"aula 2 - 20261214\" (ou \"\" para tirar)")
         d["aula"] = args.aula or None
     if args.comentario is not None:
         d["comentario_professor"] = args.comentario or None
@@ -1164,12 +1178,35 @@ def _texto_status(s: dict) -> str:
                   + (f" (♩ {s['bpm']})" if s.get("bpm") else ""))
     g = s.get("gravacao_aula") or {}
     linhas.append("Aula: " + (f"gravando ({round((g['aula'].get('decorrido_s') or 0) / 60)} min)"
-                              if g.get("ativa") else "não está gravando") + (f" · marcada {s['aula']}" if s.get("aula") else ""))
+                              if g.get("ativa") else "não está gravando") + (f" · marcada {s['aula']}" if s.get("aula") else "")
+                  + (f" · sessões ligadas à aula {g['data_aula']}" if g.get("data_aula") else ""))
+    if g.get("piano_sinal"):
+        linhas.append(("" if g["piano_sinal"]["ok"] else "⚠ ") + g["piano_sinal"]["texto"])
     if s.get("terminal"):
         linhas.append(f"Terminal usando o piano: {s['terminal']}")
+    cv = s.get("conversa") or {}
+    if cv.get("mensagens"):
+        linhas.append(f"Conversa: {cv['mensagens']} mensagem(ns)" + (" · pergunta esperando resposta"
+                                                                     if cv.get("pergunta_pendente") else "")
+                      + (f" · log {cv['log']}" if cv.get("log") else ""))
     if not s.get("piano"):
         linhas.append(f"Sem piano: {s.get('erro_piano') or '?'}")
     return "\n".join(linhas)
+
+
+# ----------------------------------------------------------------- conduta do exercício (conduta-exercicios.md)
+NOME_VIOLACAO = {"tocou_antes": "tocou {notas} nota(s) antes", "aquecido_antes": "aqueceu antes ({notas} notas, "
+                 "{minutos} min)", "material_ja_visto": "material já visto ({onde})"}
+
+
+def texto_conduta(c):
+    """'a frio ✓' / 'a frio ✗: tocou 12 nota(s) antes' (None para ensino ou sem conduta)."""
+    if not c or c.get("tipo") in (None, "ensino"):
+        return None
+    nome = c["tipo"].replace("_", " ")
+    if c.get("respeitada"):
+        return f"{nome} ✓"
+    return f"{nome} ✗: " + "; ".join(NOME_VIOLACAO.get(v["tipo"], v["tipo"]).format(**v) for v in c["violacoes"])
 
 
 def _texto_evento(ev: dict) -> str:
@@ -1202,7 +1239,8 @@ def cmd_professor(args, cfg):
         else:
             sys.exit("✗ diga o plano (./piano professor abrir <id>) ou --exercicio '<etapa em JSON>'")
         corpo.update({k: v for k, v in (("titulo", args.titulo), ("comentario", args.comentario),
-                                        ("habilidade", args.habilidade)) if v})
+                                        ("habilidade", args.habilidade), ("degrau", args.degrau),
+                                        ("conduta", args.conduta)) if v})
         if args.substituir:
             corpo["substituir"] = True
         r = A._req(url + "/api/professor/abrir", corpo, timeout=60)
@@ -1212,11 +1250,38 @@ def cmd_professor(args, cfg):
             print(json.dumps(r, ensure_ascii=False, indent=1))
             return
         pl = r["plano"]
+        for a in r.get("avisos") or []:
+            print(f"⚠ {a}")
         print(f"✓ Aberto na página: {pl['titulo']} ({len(pl['etapas'])} etapa(s)) — 1ª partitura: {r['exercicio']}")
+        print(f"  aula {r.get('aula') or '-'} · habilidade {r.get('habilidade') or '-'}"
+              + (f" · degrau {r['degrau']}" if r.get("degrau") else ""))
         print("  O aluno aperta Espaço para começar. Depois: ./piano professor aguardar")
         return
+    if args.acao == "dizer":
+        texto = sys.stdin.read() if args.id == "-" else (args.id or "")
+        detalhe = sys.stdin.read() if args.detalhe == "-" else args.detalhe
+        if not texto.strip() and not args.limpar_lembretes:
+            sys.exit('✗ diga o texto: ./piano professor dizer "..." [--tipo teoria|dica|lembrete|feedback]')
+        r = A._req(url + "/api/professor/dizer", {"texto": texto, "tipo": args.tipo, "detalhe": detalhe,
+                                                   "pergunta": args.pergunta,
+                                                   "limpar_lembretes": args.limpar_lembretes}, timeout=10)
+        if r.get("erro"):
+            sys.exit(f"✗ {r['erro']}")
+        if args.json:
+            print(json.dumps(r, ensure_ascii=False, indent=1))
+        elif r.get("mensagem"):
+            m = r["mensagem"]
+            print(f"✓ Na página ({m['tipo']}{', pergunta' if m.get('pergunta') else ''}) · mensagem {m['id']}"
+                  + (" · o aluno está tocando: aparece sem som e ele lê ao terminar a rodada"
+                     if r.get("fase") in ("contagem", "tocando") else ""))
+            if m.get("pergunta"):
+                print("  Resposta: ./piano professor aguardar --ate resposta (em segundo plano)")
+        else:
+            print("✓ Lembretes fixos removidos.")
+        return
     if args.acao == "aguardar":
-        q = f"?ate={args.ate}&timeout={args.timeout}" + (f"&desde={args.desde}" if args.desde else "")
+        q = f"?ate={args.ate}&timeout={args.timeout}" + (f"&desde={args.desde}" if args.desde else "") \
+            + ("&respostas=0" if args.sem_respostas else "")
         try:
             ev = A._req(url + "/api/professor/aguardar" + q, timeout=args.timeout + 30)
         except Exception as e:                    # página fechada no meio da espera
@@ -1225,6 +1290,12 @@ def cmd_professor(args, cfg):
             sys.exit(f"✗ {ev['erro']}")
         if args.json:
             print(json.dumps(ev, ensure_ascii=False, indent=1))
+            return
+        if ev["evento"] == "mensagem_aluno":
+            import conversa as C
+            print(cor("Mensagem do aluno na página:", "negrito"))
+            print(C.texto_mensagem(ev["mensagem"]))
+            print("(responda com ./piano professor dizer \"...\"; depois rode o aguardar de novo — nada se perde)")
             return
         if ev["evento"] == "timeout":
             print(f"(passaram {args.timeout:g} s e ainda não houve {args.ate.replace('_', ' de ')})")
@@ -1321,10 +1392,12 @@ def cmd_ver(args, cfg):
     hab = carregar_habilidades()
     if args.alvo in hab:
         item = hab[args.alvo]
-        print(f"{args.alvo}: {item['nome']}\n  área: {item.get('area')} · semana {item.get('semana')}\n"
+        print(f"{args.alvo}: {item['nome']}\n  área: {item.get('area')} · nível {item.get('nivel')}\n"
               f"  critério: {item.get('criterio')}")
         for c in item.get("treino", []):
             print(f"  treino: ./piano {c}")
+        if item.get("pagina"):
+            print("  na página (plano ou professor abrir --exercicio): " + json.dumps(item["pagina"], ensure_ascii=False))
         return
     if args.alvo.startswith(("escala", "acordes", "tocar")):
         sub = construir_parser().parse_args(shlex.split(args.alvo))
@@ -1400,8 +1473,9 @@ def _texto_registro(d: dict) -> str:
     if tipo == "plano-sessao":
         v = d.get("veredito") or {}
         dur = f", durou {round((d.get('duracao_s') or 0) / 60, 1)} min (estimado {round((d.get('estimado_s') or 0) / 60, 1)})"
+        tc = texto_conduta(d.get("conduta"))
         linhas = [f"Sessão do professor '{d.get('titulo')}' ({d.get('status')}, aula {d.get('aula') or '-'}{dur}): "
-                  f"{'APROVADA' if v.get('aprovado') else 'REPROVADA'}"]
+                  f"{'APROVADA' if v.get('aprovado') else 'REPROVADA'}" + (f" ({tc})" if tc else "")]
         for e in d.get("etapas", []):
             ve = e["veredito"]
             rs = e["rodadas"]
@@ -1409,8 +1483,12 @@ def _texto_registro(d: dict) -> str:
                               + (f", {r['pct_bom']}% no tempo" if r.get("pct_bom") is not None else "")
                               + (f", {r['tempo_medio_s']} s/nota" if r.get("tempo_medio_s") is not None else "")
                               + (" ✓" if r["aprovado"] else " ✗") for r in rs)
+            tce = texto_conduta(e.get("conduta"))
             linhas.append(f"  {'✓' if ve['passou'] else '✗'} {e['titulo']}: {ve['aprovadas']}/{ve['feitas']} aprovadas"
-                          f" (mín. {ve['min_aprovadas']}, {e.get('duracao_s') or '?'} s) — {extra}")
+                          f" (mín. {ve['min_aprovadas']}, {e.get('duracao_s') or '?'} s) — {extra}"
+                          + (f" · conduta {tce}" if tce else ""))
+            for c in (e.get("conduta") or {}).get("nao_verificado", []):
+                linhas.append(f"      (conduta não conferida: {c})")
         if v.get("motivos"):
             linhas.append("  Por quê: " + "; ".join(v["motivos"]))
         if d.get("comentario_professor"):
@@ -1503,7 +1581,8 @@ def cmd_resumo(args, cfg):
             info = (f"{v.get('etapas_aprovadas')}/{len(d.get('etapas', []))} etapas · {r.get('aprovadas')}/{r.get('rodadas')}"
                     f" rodadas · {r.get('pct_notas_certas')}% notas" + (f" · aula {d['aula']}" if d.get("aula") else "")
                     + (" · interrompida" if d.get("status") == "interrompida" else "")
-                    + (f" · {round(d['duracao_s'] / 60)} min" if d.get("duracao_s") else ""))
+                    + (f" · {round(d['duracao_s'] / 60)} min" if d.get("duracao_s") else "")
+                    + (f" · {texto_conduta(d.get('conduta'))}" if texto_conduta(d.get("conduta")) else ""))
             ok = v.get("aprovado")
         elif tipo in ("ritmo", "leitura", "leitura-notas"):
             continue                       # as rodadas aparecem resumidas na sessão
@@ -1636,7 +1715,7 @@ def construir_parser():
     p.add_argument("--ate", help="nota mais aguda")
     p.add_argument("--nivel", type=int, default=1, choices=sorted(NIVEIS_RITMO), help="nível rítmico (1–8)")
     p.add_argument("--saltos", type=int, default=2, help="maior salto em graus: 1 = só graus vizinhos, 2 = terças, 4 = quintas")
-    p.add_argument("--acidentes", default="nenhum", choices=["nenhum", "alguns", "G", "D", "F"],
+    p.add_argument("--acidentes", default="nenhum", choices=["nenhum", "alguns", "G", "D", "A", "E", "F", "Bb", "Eb"],
                    help="nenhum · alguns (♯/♭ soltos) · G/D/F (tonalidade: as notas da armadura valem a partitura toda)")
     p.add_argument("--compasso", help="4/4, 3/4, 2/4 (padrão: sorteado conforme o nível)")
     p.add_argument("--compassos", type=int, default=2)
@@ -1661,7 +1740,7 @@ def construir_parser():
 
     p = sp.add_parser("sessao", help="marca aula e/ou comentário do professor numa gravação")
     p.add_argument("arquivo", help="gravacoes/AAAA-MM-DD/....json")
-    p.add_argument("--aula", help="AAAA-MM-DD (\"\" tira)")
+    p.add_argument("--aula", help="\"aula N - AAAAMMDD\" (\"\" tira)")
     p.add_argument("--comentario", help="texto do professor (\"\" apaga)")
     p.set_defaults(func=cmd_sessao)
 
@@ -1718,15 +1797,25 @@ def construir_parser():
     p.set_defaults(func=cmd_transcrever)
 
     p = sp.add_parser("professor", help="professor → página aberta: abrir plano, aguardar o resultado, status")
-    p.add_argument("acao", choices=["abrir", "aguardar", "status"])
-    p.add_argument("id", nargs="?", help="abrir: id do plano em planos/")
+    p.add_argument("acao", choices=["abrir", "aguardar", "status", "dizer"])
+    p.add_argument("id", nargs="?", help="abrir: id do plano em planos/ · dizer: o texto ('-' = lê da entrada)")
     p.add_argument("--exercicio", help="abrir: exercício avulso no formato de uma etapa de plano (JSON)")
     p.add_argument("--titulo", help="abrir avulso: título")
     p.add_argument("--comentario", help="abrir avulso: comentário do professor")
-    p.add_argument("--habilidade", help="abrir avulso: habilidade (critérios dela valem)")
+    p.add_argument("--habilidade", help="abrir avulso: habilidade (critérios dela valem; ou \"habilidade\" no JSON)")
+    p.add_argument("--degrau", help="abrir avulso: degrau D1–D5 (ou \"degrau\" no JSON)")
+    p.add_argument("--conduta", choices=["ensino", "primeira_vista", "a_frio", "aquecimento"],
+                   help="abrir avulso: conduta do exercício (conduta-exercicios.md; ou \"conduta\" no JSON)")
     p.add_argument("--substituir", action="store_true",
                    help="abrir: se já houver plano em andamento, salva-o como interrompido e abre o novo")
-    p.add_argument("--ate", choices=["fim_sessao", "fim_rodada"], default="fim_sessao", help="aguardar: até quando")
+    p.add_argument("--tipo", choices=["fala", "teoria", "dica", "lembrete", "feedback"], default="fala",
+                   help="dizer: tipo da mensagem (lembrete também fica fixo no cartão do exercício)")
+    p.add_argument("--detalhe", help="dizer: texto que abre em 'ver detalhe' ('-' = lê da entrada)")
+    p.add_argument("--pergunta", action="store_true", help="dizer: espera resposta (Lá0 vira Pronto até ele responder)")
+    p.add_argument("--limpar-lembretes", action="store_true", help="dizer: tira os lembretes fixos do cartão")
+    p.add_argument("--ate", choices=["fim_sessao", "fim_rodada", "resposta"], default="fim_sessao",
+                   help="aguardar: até quando (mensagem do aluno sempre acorda; 'resposta' = só ela)")
+    p.add_argument("--sem-respostas", action="store_true", help="aguardar: não acordar com mensagem do aluno")
     p.add_argument("--timeout", type=float, default=900, help="aguardar: segundos (padrão 900)")
     p.add_argument("--desde", help="aguardar: nº do evento (padrão: o que você ainda não viu; 'agora' = só os novos)")
     p.add_argument("--json", action="store_true")

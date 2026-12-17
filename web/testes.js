@@ -35,6 +35,28 @@ function igual(a, b, msg) {
   if (ja !== jb) throw new Error(`${msg || ""}\n   obtido:   ${ja}\n   esperado: ${jb}`);
 }
 
+// ---------------------------------------------------------------- só notas com notas juntas
+teste("só notas: tripla desenhada como acorde (3 cabeças na mesma coluna) e o grupo da vez todo em azul", () => {
+  const ex = EX.notas_triplas;
+  const porB = {};
+  ex.notas.forEach((n, i) => (porB[n.b] = porB[n.b] || []).push(i));
+  const grupos = Object.values(porB);
+  igual(grupos.map(g => g.length), [3, 3, 3, 3], "4 triplas");
+  const marcas = ex.notas.map(() => ({ status: "pendente", tentativas: [], tempo_s: null }));
+  grupos[0].forEach(i => (marcas[i].status = "ok"));
+  marcas[grupos[0][0]].tempo_s = 2.1;
+  marcas[grupos[1][0]].tentativas = ["C4+E4"];
+  const { svg } = desenhar("notas_triplas", { marcas, atual: grupos[1][0], grupo: grupos[1] });
+  const cab = cabecas(svg);
+  igual(cab.length, 12, "12 cabeças");
+  const xs = [...new Set(cab.map(c => Number(c.cx).toFixed(1)))];
+  igual(xs.length, 4, "4 colunas (uma por tripla)");
+  const azuis = cab.filter(c => c.fill === "#1c6fd6").length;
+  igual(azuis, 3, "as 3 notas do grupo da vez em azul");
+  ok(textos(svg, "rotulo erro").some(t => t.t === "Dó4+Mi4"), "tentativa do grupo com nomes em português");
+  igual(textos(svg, "rotulo").filter(t => t.t === "2.1s").length, 1, "tempo do grupo aparece uma vez só");
+});
+
 // ---------------------------------------------------------------- teoria no piano
 function teoria(op = {}) {
   const alvo = { innerHTML: "" };
@@ -219,10 +241,121 @@ teste("leitura e ritmo: sem dedos, sem dinâmica, sem pontos", () => {
   }
 });
 
-// ---------------------------------------------------------------- execução
-let falhas = 0;
-for (const [nome, fn] of testes) {
-  try { fn(); console.log("ok    " + nome); } catch (e) { falhas++; console.log("FALHA " + nome + "\n   " + e.message); }
+// ---------------------------------------------------------------- nome da nota acertada embaixo
+teste("só notas: nota acertada mostra o nome embaixo (tripla empilhada), erro em cima, tempo abaixo dos nomes", () => {
+  const ex = EX.notas_triplas;
+  const porB = {};
+  ex.notas.forEach((n, i) => (porB[n.b] = porB[n.b] || []).push(i));
+  const grupos = Object.values(porB);
+  const marcas = ex.notas.map(() => ({ status: "pendente", tentativas: [], tempo_s: null }));
+  grupos[0].forEach(i => (marcas[i].status = "ok"));
+  marcas[grupos[0][0]].tempo_s = 2.1;
+  marcas[grupos[1][0]].tentativas = ["C4+E4"];
+  const { svg } = desenhar("notas_triplas", { marcas, atual: grupos[1][0], grupo: grupos[1] });
+  const nomes = textos(svg, "rotulo nome");
+  const esperados = grupos[0].map(i => ex.notas[i]).sort((a, b) => b.p - a.p).map(n => P.nomePt(n.nome || P.nomeDeMidi(n.p)));
+  igual(nomes.map(t => t.t), esperados, "só os nomes da tripla acertada, do agudo ao grave");
+  const ys = nomes.map(t => Number(t.y));
+  ok(ys[0] < ys[1] && ys[1] < ys[2], "empilhados para baixo");
+  const cab = cabecas(svg).filter(c => Math.abs(Number(c.cx) - Number(nomes[0].x)) < 0.5);
+  ok(ys[0] > Math.max(...cab.map(c => Number(c.cy))), "embaixo das notas");
+  const tempo = textos(svg, "rotulo").find(t => t.t === "2.1s");
+  ok(Number(tempo.y) > ys[2], "tempo abaixo do último nome");
+  ok(textos(svg, "rotulo erro").every(t => Number(t.y) < Math.min(...cabecas(svg).map(c => Number(c.cy)))), "erro continua em cima");
+});
+
+teste("leitura: certa (mesmo fora do tempo) ganha o nome embaixo; errada e faltou não", () => {
+  const { ex } = desenhar("leitura");
+  const idx = ex.notas.map((n, i) => i).filter(i => ex.notas[i].p !== null && ex.notas[i].p !== undefined);
+  const marcas = ex.notas.map(() => null);
+  marcas[idx[0]] = { status: "ok", desvio_ms: 12 };
+  marcas[idx[1]] = { status: "fora", desvio_ms: 140 };
+  marcas[idx[2]] = { status: "errada", tocada: "F#4" };
+  marcas[idx[3]] = { status: "faltou" };
+  const { svg } = desenhar("leitura", { marcas });
+  const nomes = textos(svg, "rotulo nome");
+  igual(nomes.map(t => t.t), [idx[0], idx[1]].map(i => P.nomePt(ex.notas[i].nome)), "só as duas certas");
+  const ms = textos(svg, "rotulo").find(t => t.t === "+12");
+  ok(ms && Number(ms.y) > Number(nomes[0].y), "ms abaixo do nome");
+  ok(textos(svg, "rotulo erro").some(t => t.t === "tocou Fá#4"), "errada continua em cima");
+  const r = desenhar("ritmo", { marcas: EX.ritmo.notas.map(() => ({ status: "ok", desvio_ms: 5 })) });
+  igual(textos(r.svg, "rotulo nome").length, 0, "no ritmo não tem nome");
+});
+
+teste("resultado: sem as bolinhas do que foi tocado (pareciam erros); sem resultado, elas aparecem", () => {
+  const { ex } = desenhar("leitura");
+  const tocadas = ex.notas.filter(n => n.p !== null && n.p !== undefined).map(n => ({ b: n.b + 0.01, p: n.p }));
+  const marcas = ex.notas.map(n => (n.p !== null && n.p !== undefined ? { status: "ok", desvio_ms: 5 } : null));
+  igual(conta(desenhar("leitura", { marcas, tocadas }).svg, /class="tocada"/g), 0, "com resultado");
+  ok(conta(desenhar("leitura", { tocadas }).svg, /class="tocada"/g) === tocadas.length, "sem resultado");
+});
+
+// ---------------------------------------------------------------- página (web/app.js) com DOM de mentira
+// Carrega o app.js de verdade; cada elemento aceita qualquer coisa e guarda os ouvintes. `rotas` = respostas da API.
+function carregarApp(rotas) {
+  const els = {}, pedidos = [], doc = {};
+  const elemento = () => {
+    const ouvintes = {}, dados = { hidden: false, disabled: false, value: "", textContent: "", innerHTML: "", children: [], dataset: {}, style: {}, clientWidth: 800,
+      classList: { add() {}, remove() {}, toggle() {}, contains: () => false } };
+    dados.addEventListener = (t, f) => (ouvintes[t] = f);
+    dados.disparar = (t, e = {}) => ouvintes[t] && ouvintes[t](e);
+    return new Proxy(dados, { get: (o, k) => (k in o ? o[k] : typeof k === "string" ? () => null : undefined), set: (o, k, v) => ((o[k] = v), true) });
+  };
+  const $ = s => (els[s] = els[s] || elemento());
+  Object.assign(doc, elemento(), { querySelector: $, querySelectorAll: () => [], createElement: elemento, body: elemento() });
+  const ouvDoc = {};
+  doc.addEventListener = (t, f) => (ouvDoc[t] = f);
+  const c = { console, Math, JSON, String, Number, Object, Array, Set, Map, Promise, Error, URLSearchParams, decodeURIComponent, encodeURIComponent,
+    document: doc, location: { hash: "" }, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {} }, Option: function () {},
+    setTimeout: () => 0, clearTimeout() {}, setInterval: () => 1, clearInterval() {}, requestAnimationFrame() {}, confirm: () => true,
+    fetch: async (caminho, op) => {
+      const rota = caminho.split("?")[0], corpo = op && op.body ? JSON.parse(op.body) : null;
+      pedidos.push({ rota, corpo });
+      if (!(rota in rotas)) return new Promise(() => {});              // rota sem resposta: fica pendente
+      const r = rotas[rota];
+      return { ok: !r.erro, statusText: "", json: async () => r };
+    } };
+  c.window = c; c.addEventListener = () => {};
+  c.Partitura = P;
+  vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "app.js"), "utf8"), c);
+  return { $, pedidos, tecla: k => ouvDoc.keydown({ key: k, target: { matches: () => false }, preventDefault() {} }),
+    eval: cod => vm.runInContext(cod, c), espera: () => new Promise(r => setTimeout(r, 20)) };
 }
-console.log(`\n${testes.length - falhas}/${testes.length} testes do desenho passaram.`);
-process.exit(falhas ? 1 : 0);
+const EX_TELA = '{ titulo: "t", modo: "teoria", bpm: 60, compasso: "4/4", notas: [], perguntas: [] }';
+
+teste("página: Espaço e Lá0 se identificam como tecla; clique no botão, como botão; recusa vira 'Aguarde'", async () => {
+  const recusa = { erro: "Aguarde o próximo exercício do professor.", aguarde: true };
+  const a = carregarApp({ "/api/tocar": recusa });
+  const vias = () => a.pedidos.filter(p => p.rota === "/api/tocar").map(p => p.corpo.via);
+  a.eval(`st.ex = ${EX_TELA}; st.fase = "pronto";`);
+  a.tecla(" "); await a.espera();
+  a.$("#tocar").disparar("click", { type: "click" }); await a.espera();
+  igual(vias(), ["tecla", "botao"], "via enviada ao servidor");
+  igual(a.$("#aviso").textContent, recusa.erro, "aviso ao aluno");
+  ok(!a.$("#aviso").className.includes("erro"), "é um recado, não um erro");
+  // Lá0 (long-poll /api/tecla): 1ª resposta = ponto de partida, 2ª = tecla tocada
+  const b = carregarApp({ "/api/tocar": recusa });
+  b.eval(`st.ex = ${EX_TELA}; st.fase = "pronto"; $("#aba-praticar").hidden = false; var n = 0;
+    api = async (c, corpo) => { if (c.startsWith("/api/tecla")) { if (n > 1) return new Promise(() => {}); return { seq: n++ }; } pedidosLa0.push(corpo); return {}; };
+    var pedidosLa0 = []; ouvirTeclaDoPiano();`);
+  await b.espera();
+  igual(b.eval("pedidosLa0.map(p => p && p.via)"), ["tecla"], "Lá0");
+});
+
+teste("página: rodada descartada pelo professor (fase volta a 'pronto') solta a tela para o próximo exercício", async () => {
+  const a = carregarApp({ "/api/status": { fase: "pronto" } });
+  a.eval(`st.ex = ${EX_TELA}; st.fase = "tocando"; st.poll = 7; $("#tocar").disabled = true; $("#parar").disabled = false;`);
+  await a.eval("consultar()");
+  igual([a.eval("st.poll"), a.eval("emRodada()"), a.$("#tocar").disabled, a.$("#parar").disabled], [null, false, false, true]);
+});
+
+// ---------------------------------------------------------------- execução
+(async () => {
+  let falhas = 0;
+  for (const [nome, fn] of testes) {
+    try { await fn(); console.log("ok    " + nome); } catch (e) { falhas++; console.log("FALHA " + nome + "\n   " + e.message); }
+  }
+  console.log(`\n${testes.length - falhas}/${testes.length} testes do desenho e da página passaram.`);
+  process.exit(falhas ? 1 : 0);
+})();

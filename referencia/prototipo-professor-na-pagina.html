@@ -1,0 +1,87 @@
+<!-- Protótipo estático (só layout, nada funciona): professor falando pela página. Abrir no navegador. -->
+<meta charset="utf-8">
+<title>Protótipo — professor na página</title>
+<style>
+:root { --fundo:#f6f5f2; --cartao:#fff; --texto:#1d1d1f; --suave:#6b6b70; --borda:#e2e0da;
+  --azul:#1c6fd6; --verde:#1b9e4b; --vermelho:#d62828; --amarelo:#e9a100; --roxo:#6b4fbb; }
+* { box-sizing:border-box } body { margin:0; font:15px/1.45 "Segoe UI",system-ui,sans-serif; background:var(--fundo); color:var(--texto) }
+header { display:flex; gap:18px; align-items:center; padding:10px 22px; background:#fff; border-bottom:1px solid var(--borda) }
+header h1 { font-size:18px; margin:0 } .rec { color:var(--vermelho); font-size:13px } .st { margin-left:auto; font-size:13px; color:var(--suave) }
+.grade { display:grid; grid-template-columns: 1fr 360px; gap:16px; padding:16px 22px }
+.cartao { background:#fff; border:1px solid var(--borda); border-radius:10px; padding:14px 16px }
+h2 { font-size:16px; margin:0 0 6px } .meta { color:var(--suave); font-size:13px }
+.selo { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; background:#eef4fd; color:var(--azul); margin-right:6px }
+.lembretes { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 }
+.chip { background:#fff6dd; border:1px solid #f1d58a; color:#7a5600; border-radius:20px; padding:3px 10px; font-size:13px }
+details { border-top:1px solid var(--borda); padding:8px 0 } details:first-of-type { border-top:none }
+summary { cursor:pointer; font-weight:600 } summary .dica { font-weight:400; color:var(--suave); font-size:13px }
+ol { margin:6px 0 0 20px; padding:0 } li { margin:3px 0 }
+.teoria { background:#f5f2fc; border-left:3px solid var(--roxo); padding:8px 12px; border-radius:6px; margin-top:6px }
+.teclas { display:flex; margin:8px 0 } .t { width:26px; height:70px; border:1px solid #999; background:#fff; position:relative }
+.t.on { background:#cfe0fb } .t b { position:absolute; bottom:3px; width:100%; text-align:center; font-size:11px }
+.pauta { height:150px; border:1px dashed var(--borda); border-radius:8px; display:grid; place-items:center; color:var(--suave); margin-top:10px }
+.acoes { display:flex; gap:8px; margin-top:10px } button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid #ccc; background:#fff }
+.verde { background:var(--verde); color:#fff; border-color:var(--verde); font-weight:600 }
+/* painel do professor */
+.prof { display:flex; flex-direction:column; height:calc(100vh - 90px); position:sticky; top:12px; padding:0 }
+.prof .topo { padding:10px 14px; border-bottom:1px solid var(--borda); font-weight:600; display:flex; justify-content:space-between }
+.prof .topo span { font-weight:400; font-size:12px; color:var(--verde) }
+.feed { flex:1; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:10px }
+.msg { border-radius:10px; padding:8px 11px; font-size:14px; max-width:95% }
+.msg .h { font-size:11px; color:var(--suave); margin-bottom:2px }
+.fala { background:#f1f0ec } .eu { background:#e3effd; align-self:flex-end }
+.m-teoria { background:#f5f2fc; border-left:3px solid var(--roxo) }
+.m-dica { background:#fff6dd; border-left:3px solid var(--amarelo) }
+.m-fb { background:#eaf7ef; border-left:3px solid var(--verde) }
+.nova { outline:2px solid var(--azul) }
+.rapidas { display:flex; gap:6px; flex-wrap:wrap; padding:8px 12px 0 } .rapidas button { font-size:13px; padding:4px 10px } kbd { font-size:11px; background:#eee; border-radius:4px; padding:0 4px; color:var(--suave) }
+.escrever { display:flex; gap:6px; padding:8px 12px 12px } .escrever input { flex:1; font:inherit; padding:6px 8px; border:1px solid #ccc; border-radius:8px }
+.nota { max-width:1100px; margin:0 22px 30px; color:var(--suave); font-size:13px }
+</style>
+<header><h1>🎹 Piano</h1><span class="rec">● gravando aula 3</span><span class="st">● piano conectado</span></header>
+<div class="grade">
+ <div>
+  <div class="cartao">
+   <div><span class="selo">Bloco 2 · Leitura</span><span class="selo">Etapa 2 de 4</span><span class="selo">ensino</span></div>
+   <h2>Ode à Alegria — c. 1–4, só ritmo</h2>
+   <div class="meta">♩ = 56 · clique do PC · 3 rodadas, 2 aprovadas</div>
+
+   <!-- lembretes: curtos, ficam visíveis inclusive durante a rodada -->
+   <div class="lembretes">
+    <span class="chip">💡 Conte "1 e 2 e" por dentro</span>
+    <span class="chip">💡 Mínima = segure até o 3</span>
+    <span class="chip">💡 Errou? Não pare</span>
+   </div>
+
+   <!-- seções recolhíveis: somem/recolhem quando a rodada começa -->
+   <details open><summary>🎯 O que é <span class="dica">— 1 frase</span></summary>
+    Bater o ritmo da melodia numa tecla qualquer, contra o clique. Ainda sem notas.</details>
+   <details open><summary>🪜 Como fazer <span class="dica">— passos</span></summary>
+    <ol><li>Olhe o trecho e ache a mínima do c.4.</li><li>Ouça uma vez (O).</li>
+    <li>Bata devagar sem clique até sair sem pensar.</li><li>Espaço (ou Lá0) para valer.</li></ol></details>
+   <details><summary>📖 Teoria <span class="dica">— clique para abrir</span></summary>
+    <div class="teoria"><b>Semínima × mínima.</b> A semínima vale 1 tempo (1 clique); a mínima vale 2.
+     No 4/4 do c.4: semínima no 1, mínima no 2 e 3 (segura por cima do clique do 3), semínima no 4.
+     <div class="teclas"><div class="t on"><b>1</b></div><div class="t on"><b>2</b></div><div class="t on"><b>3</b></div><div class="t"><b>4</b></div></div>
+     Erro típico: soltar a mínima no clique do 3 — ela tem de soar <i>através</i> dele.</div></details>
+
+   <div class="pauta">[partitura]</div>
+   <div class="acoes"><button class="verde">Tocar ⎵</button><button>🔊 Ouvir O</button></div>
+  </div>
+ </div>
+
+ <!-- painel fixo do professor: tudo que eu falaria no chat -->
+ <div class="cartao prof">
+  <div class="topo">Professor <span>● acompanhando · 🔔</span></div>
+  <div class="feed">
+   <div class="msg fala"><div class="h">14:02</div>Boa tarde. Hoje: a frio do Dó maior, depois leitura com a Ode e fechamos com tríades. ~55 min.</div>
+   <div class="msg m-fb"><div class="h">14:11 · feedback do bloco 1</div><b>Aprovado.</b> Desvio caiu de 62 → 38 ms. Falta: ME atrasa ~40 ms no polegar. Fica para o D3.</div>
+   <div class="msg eu"><div class="h">14:12 · você</div>a mínima eu solto antes né?</div>
+   <div class="msg m-teoria"><div class="h">14:12 · teoria</div>Sim: 3 das 4 mínimas soltaram em 1,4 t. Abri a explicação em <b>📖 Teoria</b> no exercício.</div>
+   <div class="msg m-dica nova"><div class="h">14:13 · lembrete</div>Antes do Espaço: mão parada, conte 1 compasso inteiro só ouvindo o clique.</div>
+  </div>
+  <div class="rapidas"><button>✅ Pronto <kbd>Lá0</kbd></button><button>❓ Não entendi <kbd>Si♭0</kbd></button><button>🔁 Repete/explica de novo <kbd>Si0</kbd></button><button>⏸ Pausa <kbd>Dó1</kbd></button></div>
+  <div class="escrever"><input placeholder="Escreva para o professor…"><button>Enviar</button></div>
+ </div>
+</div>
+<p class="nota">Protótipo estático, só para decidir o layout. Esquerda: o exercício (selos, lembretes fixos, seções recolhíveis). Direita: conversa com o professor (tudo o que hoje aparece no chat do Claude).</p>

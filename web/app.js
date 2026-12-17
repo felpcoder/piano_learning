@@ -7,13 +7,15 @@ const st = {
   ultimoBeat: null, ultimoT: 0, spb: 1, prog: "", modo: "leitura",
   plano: null, planos: [], aulas: [],
 };
+// conversa com o professor (painel à direita; ver o fim do arquivo)
+const cv = { seq: 0, pendente: null, lembretes: [], teclas: {}, ativas: true, somPendente: false, naoLidas: 0 };
 
 // ----------------------------------------------------------------- API
 async function api(caminho, corpo) {
   const op = corpo === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) };
   const r = await fetch(caminho, op);
   const j = await r.json().catch(() => ({ erro: "resposta inválida" }));
-  if (!r.ok || j.erro) throw new Error(j.erro || r.statusText);
+  if (!r.ok || j.erro) throw Object.assign(new Error(j.erro || r.statusText), { dados: j });
   return j;
 }
 function aviso(msg, erro = false, ms = 4000) {
@@ -23,7 +25,7 @@ function aviso(msg, erro = false, ms = 4000) {
 }
 
 // ----------------------------------------------------------------- preferências
-const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem",
+const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "juntas", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem",
   "t_tipo", "t_tom", "t_modo", "t_maos", "t_oitavas", "t_figura", "t_art", "t_din", "t_mov", "t_prog", "t_estilo", "p_nome", "p_comp",
   "q_passo", "q_intervalo", "q_triade", "q_escala", "q_qual", "q_inv", "q_n"];
 const valor = e => (e.type === "checkbox" ? e.checked : e.value);
@@ -81,9 +83,11 @@ setInterval(atualizarRelogio, 1000);
 
 // ----------------------------------------------------------------- aulas e planos
 function preencherAulas(sel, atual, livre) {
-  const hoje = new Date().toISOString().slice(0, 10);
+  const d = new Date(), hoje = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const ops = st.aulas.slice();
+  if (atual && !ops.includes(atual)) ops.push(atual);  // marcada numa aula que não está na lista: mostra assim mesmo
   sel.innerHTML = `<option value="">${livre ? "sem aula" : "— sem aula —"}</option>` +
-    st.aulas.map(a => `<option value="${a}">${a}${a === hoje ? " (hoje)" : ""}</option>`).join("");
+    ops.map(a => `<option value="${esc(a)}">${esc(a)}${a.endsWith(" - " + hoje) ? " (hoje)" : ""}</option>`).join("");
   sel.value = atual || "";
 }
 async function carregarPlanos(selecionar) {
@@ -175,6 +179,7 @@ function mostrarFimPlano(fim) {
   box.className = "resultado";
   box.innerHTML = `<div class="final ${v.aprovado ? "ok" : "nao"}"><h3>${v.aprovado ? "✓ Sessão APROVADA" : "✗ Sessão REPROVADA"}</h3>
     <div>${esc(fim.titulo)}${fim.aula ? ` <span class="tag-aula">aula ${fim.aula}</span>` : ""}</div>
+    ${fim.conduta_texto ? `<div class="conduta-res ${fim.conduta.respeitada ? "ok" : "nao"}">Conduta: ${esc(fim.conduta_texto)}</div>` : ""}
     <div class="plano-meta">⏱ durou ${mmss(fim.duracao_s)} · estimado ~${minutos(fim.estimado_s)}</div>
     <ul>${fim.etapas.map(e => `<li>${e.passou ? "✓" : "✗"} ${esc(e.titulo)}: ${e.aprovadas}/${e.feitas} aprovadas (mínimo ${e.min_aprovadas})${e.duracao_s != null ? ` · ${minutos(e.duracao_s)}` : ""}</li>`).join("")}</ul>
     ${v.motivos.length ? `<div><b>Por quê:</b> ${v.motivos.map(esc).join("; ")}</div>` : ""}
@@ -215,7 +220,7 @@ function mostrarEstado(info) {
   $("#titulo-ex").textContent = st.ex.titulo;
   mostrarDicas(st.ex);
   montarBatidas();
-  $("#tocar").disabled = false; $("#ouvir").disabled = st.ex.modo === "teoria";
+  $("#tocar").disabled = false; travarOuvir();
   $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
   const r = info.resultado;
   if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
@@ -257,7 +262,7 @@ function desenharLegenda() {
   }
   const itens = st.modo === "notas"
     ? [[C.atual, "nota da vez"], [C.perfeito, "acertou de primeira"], [C.corrigida, "acertou depois de errar"]]
-    : [[C.perfeito, "no tempo (±40 ms)"], [C.bom, "±80 ms"], [C.ok, "±120 ms"], [C.fora, "fora do tempo"], [C.errada, "nota errada"], [C.faltou, "faltou"]];
+    : [[C.perfeito, "no tempo (±40 ms)"], [C.bom, "±80 ms"], [C.ok, "±120 ms (menos nas notas rápidas)"], [C.fora, "fora do tempo"], [C.errada, "nota errada"], [C.faltou, "faltou · +0,5 t = nota certa fora do lugar (entrou ½ tempo depois)"]];
   $("#legenda").innerHTML = itens.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") +
     (st.modo === "notas" ? "" : `<span>números embaixo = ms em relação ao clique (+ atrasado, − adiantado)</span>`) +
     (st.modo === "tecnica" || st.modo === "peca" ? `<span>números pequenos em cima (MD) / embaixo (ME) = dedos</span>` : "");
@@ -321,12 +326,35 @@ async function nova() {
     limparResultado();
     redesenhar();
     montarBatidas();
-    $("#tocar").disabled = false; $("#ouvir").disabled = r.ex.modo === "teoria";
+    $("#tocar").disabled = false; travarOuvir();
     $("#tocar").focus();
   } catch (e) { aviso(e.message, true); }
   finally { st.ocupado = false; }
 }
+// conduta do exercício (conduta-exercicios.md): Ouvir bloqueado em primeira vista / a frio; a frio = uma tentativa
+const conduta = () => (st.ex && st.ex.explicacao && st.ex.explicacao.conduta) || "ensino";
+function travarOuvir() {
+  const b = $("#ouvir"), e = st.ex && st.ex.explicacao;
+  const bloq = !!(e && e.ouvir_bloqueado);
+  b.disabled = !st.ex || st.ex.modo === "teoria" || bloq;
+  b.title = bloq ? `${conduta() === "a_frio" ? "A frio" : "Primeira vista"}: sem Ouvir — quando o professor mede, não se ensaia (conduta-exercicios.md)`
+    : "Toca o trecho no andamento do exercício (não conta como rodada)";
+}
+function mostrarExplicacao(ex) {
+  // o que é o exercício + como fazer (antes da partitura); o texto vem do servidor (web.explicacao)
+  const box = $("#explica-ex"), e = ex && ex.explicacao;
+  box.hidden = !e;
+  if (!e) { box.innerHTML = ""; return; }
+  // lembretes (curtos, ficam visíveis até durante a rodada) · o que é · como fazer · teoria (recolhida)
+  const fixos = (cv.lembretes || []).map(l => `<span class="chip-lembrete fixo" title="Lembrete do professor">💡 ${esc(l.texto)}</span>`);
+  box.innerHTML = (e.selo ? `<div class="selo-conduta conduta-${esc(e.conduta)}">${esc(e.selo)}</div>` : "") +
+    `<div class="lembretes-ex">${(e.lembretes || []).map(l => `<span class="chip-lembrete">💡 ${esc(l)}</span>`).join("")}${fixos.join("")}</div>` +
+    `<details open><summary>🎯 O que é</summary>${esc(e.o_que)}</details>` +
+    (e.passos && e.passos.length ? `<details open><summary>🪜 Como fazer</summary><ol>${e.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol></details>` : "") +
+    (e.teoria ? `<details class="teoria-det"><summary>📖 Teoria <span class="sub">— clique para abrir</span></summary><div class="teoria-ex">${textoRico(e.teoria)}</div></details>` : "");
+}
 function mostrarDicas(ex) {
+  mostrarExplicacao(ex);
   // o texto do terminal repete notas e dedos (a partitura já mostra): fica só o resto (articulação, dicas…)
   const linhas = (ex && ex.texto || []).map(t => String(t).trim()).filter(t => t && !/^(MD|ME) (notas|dedos):/.test(t));
   $("#dicas-ex").innerHTML = linhas.map(esc).join("<br>");
@@ -353,17 +381,19 @@ function acenderBatida(beat) {
 }
 
 // ----------------------------------------------------------------- tocar
-async function tocar() {
+// via: "botao" (clique em Tocar) ou "tecla" (Espaço, Enter ou Lá0). Com a aula gravando e o plano já terminado, o
+// servidor recusa a tecla ("Aguarde o próximo exercício do professor"); o botão continua valendo.
+async function tocar(via) {
   if (st.plano && st.fase === "resultado") return nova();     // no plano, cada rodada é uma partitura nova
   if (st.ocupado || !st.ex || ["contagem", "tocando", "avaliando"].includes(st.fase)) return;
   st.ocupado = true;
   salvarPrefs();
   try {
-    await api("/api/tocar", { click: $("#click").value, contagem: $("#contagem").value });
+    await api("/api/tocar", { click: $("#click").value, contagem: $("#contagem").value, via });
     if (st.plano && st.plano.esperando_aluno) {      // aberto pelo professor: o relógio começa agora
       st.plano.esperando_aluno = false; st.plano.decorrido_s = 0; st.planoT = performance.now();
     }
-  } catch (e) { aviso(e.message, true); return; }
+  } catch (e) { const espere = !!(e.dados && e.dados.aguarde); aviso(e.message, !espere, espere ? 7000 : 4000); return; }
   finally { st.ocupado = false; }
   const semTempo = st.ex.modo === "notas" || st.ex.modo === "teoria";
   st.fase = semTempo ? "tocando" : "contagem";
@@ -405,7 +435,7 @@ async function consultar() {
     clearInterval(st.poll); st.poll = null; st.ouvindo = false; st.ultimoBeat = null;
     st.fase = st.faseAntes || "pronto";
     acenderBatida(null); if (st.desenho) st.desenho.moverCursor(null);
-    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = !!(st.ex && st.ex.modo === "teoria"); $("#parar").disabled = true;
+    $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
     return;
   }
   st.fase = s.fase;
@@ -413,19 +443,26 @@ async function consultar() {
   if (s.tocadas && st.desenho && st.ex.modo !== "notas" && st.ex.modo !== "teoria") st.desenho.aoVivo(s.tocadas);
   if (s.prog) {
     const chave = JSON.stringify(s.prog);
-    if (chave !== st.prog) { st.prog = chave; redesenhar({ marcas: s.prog.marcas, atual: s.prog.idx, ultimo: s.prog.ultimo }); }
+    if (chave !== st.prog) { st.prog = chave; redesenhar({ marcas: s.prog.marcas, atual: s.prog.idx, grupo: s.prog.grupo, ultimo: s.prog.ultimo }); }
   }
   if (s.fase === "avaliando") $("#resultado").textContent = "Avaliando…";
+  if (s.fase === "pronto" || s.fase === "ocioso") {      // o professor trocou uma rodada avulsa ainda sem notas
+    clearInterval(st.poll); st.poll = null; st.ultimoBeat = null;
+    $("#contagem-grande").textContent = ""; acenderBatida(null); limparResultado();
+    $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
+    return;
+  }
   if (s.fase === "resultado" || s.fase === "erro") {
     clearInterval(st.poll); st.poll = null;
     st.ultimoBeat = null;
     $("#contagem-grande").textContent = "";
     acenderBatida(null);
-    $("#tocar").disabled = false; $("#nova").disabled = false; $("#ouvir").disabled = !!(st.ex && st.ex.modo === "teoria"); $("#parar").disabled = true;
+    $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
     if (s.fase === "erro") { aviso("Erro: " + (s.resultado && s.resultado.erro), true, 10000); return; }
     const r = s.resultado;
     redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas });
     mostrarResultado($("#resultado"), r, st.ex.modo);
+    if (["a_frio", "primeira_vista"].includes(conduta()) && !r.plano) $("#tocar").disabled = true;   // sem "de novo"
     if (r.plano_fim) {
       mostrarPlano(null);
       mostrarFimPlano(r.plano_fim);
@@ -476,19 +513,29 @@ function mostrarResultado(alvo, r, modo) {
     nums = `<div><b>${n.certas}/${n.total}</b><small>notas certas</small></div>
             <div><b>${r.pct_bom ?? "–"}%</b><small>no tempo (±80 ms, alvo ≥ 85%)</small></div>
             <div><b>${r.desvio_medio_ms ?? "–"} ms</b><small>desvio médio do clique</small></div>
-            <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>`;
+            <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>
+            ${durBox(r)}`;
   }
   if (r.tecnica && (modo === "tecnica" || modo === "peca")) {
     const n = r.notas, t = r.tecnica;
     nums = `<div><b>${n.certas}/${n.total}</b><small>notas certas</small></div>
             <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>
             <div><b>${r.desvio_medio_ms ?? "–"} ms</b><small>desvio médio${t.desvio_max_ms != null ? ` (máx. ${t.desvio_max_ms})` : ""}</small></div>
-            <div><b>♩ ${t.bpm_real ?? "–"}</b><small>alvo ${t.bpm_alvo ?? "–"}${t.hesitacoes ? ` · ${t.hesitacoes} parada(s)` : ""}</small></div>`;
+            <div><b>♩ ${t.bpm_real ?? "–"}</b><small>alvo ${t.bpm_alvo ?? "–"}${t.hesitacoes ? ` · ${t.hesitacoes} parada(s)` : ""}</small></div>
+            ${durBox(r)}`;
   }
-  alvo.innerHTML = `<div class="veredito ${r.aprovado ? "ok" : "nao"}">${r.aprovado ? "✓ Passou" : "✗ De novo"}</div>
+  const umaSo = r.conduta && ["a_frio", "primeira_vista"].includes(r.conduta.tipo);
+  alvo.innerHTML = `<div class="veredito ${r.aprovado ? "ok" : "nao"}">${r.aprovado ? "✓ Passou" : umaSo ? "✗ Não passou" : "✗ De novo"}</div>
+    ${r.conduta_texto ? `<div class="conduta-res ${r.conduta.respeitada ? "ok" : "nao"}">Conduta: ${esc(r.conduta_texto)}</div>` : ""}
     <div class="nums">${nums}</div>${r.tecnica && (modo === "tecnica" || modo === "peca") ? blocoTecnica(r.tecnica) : ""}
     ${r.observacoes && r.observacoes.length ? `<ul>${r.observacoes.slice(0, 5).map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
     <div class="arq">${esc(r.arquivo || "")}</div>`;
+}
+function durBox(r) {
+  const d = r.duracao;
+  if (!d) return "";
+  const ruins = [d.curtas ? `${d.curtas} curta(s)` : "", d.longas ? `${d.longas} longa(s)` : ""].filter(Boolean).join(" · ");
+  return `<div><b>${d.pct_ok}%</b><small>durações certas (alvo ≥ 85%)${ruins ? " · " + ruins : ""}</small></div>`;
 }
 function blocoTecnica(t) {
   const itens = [];
@@ -519,7 +566,7 @@ function mostrarSessao(s) {
   const lista = $("#sessao-rodadas");
   const teo = st.ex && st.ex.modo === "teoria", un = teo ? "pergunta" : "nota";
   lista.innerHTML = (s.rodadas || []).map(r => `<li><span class="${r.aprovado ? "sim" : "nao"}">${r.aprovado ? "✓" : "✗"}</span>
-    ${r.notas_certas}/${r.notas_total} ${teo ? "de primeira" : "notas"}${r.pct_bom !== null && r.pct_bom !== undefined ? ` · ${r.pct_bom}% no tempo` : ""}${r.tempo_medio_s ? ` · ${r.tempo_medio_s} s/${un}` : ""}</li>`).join("");
+    ${r.notas_certas}/${r.notas_total} ${teo ? "de primeira" : "notas"}${r.pct_bom !== null && r.pct_bom !== undefined ? ` · ${r.pct_bom}% no tempo` : ""}${r.duracao_pct != null ? ` · ${r.duracao_pct}% durações` : ""}${r.tempo_medio_s ? ` · ${r.tempo_medio_s} s/${un}` : ""}</li>`).join("");
   const z = s.resumo;
   $("#sessao-resumo").innerHTML = z
     ? `<b>${z.aprovadas}/${z.rodadas}</b> rodadas aprovadas · ${z.pct_notas_certas}% ${teo ? "certas de primeira" : "notas certas"}` +
@@ -638,7 +685,8 @@ async function ouvirGravacao() {
   try { r = await api("/api/ouvir_gravacao", { arquivo: st.visorArq, click: $("#click").value }); }
   catch (e) { aviso(e.message, true); return; }
   $("#visor-ouvir").disabled = true; $("#visor-parar").disabled = false;
-  const ini = performance.now() + 400;
+  if (r.contagem) aviso(`Contagem de ${r.contagem} e a gravação, com o metrônomo de quando você tocou`);
+  const ini = performance.now() + 400 + (r.pre_s || 0) * 1000;   // t=0 = 1ª nota; antes disso, a contagem
   let ultimoStatus = 0;
   const passo = async () => {
     const agora = performance.now();
@@ -648,7 +696,7 @@ async function ouvirGravacao() {
       ultimoStatus = agora;
       try { const s = await api("/api/status"); if (s.fase !== "ouvindo" && seg > 0) return fim(); } catch (e) { return fim(); }
     }
-    if (seg > r.dur_s + 1.5) return fim();
+    if (seg > r.dur_s + 1.5 + (r.clique ? 2 * (r.spb || 0) : 0)) return fim();
     requestAnimationFrame(passo);
   };
   const fim = () => {
@@ -669,7 +717,7 @@ $("#modo").addEventListener("change", () => { ajustarCampos(); desenharLegenda()
 $("#t_tipo").addEventListener("change", () => { ajustarCampos(); salvarPrefs(); });
 $("#faixa").addEventListener("change", () => { $("#de").value = ""; $("#ate").value = ""; });
 $("#nova").addEventListener("click", nova);
-$("#tocar").addEventListener("click", tocar);
+$("#tocar").addEventListener("click", () => tocar("botao"));
 $("#parar").addEventListener("click", parar);
 $("#ouvir").addEventListener("click", ouvir);
 $("#fim-sessao").addEventListener("click", fimSessao);
@@ -692,14 +740,34 @@ $("#sair").addEventListener("click", async () => {
 document.addEventListener("keydown", e => {
   if (e.target.matches("input, select") && e.key !== "Escape") return;
   if (e.target.matches("button") && (e.key === " " || e.key === "Enter")) e.target.blur();
-  if (e.key === " " || e.key === "Enter") { e.preventDefault(); tocar(); }
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); tocar("tecla"); }
   else if ((e.key === "n" || e.key === "N") && !st.plano) nova();
   else if (e.key === "Escape") parar();
   else if (e.key === "o" || e.key === "O") ouvir();
 });
+// tecla de comando do piano (padrão: a mais grave, Lá0) = Espaço, para não precisar tirar a mão do teclado
+async function ouvirTeclaDoPiano() {
+  let seq = null;
+  for (;;) {
+    let r;
+    try { r = await api(`/api/tecla?desde=${seq ?? 0}&espera=${seq === null ? 0 : 20}`); }
+    catch (e) { await new Promise(ok => setTimeout(ok, 3000)); continue; }
+    // pergunta do professor esperando resposta (ou nada para tocar): Lá0 = ✅ Pronto; senão = Espaço
+    if (seq !== null && r.seq > seq) {
+      if (cv.pendente || (!st.ex && !st.plano)) responder("pronto", null, "tecla");
+      else if (!$("#aba-praticar").hidden) tocar("tecla");
+    }
+    seq = r.seq;
+  }
+}
 let redim;
 window.addEventListener("resize", () => { clearTimeout(redim); redim = setTimeout(() => { if (st.fase === "pronto") redesenhar(); }, 200); });
 iniciar().then(() => {
+  ouvirConversa();
+  if (st.info && st.info.tecla_comando) {
+    ouvirTeclaDoPiano();
+    $("#tocar").title = `Espaço, Enter ou a tecla ${st.info.tecla_comando} do piano`;
+  }
   const h = decodeURIComponent(location.hash || "");
   if (h.startsWith("#sessoes") || h.startsWith("#ver=") || h.startsWith("#comparar=")) document.querySelector('.aba[data-aba="sessoes"]').click();
   if (h.startsWith("#ver=")) verGravacao(h.slice(5));
@@ -725,3 +793,127 @@ async function atualizarAula() {
 }
 setInterval(atualizarAula, 2000);
 atualizarAula();
+
+// ----------------------------------------------------------------- conversa com o professor (painel à direita)
+// O professor escreve com ./piano professor dizer; o aluno responde pelas teclas graves do piano, pelos botões
+// ou digitando. Tudo fica no log gravacoes/AAAA-MM-DD/conversa-HHMM.jsonl (servidor).
+const RESPOSTAS = [["pronto", "✅ Pronto"], ["nao_entendi", "❓ Não entendi"], ["de_novo", "🔁 Repete / explica"], ["pausa", "⏸ Pausa"]];
+const ROTULO_TIPO = { fala: "", teoria: "teoria", dica: "dica", lembrete: "lembrete", feedback: "feedback" };
+const tocandoAgora = () => ["contagem", "tocando", "avaliando"].includes(st.fase);
+
+// texto do professor: escapa e aceita o mínimo — **negrito**, linhas "- item" e quebras de linha
+function textoRico(t) {
+  const linhas = esc(t).split(/\n/);
+  let html = "", lista = false;
+  for (const l of linhas) {
+    const m = l.match(/^\s*[-•]\s+(.*)$/);
+    if (m && !lista) { html += "<ul>"; lista = true; }
+    if (!m && lista) { html += "</ul>"; lista = false; }
+    html += m ? `<li>${m[1]}</li>` : (l.trim() ? l + "<br>" : "<br>");
+  }
+  if (lista) html += "</ul>";
+  return html.replace(/(<br>)+$/, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+}
+function montarRapidas() {
+  const porNome = Object.fromEntries(Object.entries(cv.teclas).map(([tecla, nome]) => [nome, tecla]));
+  if (st.info && st.info.tecla_comando) porNome.pronto = st.info.tecla_comando;
+  $("#prof-rapidas").innerHTML = RESPOSTAS.map(([nome, rot]) =>
+    `<button data-resp="${nome}" class="${nome === "pronto" && cv.pendente ? "destaque" : ""}">${rot}` +
+    (porNome[nome] && (cv.ativas || nome === "pronto") ? ` <kbd>${esc(porNome[nome])}</kbd>` : "") + "</button>").join("");
+}
+function mostrarMensagem(m, antiga = false) {
+  const feed = $("#prof-feed");
+  const vazio = feed.querySelector(".prof-vazio");
+  if (vazio) vazio.remove();
+  const el = document.createElement("div");
+  const aluno = m.de === "aluno";
+  el.className = `msg ${aluno ? "aluno" : esc(m.tipo)}` + (m.pergunta && cv.pendente === m.id ? " pergunta" : "") + (aluno || antiga ? "" : " nova");
+  el.dataset.id = m.id;
+  if (m.responde_a) { const q = feed.querySelector(`.msg[data-id="${m.responde_a}"]`); if (q) q.classList.remove("pergunta"); }
+  const hora = (m.quando || "").slice(11, 16);
+  const via = { tecla: " · pela tecla", botao: "", texto: "" }[m.via] || "";
+  const cab = aluno ? `${hora} · você${via}` : `${hora}${ROTULO_TIPO[m.tipo] ? " · " + ROTULO_TIPO[m.tipo] : ""}${m.pergunta ? " · espera sua resposta" : ""}`;
+  el.innerHTML = `<div class="h">${cab}</div>${aluno ? esc(m.texto) : textoRico(m.texto)}` +
+    (m.detalhe ? `<details><summary>ver detalhe</summary>${textoRico(m.detalhe)}</details>` : "");
+  feed.appendChild(el);
+  feed.scrollTop = feed.scrollHeight;
+  if (!aluno) setTimeout(() => el.classList.remove("nova"), 8000);
+}
+function sino() {
+  if (localStorage.getItem("prof_sino") === "0") return;
+  if (tocandoAgora()) { cv.somPendente = true; return; }       // nunca por cima do clique: toca quando a rodada acabar
+  try {
+    const ctx = sino.ctx || (sino.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    [[880, 0], [1320, 0.12]].forEach(([f, t0]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.type = "sine";
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t0);
+      g.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t0 + 0.35);
+      o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + 0.4);
+    });
+  } catch (e) { /* sem áudio */ }
+}
+async function responder(resposta, texto, via = "botao") {
+  try { await api("/api/conversa/responder", { resposta, texto, via }); }
+  catch (e) { aviso("Não consegui mandar ao professor: " + e.message, true); }
+}
+function aplicarConversa(r) {
+  const lembAntes = JSON.stringify(cv.lembretes);
+  let novaDoProf = false;
+  if (r.pendente) cv.pendente = r.pendente;                 // a pergunta nova já sai com contorno
+  for (const m of r.mensagens || []) {
+    mostrarMensagem(m);
+    if (m.de === "professor") novaDoProf = true;
+  }
+  cv.seq = r.seq; cv.pendente = r.pendente; cv.lembretes = r.lembretes || []; cv.teclas = r.teclas || {}; cv.ativas = r.teclas_ativas !== false;
+  $("#prof-estado").textContent = cv.pendente ? "esperando sua resposta" : "";
+  montarRapidas();
+  if (JSON.stringify(cv.lembretes) !== lembAntes && st.ex) mostrarExplicacao(st.ex);
+  if (novaDoProf) {
+    sino();
+    if ($(".com-professor").classList.contains("recolhido")) { cv.naoLidas++; $("#prof-badge").textContent = cv.naoLidas; }
+  }
+}
+async function ouvirConversa() {
+  let primeira = true;
+  for (;;) {
+    let r;
+    try { r = await api(`/api/conversa?desde=${cv.seq}&espera=${primeira ? 0 : 20}`); }
+    catch (e) { await new Promise(ok => setTimeout(ok, 3000)); continue; }
+    if (primeira) { cv.pendente = r.pendente; (r.mensagens || []).forEach(m => mostrarMensagem(m, true)); r.mensagens = []; primeira = false; }
+    aplicarConversa(r);
+  }
+}
+$("#prof-rapidas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-resp]");
+  if (b) { responder(b.dataset.resp); b.blur(); }
+});
+$("#prof-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = $("#prof-texto").value.trim();
+  if (!t) return;
+  responder(null, t, "texto");
+  $("#prof-texto").value = ""; $("#prof-texto").blur();
+});
+function atualizarSino() { $("#prof-sino").classList.toggle("prof-sino-off", localStorage.getItem("prof_sino") === "0"); }
+$("#prof-sino").addEventListener("click", () => {
+  localStorage.setItem("prof_sino", localStorage.getItem("prof_sino") === "0" ? "1" : "0"); atualizarSino();
+  if (localStorage.getItem("prof_sino") !== "0") sino();
+});
+function recolherProfessor(sim) {
+  $(".com-professor").classList.toggle("recolhido", sim); $("#prof-abrir").hidden = !sim;
+  localStorage.setItem("prof_recolhido", sim ? "1" : "0");
+  if (!sim) { cv.naoLidas = 0; $("#prof-badge").textContent = ""; }
+  if (st.fase === "pronto") redesenhar();
+}
+$("#prof-recolher").addEventListener("click", () => recolherProfessor(true));
+$("#prof-abrir").addEventListener("click", () => recolherProfessor(false));
+if (localStorage.getItem("prof_recolhido") === "1") recolherProfessor(true);
+atualizarSino(); montarRapidas();
+// durante a rodada: o cartão recolhe (fica selo + lembretes) e o sino espera
+setInterval(() => {
+  const r = tocandoAgora();
+  document.body.classList.toggle("em-rodada", r);
+  if (!r && cv.somPendente) { cv.somPendente = false; sino(); }
+}, 250);

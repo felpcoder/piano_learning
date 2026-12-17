@@ -73,6 +73,24 @@ MIGRACOES = [
     CREATE TABLE resumo_aula (
         id INTEGER PRIMARY KEY, data TEXT, arquivo TEXT UNIQUE NOT NULL, tags TEXT, texto TEXT);
     """),
+    # 3 = índice da busca (busca.py). Fica nesta lista única: as migrações são aplicadas em ordem de número.
+    (3, """
+    CREATE TABLE doc (arquivo TEXT PRIMARY KEY, hash TEXT NOT NULL, tipo TEXT, n_trechos INTEGER);
+    CREATE TABLE trecho (
+        id INTEGER PRIMARY KEY, arquivo TEXT NOT NULL REFERENCES doc(arquivo) ON DELETE CASCADE,
+        secao TEXT, tipo TEXT, nivel INTEGER, data TEXT, texto TEXT NOT NULL);
+    CREATE VIRTUAL TABLE trecho_fts USING fts5(texto, secao, tokenize = 'unicode61 remove_diacritics 2');
+    CREATE TABLE trecho_vec (trecho_id INTEGER PRIMARY KEY REFERENCES trecho(id) ON DELETE CASCADE, vec BLOB);
+"""),
+    # 4 = conduta do exercício (conduta-exercicios.md): por sessão (gravada) e por execução (ligada pela sessão)
+    (4, """
+    ALTER TABLE sessao ADD COLUMN conduta TEXT;
+    ALTER TABLE sessao ADD COLUMN conduta_ok INTEGER;
+    ALTER TABLE sessao ADD COLUMN conduta_motivo TEXT;
+    ALTER TABLE execucao ADD COLUMN conduta TEXT;
+    ALTER TABLE execucao ADD COLUMN conduta_ok INTEGER;
+    ALTER TABLE execucao ADD COLUMN conduta_motivo TEXT;
+    """),
 ]
 
 
@@ -203,11 +221,11 @@ def extrair(dados: dict) -> dict:
         erros = []
         perguntas = ex.get("perguntas") or ex.get("notas") or []
         for k, m in enumerate(dados.get("respostas") or []):
-            if m.get("status") not in ("ok", "pendente"):
+            if m.get("status") not in ("ok", "pendente") and m.get("parte_de") is None:   # dupla/tripla: 1 erro só
                 per = perguntas[k] if k < len(perguntas) else {}
                 tent = m.get("tentativas") or []
                 t0 = tent[0] if tent else None
-                erros.append({"tipo": "resposta", "esperada": per.get("texto") or per.get("nome"),
+                erros.append({"tipo": "resposta", "esperada": m.get("alvo") or per.get("texto") or per.get("nome"),
                               "tocada": (t0.get("motivo") if isinstance(t0, dict) else t0), "valor": m.get("tempo_s")})
         return {"execucao": e, "notas": [], "erros": erros}
     e.update({
@@ -272,7 +290,9 @@ def regressao(dados: dict) -> list[tuple[str, object, object]] | None:
     if not isinstance(dados["avaliacao"].get("notas"), dict):
         return None
     from avaliador import avaliar
-    novo = avaliar(dados["exercicio"], dados.get("eventos") or [], dados.get("grade"))
+    gravados = dados["avaliacao"].get("criterios")
+    so = set(gravados) if isinstance(gravados, dict) else None   # critério novo não reprova gravação antiga
+    novo = avaliar(dados["exercicio"], dados.get("eventos") or [], dados.get("grade"), so_criterios=so)
     difs = []
     for c in CAMPOS_REGRESSAO:
         a, b = _pegar(dados["avaliacao"], c), _pegar(novo, c)
@@ -297,6 +317,13 @@ def _inserir(con, tabela, linha: dict):
     cols = ", ".join(linha)
     cur = con.execute(f"INSERT INTO {tabela} ({cols}) VALUES ({', '.join('?' * len(linha))})", list(linha.values()))
     return cur.lastrowid
+
+
+def _aula_vazia(d: dict) -> bool:
+    """Mesma regra de planos.aula_nao_conta / aula.aula_vazia (sem importar aula.py, que puxa o resto do tutor)."""
+    if d.get("vazia") or d.get("descartada"):
+        return True
+    return d.get("estado") == "interrompida" and (d.get("resumo") or {}).get("notas") == 0
 
 
 def sincronizar(con=None, raiz: Path | None = None, com_regressao=True) -> dict:
@@ -339,6 +366,14 @@ def sincronizar(con=None, raiz: Path | None = None, com_regressao=True) -> dict:
                 stats["invalidas"] += 1
                 continue
             tipo = dados.get("tipo")
+            if tipo == "aula" and _aula_vazia(dados):
+                # interrompida sem nenhuma nota: o arquivo fica, mas não é aula (nem para ./piano aulas/resumo)
+                if ja:                                  # já estava no banco como aula: sai
+                    stats["atualizadas"] -= 1
+                    stats["removidas"] += 1
+                else:
+                    stats["novas"] -= 1
+                continue
             if tipo == "aula":
                 r = dados.get("resumo") or {}
                 _inserir(con, "aula", {"arquivo": rel, "hash": h, "data": (dados.get("inicio") or "")[:10] or None,
@@ -377,6 +412,8 @@ def sincronizar(con=None, raiz: Path | None = None, com_regressao=True) -> dict:
                 if r["arquivo"] not in vistos:
                     con.execute(f"DELETE FROM {tab} WHERE id=?", (r["id"],))
                     stats["removidas"] += 1
+        # aulas vazias que entraram no banco antes desta regra (mesmo hash: não passam pelo laço acima)
+        stats["removidas"] += con.execute("DELETE FROM aula WHERE estado='interrompida' AND notas=0").rowcount
         _ligar(con, raiz)
     try:
         from resumo_aula import importar_resumos
@@ -390,22 +427,49 @@ def sincronizar(con=None, raiz: Path | None = None, com_regressao=True) -> dict:
     return stats
 
 
+def _ok(c):
+    return None if not c else int(bool(c.get("respeitada")))
+
+
+def motivo_conduta(c) -> str | None:
+    """Por que a conduta não foi respeitada (texto curto), ou None."""
+    if not c or c.get("respeitada", True):
+        return None
+    partes = []
+    for v in c.get("violacoes") or []:
+        if v.get("tipo") == "tocou_antes":
+            partes.append(f"tocou {v.get('notas')} nota(s) antes")
+        elif v.get("tipo") == "aquecido_antes":
+            partes.append(f"aqueceu antes ({v.get('notas')} notas, {v.get('minutos')} min)")
+        elif v.get("tipo") == "material_ja_visto":
+            partes.append(f"material já visto ({v.get('onde')})")
+        else:
+            partes.append(str(v.get("tipo")))
+    return "; ".join(partes) or "conduta violada"
+
+
 def _ligar(con, raiz):
     """Execução ↔ plano/etapa/degrau (pela gravação da sessão) e ↔ aula (pelas marcas da aula). Refaz sempre."""
     con.execute("UPDATE execucao SET plano=NULL, etapa=NULL, sessao_id=NULL, aula_id=NULL")
+    con.execute("UPDATE execucao SET conduta=NULL, conduta_ok=NULL, conduta_motivo=NULL")
     for s in con.execute("SELECT id, arquivo, plano, habilidade, degrau FROM sessao").fetchall():
         try:
             d = json.loads((raiz / s["arquivo"]).read_text(encoding="utf-8"))
         except Exception:
             continue
+        c = d.get("conduta")                         # sem o campo (gravação antiga) = não informado
+        con.execute("UPDATE sessao SET conduta=?, conduta_ok=?, conduta_motivo=? WHERE id=?",
+                    (c.get("tipo") if c else None, _ok(c), motivo_conduta(c), s["id"]))
         if d.get("etapas"):
             for k, et in enumerate(d["etapas"]):
                 for r in et.get("rodadas") or []:
                     if r.get("arquivo"):
+                        cr = r.get("conduta") or et.get("conduta")
                         con.execute("UPDATE execucao SET plano=?, etapa=?, sessao_id=?, degrau=COALESCE(?, degrau), "
-                                    "habilidade=COALESCE(habilidade, ?) WHERE arquivo=?",
+                                    "habilidade=COALESCE(habilidade, ?), conduta=?, conduta_ok=?, conduta_motivo=? "
+                                    "WHERE arquivo=?",
                                     (s["plano"], k + 1, s["id"], et.get("degrau") or s["degrau"], s["habilidade"],
-                                     r["arquivo"]))
+                                     cr.get("tipo") if cr else None, _ok(cr), motivo_conduta(cr), r["arquivo"]))
         for r in d.get("rodadas") or []:
             if r.get("arquivo"):
                 con.execute("UPDATE execucao SET sessao_id=? WHERE arquivo=? AND sessao_id IS NULL",

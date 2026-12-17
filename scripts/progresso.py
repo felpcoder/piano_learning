@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Progresso do aluno e repetição espaçada (caixas de Leitner). Roda no python3 do WSL.
 
-Fonte da verdade: progresso.json (estado) + exercicios/habilidades.json (catálogo da ementa).
-progresso.md é gerado a partir deles (não edite à mão).
+Fonte da verdade: progresso.json (estado) + exercicios/habilidades.json (catálogo de habilidades: área e nível,
+sem calendário) + ementa.json (calendário: em que semana cada habilidade entra — escrita DEPOIS da aula de
+investigação e só vale quando o aluno aprova). progresso.md e a tabela de catalogo-habilidades.md são gerados
+a partir deles (não edite à mão).
 
 Estados: novo → em_estudo → revisao → dominado
   - aprovado (cumpriu TODOS os critérios): sobe uma caixa (no máx. 1 vez por dia)
@@ -18,8 +20,15 @@ Uso:
   python3 progresso.py iniciar [--data AAAA-MM-DD]
   python3 progresso.py aula --minutos 50 --arquivo historico/2026-12-13.md
   python3 progresso.py item ESC-01
-  python3 progresso.py adicionar REP-07 --nome "..." --area repertorio --semana 6 --criterio "..."
-  python3 progresso.py md                        # regenera progresso.md
+  python3 progresso.py adicionar REP-07 --nome "..." --area repertorio --nivel 7 --criterio "..."
+  python3 progresso.py ementa                    # estado da ementa (ementa.json): valida IDs, mostra semanas
+  python3 progresso.py ementa --aprovar          # registra que o aluno aprovou a ementa (só então ela vale)
+  python3 progresso.py md                        # regenera progresso.md e a tabela de catalogo-habilidades.md
+
+ementa.json (só existe depois da investigação):
+  {"inicio": "AAAA-MM-DD", "aprovada_em": null, "base": "historico/AAAA-MM-DD.md",
+   "semanas": {"LEI-02": 1, "RIT-02": 1, "ESC-02": 2, ...}}   # habilidade → semana em que entra
+  Habilidade fora de "semanas" não está neste trimestre. Já dominada na investigação: não precisa entrar.
 """
 from __future__ import annotations
 
@@ -35,6 +44,9 @@ RAIZ = Path(os.path.abspath(__file__)).parent.parent
 ARQ = RAIZ / "progresso.json"
 MD = RAIZ / "progresso.md"
 HAB = RAIZ / "exercicios" / "habilidades.json"
+EMENTA = RAIZ / "ementa.json"
+CAT_MD = RAIZ / "catalogo-habilidades.md"
+MARCA_TABELA = "<!-- tabela gerada por progresso.py: não edite abaixo desta linha -->"
 HIST = RAIZ / "historico"
 INTERVALO = {0: 0, 1: 1, 2: 2, 3: 4, 4: 7, 5: 14, 6: 30}
 AREAS = ["leitura", "ritmo", "teoria", "tecnica", "escalas", "acordes", "independencia", "repertorio"]
@@ -68,10 +80,39 @@ def item(st: dict, hid: str) -> dict:
                                               "proxima_revisao": None, "aprovacoes": [], "historico": []})
 
 
-def semana_atual(st: dict, d: str) -> int | None:
-    if not st.get("inicio_curso"):
+def carregar_ementa() -> dict | None:
+    """A ementa em vigor (aprovada pelo aluno) ou None. Rascunho não aprovado não vale."""
+    if not EMENTA.exists():
         return None
-    return (date.fromisoformat(d) - date.fromisoformat(st["inicio_curso"])).days // 7 + 1
+    e = json.loads(EMENTA.read_text(encoding="utf-8"))
+    return e if e.get("aprovada_em") and e.get("inicio") else None
+
+
+def problemas_ementa(e: dict, cat: dict) -> list[str]:
+    out = []
+    if not e.get("inicio"):
+        out.append("falta 'inicio' (data da semana 1)")
+    sem = e.get("semanas") or {}
+    if not sem:
+        out.append("'semanas' vazio")
+    for hid, w in sem.items():
+        if hid not in cat:
+            out.append(f"{hid} não existe em exercicios/habilidades.json")
+        if not isinstance(w, int) or w < 1:
+            out.append(f"{hid}: semana inválida ({w!r})")
+    return out
+
+
+def semana_atual(st: dict, d: str) -> int | None:
+    e = carregar_ementa()
+    if not e:
+        return None
+    return (date.fromisoformat(d) - date.fromisoformat(e["inicio"])).days // 7 + 1
+
+
+def semana_da(hid: str) -> int | None:
+    e = carregar_ementa()
+    return (e.get("semanas") or {}).get(hid) if e else None
 
 
 def _recalcular_estado(it: dict):
@@ -131,10 +172,16 @@ def cmd_hoje(st, args):
     cat = catalogo()
     sem = semana_atual(st, d)
     print(f"# Hoje: {d}")
-    if st.get("inicio_curso"):
-        print(f"Curso iniciado em {st['inicio_curso']} → semana {sem} de 12 da ementa.")
+    if sem is not None:
+        print(f"Ementa em vigor desde {carregar_ementa()['inicio']} → semana {sem}.")
+    elif not st["aulas"]:
+        print("Nenhuma aula ainda → a próxima é a Aula 1: INVESTIGAÇÃO (processo-aula.md). Não há ementa: ela é "
+              "escrita depois da investigação, a partir da fronteira de cada área.")
+    elif EMENTA.exists():
+        print("Ementa escrita mas ainda NÃO aprovada pelo aluno (ementa.json sem 'aprovada_em'): apresente e peça "
+              "aprovação; depois `progresso.py ementa --aprovar`.")
     else:
-        print("Curso ainda não iniciado (primeira aula: rode `progresso.py iniciar` depois do diagnóstico).")
+        print("Sem ementa ainda: escreva ementa.md + ementa.json a partir da investigação e peça aprovação ao aluno.")
     if st["aulas"]:
         ult = st["aulas"][-1]
         dias = (date.fromisoformat(d) - date.fromisoformat(ult["data"])).days
@@ -151,8 +198,8 @@ def cmd_hoje(st, args):
             vencidas.append((it["proxima_revisao"], hid, c, it))
         elif it and it["estado"] == "em_estudo":
             estudo.append((hid, c, it))
-        elif (not it or it["estado"] == "novo") and sem is not None and c.get("semana", 99) <= sem:
-            novas.append((c.get("semana"), hid, c))
+        elif (not it or it["estado"] == "novo") and sem is not None and (semana_da(hid) or 99) <= sem:
+            novas.append((semana_da(hid), hid, c))
     print("\n## Revisões vencidas (prioridade: mais atrasadas primeiro)")
     for pr, hid, c, it in sorted(vencidas):
         print(f"- {hid} [{NOME_ESTADO[it['estado']]}, caixa {it['caixa']}, venceu {pr}] {c['nome']}")
@@ -168,7 +215,7 @@ def cmd_hoje(st, args):
     for s, hid, c in sorted(novas):
         print(f"- S{s} {hid} {c['nome']}")
     if not novas:
-        print("- nenhum" if sem is not None else "- (defina o início do curso)")
+        print("- nenhum" if sem is not None else "- (sem ementa em vigor)")
     prox = sorted((it["proxima_revisao"], hid) for hid, it in st["habilidades"].items()
                   if it.get("proxima_revisao") and d < it["proxima_revisao"] <= (date.fromisoformat(d) + timedelta(days=7)).isoformat())
     if prox:
@@ -185,7 +232,10 @@ def gerar_md(st: dict):
     L = ["# Progresso", "",
          "> Gerado por `scripts/progresso.py` a partir de `progresso.json` e `exercicios/habilidades.json`. Não edite à mão.", "",
          f"- Atualizado em: {d}",
-         f"- Início do curso: {st.get('inicio_curso') or '—'}" + (f" · semana atual: {sem} de 12" if sem else ""),
+         f"- Início do curso: {st.get('inicio_curso') or '—'}",
+         f"- Ementa: " + (f"em vigor desde {carregar_ementa()['inicio']} · semana atual: {sem}" if sem
+                          else ("escrita, aguardando aprovação do aluno" if EMENTA.exists()
+                                else "ainda não existe (é escrita depois da aula de investigação)")),
          f"- Aulas registradas: {len(st['aulas'])}" + (f" · última: {st['aulas'][-1]['data']}" if st["aulas"] else ""),
          f"- Habilidades: **{cont['dominado']} dominadas** · {cont['revisao']} em revisão · {cont['em_estudo']} em estudo · {cont['novo']} novas",
          ""]
@@ -198,16 +248,41 @@ def gerar_md(st: dict):
         if not itens:
             continue
         L += [f"## {NOME_AREA[area]}", "",
-              "| ID | Habilidade | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |",
-              "|---|---|---|---|---|---|---|---|"]
-        for hid, c in sorted(itens, key=lambda x: (x[1].get("semana", 99), x[0])):
+              "| ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |",
+              "|---|---|---|---|---|---|---|---|---|"]
+        for hid, c in sorted(itens, key=lambda x: (x[1].get("nivel", 99), x[0])):
             it = st["habilidades"].get(hid, {})
             ult = it.get("historico", [])[-1] if it.get("historico") else None
             res = f"{ult['resultado']} — {ult.get('valor') or ''}".strip(" —") if ult else ""
-            L.append(f"| {hid} | {c['nome']} | {c.get('semana', '')} | {NOME_ESTADO[it.get('estado', 'novo')]} | "
+            L.append(f"| {hid} | {c['nome']} | {c.get('nivel', '')} | {semana_da(hid) or ''} | {NOME_ESTADO[it.get('estado', 'novo')]} | "
                      f"{it.get('caixa', 0)} | {it.get('ultima_pratica') or ''} | {it.get('proxima_revisao') or ''} | {res} |")
         L.append("")
     MD.write_text("\n".join(L), encoding="utf-8")
+    gerar_tabela_catalogo(cat)
+
+
+def gerar_tabela_catalogo(cat: dict | None = None):
+    """Reescreve a parte gerada de catalogo-habilidades.md (o texto acima da marca é escrito à mão)."""
+    if not CAT_MD.exists():
+        return
+    cat = cat or catalogo()
+    topo = CAT_MD.read_text(encoding="utf-8").split(MARCA_TABELA)[0].rstrip() + "\n\n" + MARCA_TABELA + "\n"
+    L = []
+    for area in AREAS:
+        itens = sorted(((hid, c) for hid, c in cat.items() if c.get("area") == area),
+                       key=lambda x: (x[1].get("nivel", 99), x[0]))
+        if not itens:
+            continue
+        L += ["", f"### {NOME_AREA[area]}", "", "| Nível | ID | Habilidade | Critério de domínio | Como treinar |",
+              "|---|---|---|---|---|"]
+        for hid, c in itens:
+            tr = "; ".join(f"`./piano {t}`" for t in c.get("treino") or [])
+            if c.get("pagina"):
+                tr = (tr + "; " if tr else "") + "página: `" + json.dumps(c["pagina"], ensure_ascii=False) + "`"
+            cel = lambda x: str(x).replace("|", "\\|")  # noqa: E731
+            L.append(f"| {c.get('nivel', '')} | {hid} | {cel(c['nome'])} | {cel(c.get('criterio', ''))} | "
+                     f"{cel(tr or 'em aula')} |")
+    CAT_MD.write_text(topo + "\n".join(L) + "\n", encoding="utf-8")
 
 
 def main():
@@ -237,9 +312,12 @@ def main():
     p.add_argument("id")
     p.add_argument("--nome", required=True)
     p.add_argument("--area", required=True, choices=AREAS)
-    p.add_argument("--semana", type=int, default=1)
+    p.add_argument("--nivel", type=int, default=1, help="ordem dentro da área (1 = mais básico)")
     p.add_argument("--criterio", default="")
     p.add_argument("--treino", action="append", default=[], help="comando do ./piano (sem o './piano'); pode repetir")
+    p = sp.add_parser("ementa")
+    p.add_argument("--aprovar", action="store_true", help="registra a aprovação do aluno (a ementa passa a valer)")
+    p.add_argument("--data")
     sp.add_parser("md")
     args = ap.parse_args()
     st = carregar()
@@ -282,11 +360,37 @@ def main():
         cat = catalogo()
         if args.id in cat:
             sys.exit(f"{args.id} já existe.")
-        cat[args.id] = {"nome": args.nome, "area": args.area, "semana": args.semana, "criterio": args.criterio,
+        cat[args.id] = {"nome": args.nome, "area": args.area, "nivel": args.nivel, "criterio": args.criterio,
                         "treino": args.treino}
-        HAB.write_text(json.dumps(cat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        HAB.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         gerar_md(st)
         print(f"{args.id} adicionado ao catálogo.")
+    elif args.cmd == "ementa":
+        if not EMENTA.exists():
+            print("Ainda não há ementa (ementa.json). Ela é escrita depois da aula de investigação.")
+            return
+        e = json.loads(EMENTA.read_text(encoding="utf-8"))
+        cat = catalogo()
+        erros = problemas_ementa(e, cat)
+        for x in erros:
+            print(f"✗ {x}")
+        por_sem = {}
+        for hid, w in (e.get("semanas") or {}).items():
+            por_sem.setdefault(w, []).append(hid)
+        for w in sorted(por_sem):
+            print(f"Semana {w}: " + ", ".join(por_sem[w]))
+        fora = [h for h in cat if h not in (e.get("semanas") or {})]
+        if fora:
+            print("Fora deste trimestre (ou já dominadas): " + ", ".join(fora))
+        if args.aprovar:
+            if erros:
+                sys.exit("Corrija os erros antes de aprovar.")
+            e["aprovada_em"] = hoje_str(args.data)
+            EMENTA.write_text(json.dumps(e, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            gerar_md(st)
+            print(f"Ementa aprovada em {e['aprovada_em']}; semana 1 começa em {e.get('inicio')}.")
+        else:
+            print(f"Aprovada pelo aluno: {e.get('aprovada_em') or 'NÃO (não vale ainda)'}")
     elif args.cmd == "md":
         gerar_md(st)
         print(f"{MD} atualizado.")

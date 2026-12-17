@@ -76,6 +76,66 @@ def enter_pressionado() -> bool:
         return False
 
 
+# ----------------------------------------------------------------- tecla de comando (uma tecla do piano = Enter/Espaço)
+# Padrão: a mais grave do piano (Lá0 = MIDI 21); "tecla_comando" em config.json troca (null desliga).
+# Ela não entra no exercício nem na gravação da aula: no terminal vale Enter; na página vale Espaço.
+TECLA_COMANDO_PADRAO = 21
+TECLA_COMANDO: int | None = TECLA_COMANDO_PADRAO
+COMANDO_E_ENTER = True        # processo de terminal: a tecla vira Enter. O servidor da página desliga (lá é Espaço).
+
+
+def configurar_tecla_comando(cfg: dict | None):
+    global TECLA_COMANDO
+    v = (cfg or {}).get("tecla_comando", TECLA_COMANDO_PADRAO)
+    TECLA_COMANDO = None if v in (None, False, "") else int(v)
+    return TECLA_COMANDO
+
+
+def eh_comando(ev: dict) -> bool:
+    if ev.get("comando"):
+        return True
+    return (TECLA_COMANDO is not None and ev.get("tipo") in ("on", "off") and ev.get("canal") != 9
+            and ev.get("nota") == TECLA_COMANDO)
+
+
+# Teclas de resposta ao professor (só no servidor da página; nos comandos de terminal são notas comuns).
+# Padrão: as 3 logo acima do Lá0 — Si♭0 = não entendi, Si0 = repete/explica de novo, Dó1 = pausa.
+# "teclas_resposta" em config.json: {"22": "nao_entendi", ...} troca; null desliga. Não entram no exercício
+# nem na gravação da aula; o servidor desliga sozinho quando a partitura na tela usa uma delas.
+TECLAS_RESPOSTA_PADRAO = {22: "nao_entendi", 23: "de_novo", 24: "pausa"}
+TECLAS_RESPOSTA: dict[int, str] = {}
+respostas_ativas = lambda: True             # o servidor da página troca (partitura que usa as teclas = desligadas)
+
+
+def configurar_teclas_resposta(cfg: dict | None) -> dict[int, str]:
+    global TECLAS_RESPOSTA
+    v = (cfg or {}).get("teclas_resposta", TECLAS_RESPOSTA_PADRAO)
+    TECLAS_RESPOSTA = {} if not v else {int(k): str(n) for k, n in v.items()}
+    if TECLA_COMANDO is not None:
+        TECLAS_RESPOSTA.pop(TECLA_COMANDO, None)
+    return TECLAS_RESPOSTA
+
+
+def resposta_de(ev: dict) -> str | None:
+    if "resposta" in ev:
+        return ev["resposta"]
+    if (not TECLAS_RESPOSTA or ev.get("tipo") not in ("on", "off") or ev.get("canal") == 9
+            or ev.get("nota") not in TECLAS_RESPOSTA):
+        return None
+    try:
+        if not respostas_ativas():
+            return None
+    except Exception:
+        pass
+    return TECLAS_RESPOSTA[ev["nota"]]
+
+
+def apertar_enter():
+    """A tecla de comando foi tocada: vale um Enter para quem está esperando o teclado."""
+    if COMANDO_E_ENTER:
+        _fila_stdin.put("")
+
+
 def limpar_stdin():
     try:
         while True:
@@ -136,9 +196,17 @@ class BaseEntrada:
         self.ouvintes: list = []
 
     def _registrar(self, ev: dict, perf: float | None = None):
-        with self._lock:
-            self.eventos.append(ev)
-        self.fila.put(ev)
+        r = resposta_de(ev)
+        if r:                                    # tecla de resposta ao professor (página): não é nota
+            ev = dict(ev, resposta=r)
+        elif eh_comando(ev):                     # tecla de comando: Enter (terminal) / Espaço (página), não é nota
+            ev = dict(ev, comando=True)
+            if ev["tipo"] == "on":
+                apertar_enter()
+        else:
+            with self._lock:
+                self.eventos.append(ev)
+            self.fila.put(ev)
         for fn in list(self.ouvintes):
             try:
                 fn(ev, self.t0 + ev["t"] if perf is None else perf)

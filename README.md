@@ -26,6 +26,9 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 - Nos planos do professor, uma etapa pode **subir o ♩ sozinha**: 3 rodadas limpas → +4; 2 falhas → −4;
   só vale aprovado no ♩ alvo.
 - Teclas: **N** nova partitura · **Espaço** tocar (e repetir a mesma) · **Esc** parar.
+- **Tecla do piano = Espaço/Enter**: a tecla mais grave do piano (**Lá0**) faz o papel do Espaço na página e do
+  Enter nos comandos de terminal, para não tirar a mão do teclado. Ela não conta como nota (nem no exercício,
+  nem na gravação da aula). Outra tecla: `"tecla_comando": <nº MIDI>` em `config.json` (`null` desliga).
 - **Sessões salvas**: toda rodada e toda sessão ficam em `gravacoes/`; na aba "Sessões salvas" você reabre
   qualquer rodada e vê a partitura com o resultado. "Encerrar sessão e salvar" fecha o resumo da sessão
   (trocar de exercício ou desligar a página também salva).
@@ -38,13 +41,17 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
   **Espaço**. Fora da aula, você escolhe, clica em **Começar sessão** e a página conduz: etapa por etapa, rodada por rodada (cada rodada é uma partitura nova;
   **Espaço** gera a próxima e **Espaço** de novo toca), com o comentário do professor em cada etapa. No fim:
   **sessão APROVADA ou REPROVADA** pelos critérios do professor, com o motivo. "Abandonar" salva como interrompida.
-- **Aula**: cada sessão fica ligada a uma aula (data). Planos já vêm com a aula; sessões livres usam o seletor
-  "Aula" no topo; nas "Sessões salvas" dá para trocar a aula de qualquer sessão.
+- **Aula**: cada sessão fica ligada a uma aula (data). Com a aula gravando, tudo o que termina vai para ela
+  sozinho; sem gravação, vale o seletor "Aula" no topo; nas "Sessões salvas" dá para trocar a aula de qualquer sessão.
+- **Antes da partitura** aparece o que é o exercício e "Como fazer": leia antes, experimente devagar sem valer
+  (o que você toca antes do Espaço não conta) e só então Espaço.
+- **Nota certa mostra o nome embaixo** (no resultado e no "Só notas", assim que você acerta); o que você tocou
+  errado continua em cima, em vermelho.
 
 ## Comandos (`./piano <comando> -h` para todas as opções)
 | Comando | O que faz |
 |---|---|
-| `./piano web` | Abre a página de leitura no navegador (partitura de verdade, resultado colorido, sessões salvas); `--aula` já começa gravando a aula |
+| `./piano web` | Abre a página de leitura no navegador (partitura de verdade, resultado colorido, sessões salvas); `--aula` já começa gravando a aula. Com uma página já aberta, não abre outra: usa a existente |
 | `./piano aula iniciar\|encerrar\|status\|recente [--s 30] [--desde 14:32]` | Gravação da aula inteira (precisa da página aberta); `recente` mostra o que você tocou agora há pouco |
 | `./piano planos [--validar]` | Lista as sessões do professor (`planos/`) e como foi cada uma |
 | `./piano professor abrir <id>` | O professor abre um plano direto na sua tela (sem F5): você só aperta Espaço. `--exercicio '<etapa JSON>'` abre um exercício avulso; `--substituir` troca o plano em andamento |
@@ -60,7 +67,7 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 | `./piano escala --tom G --maos MD --bpm 60` | Escala/arpejo/pentacorde (`--tipo`), `--maos MD\|ME\|MJ`, `--oitavas 2`, `--figura e` (colcheia) |
 | `./piano acordes --tipo cadencia --maos MJ` | Cadências (`--progressao "I IV V7 I"`), `--tipo inversoes\|triades`, `--estilo quebrado` |
 | `./piano tocar ode-alegria-mj [--compassos 1-4] [--so-mao MD] [--bpm 60]` | Toca uma peça de `exercicios/` e avalia |
-| `./piano treino ESC-01` | Treino oficial de uma habilidade da ementa, com os critérios dela |
+| `./piano treino ESC-01` | Treino oficial de uma habilidade do catálogo, com os critérios dela |
 | `./piano capturar [--bpm 80] --nome recital1` | Gravação livre (.json + .mid); o relatório mostra hesitações, recomeços, andamento ao longo, volume e mãos (estimadas) |
 | `./piano perfil-erros` · `./piano historico --exercicio "Escala de Sol"` · `./piano aulas` | Memória do desempenho (o que se repete, tentativas e tendência, últimas aulas) |
 | `./piano buscar "pergunta" [--tipo …] [--nivel …]` · `./piano indexar` | Busca local no material (offline), com a fonte `arquivo:seção` |
@@ -79,7 +86,7 @@ inteira em `aula-HHMM.json` + `.mid`.
 Nada sai deste computador.
 
 ## Arquivos
-`CLAUDE.md` (instruções do professor) · `ementa.md` (3 meses) · `progresso.md` (estado de cada habilidade) ·
+`CLAUDE.md` (instruções do professor) · `catalogo-habilidades.md` (habilidades por área e nível) · `ementa.md` (só depois da investigação) · `progresso.md` (estado de cada habilidade) ·
 `historico/` (uma página por aula) · `exercicios/` (peças e catálogo de habilidades) · `scripts/` (código) ·
 `config.json` (Python do Windows, portas, latência).
 

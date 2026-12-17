@@ -14,6 +14,7 @@ import io
 import json
 import os
 import random
+import re
 import statistics as st
 import threading
 import time
@@ -23,19 +24,20 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import aula as A
+import conversa as C
 import piano as P
 import planos as PL
 from avaliador import avaliar
 from midi_io import BaseEntrada
 from exercicios import (NIVEIS_RITMO, NOME_ARMADURA, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo,
-                        sortear_nomes)
+                        JUNTAS, juntar_notas, sortear_nomes)
 from notacao import clave_para
 from teoria import eh_tecla_preta, ler_nota, nome_pt, soletrar
 
 WEB = P.RAIZ / "web"
 CRIT = {
-    "leitura": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85},
-    "ritmo": {"pct_bom_min": 85, "faltas_max": 0, "extras_max": 0},
+    "leitura": {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85},
+    "ritmo": {"pct_bom_min": 85, "faltas_max": 0, "extras_max": 0, "duracao_min_pct": 85},
     "notas": {"acerto_min_pct": 90, "tempo_medio_max_s": 2.0},
     "teoria": {"acerto_min_pct": 90, "tempo_medio_max_s": 4.0},
     "tecnica": {},                   # técnica e peça: critérios do próprio exercício + padrão do avaliador por tipo
@@ -115,6 +117,23 @@ class Estado:
         self.prof = {"seq": 0, "eventos": [], "base": 0, "pedido": 0, "aguardando": 0, "ultimo_aberto": None}
         self.prof_cond = threading.Condition()
         self.hub = A.Hub()           # gravação da aula + piano para os comandos de terminal
+        import midi_io
+        self.tecla_comando = midi_io.configurar_tecla_comando(cfg)   # tecla do piano que vale Espaço (None = desligada)
+        midi_io.COMANDO_E_ENTER = False                                # aqui ela é o Espaço da página, não Enter
+        self.teclas_resposta = midi_io.configurar_teclas_resposta(cfg)  # Si♭0/Si0/Dó1 = respostas ao professor
+        midi_io.respostas_ativas = lambda: not _ex_usa_teclas_resposta()
+        # conversa professor ↔ aluno (conversa.py): log em gravacoes/, marca na aula, evento para o `aguardar`
+        self.conversa = C.Conversa(lambda: P.GRAV, marcar=self.hub.marcar,
+                                   avisar=lambda m: _prof_evento("mensagem_aluno", {"mensagem": m}))
+        self.hub.ao_responder = lambda nome: self.conversa.aluno(resposta=nome, via="tecla")
+        self.porta_desde = None      # time.time() de quando a porta do piano abriu (para "sem sinal desde")
+        self.ex_perf0 = None         # perf_counter de quando a partitura atual apareceu na tela (conduta)
+        self.ex_seq0 = 0             # hub.seq nesse instante: notas depois disso e antes do Espaço = "tocou antes"
+        self.conduta_rodada = None   # conduta verificada no Espaço da rodada em andamento
+        self.rodada_perf0 = None     # perf_counter do Espaço da rodada em andamento
+        self.rodada_seq0 = 0         # hub.seq nesse instante (a rodada já recebeu nota?)
+        self.descartar = False       # rodada avulsa vazia que o professor substituiu: para sem gravar nada
+        self.ouvidos = set()         # trechos de música (fonte) ouvidos com Ouvir nesta página
 
     def conectar(self):
         if self.ent is not None:
@@ -122,12 +141,14 @@ class Estado:
         if self.simular:
             self.ent = EntradaSimulada()
             self.ent.ouvintes.append(self.hub.receber)
+            self.porta_desde = time.time()
             return True
         from midi_io import Entrada, SemPiano
         try:
             self.ent = Entrada(self.cfg.get("porta_entrada"))
             self.ent.ouvintes.append(self.hub.receber)
             self.erro_piano = None
+            self.porta_desde = time.time()
             return True
         except SemPiano as e:
             self.erro_piano = (f"{e} Se você ligou o piano depois de abrir esta página, clique em Encerrar e "
@@ -145,10 +166,94 @@ def _nome(n):
     return n.get("nome") or soletrar(n["p"]).en()
 
 
+# ----------------------------------------------------------------- explicação do exercício (antes da partitura)
+# O professor pode trocar o texto numa etapa de plano ou no exercício: "explicacao" (o que é), "instrucoes"
+# (lista ou texto, os passos) e "primeira_vista": true (prova: sem ensaio e sem Ouvir antes).
+_ENSAIO = ("Experimente antes de valer: toque devagar, sem metrônomo, até achar as notas e os dedos. "
+           "O que você toca antes de apertar Espaço não conta como rodada.")
+_PROVA = ("É prova de primeira vista: não ensaie no piano e não use Ouvir. Só leia e conte por dentro, "
+          "depois Espaço.")
+# conduta do exercício (conduta-exercicios.md): selo + passos do guia; Ouvir bloqueado nas que medem
+CONDUTA_SELO = {"primeira_vista": "👁 Primeira vista: só olhe; sem Ouvir",
+                "a_frio": "🧊 A frio: 1 tentativa, não toque antes",
+                "aquecimento": "🔥 Aquecimento: livre, não conta para avanço"}
+CONDUTA_SEM_OUVIR = ("primeira_vista", "a_frio")
+CONDUTA_PASSOS = {
+    "primeira_vista": ["Só olhe a partitura alguns segundos: clave, compasso, armadura, nota mais grave e mais "
+                       "aguda, ritmos diferentes. Não toque nada.",
+                       "Sem Ouvir: é material que você nunca viu.",
+                       "Espaço: uma tentativa por partitura. Errou, não pare: entre de novo no próximo tempo."],
+    "a_frio": ["Olhe a partitura à vontade e encoste as mãos na posição inicial, sem apertar. Não toque nada, "
+               "nem \"só para achar a posição\".",
+               "Sem Ouvir e sem aquecer antes: mede o que ficou de um dia para o outro.",
+               "Espaço: UMA tentativa, sem repetir. Errou, não pare: entre de novo no próximo tempo."],
+    "aquecimento": ["Devagar e livre: toque, ensaie, ouça quantas vezes quiser.",
+                    "Não conta para avanço: é para soltar as mãos."],
+}
+texto_conduta = P.texto_conduta                 # "a frio ✓" / "a frio ✗: tocou 12 nota(s) antes"
+
+
+def explicacao(ex, modo):
+    bpm = ex.get("bpm")
+    conduta = ex.get("conduta") or ("primeira_vista" if ex.get("primeira_vista") else "ensino")
+    prova = conduta == "primeira_vista"
+    if modo == "notas":
+        o_que = ("Só notas: leitura de notas, sem tempo. A nota azul é a da vez: toque a tecla certa e ela avança. "
+                 "Errou, ela fica até você acertar (conta como erro). Vale acertar de primeira e o tempo para "
+                 "responder. Acertou: o nome aparece embaixo da nota.")
+        passos = ["Antes de valer, olhe a pauta e diga o nome de cada nota em voz alta, sem tocar.",
+                  "Ache no teclado a nota mais grave e a mais aguda, para saber a região.",
+                  "Aperte Espaço quando estiver pronto: a partir daí cada nota conta.",
+                  "Acertar vale mais que correr: no começo, pense antes de tocar."]
+    elif modo == "teoria":
+        o_que = ("Teoria no piano: leia a pergunta e responda tocando. Errou, a página diz o que era e por quê, "
+                 "e a pergunta fica até acertar.")
+        passos = ["Pense na resposta antes de tocar: conte os semitons nas teclas (pretas também contam).",
+                  "Tríade = as 3 notas juntas, em qualquer oitava.",
+                  "Não tem Ouvir aqui: seria ouvir a resposta."]
+    elif modo == "ritmo":
+        o_que = (f"Só ritmo: toque qualquer tecla no tempo de cada figura (♩ = {bpm:g}). "
+                 "Vale o tempo de cada nota e quanto você segura.") if bpm else "Só ritmo: vale só o tempo."
+        passos = ["Antes de valer, leia o ritmo e conte em voz alta (\"1 e 2 e\").",
+                  "Bata o ritmo na perna uma vez, contando.",
+                  "🔊 Ouvir (O) se quiser conferir como soa (não conta rodada).",
+                  "Espaço: ouça a contagem e toque junto com o cursor, sem parar para corrigir."]
+    elif modo in MODOS_TOCAR:
+        o_que = (f"{'Técnica' if modo == 'tecnica' else 'Peça'}: {ex.get('titulo')}. Vale nota certa, tempo "
+                 f"(♩ = {bpm:g}), mãos, articulação e volume — o mesmo exercício do terminal.") if bpm else \
+            f"{ex.get('titulo')}: o mesmo exercício do terminal."
+        passos = ["Leia a partitura com os dedos marcados (MD em cima, ME embaixo).",
+                  _ENSAIO,
+                  "🔊 Ouvir (O) para ouvir no andamento (não conta rodada).",
+                  "Espaço: ouça a contagem e toque inteiro, sem parar para corrigir."]
+    else:                                                   # leitura (notas + ritmo)
+        o_que = (f"Leitura: notas + ritmo (♩ = {bpm:g}). O metrônomo conta, o cursor anda e você toca junto. "
+                 "Vale nota certa e tempo certo.") if bpm else "Leitura: notas + ritmo."
+        passos = ["Antes de valer, leia a partitura inteira: clave, armadura, compasso, nota mais aguda e mais grave.",
+                  "Conte o ritmo em voz alta (\"1 e 2 e\") e bata na perna uma vez."]
+        passos += [_PROVA] if prova else [_ENSAIO, "🔊 Ouvir (O) se quiser ouvir como soa (não conta rodada)."]
+        passos.append("Espaço: ouça a contagem e toque junto com o cursor, sem parar para corrigir.")
+    if prova and modo != "leitura":
+        passos = [p for p in passos if p != _ENSAIO and not p.startswith("🔊")] + [_PROVA]
+    if conduta in CONDUTA_PASSOS:                         # o guia de conduta manda nos passos
+        passos = list(CONDUTA_PASSOS[conduta])
+    if ex.get("explicacao"):
+        o_que = str(ex["explicacao"])
+    if ex.get("instrucoes"):
+        ins = ex["instrucoes"]
+        passos = [str(x) for x in ins] if isinstance(ins, list) else [str(ins)]
+    lemb = ex.get("lembretes") or []
+    lemb = [str(x) for x in lemb] if isinstance(lemb, list) else [str(lemb)]
+    return {"o_que": o_que, "passos": passos, "conduta": conduta, "selo": CONDUTA_SELO.get(conduta),
+            "ouvir_bloqueado": conduta in CONDUTA_SEM_OUVIR, "lembretes": lemb,
+            "teoria": str(ex["teoria"]) if ex.get("teoria") else None}
+
+
 def ex_publico(ex, modo):
     if modo == "teoria":
         return {"titulo": ex["titulo"], "modo": modo, "perguntas": ex["perguntas"], "compasso": "4/4", "bpm": 60,
-                "notas": [], "clave": "sol", "duracao_b": 0, "criterios": ex["criterios"]}
+                "notas": [], "clave": "sol", "duracao_b": 0, "criterios": ex["criterios"],
+                "explicacao": explicacao(ex, modo)}
     ps = [n["p"] for n in ex["notas"] if n.get("p") is not None]
     clave = "ritmo" if modo == "ritmo" else (clave_para(ps) if ps else "sol")
     if modo != "ritmo" and {"MD", "ME"} <= {n.get("mao") for n in ex["notas"]}:
@@ -164,7 +269,7 @@ def ex_publico(ex, modo):
             "texto": ex.get("texto") or [], "compasso_inicial": ex.get("compasso_inicial") or 1,
             "fonte": ex.get("fonte"), "bpm_original": ex.get("bpm_original"),
             "partitura": ex.get("partitura") or ex.get("padrao"), "comando": ex.get("comando"),
-            "peca": ex.get("peca")}
+            "peca": ex.get("peca"), "explicacao": explicacao(ex, modo)}
 
 
 def _faixa(par):
@@ -176,8 +281,9 @@ def _faixa(par):
     return de, ate
 
 
-def gerar_notas_soltas(de, ate, n, saltos, rng, acidentes="nenhum"):
+def gerar_notas_soltas(de, ate, n, saltos, rng, acidentes="nenhum", juntas="1"):
     nomes, armadura = sortear_nomes(n, de, ate, max(1, saltos), acidentes, rng, prob_acidente=0.2)
+    nomes = juntar_notas(nomes, juntas, de, ate, armadura, rng)
     toks = []
     for k, nome in enumerate(nomes):
         toks.append(nome + "/q")
@@ -186,12 +292,15 @@ def gerar_notas_soltas(de, ate, n, saltos, rng, acidentes="nenhum"):
     return " ".join(toks), armadura
 
 
-def _sufixo_acid(acidentes):
+def _sufixo_acid(acidentes, juntas="1"):
+    suf = ""
     if acidentes == "alguns":
-        return " — com ♯/♭"
-    if acidentes in NOME_ARMADURA and acidentes != "C":
-        return f" — {NOME_ARMADURA[acidentes]}"
-    return ""
+        suf = " — com ♯/♭"
+    elif acidentes in NOME_ARMADURA and acidentes != "C":
+        suf = f" — {NOME_ARMADURA[acidentes]}"
+    if juntas in JUNTAS and juntas != "1":
+        suf += f" — {JUNTAS[juntas]}"
+    return suf
 
 
 def exercicio_de_tocar(par):
@@ -325,7 +434,18 @@ def exercicio_de_teoria(par, rng):
             "criterios": dict(Q.CRITERIOS_PADRAO), "params": {"tipos": tipos, "n": n, "qualidades": qual}}
 
 
+TEXTOS_PROFESSOR = ("explicacao", "instrucoes", "primeira_vista", "conduta", "lembretes", "teoria")
+
+
 def novo_exercicio(par, rng=None):
+    modo, ex = _novo_exercicio(par, rng)
+    for k in TEXTOS_PROFESSOR:
+        if par.get(k) not in (None, "", []):
+            ex[k] = par[k]
+    return modo, ex
+
+
+def _novo_exercicio(par, rng=None):
     modo = par.get("modo", "leitura")
     if modo == "teoria":
         ex = exercicio_de_teoria(par, rng or (E.rng if E else random.Random()))
@@ -350,6 +470,9 @@ def novo_exercicio(par, rng=None):
     compassos = int(par.get("compassos") or 2)
     saltos = int(par.get("saltos") or 2)
     acidentes = par.get("acidentes") or "nenhum"
+    juntas = str(par.get("juntas") or "1")
+    if juntas not in JUNTAS:
+        raise ValueError(f"juntas inválido: {juntas} (use {', '.join(JUNTAS)})")
     rng = rng or (E.rng if E else random.Random())
     if par.get("fonte"):
         from exercicios import exercicio_da_musica
@@ -359,9 +482,9 @@ def novo_exercicio(par, rng=None):
         ex = construir_ritmo(padrao, comp, bpm, nivel=nivel)
     elif modo == "notas":
         de, ate = _faixa(par)
-        linha, arm = gerar_notas_soltas(de, ate, int(par.get("n") or 8), saltos, rng, acidentes)
+        linha, arm = gerar_notas_soltas(de, ate, int(par.get("n") or 8), saltos, rng, acidentes, juntas)
         ex = construir_leitura(linha, "4/4", bpm, armadura=arm)
-        ex["titulo"] = f"Só notas — {nome_pt(de)} a {nome_pt(ate)}" + _sufixo_acid(acidentes)
+        ex["titulo"] = f"Só notas — {nome_pt(de)} a {nome_pt(ate)}" + _sufixo_acid(acidentes, juntas)
     else:
         de, ate = _faixa(par)
         arm = "C"
@@ -369,10 +492,10 @@ def novo_exercicio(par, rng=None):
             linha, comp = par["partitura"], compasso or "4/4"
             arm = par.get("armadura") or "C"
         else:
-            linha, comp = gerar_leitura(nivel, de, ate, compasso, compassos, saltos, rng, acidentes)
+            linha, comp = gerar_leitura(nivel, de, ate, compasso, compassos, saltos, rng, acidentes, juntas)
             arm = gerar_leitura.ultima_armadura
         ex = construir_leitura(linha, comp, bpm, mao="MD" if de >= 57 else "ME", nivel=nivel, armadura=arm)
-        ex["titulo"] += _sufixo_acid(acidentes)
+        ex["titulo"] += _sufixo_acid(acidentes, "1" if par.get("partitura") else juntas)
     ex["criterios"] = dict(CRIT[modo])
     if par.get("habilidade"):
         ex["habilidade"] = par["habilidade"]
@@ -388,6 +511,11 @@ def marcas_de(av, ex):
     for d, n in zip(av["detalhe"], ex["notas"]):
         dev = d.get("vs_metronomo_ms", d.get("desvio_ms"))
         m = {"status": d["status"], "classe": d.get("classe"), "desvio_ms": dev}
+        if d.get("duracao") in ("curta", "longa"):
+            m["duracao"] = d["duracao"]
+            m["dur_tocada_b"], m["valor_b"] = d.get("dur_tocada_b"), d.get("valor_b")
+        if d.get("fora_do_lugar"):                   # nota certa tocada fora do lugar (deslocamento em tempos)
+            m["fora_do_lugar"] = d["fora_do_lugar"]["desloc_b"]
         if d["status"] == "errada":
             try:
                 m["tocada"] = ler_nota(d["tocada"]).en()
@@ -411,6 +539,7 @@ def resultado_de(av, ex, arquivo):
             "notas": {"certas": n["corretas"], "total": n["esperadas"], "erradas": n["erradas"],
                       "faltando": n["faltando"], "extras": n["extras"]},
             "pct_bom": (av.get("ritmo") or {}).get("pct_bom"),
+            "duracao": av.get("duracao"),
             "desvio_medio_ms": av["tempo"].get("desvio_medio_ms"),
             "bpm_real": av["tempo"].get("bpm_real"),
             "observacoes": av["observacoes"], "marcas": marcas, "extras": extras, "arquivo": arquivo,
@@ -455,6 +584,15 @@ def _set_grade(g):
         E.fase = "tocando"
 
 
+class RodadaDescartada(Exception):
+    """Rodada avulsa sem nenhuma nota, substituída pelo professor: não vira resultado nem gravação."""
+
+
+def _ver_descarte(eventos):
+    if E.descartar and not any(e["tipo"] == "on" for e in eventos):
+        raise RodadaDescartada
+
+
 def _rodada_tempo(ex, modo, click, contagem):
     from midi_io import Clique
     bpm = ex["bpm"]
@@ -468,6 +606,7 @@ def _rodada_tempo(ex, modo, click, contagem):
                                                       parar=lambda: E.parar, ao_iniciar=_set_grade)
         finally:
             clique.fechar()
+    _ver_descarte(eventos)
     with E.lock:
         E.fase = "avaliando"
     av = avaliar(ex, eventos, grade)
@@ -488,6 +627,7 @@ def _rodada_tempo(ex, modo, click, contagem):
               "arquivo": rel, "aprovado": av["aprovado"], "notas_certas": n["corretas"],
               "notas_total": n["esperadas"], "erros": n["erradas"] + n["faltando"] + n["extras"],
               "pct_bom": (av.get("ritmo") or {}).get("pct_bom"),
+              "duracao_pct": (av.get("duracao") or {}).get("pct_ok"),
               "desvio_medio_ms": av["tempo"].get("desvio_medio_ms")}
     return res, rodada
 
@@ -532,60 +672,112 @@ def _simular_tempo(ex, contagem):
     return E.ent.copiar_eventos(), gr
 
 
+JANELA_JUNTAS = 0.35          # s entre a 1ª e a última tecla de uma dupla/tripla no modo "Só notas"
+
+
 def _rodada_notas(ex):
-    """Sem tempo: cada nota acende; tocou certo, avança; errou, fica (e conta como erro)."""
+    """Sem tempo: cada nota (ou grupo de notas juntas: dupla/tripla) acende; tocou certo, avança; errou, fica
+    (e conta como erro). Grupo: as teclas têm de ser tocadas juntas (até JANELA_JUNTAS s entre a 1ª e a última)
+    e têm de ser exatamente as do grupo — nota a mais, a menos ou trocada = errado, com o que tocou."""
     alvo = [n for n in ex["notas"] if n.get("p") is not None]
-    prog = {"idx": 0, "marcas": [{"status": "pendente", "tentativas": [], "tempo_s": None} for _ in alvo]}
+    grupos = []                                  # índices de `alvo` tocados juntos (mesmo tempo b)
+    for i, n in enumerate(alvo):
+        if grupos and abs(alvo[grupos[-1][0]]["b"] - n["b"]) < 1e-6:
+            grupos[-1].append(i)
+        else:
+            grupos.append([i])
+    marcas = [{"status": "pendente", "tentativas": [], "tempo_s": None} for _ in alvo]
+    for g in grupos:
+        if len(g) > 1:
+            marcas[g[0]]["alvo"] = "+".join(alvo[i]["nome"] for i in g)
+            for i in g[1:]:
+                marcas[i]["parte_de"] = g[0]
+    prog = {"idx": 0, "grupo": grupos[0] if grupos else [], "marcas": marcas}
     with E.lock:
         E.prog = prog
         E.fase = "tocando"
         E.grade = None
     eventos = []
+    roteiro, E.sim_proxima = (E.sim_proxima or {}), None   # teste: {"notas": [[tentativa, ...] por grupo]}
+    tent_sim = [list(t) for t in roteiro.get("notas") or []]
     if not E.simular:
         E.ent.limpar_fila()
-    t_nota = time.perf_counter()
-    while prog["idx"] < len(alvo) and not E.parar:
-        if E.simular:
-            time.sleep(E.rng.uniform(0.6, 1.8))
-            p = alvo[prog["idx"]]["p"] if E.rng.random() > 0.2 else alvo[prog["idx"]]["p"] + 1
-            ev = {"t": E.ent.agora(), "tipo": "on", "nota": p, "vel": 64, "canal": 0}
+
+    def simular_grupo(g):
+        ps = [alvo[i]["p"] for i in g]
+        fila = tent_sim[gi] if gi < len(tent_sim) else None
+        if fila:                                 # roteiro: lista de notas ou "certa"
+            t = fila.pop(0)
+            ps = ps if t == "certa" else list(t)
+        elif fila is None and E.rng.random() < 0.2:
+            ps[E.rng.randrange(len(ps))] += 1
+        t = E.ent.agora()
+        for k, p in enumerate(ps):
+            ev = {"t": t + 0.01 * k, "tipo": "on", "nota": p, "vel": 64, "canal": 0}
             E.ent.injetar(ev)
             E.ent.injetar(dict(ev, tipo="off", vel=0))
-        else:
-            ev = E.ent.proxima_nota(timeout=0.2)
-            if not ev or ev.get("tipo") != "on":
-                continue
+
+    gi = 0
+    t_nota = time.perf_counter()
+    while gi < len(grupos) and not E.parar:
+        g = grupos[gi]
+        if E.simular:
+            time.sleep(float(roteiro.get("pausa_s") or E.rng.uniform(0.6, 1.8)))
+            simular_grupo(g)
+        ev = E.ent.proxima_nota(timeout=0.2)
+        if not ev or ev.get("tipo") != "on":
+            continue
         eventos.append(ev)
-        m = prog["marcas"][prog["idx"]]
+        tocadas = [ev["nota"]]
+        esperadas = sorted(alvo[i]["p"] for i in g)
+        if len(g) > 1:                           # junta as teclas da mesma "batida"
+            limite = time.perf_counter() + JANELA_JUNTAS
+            while sorted(set(tocadas)) != esperadas and len(set(tocadas)) < len(g) + 2:
+                resto = limite - time.perf_counter()
+                if resto <= 0:
+                    break
+                ev2 = E.ent.proxima_nota(timeout=resto)
+                if ev2 and ev2.get("tipo") == "on":
+                    eventos.append(ev2)
+                    tocadas.append(ev2["nota"])
+        m = marcas[g[0]]
         with E.lock:
-            if ev["nota"] == alvo[prog["idx"]]["p"]:
-                m["status"] = "ok" if not m["tentativas"] else "corrigida"
+            if sorted(set(tocadas)) == esperadas:
+                st_ = "ok" if not m["tentativas"] else "corrigida"
+                for i in g:
+                    marcas[i]["status"] = st_
                 m["tempo_s"] = round(time.perf_counter() - t_nota, 2)
-                prog["idx"] += 1
+                gi += 1
+                prog["idx"] = grupos[gi][0] if gi < len(grupos) else len(alvo)
+                prog["grupo"] = grupos[gi] if gi < len(grupos) else []
                 t_nota = time.perf_counter()
             else:
-                m["tentativas"].append(soletrar(ev["nota"]).en())
+                m["tentativas"].append("+".join(soletrar(p).en() for p in sorted(set(tocadas))))
+    _ver_descarte(eventos)
     with E.lock:
         E.fase = "avaliando"
-    feitas = [m for m in prog["marcas"] if m["status"] != "pendente"]
+    principais = [marcas[g[0]] for g in grupos]
+    feitas = [m for m in principais if m["status"] != "pendente"]
     certas = sum(1 for m in feitas if m["status"] == "ok")
     tempos = [m["tempo_s"] for m in feitas if m["tempo_s"] is not None]
-    acerto = round(100 * certas / len(alvo), 1) if alvo else 0
+    acerto = round(100 * certas / len(grupos), 1) if grupos else 0
     tmed = round(st.mean(tempos), 2) if tempos else None
     crit = ex["criterios"]
-    aprovado = (len(feitas) == len(alvo) and acerto >= crit["acerto_min_pct"]
+    aprovado = (len(feitas) == len(grupos) and acerto >= crit["acerto_min_pct"]
                 and tmed is not None and tmed <= crit["tempo_medio_max_s"])
+    nome_g = lambda g: "+".join(nome_pt(alvo[i]["p"]) for i in g)  # noqa: E731
+    nome_t = lambda t: "+".join(nome_pt(ler_nota(x).midi) for x in t.split("+"))  # noqa: E731
     obs = []
-    errou = [(alvo[i], m) for i, m in enumerate(prog["marcas"]) if m["tentativas"]]
+    errou = [(g, marcas[g[0]]) for g in grupos if marcas[g[0]]["tentativas"]]
     if errou:
-        obs.append("Errou: " + "; ".join(f"{nome_pt(n['p'])} (tocou {', '.join(nome_pt(ler_nota(t).midi) for t in m['tentativas'])})"
-                                        for n, m in errou))
-    lentas = [nome_pt(alvo[i]["p"]) for i, m in enumerate(prog["marcas"])
-              if m["tempo_s"] and m["tempo_s"] > crit["tempo_medio_max_s"] * 1.5]
+        obs.append("Errou: " + "; ".join(f"{nome_g(g)} (tocou {', '.join(nome_t(t) for t in m['tentativas'])})"
+                                        for g, m in errou))
+    lentas = [nome_g(g) for g in grupos
+              if marcas[g[0]]["tempo_s"] and marcas[g[0]]["tempo_s"] > crit["tempo_medio_max_s"] * 1.5]
     if lentas:
-        obs.append("Demorou nas notas: " + ", ".join(lentas))
-    if len(feitas) < len(alvo):
-        obs.append(f"Parou antes do fim ({len(feitas)}/{len(alvo)}).")
+        obs.append("Demorou em: " + ", ".join(lentas))
+    if len(feitas) < len(grupos):
+        obs.append(f"Parou antes do fim ({len(feitas)}/{len(grupos)}).")
     caminho = P.salvar_gravacao({"tipo": "leitura-notas", "origem": "web", "habilidade": ex.get("habilidade"),
                                  "porta": E.ent.nome, "exercicio": ex, "eventos": eventos,
                                  "respostas": prog["marcas"],
@@ -595,10 +787,10 @@ def _rodada_notas(ex):
     rel = caminho.relative_to(P.RAIZ).as_posix()
     res = {"aprovado": aprovado, "acerto_pct": acerto, "tempo_medio_s": tmed, "observacoes": obs,
            "marcas": prog["marcas"], "arquivo": rel,
-           "notas": {"certas": certas, "total": len(alvo), "erradas": len(errou), "faltando": len(alvo) - len(feitas),
-                     "extras": 0}}
+           "notas": {"certas": certas, "total": len(grupos), "erradas": len(errou),
+                     "faltando": len(grupos) - len(feitas), "extras": 0}}
     rodada = {"partitura": ex.get("partitura"), "compasso": ex["compasso"], "bpm": None, "arquivo": rel,
-              "aprovado": aprovado, "notas_certas": certas, "notas_total": len(alvo), "erros": len(errou),
+              "aprovado": aprovado, "notas_certas": certas, "notas_total": len(grupos), "erros": len(errou),
               "pct_bom": None, "desvio_medio_ms": None, "tempo_medio_s": tmed}
     return res, rodada
 
@@ -649,6 +841,7 @@ def _rodada_teoria(ex):
         if r:
             with E.lock:
                 prog["idx"], prog["ultimo"] = s.idx, {k: r.get(k) for k in ("evento", "idx", "tocado", "motivo")}
+    _ver_descarte(eventos)
     with E.lock:
         E.fase = "avaliando"
     res = s.resultado()
@@ -706,7 +899,11 @@ def _abrir_saida(click):
 
 
 def ouvir_gravacao_inicio(rel, click):
-    """Valida e devolve o que tocar: eventos (ataque, soltura, pedal) da gravação, sem cliques do metrônomo."""
+    """Valida e devolve o que tocar: eventos (ataque, soltura, pedal) da gravação — sem os cliques gravados —
+    e, se ela tem a grade do clique, o metrônomo no lugar onde ele soou, começando 1 compasso de contagem antes
+    do compasso da 1ª nota. Devolve (eventos, cliques [(t, forte)], t_ini, info para a página)."""
+    import math
+    from teoria import tempos_por_compasso, unidade_clique
     caminho = (P.RAIZ / rel).resolve()
     if P.GRAV.resolve() not in caminho.parents or caminho.suffix != ".json":
         raise ValueError("arquivo fora de gravacoes/")
@@ -717,16 +914,55 @@ def ouvir_gravacao_inicio(rel, click):
         raise ValueError("essa gravação não tem notas para ouvir")
     gr = d.get("grade") or {}
     t1 = evs[0]["t"]
-    b0 = ((t1 - (gr.get("latencia_s") or 0) - gr["t0"]) / gr["spb"]) if gr.get("t0") is not None and gr.get("spb") else None
-    return evs, {"dur_s": round(evs[-1]["t"] - t1, 3), "b0": b0, "spb": gr.get("spb")}
+    cliques, t_ini, n_cont = [], t1, 0
+    b0 = None
+    if gr.get("t0") is not None and gr.get("spb"):
+        t0, spb, lat = gr["t0"], gr["spb"], gr.get("latencia_s") or 0.0
+        b0 = (t1 - lat - t0) / spb
+        ex = d.get("exercicio") or {}
+        comp = ex.get("compasso") or d.get("compasso") or "4/4"
+        bpc, uc = tempos_por_compasso(comp), unidade_clique(comp)
+        anac = ex.get("anacruse", 0.0) or 0.0
+        barra = anac + math.floor((b0 - anac + 0.25 * uc) / bpc) * bpc     # compasso da 1ª nota (um pouco antes conta)
+        b_ini = barra - bpc                                                # + 1 compasso de contagem
+        ult_b = (evs[-1]["t"] - lat - t0) / spb
+        b_fim = max(ex.get("duracao_b") or 0.0, math.ceil(ult_b))           # como na rodada: clique até o fim
+        b = b_ini
+        while b < b_fim - 1e-9:
+            pos = (b - anac) % bpc
+            cliques.append((t0 + lat + b * spb, abs(pos) < 1e-6 or abs(pos - bpc) < 1e-6))
+            b += uc
+        n_cont = sum(1 for t, _ in cliques if t < t0 + lat + barra * spb - 1e-6)
+        t_ini = min(t1, cliques[0][0]) if cliques else t1
+    return evs, cliques, t_ini, {"dur_s": round(evs[-1]["t"] - t1, 3), "b0": b0, "spb": gr.get("spb"),
+                                 "pre_s": round(t1 - t_ini, 3), "contagem": n_cont, "clique": bool(cliques)}
 
 
-def _ouvir_gravacao(evs, click, rel):
-    """Toca a gravação (não grava, não conta rodada). Parar solta todas as notas e o pedal."""
+def _bater_gravacao(click, saida):
+    """Como o Clique da rodada, mas com a saída que já está tocando a gravação (não abre a porta 2×)."""
+    if click == "som" and not E.simular:
+        try:
+            from midi_io import SomPC
+            som = SomPC()
+            return lambda forte: som.tocar("forte" if forte else "fraco")
+        except Exception:
+            pass
+    if click in ("som", "piano") and saida:
+        def bater(forte):
+            p = 76 if forte else 77                       # GM: wood block agudo/grave (canal 10)
+            saida.nota(p, 110 if forte else 80, 9)
+            saida.soltar(p, 9)
+        return bater
+    return None                                           # visual / nenhum: sem som
+
+
+def _ouvir_gravacao(evs, cliques, t_ini, click, rel):
+    """Toca a gravação (não grava, não conta rodada), com o metrônomo e 1 compasso de contagem quando há grade.
+    Parar solta todas as notas e o pedal."""
     from midi_io import Agenda
     saida = _abrir_saida(click)
     E.hub.marcar("ouvir_gravacao", arquivo=rel, origem="página")
-    atraso, t1 = 0.4, evs[0]["t"]
+    atraso = 0.4
     perf0 = time.perf_counter() + atraso
     soando = set()
     acoes = []
@@ -738,10 +974,14 @@ def _ouvir_gravacao(evs, click, rel):
                 f = (lambda p=e["nota"]: (saida.soltar(p, 0), soando.discard(p)))
             else:
                 f = (lambda v=e.get("valor", 0): saida.mo.send_message([0xB0, 64, v]))
-            acoes.append((perf0 + e["t"] - t1, f))
+            acoes.append((perf0 + e["t"] - t_ini, f))
+    bater = _bater_gravacao(click, saida) if cliques else None
+    if bater:
+        for t, forte in cliques:
+            acoes.append((perf0 + t - t_ini, lambda f=forte: bater(f)))
     ag = Agenda(acoes)
     ag.start()
-    fim = perf0 + evs[-1]["t"] - t1 + 0.2
+    fim = perf0 + max([evs[-1]["t"]] + [t for t, _ in cliques]) - t_ini + 0.2
     while time.perf_counter() < fim and not E.parar:
         time.sleep(0.02)
     ag.parar()
@@ -749,6 +989,7 @@ def _ouvir_gravacao(evs, click, rel):
         for p in sorted(soando):
             saida.soltar(p, 0)
         saida.mo.send_message([0xB0, 64, 0])                  # pedal solto
+        saida.mo.send_message([0xB9, 123, 0])                 # clique (canal 10) desligado
         saida.mo.send_message([0xB0, 123, 0])                 # todas as notas desligadas
         saida.fechar()
     with E.lock:
@@ -809,7 +1050,13 @@ def _executar(click, contagem):
             res, rodada = _rodada_teoria(ex)
         else:
             res, rodada = _rodada_tempo(ex, modo, click, contagem)
+        if E.plano and ex.get("conduta") == "a_frio":          # um teste a frio não é aquecimento do próximo
+            E.plano["janelas_frio"].append((E.rodada_perf0, time.perf_counter()))
         rodada["params"] = dict(E.params)
+        if E.conduta_rodada:
+            rodada["conduta"] = E.conduta_rodada
+            res["conduta"] = E.conduta_rodada
+            res["conduta_texto"] = texto_conduta(E.conduta_rodada)
         with E.lock:
             if E.plano:
                 _plano_registrar(rodada)
@@ -822,12 +1069,143 @@ def _executar(click, contagem):
                 E.sessao["rodadas"].append(rodada)
             E.resultado = res
             E.fase = "resultado"
+    except RodadaDescartada:
+        E.hub.marcar("exercicio_descartado", rotulo=ex.get("titulo"), origem="página",
+                     motivo="rodada avulsa sem notas, substituída pelo professor")
+        with E.lock:
+            E.resultado, E.prog, E.grade = None, None, None
+            E.fase = "pronto"
+        return
     except Exception as e:
         traceback.print_exc()
         with E.lock:
             E.resultado = {"erro": f"{type(e).__name__}: {e}"}
             E.fase = "erro"
     _eventos_da_rodada(E.resultado or {}, modo, ex)
+
+
+# ----------------------------------------------------------------- conduta do exercício (conduta-exercicios.md)
+def _ex_usa_teclas_resposta():
+    """A partitura na tela tem nota numa tecla de resposta? Então essas teclas valem como notas (não respostas)."""
+    import midi_io
+    ex = E.ex if E else None
+    if not ex or not midi_io.TECLAS_RESPOSTA:
+        return False
+    cache = getattr(E, "_usa_resp", None)
+    if cache is None or cache[0] is not ex:
+        teclas = set(midi_io.TECLAS_RESPOSTA)
+        E._usa_resp = cache = (ex, any(n.get("p") in teclas for n in ex.get("notas") or []))
+    return cache[1]
+
+
+def _partitura_na_tela():
+    """Marca o instante em que a partitura atual apareceu: o que for tocado daqui até o Espaço é "tocou antes"."""
+    E.ex_perf0 = time.perf_counter()
+    E.ex_seq0 = E.hub.seq
+
+
+def _chave_fonte(f):
+    f = f or {}
+    return json.dumps({k: f.get(k) for k in ("musica", "voz", "compassos")}, sort_keys=True)
+
+
+def _fonte_ja_tocada(fonte):
+    """Arquivo de uma gravação anterior com o mesmo trecho de música (exercício ou parâmetros da rodada), ou None."""
+    alvo = _chave_fonte(fonte)
+    for f in sorted(P.GRAV.glob("*/*.json"), reverse=True):
+        if f.name.startswith("aula-") or f.parent.name.startswith("_"):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        cands = [(d.get("exercicio") or {}).get("fonte") if isinstance(d.get("exercicio"), dict) else None]
+        for et in d.get("etapas") or []:
+            cands.append((et.get("exercicio") or {}).get("fonte"))
+        for r in d.get("rodadas") or []:
+            cands.append((r.get("params") or {}).get("fonte"))
+        if any(c and _chave_fonte(c) == alvo for c in cands):
+            return f.relative_to(P.RAIZ).as_posix()
+    return None
+
+
+def _minutos_tocando(ts, pausa_max=5.0):
+    """Tempo ativo (min): soma dos intervalos entre ataques de até `pausa_max` s."""
+    ts = sorted(ts)
+    return round(sum(b - a for a, b in zip(ts, ts[1:]) if b - a <= pausa_max) / 60, 1)
+
+
+def verificar_conduta():
+    """No Espaço: confere a conduta da partitura na tela. Só registra (nunca bloqueia o piano)."""
+    ex = E.ex or {}
+    tipo = ex.get("conduta") or "ensino"
+    viol, nao = [], []
+    if tipo in CONDUTA_SEM_OUVIR:
+        with E.hub.cond:
+            ons = [x for x in E.hub.buf if x["seq"] > E.ex_seq0 and x.get("tipo") == "on" and x.get("canal") != 9
+                   and not x.get("comando")]
+        if ons:
+            parede = time.time() - (time.perf_counter() - ons[0]["perf"])
+            viol.append({"tipo": "tocou_antes", "notas": len(ons), "primeiras": [nome_pt(x["nota"]) for x in ons[:6]],
+                         "hora": time.strftime("%H:%M:%S", time.localtime(parede))})
+    if tipo == "a_frio":
+        a = E.hub.aula
+        if a is not None and a.estado == "gravando" and E.ex_perf0 is not None:
+            limite = a.t(E.ex_perf0)
+            with a.lock:
+                ts = [e["t"] for e in a.eventos if e["tipo"] == "on" and e.get("canal") != 9 and e["t"] < limite]
+            # o que foi tocado dentro dos testes a frio anteriores deste plano é teste, não aquecimento
+            testes = [(a.t(p0), a.t(p1)) for p0, p1 in (E.plano or {}).get("janelas_frio", [])]
+            ts = [t for t in ts if not any(t0 <= t <= t1 for t0, t1 in testes)]
+            if ts:
+                viol.append({"tipo": "aquecido_antes", "notas": len(ts), "minutos": _minutos_tocando(ts)})
+        else:
+            nao.append("aquecido_antes: sem gravação da aula, não deu para conferir")
+    if tipo == "primeira_vista" and ex.get("fonte"):
+        if _chave_fonte(ex["fonte"]) in E.ouvidos:
+            viol.append({"tipo": "material_ja_visto", "onde": "ouvido com Ouvir nesta página"})
+        else:
+            arq = _fonte_ja_tocada(ex["fonte"])
+            if arq:
+                viol.append({"tipo": "material_ja_visto", "onde": f"tocado em {arq}"})
+    out = {"tipo": tipo, "respeitada": not viol, "violacoes": viol}
+    if nao:
+        out["nao_verificado"] = nao
+    return out
+
+
+def conduta_de_rodadas(tipo, rodadas):
+    """Conduta de uma etapa a partir das rodadas (cada uma com a sua verificação)."""
+    vs = [dict(v, rodada=k + 1) for k, r in enumerate(rodadas) for v in (r.get("conduta") or {}).get("violacoes", [])]
+    nao = sorted({x for r in rodadas for x in (r.get("conduta") or {}).get("nao_verificado", [])})
+    out = {"tipo": tipo or "ensino", "respeitada": not vs, "violacoes": vs}
+    if nao:
+        out["nao_verificado"] = nao
+    return out
+
+
+def conduta_da_sessao(etapas):
+    """etapas: [{"conduta": {...}}] → uma conduta para a sessão (a das etapas que medem, se houver)."""
+    cs = [e["conduta"] for e in etapas if e.get("conduta")]
+    medem = [c for c in cs if c["tipo"] != "ensino"] or cs
+    if not medem:
+        return {"tipo": "ensino", "respeitada": True, "violacoes": []}
+    tipos = sorted({c["tipo"] for c in medem})
+    vs = [dict(v, etapa=k + 1) for k, c in enumerate(cs) for v in c["violacoes"]]
+    return {"tipo": tipos[0] if len(tipos) == 1 else "+".join(tipos), "respeitada": not vs, "violacoes": vs}
+
+
+# ----------------------------------------------------------------- aula de cada sessão
+def aula_gravando():
+    """Id ("aula N - AAAAMMDD") da aula que está gravando agora nesta página, ou None."""
+    a = E.hub.aula if E is not None else None
+    return a.id if a is not None and a.estado == "gravando" else None
+
+
+def aula_atual(explicita=None, marcada=None):
+    """A aula a que uma sessão que termina agora pertence — a regra é esta, em todos os caminhos:
+    a aula escrita no plano (explícita) > a aula gravando > a marcada no seletor da página/plano > E.aula > None."""
+    return explicita or aula_gravando() or marcada or (E.aula if E is not None else None)
 
 
 # ----------------------------------------------------------------- sessão
@@ -862,7 +1240,7 @@ def fechar_sessao():
             except Exception:
                 pass
         caminho = P.salvar_gravacao({"tipo": "leitura-sessao", "origem": "web", "modo": s["modo"],
-                                     "aula": E.aula,
+                                     "aula": aula_atual(),
                                      "duracao_s": round(time.time() - s["t0"]) if s.get("t0") else None,
                                      "habilidade": par.get("habilidade"), "nivel": par.get("nivel"),
                                      "faixa": faixa or [], "bpm": par.get("bpm"), "inicio": s["inicio"],
@@ -932,6 +1310,25 @@ def _ocupado_para_professor():
     return None
 
 
+def _avulsa_sem_notas():
+    """Rodada fora de plano em andamento que ainda não recebeu nenhuma nota (Lá0 e teclas de resposta não são notas)."""
+    if E.plano or E.fase not in ("contagem", "tocando"):
+        return False
+    with E.hub.cond:
+        return not any(x["seq"] > E.rodada_seq0 and x.get("tipo") == "on" and x.get("canal") != 9
+                       and not x.get("comando") and not x.get("resposta") for x in E.hub.buf)
+
+
+def _descartar_avulsa(espera=5.0):
+    """Para a rodada avulsa vazia e espera ela sair do caminho. True se a página ficou livre."""
+    with E.lock:
+        E.descartar = E.parar = True
+    fim = time.monotonic() + espera
+    while E.fase in ("contagem", "tocando", "avaliando") and time.monotonic() < fim:
+        time.sleep(0.02)
+    return E.fase not in ("contagem", "tocando", "avaliando")
+
+
 def professor_abrir(par):
     """Valida e abre um plano (ou um exercício avulso no formato de uma etapa) já pronto para o aluno tocar."""
     if par.get("plano"):
@@ -944,8 +1341,23 @@ def professor_abrir(par):
         for k in ("rodadas", "ate_aprovar", "min_aprovadas", "max_rodadas", "andamento", "criterios"):
             if k in par and k not in etapa:
                 etapa[k] = par[k]
+        # habilidade / degrau / aula: tanto faz vir na flag ou no próprio JSON (na etapa ou no exercício)
+        topo = {}
+        exj = etapa.get("exercicio") if isinstance(etapa.get("exercicio"), dict) else {}
+        for k in ("habilidade", "degrau", "aula", "conduta"):
+            no_json = etapa.get(k) or exj.get(k)
+            if k not in ("degrau", "conduta"):          # degrau e conduta também são campos de etapa: ficam nela
+                etapa.pop(k, None)
+            na_flag = par.get(k)
+            if no_json and na_flag and str(no_json) != str(na_flag):
+                raise ValueError(f"{k} diferente na flag ({na_flag}) e no JSON do --exercicio ({no_json}): "
+                                 "mande um só, ou os dois iguais")
+            topo[k] = na_flag or no_json or None
+        if topo["conduta"]:
+            etapa["conduta"] = topo["conduta"]
         d = PL.normalizar({"titulo": par.get("titulo") or etapa["titulo"], "comentario": par.get("comentario") or "",
-                           "habilidade": par.get("habilidade"), "aula": par.get("aula"), "etapas": [etapa]},
+                           "habilidade": topo["habilidade"], "degrau": topo["degrau"], "aula": topo["aula"],
+                           "etapas": [etapa]},
                           "avulso-" + time.strftime("%Y%m%d-%H%M%S"))
     else:
         raise ValueError('diga o plano ({"plano": "<id>"}) ou o exercício ({"etapa": {...}})')
@@ -953,7 +1365,7 @@ def professor_abrir(par):
     if erros:
         raise ValueError("plano inválido: " + "; ".join(erros))
     ocupado = _ocupado_para_professor()
-    if ocupado:
+    if ocupado and not (_avulsa_sem_notas() and _descartar_avulsa()):
         return None, ocupado
     if E.plano:
         if not par.get("substituir"):
@@ -962,23 +1374,34 @@ def professor_abrir(par):
                           f"{len(pl['def']['etapas'])}); espere terminar (./piano professor aguardar) ou use "
                           "--substituir (o atual fica salvo como interrompido)")
         _evento_fim_plano(salvar_plano(completa=False))
+    avisos = []
+    g = aula_gravando()
+    if d.get("aula") and g and d["aula"] != g:
+        avisos.append(f"o plano traz aula {d['aula']}, diferente da aula gravando ({g}): vale a do plano")
     iniciar_plano(d)
     modo, ex, q = _exercicio_do_plano()
     with E.lock:
         E.ex, E.modo, E.params = ex, modo, dict(q)
         E.fase, E.resultado, E.prog, E.grade = "pronto", None, None, None
+        _partitura_na_tela()
     E.plano["espera_aluno"] = True                     # o relógio do plano começa no 1º Espaço, não agora
+    E.conversa.limpar_lembretes()                      # lembretes fixos eram do exercício anterior
     with E.prof_cond:
         E.prof["pedido"] += 1
         E.prof["base"] = E.prof["seq"]
         E.prof["ultimo_aberto"] = {"plano": d["id"], "titulo": d["titulo"], "quando": time.strftime("%Y-%m-%dT%H:%M:%S")}
-    return {"ok": True, "plano": plano_publico(), "exercicio": ex["titulo"], "seq": E.prof["seq"]}, None
+    return {"ok": True, "plano": plano_publico(), "exercicio": ex["titulo"], "seq": E.prof["seq"],
+            "aula": aula_atual(d.get("aula"), E.plano["aula"]), "habilidade": d.get("habilidade"),
+            "degrau": d.get("degrau"), "avisos": avisos}, None
 
 
-def professor_aguardar(ate="fim_sessao", timeout=900.0, desde=None):
-    """Long-poll: devolve o 1º evento do tipo pedido depois de `desde` (padrão: o que o professor ainda não viu)."""
-    if ate not in ("fim_sessao", "fim_rodada"):
-        raise ValueError("ate: fim_sessao ou fim_rodada")
+def professor_aguardar(ate="fim_sessao", timeout=900.0, desde=None, respostas=True):
+    """Long-poll: devolve o 1º evento do tipo pedido depois de `desde` (padrão: o que o professor ainda não viu).
+    Mensagem do aluno (tecla, botão ou texto) também acorda a espera, salvo `respostas=False`;
+    `ate="resposta"` espera só por ela."""
+    if ate not in ("fim_sessao", "fim_rodada", "resposta"):
+        raise ValueError("ate: fim_sessao, fim_rodada ou resposta")
+    tipos = {"resposta": ("mensagem_aluno",)}.get(ate, (ate, "mensagem_aluno") if respostas else (ate,))
     timeout = max(0.0, min(float(timeout), 3600.0))
     fim = time.monotonic() + timeout
     with E.prof_cond:
@@ -986,10 +1409,10 @@ def professor_aguardar(ate="fim_sessao", timeout=900.0, desde=None):
         E.prof["aguardando"] += 1
         try:
             while True:
-                ev = next((e for e in E.prof["eventos"] if e["seq"] > base and e["tipo"] == ate), None)
+                ev = next((e for e in E.prof["eventos"] if e["seq"] > base and e["tipo"] in tipos), None)
                 if ev:
                     E.prof["base"] = max(E.prof["base"], ev["seq"])
-                    return {"evento": ate, **ev}
+                    return {"evento": ev["tipo"] if ev["tipo"] == "mensagem_aluno" else ate, **ev}
                 resta = fim - time.monotonic()
                 if resta <= 0:
                     break
@@ -999,6 +1422,24 @@ def professor_aguardar(ate="fim_sessao", timeout=900.0, desde=None):
     return {"evento": "timeout", "status": professor_status()}
 
 
+def _nome_tecla(n):
+    """Tecla preta com bemol (Si♭0, como se lê no teclado de baixo para cima), branca pelo nome."""
+    if not eh_tecla_preta(n):
+        return nome_pt(n)
+    m = re.match(r"(\D+)(-?\d+)$", nome_pt(n + 1))
+    return f"{m.group(1)}♭{m.group(2)}" if m else nome_pt(n)
+
+
+def _log_conversa():
+    a = E.conversa.arquivo
+    if not a:
+        return None
+    try:
+        return str(a.relative_to(P.RAIZ))
+    except ValueError:
+        return str(a)
+
+
 def professor_status():
     pl = plano_publico()
     out = {"fase": E.fase, "modo": E.modo, "exercicio": E.ex.get("titulo") if E.ex else None,
@@ -1006,7 +1447,9 @@ def professor_status():
            "piano": E.ent.nome if E.ent else None, "erro_piano": E.erro_piano,
            "terminal": (E.hub.terminal_ativo() or {}).get("comando"), "gravacao_aula": _aula_status(),
            "aula": E.aula, "seq": E.prof["seq"], "ultimo_aberto": E.prof["ultimo_aberto"],
-           "sessao_livre": None, "plano": None}
+           "sessao_livre": None, "plano": None,
+           "conversa": {"mensagens": E.conversa.seq, "pergunta_pendente": E.conversa.pendente,
+                        "log": _log_conversa()}}
     if pl:
         et = pl["etapas"][pl["atual"]] if pl["atual"] < len(pl["etapas"]) else None
         out["plano"] = {"id": pl["id"], "titulo": pl["titulo"], "etapa": pl["atual"] + 1, "etapas": len(pl["etapas"]),
@@ -1029,7 +1472,8 @@ def plano_publico():
     d = pl["def"]
     ver = PL.veredito(d, pl["rodadas"], completa=True)
     agora = time.time()
-    return {"id": d["id"], "titulo": d["titulo"], "comentario": d["comentario"], "aula": pl["aula"],
+    return {"id": d["id"], "titulo": d["titulo"], "comentario": d["comentario"],
+            "aula": aula_atual(d.get("aula"), pl["aula"]),
             "habilidade": d.get("habilidade"), "atual": pl["i"], "aceite": PL.descrever_aceite(d),
             "retorno": pl.get("retorno"), "esperando_aluno": bool(pl.get("espera_aluno")),
             "decorrido_s": 0 if pl.get("espera_aluno") else round(agora - pl["t0"]),
@@ -1052,9 +1496,10 @@ def iniciar_plano(ident):
     if E.sessao["rodadas"]:
         fechar_sessao()
     E.plano = {"def": d, "i": 0, "rodadas": [[] for _ in d["etapas"]],
-               "inicio": time.strftime("%Y-%m-%dT%H:%M:%S"), "aula": d.get("aula") or E.aula,
+               "inicio": time.strftime("%Y-%m-%dT%H:%M:%S"), "aula": d.get("aula") or E.aula,   # marcada; ver aula_atual
                "t0": time.time(), "t_etapa": [None] * len(d["etapas"]), "dur_etapa": [None] * len(d["etapas"]),
                "estimativa": PL.estimar(d),
+               "janelas_frio": [],        # (início, fim) em perf_counter de cada rodada a_frio já feita
                "retorno": next((x["comentario_professor"] for x in reversed(PL.execucoes().get(d["id"], []))
                                 if x.get("comentario_professor")), None)}
     E.plano["t_etapa"][0] = time.time()
@@ -1090,6 +1535,8 @@ def salvar_plano(completa):
         pl["dur_etapa"][pl["i"]] = round(agora - pl["t_etapa"][pl["i"]])
     duracao = round(agora - pl["t0"])
     estimado = pl["estimativa"]["total_s"]
+    pl["aula"] = aula_atual(d.get("aula"), pl["aula"])
+    condutas = [{"conduta": conduta_de_rodadas(e.get("conduta"), rs)} for e, rs in zip(d["etapas"], pl["rodadas"])]
     arquivo = None
     if todas:
         caminho = P.salvar_gravacao({"tipo": "plano-sessao", "origem": "web", "plano": d["id"], "titulo": d["titulo"],
@@ -1098,8 +1545,10 @@ def salvar_plano(completa):
                                      "status": "concluida" if completa else "interrompida", "inicio": pl["inicio"],
                                      "duracao_s": duracao, "estimado_s": estimado,
                                      "degrau": d.get("degrau"),
+                                     "conduta": conduta_da_sessao(condutas),
                                      "etapas": [{"titulo": e["titulo"], "exercicio": e["exercicio"], "veredito": est,
                                                  "degrau": e.get("degrau") or d.get("degrau"),
+                                                 "conduta": condutas[k]["conduta"],
                                                  "rodadas": rs, "duracao_s": pl["dur_etapa"][k],
                                                  "estimado_s": pl["estimativa"]["etapas_s"][k],
                                                  "estimado_modelo_s": pl["estimativa"]["etapas_modelo_s"][k]}
@@ -1109,6 +1558,7 @@ def salvar_plano(completa):
                                     f"plano-sessao-{d['id']}")
         arquivo = caminho.relative_to(P.RAIZ).as_posix()
     fim = {"id": d["id"], "titulo": d["titulo"], "aula": pl["aula"], "veredito": ver, "resumo": resumo,
+           "conduta": conduta_da_sessao(condutas), "conduta_texto": texto_conduta(conduta_da_sessao(condutas)),
            "arquivo": arquivo, "status": "concluida" if completa else "interrompida",
            "duracao_s": duracao, "estimado_s": estimado,
            "etapas": [{"titulo": e["titulo"], **est, "duracao_s": pl["dur_etapa"][k],
@@ -1122,19 +1572,23 @@ def _exercicio_do_plano():
     """Partitura da etapa atual do plano ativo (com o ♩ da regra de andamento e os critérios da etapa)."""
     et = E.plano["def"]["etapas"][E.plano["i"]]
     par = dict(et["exercicio"])
+    for k in TEXTOS_PROFESSOR:                          # explicação/instruções escritas na etapa
+        if et.get(k) not in (None, "", []):
+            par.setdefault(k, et[k])
     if et.get("andamento"):                              # regra de andamento: ♩ da próxima rodada
         par["bpm"] = PL.andamento_estado(et["andamento"], E.plano["rodadas"][E.plano["i"]])["bpm"]
     if E.plano["def"].get("habilidade"):
         par.setdefault("habilidade", E.plano["def"]["habilidade"])
     modo, ex = novo_exercicio(par)
+    ex["conduta"] = et.get("conduta") or PL.conduta_de(et)
     ex["criterios"].update(et.get("criterios") or {})
     ex["_plano_etapa"] = [E.plano["def"]["id"], E.plano["i"]]     # a rodada só conta para a etapa desta partitura
     return modo, ex, par
 
 
 def marcar_aula(rel, aula):
-    if aula and not PL._data_ok(aula):
-        raise ValueError("aula precisa ser AAAA-MM-DD")
+    if aula and not PL.aula_ok(aula):
+        raise ValueError(f"aula precisa ser {PL.FORMATO_AULA}")
     caminho = (P.RAIZ / rel).resolve()
     if P.GRAV.resolve() not in caminho.parents or caminho.suffix != ".json":
         raise ValueError("arquivo fora de gravacoes/")
@@ -1166,7 +1620,7 @@ def listar_sessoes(limite=60):
                         "etapas": [{"titulo": e["titulo"], "veredito": e["veredito"],
                                     "rodadas": [{k: x.get(k) for k in ("arquivo", "aprovado", "notas_certas",
                                                                        "notas_total", "pct_bom", "desvio_medio_ms",
-                                                                       "tempo_medio_s")} for x in e["rodadas"]]}
+                                                                       "tempo_medio_s", "duracao_pct")} for x in e["rodadas"]]}
                                    for e in d.get("etapas", [])]})
             if len(out) >= limite:
                 break
@@ -1179,7 +1633,7 @@ def listar_sessoes(limite=60):
                     "bpm": d.get("bpm"), "habilidade": d.get("habilidade"), "resumo": r,
                     "rodadas": [{k: x.get(k) for k in ("arquivo", "aprovado", "notas_certas", "notas_total",
                                                        "pct_bom", "desvio_medio_ms", "tempo_medio_s", "acerto_pct",
-                                                       "partitura")}
+                                                       "partitura", "duracao_pct")}
                                 for x in d.get("rodadas", [])]})
         if len(out) >= limite:
             break
@@ -1270,6 +1724,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path in ("/", "/index.html"):
                 return self._arquivo(WEB / "index.html")
+            if u.path == "/api/tecla":                  # long-poll: a tecla de comando do piano = Espaço na página
+                seq = E.hub.tecla_desde(int(q.get("desde") or 0), float(q.get("espera") or 20))
+                return self._json({"seq": seq, "tecla": E.tecla_comando})
             if u.path.startswith("/web/"):
                 c = (WEB / u.path[5:]).resolve()
                 if WEB.resolve() not in c.parents or not c.is_file():
@@ -1287,7 +1744,8 @@ class Handler(BaseHTTPRequestHandler):
                     "sessao": {"modo": E.sessao["modo"], "rodadas": E.sessao["rodadas"],
                                "resumo": resumo_sessao(E.sessao)},
                     "ex": ex_publico(E.ex, E.modo) if E.ex else None, "fase": E.fase,
-                    "plano": plano_publico(), "aulas": PL.aulas(), "aula": E.aula,
+                    "tecla_comando": nome_pt(E.tecla_comando) if E.tecla_comando is not None else None,
+                    "plano": plano_publico(), "aulas": PL.aulas(P.GRAV, P.RAIZ), "aula": E.aula,
                     "gravacao_aula": _aula_status(), "planos_carimbo": carimbo_planos(),
                     "professor_pedido": E.prof["pedido"],
                     "resultado": E.resultado if E.fase == "resultado" else None})
@@ -1322,7 +1780,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(professor_status())
             if u.path == "/api/professor/aguardar":
                 return self._json(professor_aguardar(q.get("ate", "fim_sessao"), float(q.get("timeout", 900)),
-                                                     q.get("desde")))
+                                                     q.get("desde"), q.get("respostas", "1") != "0"))
+            if u.path == "/api/conversa":               # long-poll da página: mensagens novas depois de `desde`
+                r = E.conversa.esperar(int(q.get("desde") or 0), float(q.get("espera") or 0))
+                import midi_io
+                r["teclas"] = {_nome_tecla(k): v for k, v in sorted(midi_io.TECLAS_RESPOSTA.items())}
+                r["teclas_ativas"] = not _ex_usa_teclas_resposta()
+                return self._json(r)
             if u.path == "/api/comparar":
                 return self._json(comparar_gravacoes(q.get("a", ""), q.get("b", "")))
             if u.path == "/api/gravacao":
@@ -1381,6 +1845,7 @@ class Handler(BaseHTTPRequestHandler):
                 with E.lock:
                     E.ex, E.modo, E.params = ex, modo, dict(par)
                     E.fase, E.resultado, E.prog, E.grade = "pronto", None, None, None
+                    _partitura_na_tela()
                 return self._json({"ex": ex_publico(ex, modo), "avisos": ex.get("avisos", []),
                                    "sessao_fechada": fechou, "plano": plano_publico(),
                                    "params": par if E.plano else None})
@@ -1395,9 +1860,16 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "gere uma partitura primeiro"}, 409)
                 if E.fase in ("tocando", "avaliando"):
                     return self._json({"erro": "já está tocando"}, 409)
+                if par.get("via") == "tecla" and aula_gravando() and not E.plano and E.ex.get("_plano_etapa"):
+                    # na tela, o último exercício de um plano que já terminou: um Lá0 a mais não recomeça sozinho
+                    return self._json({"erro": "Aguarde o próximo exercício do professor. (Para repetir este por "
+                                               "conta própria, clique em Tocar.)", "aguarde": True}, 409)
                 if E.plano and E.ex.get("_plano_etapa") != [E.plano["def"]["id"], E.plano["i"]]:
                     return self._json({"erro": "a partitura na tela não é a da etapa atual do plano — gere a "
                                                "partitura da etapa (N) antes de tocar"}, 409)
+                if E.ex.get("_tocada") and E.ex.get("conduta") in CONDUTA_SEM_OUVIR:
+                    return self._json({"erro": f"{E.ex['conduta'].replace('_', ' ')}: uma tentativa só nesta "
+                                               "partitura — o resultado que saiu é o que vale"}, 409)
                 click = par.get("click") or E.cfg.get("click_padrao", "som")
                 if click == "nenhum":
                     click = "visual"
@@ -1407,7 +1879,10 @@ class Handler(BaseHTTPRequestHandler):
                     E.plano["t0"] = agora
                     E.plano["t_etapa"][E.plano["i"]] = agora
                 with E.lock:
+                    E.conduta_rodada = verificar_conduta()
+                    E.ex["_tocada"] = True
                     E.parar, E.resultado, E.prog, E.grade = False, None, None, None
+                    E.descartar, E.rodada_perf0, E.rodada_seq0 = False, time.perf_counter(), E.hub.seq
                     E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
                 threading.Thread(target=_executar, args=(click, contagem), daemon=True).start()
                 return self._json({"ok": True})
@@ -1435,8 +1910,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"plano_fim": fim})
             if u.path == "/api/aula":
                 aula = par.get("aula") or None
-                if aula and not PL._data_ok(aula):
-                    return self._json({"erro": "aula precisa ser AAAA-MM-DD"}, 400)
+                if aula and not PL.aula_ok(aula):
+                    return self._json({"erro": f"aula precisa ser {PL.FORMATO_AULA}"}, 400)
                 E.aula = aula
                 if E.plano and not E.plano["def"].get("aula"):
                     E.plano["aula"] = aula
@@ -1450,6 +1925,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": "espere terminar"}, 409)
                 if E.modo == "teoria":
                     return self._json({"erro": "na teoria não tem Ouvir (seria ouvir a resposta)"}, 409)
+                if E.ex.get("conduta") in CONDUTA_SEM_OUVIR:
+                    return self._json({"erro": E.ex["conduta"].replace("_", " ") + ": sem Ouvir "
+                                               "(conduta-exercicios.md: quando o professor mede, não se ensaia)"}, 409)
+                if E.ex.get("fonte"):
+                    E.ouvidos.add(_chave_fonte(E.ex["fonte"]))
                 with E.lock:
                     E.parar = False
                     E.fase_antes = E.fase
@@ -1463,13 +1943,14 @@ class Handler(BaseHTTPRequestHandler):
                 t = E.hub.terminal_ativo()
                 if t:
                     return self._json({"erro": f"um comando de terminal está usando o piano ({t['comando']})"}, 409)
-                evs, info = ouvir_gravacao_inicio(par.get("arquivo", ""), par.get("click") or E.cfg.get("click_padrao", "som"))
+                click = par.get("click") or E.cfg.get("click_padrao", "som")
+                evs, cliques, t_ini, info = ouvir_gravacao_inicio(par.get("arquivo", ""), click)
                 with E.lock:
                     E.parar = False
                     E.fase_antes = E.fase
                     E.fase = "ouvindo"
-                threading.Thread(target=_ouvir_gravacao, args=(evs, par.get("click") or E.cfg.get("click_padrao", "som"),
-                                                               par.get("arquivo", "")), daemon=True).start()
+                threading.Thread(target=_ouvir_gravacao, args=(evs, cliques, t_ini, click, par.get("arquivo", "")),
+                                 daemon=True).start()
                 return self._json({"ok": True, **info})
             if u.path == "/api/simular/saida":
                 if not E.simular:
@@ -1491,6 +1972,18 @@ class Handler(BaseHTTPRequestHandler):
                 r = E.hub.encerrar_aula("encerrada")
                 print(f"■ Aula encerrada: {r['arquivo']}", flush=True)
                 return self._json(dict(r, ok=True))
+            if u.path == "/api/professor/dizer":
+                if par.get("limpar_lembretes"):
+                    E.conversa.limpar_lembretes()
+                    if not par.get("texto"):
+                        return self._json({"ok": True})
+                m = E.conversa.professor(par.get("texto"), par.get("tipo") or "fala", par.get("detalhe"),
+                                         bool(par.get("pergunta")))
+                return self._json({"ok": True, "mensagem": m, "fase": E.fase,
+                                   "log": _log_conversa()})
+            if u.path == "/api/conversa/responder":
+                m = E.conversa.aluno(par.get("resposta"), par.get("texto"), par.get("via") or "botao")
+                return self._json({"ok": True, "mensagem": m})
             if u.path == "/api/aula/marca":
                 info = {k: v for k, v in par.items() if k in ("rotulo", "origem", "arquivo", "aprovado", "comando")}
                 tipo = par.get("tipo")
@@ -1509,7 +2002,8 @@ class Handler(BaseHTTPRequestHandler):
                                       409)
                 t = E.hub.abrir_terminal(str(par.get("comando") or "?")[:200])
                 return self._json({"cliente": t["id"], "seq": E.hub.seq, "perf": time.perf_counter(),
-                                   "piano": E.ent.nome, "aula": E.hub.aula.arquivo if E.hub.aula else None})
+                                   "piano": E.ent.nome, "aula": E.hub.aula.arquivo if E.hub.aula else None,
+                                   "aula_data": aula_gravando()})
             if u.path == "/api/terminal/fechar":
                 E.hub.fechar_terminal(par.get("cliente", ""))
                 return self._json({"ok": True})
@@ -1526,7 +2020,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not E.simular:
                     return self._json({"erro": "só com --simular"}, 403)
                 E.sim_proxima = {k: par[k] for k in ("erradas", "jitter_ms", "bpm_real", "semente", "assinc_me_ms",
-                                                     "teoria", "pausa_s")
+                                                     "teoria", "notas", "pausa_s")
                                  if k in par}
                 return self._json({"ok": True})
             if u.path == "/api/sessao/fim":
@@ -1550,12 +2044,41 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"erro": f"{type(e).__name__}: {e}"}, 500)
 
 
+def _porta_sumiu():
+    """True se a porta que a página abriu não aparece mais na lista do Windows (cabo/piano desligado)."""
+    if E.simular or E.ent is None:
+        return False
+    try:
+        from midi_io import listar_portas
+        entradas, _saidas = listar_portas()
+        return E.ent.nome not in entradas
+    except Exception:
+        return False
+
+
+def sinal_piano():
+    """Uma linha para o professor perceber página sem piano antes de culpar o aluno."""
+    hhmm = lambda t: time.strftime("%H:%M", time.localtime(t))       # noqa: E731
+    ult = E.hub.ultimo_evento
+    if E.ent is None:
+        return {"ok": False, "texto": "piano: sem porta aberta" + (f" ({E.erro_piano})" if E.erro_piano else "")}
+    if _porta_sumiu():
+        desde = ult or E.porta_desde
+        return {"ok": False, "texto": f"piano: sem sinal desde {hhmm(desde)} — a porta '{E.ent.nome}' sumiu "
+                                      "(cabo/piano desligado?): Encerrar a página e abrir de novo"}
+    if ult is None:
+        return {"ok": False, "texto": f"piano: sem sinal desde {hhmm(E.porta_desde)} (porta aberta, nenhuma nota "
+                                      "recebida — confira se o piano está ligado e se não há outra página aberta)"}
+    return {"ok": True, "texto": f"piano: ok · última nota {hhmm(ult)}"}
+
+
 def _aula_status():
     a = E.hub.aula
     t = E.hub.terminal_ativo()
     u = A.ultima_aula() if a is None else None
     return {"ativa": a is not None, "aula": a.status() if a else None, "terminal": t["comando"] if t else None,
-            "ultima": u.relative_to(P.RAIZ).as_posix() if u else None}
+            "ultima": u.relative_to(P.RAIZ).as_posix() if u else None, "piano_sinal": sinal_piano(),
+            "data_aula": aula_gravando()}
 
 
 def _salvou(rel, dados):
@@ -1563,17 +2086,28 @@ def _salvou(rel, dados):
         E.hub.ao_salvar(rel, dados)
 
 
+class PaginaJaAberta(RuntimeError):
+    def __init__(self, url):
+        super().__init__(f"já existe uma página aberta em {url}/")
+        self.url = url
+
+
 def criar_servidor(cfg, porta=8765, simular=False):
-    """Cria o estado e o servidor (sem servir). Devolve (srv, url)."""
+    """Cria o estado e o servidor (sem servir). Devolve (srv, url).
+    Com outra página viva (a do .servidor.json responde), não cria nada e não toca no piano: PaginaJaAberta.
+    Estado apontando para processo morto: segue normal (o .servidor.json é reescrito)."""
     global E
     outro = A.servidor_url()
+    if outro:
+        raise PaginaJaAberta(outro)
     E = Estado(cfg, simular)
-    if not outro:
-        for r in A.recuperar_interrompidas():
-            print(f"Aula que tinha ficado aberta foi fechada como INTERROMPIDA: {r}")
+    for r in A.recuperar_interrompidas():
+        print(f"Aula que tinha ficado aberta foi fechada como INTERROMPIDA: {r}")
     E.conectar()
     if _salvou not in P.AO_SALVAR:
         P.AO_SALVAR.append(_salvou)
+    if aula_gravando not in P.AULA_DE:          # rodadas/terminal: só com aula gravando (sem ela, como antes)
+        P.AULA_DE.append(aula_gravando)
     srv = None
     for p in range(porta, porta + 10):
         try:
@@ -1584,12 +2118,8 @@ def criar_servidor(cfg, porta=8765, simular=False):
     if srv is None:
         raise SystemExit("Não achei porta livre (8765–8774).")
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
-    if outro:
-        print(f"⚠ Já existe uma página aberta em {outro}/ — ela é quem segura o piano e grava a aula. "
-              "Esta segunda não será usada pelos comandos de terminal.")
-    else:
-        A.estado_servidor().write_text(json.dumps({"porta": srv.server_address[1], "pid": os.getpid(),
-                                                   "simulado": simular}) + "\n", encoding="utf-8")
+    A.estado_servidor().write_text(json.dumps({"porta": srv.server_address[1], "pid": os.getpid(),
+                                               "simulado": simular}) + "\n", encoding="utf-8")
     return srv, url
 
 
@@ -1612,14 +2142,37 @@ def encerrar_servidor(srv):
             A.estado_servidor().unlink()
     except (OSError, ValueError):
         pass
-    try:
-        P.AO_SALVAR.remove(_salvou)
-    except ValueError:
-        pass
+    for lista, fn in ((P.AO_SALVAR, _salvou), (P.AULA_DE, aula_gravando)):
+        try:
+            lista.remove(fn)
+        except ValueError:
+            pass
+
+
+def usar_pagina_aberta(url, aula=False, abrir=True):
+    """`./piano web` com outra página viva: não abre a 2ª nem toca no piano. Com --aula, liga a gravação na
+    existente (o mesmo que ./piano aula iniciar). Devolve 0 (sucesso)."""
+    print(f"Já existe uma página aberta em {url}/ — ela segura o piano. Não abri outra.")
+    if aula:
+        r = A._req(url + "/api/aula/iniciar", {"origem": "./piano web --aula (página já aberta)"})
+        if r.get("erro"):
+            print(f"✗ A gravação da aula não começou: {r['erro']}")
+        elif r.get("ja_estava"):
+            print(f"A aula já estava gravando nela: {r['aula']['arquivo']}")
+        else:
+            print(f"● Gravando a aula na página existente: {r['aula']['arquivo']}")
+    if abrir:
+        import webbrowser
+        webbrowser.open(url + "/")
+    print(f"Endereço: {url}/")
+    return 0
 
 
 def servir(cfg, porta=8765, abrir=True, simular=False, aula=False):
-    srv, url = criar_servidor(cfg, porta, simular)
+    try:
+        srv, url = criar_servidor(cfg, porta, simular)
+    except PaginaJaAberta as e:
+        return usar_pagina_aberta(e.url, aula=aula, abrir=abrir)
     print(f"Página de exercícios em {url}  (só nesta máquina)")
     print(f"Piano: {E.ent.nome if E.ent else '— ' + str(E.erro_piano)}")
     if aula:

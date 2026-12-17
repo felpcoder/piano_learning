@@ -26,8 +26,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 ## Mapa da pasta
 | Caminho | Para quê |
 |---|---|
-| `ementa.md` | Plano de 12 semanas, metas e critérios de domínio |
-| `exercicios/habilidades.json` | Catálogo das habilidades (ID, semana, critério, comandos de treino, critérios numéricos) |
+| `conduta-exercicios.md` | Conduta de cada exercício (ensino, primeira vista, a frio, aquecimento): o combinado com o aluno |
+| `catalogo-habilidades.md` | Catálogo de habilidades por área e nível (sem calendário), critérios, exercícios e variações disponíveis |
+| `exercicios/habilidades.json` | Dados do catálogo (ID, área, nível, critério, comandos de treino, exercício da página, critérios numéricos) |
+| `ementa.md` · `ementa.json` | **Só existem depois da aula de investigação**: calendário (habilidade → semana) e metas, escritos a partir da fronteira medida; valem quando o aluno aprova (`./piano progresso ementa --aprovar`) |
+| `referencia/ementa-rascunho-pre-investigacao.md` | Rascunho antigo de ementa (antes de conhecer o aluno): **não vale**, só modelo de formato |
 | `progresso.json` / `progresso.md` | Estado de cada habilidade (gerado por `scripts/progresso.py`; o .md não se edita à mão) |
 | `historico/AAAA-MM-DD.md` | Uma página por aula (modelo em `historico/_modelo.md`) |
 | `gravacoes/AAAA-MM-DD/*.json` (+ `.mid`) | Capturas brutas e avaliações (exercícios da aula) |
@@ -68,7 +71,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   leia com `./piano resumo --desde <data>` e `./piano ultimo --n 6`.
 - **Gravação da aula inteira** (vive dentro da página; detalhes em `processo-aula.md`):
   iniciar — `./piano web --aula` (em segundo plano, já grava) ou `./piano aula iniciar` com a página aberta;
-  conferir — `./piano aula status`; **"o que eu fiz agora?"** — `./piano aula recente` (30 s), `--s 90`,
+  **uma página só**: `./piano web` com outra página viva não abre a 2ª nem toca no piano — com `--aula` liga a
+  gravação na existente, abre o navegador nela, imprime o endereço e sai (código 0);
+  conferir — `./piano aula status` (traz a linha do piano: "piano: ok · última nota 15:44"; "sem sinal
+  desde … (porta aberta, nenhuma nota recebida)" = ainda não chegou nota; "a porta … sumiu" = cabo ou piano
+  desligado — confira o piano antes de culpar o aluno); **"o que eu fiz agora?"** — `./piano aula recente` (30 s), `--s 90`,
   `--desde 14:32 [--ate 14:35]`, `--json`: ataques com horário, Δ ms, notas, velocity, duração, acordes,
   pedal e as marcas de exercício (arquivo + aprovado) — junte com `./piano ultimo --json` do exercício;
   encerrar — `./piano aula encerrar` no fechamento, **antes** de fechar a página (fechar a página com a aula
@@ -79,23 +86,59 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   `./piano professor abrir <id>` valida o plano e o abre na tela do aluno, já na 1ª partitura, com o seu
   comentário; o aluno só aperta Espaço (o relógio do plano começa aí). Exercício avulso sem criar arquivo:
   `./piano professor abrir --exercicio '{"titulo": "...", "exercicio": {...}, "rodadas": 3}' --comentario "..."`
-  (formato de uma etapa). Recusa com motivo claro se o aluno estiver no meio de uma rodada, se um comando de
+  (formato de uma etapa; `"habilidade"` e `"degrau"` podem vir no JSON ou nas flags `--habilidade`/`--degrau` —
+  diferentes nos dois lugares = recusa).
+  **Aula automática**: com a aula gravando, toda sessão que termina (plano, avulso, `--substituir`, sessão livre
+  do aluno, rodadas da página e exercícios de terminal pela página) grava `"aula"` = id da aula gravando (`"aula N - AAAAMMDD"`, ex.: `"aula 2 - 20261214"`; N conta só as aulas que valem) — não
+  precisa pôr `aula` no plano nem ligar depois. Plano com outra aula escrita: vale a do plano (o `abrir` avisa).
+  Sem aula gravando: o seletor "Aula" da página, senão nada.
+  **Explicação do exercício**: a página mostra, antes da partitura, o que é o exercício e "Como fazer" (ler antes,
+  experimentar devagar sem valer — o que ele toca antes do Espaço não conta — Ouvir, e só então Espaço). Para
+  trocar o texto numa etapa (ou no exercício): `"explicacao": "..."`, `"instrucoes": ["...", "..."]`; leitura
+  à primeira vista de prova: `"primeira_vista": true` (instrução vira "não ensaie, não use Ouvir").
+  O `abrir` recusa com motivo claro se o aluno estiver no meio de uma rodada, se um comando de
   terminal estiver usando o piano, se o plano for inválido, ou se já houver plano em andamento
-  (`--substituir` salva o atual como interrompido). Depois: `./piano professor aguardar` (bloqueia até a sessão
+  (`--substituir` salva o atual como interrompido). Exceção: rodada **avulsa** (fora de plano) ainda **sem nenhuma
+  nota** não bloqueia — o `abrir` a descarta (nada é gravado; só a marca `exercicio_descartado` na aula). Depois: `./piano professor aguardar` (bloqueia até a sessão
   acabar — aprovada, reprovada ou abandonada — e imprime o mesmo relatório de `./piano ultimo`; `--ate fim_rodada`
   para cada rodada; `--timeout 900` padrão; ao estourar mostra o estado, sem erro). Rode o `aguardar` em
   segundo plano (`run_in_background`, timeout do Bash ≥ o `--timeout`) e siga conversando; nenhum fim se perde
   (o próximo `aguardar` devolve o que ainda não foi visto; `--desde agora` ignora o que já passou).
-  `./piano professor status`: plano, etapa, rodadas, ♩, aula gravando, terminal. Plano novo ou alterado em
+  **Cartão do exercício** (o que aparece acima da partitura): 💡 lembretes (sempre à vista, inclusive tocando) ·
+  🎯 O que é · 🪜 Como fazer · 📖 Teoria (recolhida). Na etapa ou no exercício: `"lembretes": ["...", "..."]`
+  (curtos!) e `"teoria": "..."` (aceita `**negrito**`, linhas `- item`); durante a rodada só ficam selo e lembretes.
+  **Conversa pela página** (pedido do aluno: ele fica longe do mouse e não quer abrir o chat): na aula, **fale com
+  ele pela página, não pelo chat** — `./piano professor dizer "texto" [--tipo fala|teoria|dica|lembrete|feedback]
+  [--detalhe "..."] [--pergunta]` (`-` no lugar do texto ou do detalhe = lê da entrada, bom para heredoc).
+  `lembrete` também fica fixo no cartão até o próximo `abrir` (`--limpar-lembretes` tira). `--pergunta` = ele
+  responde: Lá0 vira ✅ Pronto até responder. Ele responde **pelo piano**: Lá0 (Pronto/Espaço), Si♭0 (❓ Não
+  entendi), Si0 (🔁 Repete/explica de novo), Dó1 (⏸ Pausa) — não entram no exercício nem na gravação da aula;
+  se a partitura na tela usa uma dessas notas, elas viram notas comuns (o painel tira a tecla dos botões). Também por botões ou
+  digitando. **Todo `aguardar` acorda com mensagem do aluno** (imprime "Mensagem do aluno na página: …");
+  `--ate resposta` espera só por ela; `--sem-respostas` ignora. Responda e rode o `aguardar` de novo (nada se
+  perde). Mensagem com o aluno tocando aparece sem som; o sino toca quando a rodada acaba. Log local, uma linha
+  por mensagem: `gravacoes/AAAA-MM-DD/conversa-HHMM.jsonl`; cada mensagem também vira marca `mensagem` na
+  gravação da aula (aparece no `./piano aula recente`). Teclas: `"teclas_resposta"` em `config.json`
+  (`{"22": "nao_entendi", ...}`; `null` desliga).
+  `./piano professor status`: plano, etapa, rodadas, ♩, aula gravando, terminal, conversa. Plano novo ou alterado em
   `planos/` aparece sozinho no seletor da página (sem F5). Precisa da página aberta (`./piano web --aula`).
 - **Planos de sessão** (`planos/<id>.json`, formato completo no topo de `scripts/planos.py`): você é quem
   escreve. Um plano = comentário geral + etapas (cada uma: exercício da página, nº de rodadas ou
   `ate_aprovar` com `max_rodadas`, `min_aprovadas`, comentário, `criterios` extras por rodada) + `aceite` da
-  sessão (`todas_etapas` / `min_etapas` / `pct_rodadas_min`) + `aula` (data da aula que o criou).
+  sessão (`todas_etapas` / `min_etapas` / `pct_rodadas_min`) + `aula` (opcional: sem ela, vale a aula gravando).
+  **Conduta** de cada etapa (guia do aluno: `conduta-exercicios.md`): `"conduta": "ensino"` (padrão: assunto do
+  dia, escadinha, dificuldades — ensaia à vontade) · `"primeira_vista"` (material nunca visto em `leitura`/`notas`/
+  `ritmo`: só olhar, sem Ouvir, 1 tentativa por partitura nova) · `"a_frio"` (D5, começo da aula, antes do
+  aquecimento: 1 rodada, sem Ouvir, sem "de novo") · `"aquecimento"` (livre, não conta para avanço). No avulso:
+  `--conduta` ou `"conduta"` no JSON; `"primeira_vista": true` ainda vale. A página mostra o selo, bloqueia Ouvir
+  e repetição onde cabe e **grava** violações (`tocou_antes`, `aquecido_antes`, `material_ja_visto`) em
+  `"conduta"` da sessão — o veredito não muda; os relatórios mostram "aprovado (a frio ✗: tocou 12 notas antes)".
+  A frio violado não conta como D5 na memória. Várias etapas `a_frio` no mesmo plano: as notas das rodadas a frio
+  anteriores não contam como aquecimento; o que ele toca entre elas conta. `"degrau": "D5"` sem `a_frio` = aviso no `planos --validar`.
   Use planos para os **blocos de leitura/ritmo da aula** e para os degraus D2–D4 (`id` começando pela data da aula). Depois de escrever: `./piano planos --validar`. Resultados: gravações `plano-sessao-*`
   (`./piano resumo`, `./piano ultimo`), com veredito por etapa e motivo. Registre no progresso a partir do
   veredito da sessão (aprovada → `aprovado` na habilidade do plano). Para deixar um retorno que o aluno vê na
-  página: `./piano sessao <arquivo> --comentario "..."` (e `--aula AAAA-MM-DD` para ligar à aula certa).
+  página: `./piano sessao <arquivo> --comentario "..."` (`--aula "aula N - AAAAMMDD"` só para corrigir uma sessão antiga).
   Não edite um plano que já foi executado (os resultados apontam para o `id`): crie outro com `id` novo.
   Tempo: a página estima cada etapa (tocar no andamento + ler à primeira vista × dificuldade + ver resultado,
   × rodadas previstas) e corrige pelo fator do aluno (mediana real÷estimado das etapas já feitas); grava a
@@ -130,7 +173,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão
   (`leitura-sessao`, `modo: tecnica|peca`) é o que aparece no `resumo`.
 - **Regra de andamento num plano**: `"andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}`
-  numa etapa aplica a regra da ementa sozinha (3 limpas → +4; 2 falhas → −4) e só aprova **no ♩ alvo**
+  numa etapa aplica a regra de andamento sozinha (3 limpas → +4; 2 falhas → −4) e só aprova **no ♩ alvo**
   (`min_aprovadas` aprovadas no alvo). O veredito grava a trilha do ♩ (`veredito.etapas[k].andamento`).
   Exemplos: `planos/exemplo-tec-01-pentacordes.json`, `planos/exemplo-esc-01-do-maior.json`.
 - **Teoria no piano** (TEO-01 tom/semitom, TEO-02 tríade M/m): o aluno lê a pergunta e responde **tocando**.
@@ -139,11 +182,16 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   Tríade = 3 notas juntas (até 300 ms), qualquer oitava, estado fundamental salvo `--invertida`; nota dobrada,
   invertida ou arpejada = errada, com o motivo. Errou: a pergunta fica até acertar (conta como errada).
   Critério: certas de primeira ≥ 90% e tempo médio para responder ≤ 4 s. Sem Ouvir (seria a resposta).
+- **Notas juntas** (LEI-08; página e planos, modos `notas` e `leitura`): `"juntas"`: `1` soltas · `12` algumas
+  duplas · `123` duplas e triplas · `2` só duplas · `23` · `3` só triplas. Dupla = intervalo da escala; tripla =
+  tríade da escala (fundamental ou invertida). No "Só notas" o grupo tem de sair junto (≤ 0,35 s) e exato (nota
+  a mais/a menos/trocada = erro, fica até acertar); acerto e tempo contam por grupo. Também na página: armaduras
+  A, E, Bb, Eb e saltos até 6ª/8ª (`saltos` 5 e 7). O terminal (`./piano notas`) não tem notas juntas.
 - **Botão Ouvir (O)** na página: toca o exercício atual no ♩ dele (som do PC ou pelo piano, conforme o
   metrônomo escolhido), com o cursor andando; não grava nem conta rodada. Sugira usar antes da 1ª rodada de
   trecho de música; em leitura à primeira vista "de prova", peça para não ouvir antes.
 - **Sessões salvas → rodada** (página): **▶ Ouvir a gravação** toca o que o aluno tocou (mesmos tempos, volume e
-  pedal; som do PC ou piano; não grava nem conta rodada; ■ Parar solta tudo) e **⇄ Comparar com…** (depois
+  pedal; com o metrônomo onde ele soou e 1 compasso de contagem antes, quando a rodada tinha clique; som do PC ou piano; não grava nem conta rodada; ■ Parar solta tudo) e **⇄ Comparar com…** (depois
   clique na outra rodada) mostra A antes → B depois com selos melhor/pior/igual. Para abrir direto na tela
   dele: link `#comparar=<A>,<B>` (caminhos `gravacoes/...`). No terminal: `./piano comparar <A> <B> [--json]`.
   Usa a avaliação gravada (o mesmo avaliador); exercícios diferentes → aviso; captura livre → medidas sem
@@ -152,9 +200,23 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   `--ja --uma-vez --curto` (sem esperar Enter; o metrônomo `som` ou `piano` é audível). Avise antes:
   "Mãos em posição; a contagem começa em 2 segundos". Use timeout de 180000 ms. A saída já traz o relatório.
   Se o aluno preferir ver a pauta/dedilhado, ele roda no terminal (sem `--ja`), e você lê `./piano ultimo`.
-- **Metrônomo** (`--click`): `som` (alto-falante do PC), `piano` (clique enviado ao piano pela USB — use se o
-  aluno toca de fone no piano), `visual`, `nenhum` (aluno usa o metrônomo do celular; o avaliador deduz o
-  pulso, mas não mede atraso em relação ao clique; o ritmo exige clique do script). Padrão em `config.json`.
+- **Metrônomo** (`--click`): **padrão = `som` (clique no PC) — não pergunte ao aluno**, use sempre esse.
+  Outros só se ele pedir: `piano` (clique pela USB, se tocar de fone), `visual`, `nenhum` (metrônomo do celular:
+  não há grade, então nada é medido contra o clique — o relatório avisa "SEM clique").
+  **O clique é sempre a régua do tempo** (numa banda ninguém espera o pianista): em todos os exercícios com
+  tempo (ritmo, leitura, escala, acordes, técnica, peça) o desvio, o "no tempo" e o lugar de cada nota são
+  medidos contra o clique — também no `--so-contagem` (a grade continua em silêncio). O pulso próprio do aluno
+  aparece só como "regularidade". Nota de altura certa que entra a mais de metade do intervalo até a vizinha
+  (semínima ±½ tempo, colcheia ±¼) = **fora do lugar** (conta como erro, a página mostra "+0,9 t"); parou e
+  voltou deslocado = "de c.X em diante você seguiu 1 tempo depois do clique". "No tempo" encolhe com o
+  andamento: bom ≤ min(80 ms, 15% do intervalo até a nota vizinha), perfeito ≤ min(40 ms, 8%), pisos 25/35/50 ms.
+  Notas na contagem não contam (aparecem à parte); continuar tocando depois do fim = 1 erro ("não parou").
+- **Tecla de comando**: a tecla mais grave do piano (Lá0, MIDI 21) vale **Espaço** na página e **Enter** nos
+  comandos de terminal (com a página aberta, o terminal que está usando o piano recebe o Enter; a página não age).
+  Não entra no exercício, na gravação da aula nem no "tocou antes" da conduta. Com a aula gravando e o plano já
+  terminado, Lá0/Espaço **não** recomeça o último exercício (a página mostra "Aguarde o próximo exercício do
+  professor"); o botão Tocar ainda recomeça. Trocar/desligar:
+  `"tecla_comando": <nº MIDI> | null` em `config.json` (padrão 21 se ausente). Num exercício que usa o Lá0, desligue.
 - `--so-contagem`: clique só na contagem — treina pulso interno (mede se ele "segura" o andamento).
 - Comandos úteis: `./piano ver <ID|peça|"escala --tom G">` (mostra pauta, dedos, teclado),
   `./piano treino <ID>` (roda o treino oficial da habilidade, com os critérios dela),
@@ -172,7 +234,8 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   (o do encerrar, sob demanda), `./piano memoria` (atualiza e lista inválidas e **divergências** entre o veredito
   gravado e o avaliador atual — se aparecer divergência, vale o gravado; conte ao aluno, não "corrija" nada).
   Menos de 3 amostras = "dados insuficientes", nunca tendência. Gravação sem exercício identificável, vazia ou
-  quebrada fica de fora com o motivo (nunca adivinhe o exercício). Degrau D1–D5: escreva `"degrau": "D2"` no plano
+  quebrada fica de fora com o motivo (nunca adivinhe o exercício). Aula interrompida com 0 notas fica marcada
+  `"vazia": true` e não conta como aula (`aulas`, memória, resumo, "última aula"). Degrau D1–D5: escreva `"degrau": "D2"` no plano
   ou na etapa (sem isso fica "não informado").
 - **Busca** (`./piano buscar "pergunta" [--tipo resumo|anotacao|ementa|musica|plano|projeto] [--nivel 0-4|fácil…]
   [--k 5]`): local e offline (nada sai da máquina). Use para perguntas sobre o **material** — ementa, processo,
@@ -197,7 +260,8 @@ toda aula. Comandos de apoio para os blocos:
 - Preparação: `./piano progresso hoje` · último `historico/*.md` · `./piano perfil-erros` · `./piano portas` · `./piano catalogo` ·
   `./piano web --aula` (segundo plano; piano ligado antes) · `./piano aula status`.
 - Planos na página: escreva `planos/<id>.json` → `./piano planos --validar` → `./piano professor abrir <id>` →
-  `./piano professor aguardar` (segundo plano) → feedback do bloco com o relatório que ele devolve.
+  `./piano professor aguardar` (segundo plano) → feedback do bloco com o relatório que ele devolve, **dito na
+  página** (`./piano professor dizer ... --tipo feedback --detalhe ...`).
 - Revisão / assunto do dia: `./piano treino <ID>` (D1), planos da página e variações (D2–D4); comece
   abaixo do alvo (60–70% do ♩) e siga as regras de movimento do processo.
 - Leitura + ritmo: planos da página com trechos de `../musicas/`; `notas`/`ritmo`/`leitura` como aquecimento ou
@@ -207,9 +271,11 @@ toda aula. Comandos de apoio para os blocos:
   no dia → seção "Aula 2"; aula interrompida → marcar como interrompida) e
   `./piano progresso aula --minutos N --arquivo historico/AAAA-MM-DD.md`; por último `./piano aula encerrar`
   (que já gera o resumo em `historico/resumos/` e atualiza memória e índice; confira a linha "Pós-aula:").
-- Investigação (1ª aula): `./piano portas --teste 10`, `./piano calibrar`, sondagem adaptativa com
-  `notas`/`ritmo`/`escala`/página; depois `./piano progresso iniciar` e
-  `./piano progresso estado <ID> dominado` para o "dominado provisório" (confirmar a frio na aula seguinte).
+- Investigação (1ª aula): **não há ementa ainda** — não prepare conteúdo. `./piano portas --teste 10`,
+  `./piano calibrar`, sondagem adaptativa pelos níveis de `catalogo-habilidades.md` com `notas`/`ritmo`/`escala`/página;
+  depois `./piano progresso iniciar` e `./piano progresso estado <ID> dominado` para o "dominado provisório"
+  (confirmar a frio na aula seguinte). Depois da aula: escrever `ementa.md` + `ementa.json` a partir do mapa
+  (`processo-aula.md`, "Escrever a ementa"), conferir com `./piano progresso ementa` e só aprovar com o ok do aluno.
 
 ## Como dar feedback
 **Quando:** por bloco, em alto nível (2–4 linhas), e um feedback por objetivo micro/macro no fechamento
@@ -226,13 +292,15 @@ Sempre a partir do relatório do avaliador. Estrutura do detalhe:
    - hesitações: onde parou → isolar o trecho;
    - dinâmica: velocity média/irregularidade (CV), contraste p/f, equilíbrio MD × ME;
    - articulação: % legato/staccato corretos; notas "encavaladas";
+   - duração: % de notas seguradas pelo valor escrito; "c.2 t.3 mínima segurada 0,9 t" (curta = soltou antes,
+     longa = segurou por cima da pausa/da próxima) → "conte o valor inteiro e solte no tempo seguinte";
    - mãos juntas: assincronia (qual mão atrasa); acordes "arpejados" (espalhamento);
    - passagens do polegar: atraso (ms) ou salto de volume na nota da passagem → dedilhado/preparo do polegar.
 4. **Como corrigir**: uma estratégia concreta (ex.: "toque só Mi-Fá-Sol 5×, polegar já debaixo do 3º dedo
    antes do Mi soar"; "conte '1 e 2 e' em voz alta"; "−6 BPM"; "mãos separadas 3× e juntas 2×").
 5. **Próximo alvo** numérico para a próxima tentativa.
 
-Referências para interpretar: desvio médio ≤ 30 ms excelente, ≤ 50 ms bom para iniciante, > 80 ms instável;
+Referências para interpretar (desvio = contra o clique): desvio médio ≤ 30 ms excelente, ≤ 50 ms bom para iniciante, > 80 ms instável;
 assincronia ≤ 25 ms ótima, > 40 ms audível; CV de velocity ≤ 12% muito uniforme, > 20% irregular;
 diferença de 8–10 de velocity já é audível; se todos os exercícios mostram a mesma tendência vs clique
 (ex.: sempre +60 ms), é latência — rode `./piano calibrar` em vez de culpar o aluno.
@@ -247,7 +315,8 @@ diferença de 8–10 de velocity já é audível; se todos os exercícios mostra
 - Na 1ª aula: `./piano progresso iniciar`; itens que o diagnóstico mostrar já dominados:
   `./piano progresso estado <ID> dominado`.
 - Peça nova no repertório: crie o JSON em `exercicios/pecas/` (ver DSL), confira com `./piano ver`, e registre a
-  habilidade com `./piano progresso adicionar REP-07 --nome "..." --area repertorio --semana N --criterio "..." --treino "tocar <peça>"`.
+  habilidade com `./piano progresso adicionar REP-07 --nome "..." --area repertorio --nivel N --criterio "..." --treino "tocar <peça>"`
+  (a semana em que ela entra vai no `ementa.json`).
 
 ## Mini-linguagem dos exercícios (DSL)
 Arquivo JSON: `{"titulo", "tipo": "peca"|"tecnica", "habilidade", "compasso": "3/4", "bpm", "anacruse": 0,
@@ -260,13 +329,22 @@ Arquivo JSON: `{"titulo", "tipo": "peca"|"tecnica", "habilidade", "compasso": "3
 - Nomes aceitos: `C4 F#3 Bb2` ou `Dó4 Fá#3 Sib2`. Dó central = C4.
 Critérios disponíveis: `precisao_min_pct erros_max faltas_max extras_max desvio_medio_max_ms desvio_max_ms
 metronomo_desvio_medio_max_ms bpm_tolerancia_pct bpm_min hesitacoes_max vel_cv_max_pct assincronia_media_max_ms
-espalhamento_max_ms pct_bom_min legato_min_pct staccato_min_pct dinamica_ok equilibrio_ok`; na leitura de
+espalhamento_max_ms pct_bom_min legato_min_pct staccato_min_pct duracao_min_pct dinamica_ok equilibrio_ok`; na leitura de
 notas e na teoria: `acerto_min_pct tempo_medio_max_s`.
+**Duração** (`duracao_min_pct`, padrão **85%** em ritmo, leitura, escala, acordes, técnica e peça; fora do "Só notas" e
+da teoria): cada nota tem de ficar segurada pelo valor escrito, no ♩ do clique. Pode soltar até min(40% do valor,
+½ tempo) antes — notas de mínima ou mais: também no máximo max(0,35 s, 15% do valor) — e segurar até min(35%, ¼ de
+tempo) depois. Staccato não entra; com pedal mede-se o que **soa** (até soltar a tecla ou o pedal), só do lado
+"curta"; legato só é cobrado do lado "curta"; a última nota ainda presa (ou soando no pedal) no fim da gravação não
+é julgada pelo lado que não dá para ver. Gravações antigas (sem o critério) não são reprovadas por ele na regressão
+da memória. Revisão do avaliador (13/12, com os casos e o antes × depois): `auditoria/2026-12-13-avaliador.md`.
 
 ## Problemas comuns
 - "Nenhuma porta MIDI": piano desligado/cabo; outro programa usando o piano (feche-o). `./piano portas`.
-- Página aberta mas "sem piano" (o piano foi ligado depois): `./piano aula encerrar` se gravando, Encerrar a
-  página e abrir de novo. Os comandos de terminal, nesse caso, tentam abrir o piano direto (e avisam que isso
+- Página aberta mas "sem piano" (o piano foi ligado depois) ou `aula status` com "piano: sem sinal desde …":
+  `./piano aula encerrar` se gravando, Encerrar a página e abrir de novo. Não rode um 2º `./piano web` para
+  "consertar": ele só reaproveita a página aberta. (No WSL, matar o atalho não mata o `python.exe` do Windows:
+  feche pela página — botão Encerrar.) Os comandos de terminal, nesse caso, tentam abrir o piano direto (e avisam que isso
   não entra na gravação da aula).
 - Python do Windows mudou de lugar: ajuste `python_windows` em `config.json` (precisa de mido + python-rtmidi;
   o Python 3.14 em `C:\Python314` **não** tem wheel do python-rtmidi — use o Anaconda).

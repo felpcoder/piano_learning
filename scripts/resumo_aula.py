@@ -114,6 +114,19 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
         if ant and ant["desvio_medio_ms"] is not None and melhor["desvio_medio_ms"] is not None and len(rs) >= 1:
             L.append(f"  - [métrica] vs {ant['data']}: desvio {ant['desvio_medio_ms']:g} → {melhor['desvio_medio_ms']:g} ms"
                      + (f", ♩ {ant['bpm_alvo']:g} → {melhor['bpm_alvo']:g}" if ant["bpm_alvo"] and melhor["bpm_alvo"] else ""))
+    # 2b. conduta (conduta-exercicios.md): a frio / primeira vista respeitados? (selo à parte do veredito)
+    ids_c = [r["id"] for r in validas]
+    try:
+        cond = con.execute("SELECT DISTINCT s.titulo, s.plano, s.conduta, s.conduta_ok, s.conduta_motivo FROM sessao s "
+                           "JOIN execucao x ON x.sessao_id = s.id WHERE s.conduta IS NOT NULL AND s.conduta != 'ensino' "
+                           f"AND x.id IN ({','.join('?' * len(ids_c)) or 'NULL'})", ids_c).fetchall()
+    except Exception:
+        cond = []
+    for c in cond[:3]:
+        nome = c["conduta"].replace("_", " ")
+        L.append(f"- [métrica] conduta {nome} — {c['titulo'] or c['plano']}: "
+                 + ("respeitada ✓" if c["conduta_ok"] else f"✗ {c['conduta_motivo']}"
+                    + (" → não conta como D5" if c["conduta"] == "a_frio" else "")))
     # 3. dificuldades (onde os erros se repetem nesta aula)
     ids = [r["id"] for r in validas]
     if ids:
