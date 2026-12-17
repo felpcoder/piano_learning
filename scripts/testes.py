@@ -2969,6 +2969,51 @@ def _terminar_plano_de_notas(req):
     assert W.E.plano is None and W.E.plano_fim["id"] == "p1"
 
 
+@teste
+def t_habilidade_da_etapa_e_a_regua_da_rodada():
+    """Aula 2: etapa LEI-03 (catálogo: 95%) aprovada com 90% — a página ignorava a habilidade da etapa e, em
+    notas/leitura/ritmo, nem a do plano aplicava os critérios do catálogo. A sessão também perdia a habilidade."""
+    import memoria as M
+    import web as W
+    with _pagina_com_planos(18813) as (P, url, req, PL):
+        _plano_notas(PL, "p1", n=10, habilidade="LEI-03", degrau="D1")
+        assert req("/api/professor/abrir", {"plano": "p1"})["ok"]
+        assert W.E.ex["habilidade"] == "LEI-03" and W.E.ex["criterios"]["acerto_min_pct"] == 95, W.E.ex["criterios"]
+        r = _rodada(req, {"notas": [[[30], "certa"]] + [["certa"]] * 9, "pausa_s": 0.05})
+        assert r["acerto_pct"] == 90 and r["aprovado"] is False, r          # 90% passava na régua do modo
+        s = _sessoes(P, "plano-sessao-p1")[-1]
+        assert s["etapas"][0]["habilidade"] == "LEI-03" and s["etapas"][0]["degrau"] == "D1", s["etapas"][0]
+        rod = P.RAIZ / s["etapas"][0]["rodadas"][0]["arquivo"]
+        d = _json.loads(rod.read_text(encoding="utf-8"))
+        assert d["habilidade"] == "LEI-03" and d["exercicio"]["criterios"]["acerto_min_pct"] == 95
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        q = lambda: [tuple(r) for r in con.execute("SELECT habilidade, degrau FROM execucao WHERE plano='p1'")]  # noqa: E731
+        assert q() == [("LEI-03", "D1")], q()
+        d.pop("habilidade")                     # rodada sem o campo: a memória usa a habilidade da etapa
+        d["exercicio"].pop("habilidade")
+        rod.write_text(_json.dumps(d), encoding="utf-8")
+        M.sincronizar(con, P.RAIZ)
+        assert q() == [("LEI-03", "D1")], q()
+        con.close()
+        # "criterios" da etapa ainda vencem; sem habilidade na etapa, vale a do plano; ritmo/leitura também
+        _plano_notas(PL, "p2", habilidade="LEI-03", criterios={"acerto_min_pct": 80})
+        assert req("/api/professor/abrir", {"plano": "p2", "substituir": True})["ok"]
+        assert W.E.ex["criterios"]["acerto_min_pct"] == 80
+        (PL.PLANOS / "p3.json").write_text(_json.dumps({"titulo": "p3", "habilidade": "LEI-01", "etapas": [
+            {"titulo": "a", "exercicio": {"modo": "notas", "de": "C4", "ate": "G4", "n": 2}}]}), encoding="utf-8")
+        assert req("/api/professor/abrir", {"plano": "p3", "substituir": True})["ok"]
+        assert W.E.ex["habilidade"] == "LEI-01" and W.E.ex["criterios"]["acerto_min_pct"] == 95
+        modo, ex = W.novo_exercicio({"modo": "ritmo", "nivel": 1, "bpm": 60, "habilidade": "RIT-01"})
+        assert ex["habilidade"] == "RIT-01" and ex["criterios"]["faltas_max"] == 0
+        modo, ex = W.novo_exercicio({"modo": "leitura", "nivel": 1, "bpm": 60, "habilidade": "LEI-03"})
+        assert "acerto_min_pct" not in ex["criterios"]                    # critério de outro modo não entra
+        # habilidade inexistente na etapa: plano inválido, com o motivo
+        _plano_notas(PL, "p4", habilidade="XYZ-99")
+        r = req("/api/professor/abrir", {"plano": "p4", "substituir": True})
+        assert not r.get("ok") and "XYZ-99" in r.get("erro", ""), r
+
+
 _PORTAS_OK = {"in": ["Digital Piano 0"], "out": []}
 
 

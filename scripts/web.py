@@ -451,10 +451,7 @@ def _novo_exercicio(par, rng=None):
         ex = exercicio_de_teoria(par, rng or (E.rng if E else random.Random()))
         if par.get("habilidade"):
             ex["habilidade"] = par["habilidade"]
-            from exercicios import carregar_habilidades
-            item = carregar_habilidades().get(par["habilidade"]) or {}
-            ex["criterios"].update({k: v for k, v in (item.get("criterios") or {}).items()
-                                    if k in ("acerto_min_pct", "tempo_medio_max_s")})
+            ex["criterios"].update(criterios_da_habilidade(par["habilidade"], modo))
         ex["criterios"].update(par.get("criterios") or {})
         return modo, ex
     if modo in MODOS_TOCAR:
@@ -497,9 +494,24 @@ def _novo_exercicio(par, rng=None):
         ex = construir_leitura(linha, comp, bpm, mao="MD" if de >= 57 else "ME", nivel=nivel, armadura=arm)
         ex["titulo"] += _sufixo_acid(acidentes, "1" if par.get("partitura") else juntas)
     ex["criterios"] = dict(CRIT[modo])
-    if par.get("habilidade"):
+    if par.get("habilidade"):                          # a régua é a da habilidade (aula 2: LEI-03 pede 95%, não 90)
         ex["habilidade"] = par["habilidade"]
+        ex["criterios"].update(criterios_da_habilidade(par["habilidade"], modo))
     return modo, ex
+
+
+# critérios do catálogo que cada modo sabe medir (o resto é de outro exercício da mesma habilidade)
+CRIT_MEDIVEIS = {"notas": ("acerto_min_pct", "tempo_medio_max_s"),
+                 "teoria": ("acerto_min_pct", "tempo_medio_max_s"),
+                 "leitura": ("precisao_min_pct", "erros_max", "faltas_max", "extras_max", "desvio_medio_max_ms",
+                             "desvio_max_ms", "hesitacoes_max", "pct_bom_min", "duracao_min_pct")}
+CRIT_MEDIVEIS["ritmo"] = CRIT_MEDIVEIS["leitura"]
+
+
+def criterios_da_habilidade(hid, modo):
+    from exercicios import carregar_habilidades
+    item = carregar_habilidades().get(hid) or {}
+    return {k: v for k, v in (item.get("criterios") or {}).items() if k in CRIT_MEDIVEIS[modo]}
 
 
 # ----------------------------------------------------------------- marcas do resultado
@@ -1547,6 +1559,7 @@ def salvar_plano(completa):
                                      "degrau": d.get("degrau"),
                                      "conduta": conduta_da_sessao(condutas),
                                      "etapas": [{"titulo": e["titulo"], "exercicio": e["exercicio"], "veredito": est,
+                                                 "habilidade": PL.habilidade_da_etapa(d, e),
                                                  "degrau": e.get("degrau") or d.get("degrau"),
                                                  "conduta": condutas[k]["conduta"],
                                                  "rodadas": rs, "duracao_s": pl["dur_etapa"][k],
@@ -1577,8 +1590,9 @@ def _exercicio_do_plano():
             par.setdefault(k, et[k])
     if et.get("andamento"):                              # regra de andamento: ♩ da próxima rodada
         par["bpm"] = PL.andamento_estado(et["andamento"], E.plano["rodadas"][E.plano["i"]])["bpm"]
-    if E.plano["def"].get("habilidade"):
-        par.setdefault("habilidade", E.plano["def"]["habilidade"])
+    hab = PL.habilidade_da_etapa(E.plano["def"], et)    # a da etapa, senão a do plano: a régua é a dela
+    if hab:
+        par["habilidade"] = hab
     modo, ex = novo_exercicio(par)
     ex["conduta"] = et.get("conduta") or PL.conduta_de(et)
     ex["criterios"].update(et.get("criterios") or {})

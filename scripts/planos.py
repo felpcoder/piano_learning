@@ -6,12 +6,15 @@ Arquivo `planos/<id>.json`:
   "titulo": "Leitura Dó–Sol com semínimas",
   "aula": "aula 2 - 20261215",                (opcional: id da aula, "aula N - AAAAMMDD"; sem ela, a sessão vai
                                                para a aula gravando na hora; com ela, vale esta mesmo com outra gravando)
-  "habilidade": "LEI-PV1",                    (opcional)
+  "habilidade": "LEI-PV1",                    (opcional: vale nas etapas sem a sua)
   "degrau": "D2",                             (opcional: D1–D5 da escada de saturação; vale para as etapas
                                                que não tiverem o seu; sem ele fica "não informado")
   "comentario": "Texto do professor mostrado antes de começar.",
   "etapas": [
     {"titulo": "Aquecimento", "comentario": "...",
+     "habilidade": "LEI-01", "degrau": "D1",  (opcionais: a habilidade da etapa, senão a do plano; os critérios dela
+                                               no catálogo são a régua de cada rodada, em todos os modos — só os
+                                               que o modo mede; "criterios" da etapa ainda vencem)
      "conduta": "ensino",                     (ensino | primeira_vista | a_frio | aquecimento — conduta-exercicios.md;
                                                padrão ensino; "primeira_vista": true = sinônimo antigo)
      "explicacao": "...", "instrucoes": ["...", "..."],   (opcionais: troca o texto
@@ -185,6 +188,16 @@ def erros_conduta(e: dict, k: int) -> list[str]:
     return erros
 
 
+def habilidade_da_etapa(p: dict, e: dict) -> str | None:
+    """A habilidade que vale numa etapa: a do exercício (avulso), senão a da etapa, senão a do plano."""
+    return e["exercicio"].get("habilidade") or e.get("habilidade") or p.get("habilidade")
+
+
+def _habilidades() -> dict:
+    from exercicios import carregar_habilidades
+    return carregar_habilidades()
+
+
 def avisos(p: dict) -> list[str]:
     """Avisos da validação (não impedem o plano)."""
     out = []
@@ -210,8 +223,12 @@ def validar(p: dict, construir) -> list[str]:
             continue
         try:
             par = dict(e["exercicio"])
-            if p.get("habilidade"):                     # como a página monta: a habilidade do plano vale na etapa
-                par.setdefault("habilidade", p["habilidade"])
+            hab = habilidade_da_etapa(p, e)             # como a página monta: a da etapa, senão a do plano
+            if hab:
+                par["habilidade"] = hab
+                if hab not in _habilidades():
+                    erros.append(f"etapa {k + 1} ({e['titulo']}): habilidade '{hab}' não existe em "
+                                 "exercicios/habilidades.json")
             construir(par)
         except Exception as x:
             erros.append(f"etapa {k + 1} ({e['titulo']}): {x}")

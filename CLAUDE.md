@@ -132,6 +132,9 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   escreve. Um plano = comentário geral + etapas (cada uma: exercício da página, nº de rodadas ou
   `ate_aprovar` com `max_rodadas`, `min_aprovadas`, comentário, `criterios` extras por rodada) + `aceite` da
   sessão (`todas_etapas` / `min_etapas` / `pct_rodadas_min`) + `aula` (opcional: sem ela, vale a aula gravando).
+  **Habilidade** (`"habilidade": "LEI-03"`) na etapa — ou no plano, para as etapas sem a sua: os critérios dela no
+  catálogo são a **régua de cada rodada**, em todos os modos (só os que o modo mede; `criterios` da etapa ainda
+  vencem). A sessão grava a habilidade de cada etapa, e a memória usa essa. ID que não existe = plano inválido.
   **Conduta** de cada etapa (guia do aluno: `conduta-exercicios.md`): `"conduta": "ensino"` (padrão: assunto do
   dia, escadinha, dificuldades — ensaia à vontade) · `"primeira_vista"` (material nunca visto em `leitura`/`notas`/
   `ritmo`: só olhar, sem Ouvir, 1 tentativa por partitura nova) · `"a_frio"` (D5, começo da aula, antes do
@@ -143,7 +146,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   anteriores não contam como aquecimento; o que ele toca entre elas conta. `"degrau": "D5"` sem `a_frio` = aviso no `planos --validar`.
   Use planos para os **blocos de leitura/ritmo da aula** e para os degraus D2–D4 (`id` começando pela data da aula). Depois de escrever: `./piano planos --validar`. Resultados: gravações `plano-sessao-*`
   (`./piano resumo`, `./piano ultimo`), com veredito por etapa e motivo. Registre no progresso a partir do
-  veredito da sessão (aprovada → `aprovado` na habilidade do plano). Para deixar um retorno que o aluno vê na
+  veredito da sessão (aprovada → `aprovado` na habilidade da etapa). Para deixar um retorno que o aluno vê na
   página: `./piano sessao <arquivo> --comentario "..."` (`--aula "aula N - AAAAMMDD"` só para corrigir uma sessão antiga).
   Não edite um plano que já foi executado (os resultados apontam para o `id`): crie outro com `id` novo.
   Tempo: a página estima cada etapa (tocar no andamento + ler à primeira vista × dificuldade + ver resultado,
@@ -173,7 +176,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   Na página ou numa etapa de plano: `{"modo": "tecnica", "comando": "<o mesmo texto de ./piano escala|acordes>"}`
   (ex.: os comandos de `treino` em `habilidades.json`) e `{"modo": "peca", "nome": "<exercicios/pecas>",
   "compassos": "5-8", "so_mao": "MD", "bpm": 60}`. É o mesmo exercício e a mesma avaliação do terminal; com
-  `"habilidade"` no plano, os critérios da habilidade valem. Critério de articulação sem notas para medir
+  `"habilidade"` na etapa (ou no plano), os critérios da habilidade valem. Critério de articulação sem notas para medir
   (ex.: `legato_min_pct` num pentacorde sem `--articulacao legato`) é recusado na validação.
   Resultado: notas, desvio, ♩ real, mãos juntas (qual atrasa), acordes, legato/staccato, volume, polegar e a
   lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão

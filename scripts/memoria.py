@@ -468,7 +468,8 @@ def _ligar(con, raiz):
                         con.execute("UPDATE execucao SET plano=?, etapa=?, sessao_id=?, degrau=COALESCE(?, degrau), "
                                     "habilidade=COALESCE(habilidade, ?), conduta=?, conduta_ok=?, conduta_motivo=? "
                                     "WHERE arquivo=?",
-                                    (s["plano"], k + 1, s["id"], et.get("degrau") or s["degrau"], s["habilidade"],
+                                    (s["plano"], k + 1, s["id"], et.get("degrau") or s["degrau"],
+                                     et.get("habilidade") or s["habilidade"],
                                      cr.get("tipo") if cr else None, _ok(cr), motivo_conduta(cr), r["arquivo"]))
         for r in d.get("rodadas") or []:
             if r.get("arquivo"):
