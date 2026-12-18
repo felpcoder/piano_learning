@@ -46,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import piano as P  # noqa: E402
 import planos as PL  # noqa: E402
+from arquivos import gravar_json  # noqa: E402
 from midi_io import BaseEntrada, SemPiano  # noqa: E402
 from teoria import nome_pt  # noqa: E402
 
@@ -247,9 +248,7 @@ class GravacaoAula:
 
 
 def _gravar_atomico(caminho: Path, dados: dict):
-    tmp = caminho.with_name(caminho.name + ".tmp")
-    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
-    os.replace(tmp, caminho)
+    gravar_json(caminho, dados, indent=0)
 
 
 def montar_dados(inicio: datetime, porta, eventos, marcas, estado, fim=None, duracao_s=None, ancoras=None,

@@ -21,6 +21,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from arquivos import gravar_json
+
 RAIZ = Path(__file__).resolve().parent.parent
 MUS = RAIZ / "catalogo" / "pecas"          # cache gerado (uma peça por arquivo)
 CATALOGO = RAIZ / "catalogo" / "catalogo.json"
@@ -453,8 +455,7 @@ def atualizar_catalogo(base: Path | None = None) -> list[dict]:
             m["id"] = f"{base_id}-{k}"
             k += 1
         ids.add(m["id"])
-        (MUS / f"{m['id']}.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8",
-                                             newline="\n")
+        gravar_json(MUS / f"{m['id']}.json", m)
         a = m["analise"]
         itens.append({"id": m["id"], "titulo": m["titulo"], "compositor": m["compositor"], "nivel": m["nivel"],
                       "arquivo": m["arquivo"], "partitura_pdf": m["partitura_pdf"], "bpm": m["bpm"],
@@ -468,8 +469,7 @@ def atualizar_catalogo(base: Path | None = None) -> list[dict]:
             velho.unlink()                     # peça que saiu da pasta
     ordem = {n: i for i, n in enumerate(ORDEM_NIVEL)}
     itens.sort(key=lambda m: (ordem.get(m["nivel"], 9), m["titulo"].lower()))
-    CATALOGO.write_text(json.dumps({"fonte": str(base), "musicas": itens, "erros": erros}, ensure_ascii=False,
-                                   indent=1), encoding="utf-8", newline="\n")
+    gravar_json(CATALOGO, {"fonte": str(base), "musicas": itens, "erros": erros})
     return itens
 
 

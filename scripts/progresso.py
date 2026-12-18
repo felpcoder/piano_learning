@@ -40,6 +40,8 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+from arquivos import gravar_json, gravar_texto
+
 RAIZ = Path(os.path.abspath(__file__)).parent.parent
 ARQ = RAIZ / "progresso.json"
 MD = RAIZ / "progresso.md"
@@ -71,7 +73,7 @@ def catalogo() -> dict:
 
 
 def salvar(st: dict):
-    ARQ.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    gravar_json(ARQ, st, final="\n")
     gerar_md(st)
 
 
@@ -269,7 +271,7 @@ def gerar_md(st: dict):
             L.append(f"| {hid} | {c['nome']} | {c.get('nivel', '')} | {semana_da(hid) or ''} | {NOME_ESTADO[it.get('estado', 'novo')]} | "
                      f"{it.get('caixa', 0)} | {it.get('ultima_pratica') or ''} | {it.get('proxima_revisao') or ''} | {res} |")
         L.append("")
-    MD.write_text("\n".join(L), encoding="utf-8")
+    gravar_texto(MD, "\n".join(L))
     gerar_tabela_catalogo(cat)
 
 
@@ -294,7 +296,7 @@ def gerar_tabela_catalogo(cat: dict | None = None):
             cel = lambda x: str(x).replace("|", "\\|")  # noqa: E731
             L.append(f"| {c.get('nivel', '')} | {hid} | {cel(c['nome'])} | {cel(c.get('criterio', ''))} | "
                      f"{cel(tr or 'em aula')} |")
-    CAT_MD.write_text(topo + "\n".join(L) + "\n", encoding="utf-8")
+    gravar_texto(CAT_MD, topo + "\n".join(L) + "\n")
 
 
 def main():
@@ -374,7 +376,7 @@ def main():
             sys.exit(f"{args.id} já existe.")
         cat[args.id] = {"nome": args.nome, "area": args.area, "nivel": args.nivel, "criterio": args.criterio,
                         "treino": args.treino}
-        HAB.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        gravar_json(HAB, cat, final="\n")
         gerar_md(st)
         print(f"{args.id} adicionado ao catálogo.")
     elif args.cmd == "ementa":
@@ -398,7 +400,7 @@ def main():
             if erros:
                 sys.exit("Corrija os erros antes de aprovar.")
             e["aprovada_em"] = hoje_str(args.data)
-            EMENTA.write_text(json.dumps(e, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            gravar_json(EMENTA, e, final="\n")
             gerar_md(st)
             print(f"Ementa aprovada em {e['aprovada_em']}; semana 1 começa em {e.get('inicio')}.")
         else:

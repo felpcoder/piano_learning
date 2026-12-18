@@ -15,6 +15,7 @@ AQUI = Path(__file__).resolve().parent
 TUTOR = AQUI.parent
 sys.path.insert(0, str(AQUI))
 import busca as B  # noqa: E402
+from arquivos import gravar_json  # noqa: E402
 
 SIMULADOS = {
     "historico/resumos/2026-12-18-1000.md": """# Resumo da aula de 2026-12-18 (aula-1000)
@@ -132,7 +133,7 @@ def main():
     }
     cfg["resultado"] = res
     cfg["limiar"] = lim
-    arq.write_text(json.dumps(cfg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    gravar_json(arq, cfg, final="\n")
     print(json.dumps({k: v for k, v in res.items() if k != "detalhe"}, ensure_ascii=False, indent=1))
     for x in det:
         marca = "neg" if x["negativa"] else ("✓" if x["hibrido_top3"] else "✗") + ("/✓" if x["palavras_top3"] else "/✗")

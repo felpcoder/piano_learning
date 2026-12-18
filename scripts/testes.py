@@ -3348,6 +3348,73 @@ def t_aba_aulas_lista_e_detalhe():
             raise AssertionError(f"aceitou {ruim!r}")
 
 
+# ---------------------------------------------------------------- escrita atômica dos arquivos de estado
+@teste
+def t_gravar_atomico_nao_deixa_arquivo_pela_metade():
+    """Se o processo cair no meio da escrita, o arquivo antigo fica inteiro (temporário + os.replace)."""
+    import arquivos as ARQ
+    with _tmp.TemporaryDirectory() as d:
+        f = Path(d) / "progresso.json"
+        dados = {"a": "ação ♩", "n": [1, 2]}
+        ARQ.gravar_json(f, dados, final="\n")                       # mesmos bytes do write_text de antes
+        assert f.read_bytes() == (_json.dumps(dados, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        antes = f.read_bytes()
+        orig = ARQ.os.replace
+
+        def queda(*a):
+            raise OSError("queda simulada")
+        ARQ.os.replace = queda                                      # caiu depois de escrever o temporário
+        try:
+            ARQ.gravar_json(f, {"a": "novo"})
+            raise AssertionError("o erro sumiu")
+        except OSError:
+            pass
+        finally:
+            ARQ.os.replace = orig
+        assert f.read_bytes() == antes and [p.name for p in Path(d).iterdir()] == ["progresso.json"]
+        try:
+            ARQ.gravar_json(f, {"x": object()})                     # dado que não vira JSON: nada muda
+            raise AssertionError("aceitou")
+        except TypeError:
+            pass
+        assert f.read_bytes() == antes and len(list(Path(d).iterdir())) == 1
+        chamadas = []
+
+        def ocupado(a, b):                                          # Windows: destino aberto por um instante
+            chamadas.append(1)
+            if len(chamadas) < 3:
+                raise PermissionError("em uso")
+            orig(a, b)
+        ARQ.os.replace = ocupado
+        try:
+            ARQ.gravar_texto(f, "x\n")
+        finally:
+            ARQ.os.replace = orig
+        assert f.read_bytes() == b"x\n" and len(chamadas) == 3
+
+
+@teste
+def t_escritas_persistentes_sao_atomicas():
+    """Arquivo que guarda estado (gravação, sessão, progresso, config, plano, catálogo, resumo) se grava por
+    arquivos.gravar_texto/gravar_json. write_text/json.dump/open('w') direto deixam o arquivo vazio ou pela
+    metade se o processo cair no meio — e a página e o terminal escrevem na mesma pasta."""
+    descartaveis = {                               # (arquivo, trecho da linha): por que pode escrever direto
+        ("avaliar_busca.py", "(raiz / rel).write_text("): "monta uma raiz temporária para avaliar a busca",
+        ("simular.py", 'open(a.saida, "w"'): "ferramenta de teste: grava a captura simulada onde pediram",
+        ("simular.py", "json.dump({"): "idem (mesma escrita, linha de baixo)",
+        ("midi_io.py", 'wave.open(caminho, "wb")'): "som do clique gerado num arquivo temporário",
+    }
+    achados = []
+    for f in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        if f.name.startswith("testes") or f.name == "arquivos.py":
+            continue
+        for k, ln in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\.write_text\(|json\.dump\(|open\([^)]*[\"'][wx]", ln) and \
+                    not any(f.name == a and t in ln for a, t in descartaveis):
+                achados.append(f"{f.name}:{k}: {ln.strip()}")
+    assert not achados, "use arquivos.gravar_json/gravar_texto:\n" + "\n".join(achados)
+
+
 def _argumentos(argv):
     import argparse
     ap = argparse.ArgumentParser(prog="python3 scripts/testes.py",

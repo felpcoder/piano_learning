@@ -27,6 +27,7 @@ import aula as A
 import conversa as C
 import piano as P
 import planos as PL
+from arquivos import gravar_json
 from avaliador import avaliar
 from midi_io import BaseEntrada
 from exercicios import (NIVEIS_RITMO, NOME_ARMADURA, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo,
@@ -1608,7 +1609,7 @@ def marcar_aula(rel, aula):
         raise ValueError("arquivo fora de gravacoes/")
     d = json.loads(caminho.read_text(encoding="utf-8"))
     d["aula"] = aula or None
-    caminho.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    gravar_json(caminho, d)
     return {"ok": True, "aula": d["aula"]}
 
 
@@ -2138,8 +2139,8 @@ def criar_servidor(cfg, porta=8765, simular=False):
     if srv is None:
         raise SystemExit("Não achei porta livre (8765–8774).")
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
-    A.estado_servidor().write_text(json.dumps({"porta": srv.server_address[1], "pid": os.getpid(),
-                                               "simulado": simular}) + "\n", encoding="utf-8")
+    gravar_json(A.estado_servidor(), {"porta": srv.server_address[1], "pid": os.getpid(), "simulado": simular},
+                indent=None, final="\n")
     return srv, url
 
 

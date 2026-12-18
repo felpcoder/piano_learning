@@ -102,6 +102,9 @@ Nada sai deste computador.
   min). Para iterar num assunto: `python3 scripts/testes.py -k ouvir -k conduta` (só os testes com esses trechos
   no nome; `-x` para na 1ª falha, `--tempos` mostra os mais lentos, `--lista` lista os nomes, `-v` mostra os
   relatórios, `-j 6` em 6 processos). Desenho da partitura sem navegador: `node web/testes.js`.
+- Arquivo que guarda estado (gravação, sessão, progresso, config, plano, catálogo, resumo) se grava por
+  `scripts/arquivos.py` (`gravar_json`/`gravar_texto`: temporário + `os.replace`, nunca fica pela metade se o
+  processo cair). O teste `t_escritas_persistentes_sao_atomicas` recusa `write_text`/`json.dump` direto.
 - Gravação da aula e ponte do piano: `scripts/aula.py`. A página (único processo com o piano aberto) repassa
   cada nota, com o instante exato (`perf_counter`, o mesmo relógio para todos os processos no Windows), aos
   comandos de terminal por `127.0.0.1` (long-poll em `/api/terminal/eventos`); `.servidor.json` diz em que

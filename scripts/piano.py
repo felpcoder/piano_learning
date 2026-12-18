@@ -24,6 +24,7 @@ if __name__ == "__main__":          # aula.py/web.py fazem `import piano`: que s
     sys.modules["piano"] = sys.modules[__name__]
 
 from avaliador import analise_livre, avaliar, relatorio_texto, texto_analise_livre  # noqa: E402
+from arquivos import gravar_json, gravar_texto  # noqa: E402
 from exercicios import (NIVEIS_RITMO, carregar_habilidades, carregar_peca, construir_acordes,  # noqa: E402
                         construir_escala, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo)
 from notacao import clave_para, cor, figuras_por_compasso, grade_ritmo, partitura, pauta, teclado  # noqa: E402
@@ -59,7 +60,7 @@ def carregar_config() -> dict:
 
 
 def salvar_config(cfg: dict):
-    CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    gravar_json(CONFIG, cfg, indent=2, final="\n")
 
 
 def slug(txt: str) -> str:
@@ -115,11 +116,11 @@ def salvar_gravacao(dados: dict, rotulo: str, eventos=None, bpm=None) -> Path:
             if a:
                 dados["aula"] = a
                 break
-    base.with_suffix(".json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    gravar_json(base.with_suffix(".json"), dados)
     if eventos:
         salvar_mid(eventos, base.with_suffix(".mid"), bpm)
     rel = base.with_suffix(".json").relative_to(RAIZ).as_posix()
-    (GRAV / "ultimo.txt").write_text(rel + "\n", encoding="utf-8", newline="\n")
+    gravar_texto(GRAV / "ultimo.txt", rel + "\n")
     for fn in list(AO_SALVAR):
         try:
             fn(rel, dados)
@@ -971,7 +972,7 @@ def cmd_sessao(args, cfg):
         d["aula"] = args.aula or None
     if args.comentario is not None:
         d["comentario_professor"] = args.comentario or None
-    caminho.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    gravar_json(caminho, d)
     print(f"ok: aula={d.get('aula')} · comentário={'sim' if d.get('comentario_professor') else 'não'}")
 
 
@@ -1138,7 +1139,7 @@ def cmd_transcrever(args, cfg):
     if destino.exists() and not args.forcar:
         sys.exit(f"✗ {destino.relative_to(RAIZ).as_posix()} já existe (use --forcar para substituir, ou outro --nome)")
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(peca, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    gravar_json(destino, peca, indent=2, final="\n")
     ex = carregar_peca(str(destino))
     if ex.get("avisos"):
         print(cor("  avisos do parser: " + "; ".join(ex["avisos"]), "amarelo"))
@@ -1439,7 +1440,7 @@ def cmd_avaliar(args, cfg):
         print(relatorio_texto(av))
     if args.salvar:
         dados["avaliacao"], dados["exercicio"] = av, ex
-        p.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+        gravar_json(p, dados)
         print(f"(avaliação gravada em {p})")
 
 

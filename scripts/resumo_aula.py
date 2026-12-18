@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from consultas import MIN_AMOSTRAS, NOME_ERRO
+from arquivos import gravar_texto
 
 MAX_LINHAS = 15
 
@@ -220,7 +221,7 @@ def salvar(con, raiz: Path, r: dict) -> Path:
     pasta = Path(raiz) / "historico" / "resumos"
     pasta.mkdir(parents=True, exist_ok=True)
     f = pasta / f"{r['data']}-{r['hora']}.md"
-    f.write_text(r["texto"], encoding="utf-8", newline="\n")
+    gravar_texto(f, r["texto"])
     importar_resumos(con, raiz)
     return f
 

@@ -9,3 +9,4 @@ backups/
 logs/
 modelos/
 .venv-busca/
+.*.tmp
