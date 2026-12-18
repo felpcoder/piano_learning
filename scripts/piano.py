@@ -111,7 +111,9 @@ def salvar_gravacao(dados: dict, rotulo: str, eventos=None, bpm=None) -> Path:
         for fn in list(AULA_DE):
             try:
                 a = fn()
-            except Exception:
+            except Exception as e:                      # a gravação não pode se perder por isso; só avisa
+                print(f"(não consegui saber a aula gravando — {type(e).__name__}: {e}; a gravação fica sem aula)",
+                      file=sys.stderr, flush=True)
                 a = None
             if a:
                 dados["aula"] = a
@@ -124,8 +126,9 @@ def salvar_gravacao(dados: dict, rotulo: str, eventos=None, bpm=None) -> Path:
     for fn in list(AO_SALVAR):
         try:
             fn(rel, dados)
-        except Exception:
-            pass
+        except Exception as e:                          # gravação já salva; o gancho (marca na aula) falhou: avisa
+            print(f"(gravação salva em {rel}, mas a marca na gravação da aula falhou — {type(e).__name__}: {e})",
+                  file=sys.stderr, flush=True)
     return base.with_suffix(".json")
 
 

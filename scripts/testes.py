@@ -3348,6 +3348,28 @@ def t_aba_aulas_lista_e_detalhe():
             raise AssertionError(f"aceitou {ruim!r}")
 
 
+# ---------------------------------------------------------------- ganchos da gravação não falham calados
+@teste
+def t_gancho_que_falha_avisa_e_nao_perde_a_gravacao():
+    """Antes, um gancho com erro (marca na aula, aula gravando) era engolido em silêncio: o exercício sumia da
+    gravação da aula sem rastro. Agora a gravação continua salva e o erro aparece."""
+    def quebra_marca(rel, dados):
+        raise RuntimeError("hub sem aula")
+
+    def quebra_aula():
+        raise KeyError("estado")
+    with _raiz_temporaria() as P:
+        P.AO_SALVAR.append(quebra_marca)
+        P.AULA_DE.append(quebra_aula)
+        err = io.StringIO()
+        with _ctx.redirect_stderr(err):
+            arq = P.salvar_gravacao({"tipo": "livre", "eventos": []}, "gancho")
+        assert arq.exists() and "aula" not in _json.loads(arq.read_text(encoding="utf-8"))
+        txt = err.getvalue()
+        assert "a marca na gravação da aula falhou — RuntimeError: hub sem aula" in txt, txt
+        assert "não consegui saber a aula gravando — KeyError" in txt, txt
+
+
 # ---------------------------------------------------------------- escrita atômica dos arquivos de estado
 @teste
 def t_gravar_atomico_nao_deixa_arquivo_pela_metade():
