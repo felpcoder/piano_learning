@@ -1807,6 +1807,21 @@ def t_transcrever_na_cli():
 
 # ---------------------------------------------------------------- ouvir a gravação (item 4a)
 @teste
+def t_agenda_pontual():
+    """Defeito (I1 da auditoria de 2026-12-17): no WSL o sleep às vezes acorda 5–16 ms atrasado; a Agenda
+    (metrônomo, Ouvir a gravação) dormia até 2 ms antes de cada ação e chegava a sair 13 ms fora — e o teste de
+    reprodução (±5 ms) falhava em ~metade das vezes. A Agenda promete ~1 ms em qualquer sistema."""
+    from midi_io import Agenda
+    t0 = _time.perf_counter() + 0.05
+    ag = Agenda([(t0 + k * 0.25, lambda: None) for k in range(12)])     # semínimas a ♩=240: o sleep longo é o
+    ag.start()                                                           # que acorda atrasado (antes: 6–9 ms)
+    ag.join(6)
+    atrasos = [(e - a[0]) * 1000 for e, a in zip(ag.executadas, ag.acoes)]
+    assert len(atrasos) == 12 and min(atrasos) >= 0, atrasos
+    assert max(atrasos) <= 2, f"pior atraso {max(atrasos):.2f} ms (margem {Agenda.MARGEM_S * 1000:.0f} ms)"
+
+
+@teste
 def t_ouvir_gravacao_ordem_tempos_e_parar():
     with _pagina_simulada(18775) as (P, url, req):
         ex = construir_escala(tom="C", tipo="pentacorde", maos="MD", figura="e", bpm=120)

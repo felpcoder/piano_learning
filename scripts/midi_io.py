@@ -408,7 +408,16 @@ class Clique:
 
 # ----------------------------------------------------------------- agenda (metrônomo)
 class Agenda(threading.Thread):
-    """Executa ações em instantes absolutos de time.perf_counter() com precisão de ~1 ms."""
+    """Executa ações em instantes absolutos de time.perf_counter() com precisão de ~1 ms.
+
+    Dorme até MARGEM_S antes de cada ação e cobre o resto com sleep(0) (sem dormir de verdade). A margem
+    depende do sistema porque o sleep acorda atrasado de jeitos diferentes (medido em 2026-12-17):
+    - Windows (onde o piano, a página e a aula rodam): o sleep acorda em < 0,1 ms → 2 ms bastam (pior atraso
+      0,01 ms); margem maior só gastaria CPU (5 ms já custava ~6%).
+    - Linux/WSL (testes e --simular): o sleep às vezes acorda 5–16 ms atrasado → com 2 ms a reprodução saía
+      até 13 ms fora (o teste de ±5 ms falhava em ~metade das vezes); com 20 ms, pior atraso 0,4 ms."""
+
+    MARGEM_S = 0.002 if sys.platform == "win32" else 0.020
 
     def __init__(self, acoes):
         super().__init__(daemon=True)
@@ -424,7 +433,7 @@ class Agenda(threading.Thread):
                 falta = t - time.perf_counter()
                 if falta <= 0:
                     break
-                time.sleep(falta - 0.002 if falta > 0.004 else 0)
+                time.sleep(falta - self.MARGEM_S if falta > 2 * self.MARGEM_S else 0)
             fn()
             self.executadas.append(time.perf_counter())
 
