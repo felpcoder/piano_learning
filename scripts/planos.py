@@ -41,7 +41,8 @@ Exercícios de tocar (os mesmos do terminal):
   {"modo": "teoria", "tipos": "passo,triade", "n": 10, "qualidades": "M,m", "fundamental": true, "raizes": "C,D,E"}
       tipos: passo (tom/semitom), intervalo, triade, escala (maior pela fórmula); responde tocando
 `andamento` (opcional, qualquer modo com ♩): começa em `ini` (padrão 70% do alvo); `limpas` rodadas aprovadas
-seguidas → +`passo`; `falhas` reprovadas seguidas → −`passo` (não abaixo de `piso`). A etapa vira "até aprovar":
+seguidas → +`passo`; `falhas` reprovadas seguidas → −`passo` (não abaixo de `piso`; padrão max(30, ini − 3×passo) —
+escreva o piso: ♩ lento demais também atrapalha). A etapa vira "até aprovar":
 precisa de `min_aprovadas` (padrão = limpas) aprovadas NO ♩ alvo; `max_rodadas` padrão 30.
 """
 from __future__ import annotations

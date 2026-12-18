@@ -181,9 +181,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   Resultado: notas, desvio, ♩ real, mãos juntas (qual atrasa), acordes, legato/staccato, volume, polegar e a
   lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão
   (`leitura-sessao`, `modo: tecnica|peca`) é o que aparece no `resumo`.
-- **Regra de andamento num plano**: `"andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}`
-  numa etapa aplica a regra de andamento sozinha (3 limpas → +4; 2 falhas → −4) e só aprova **no ♩ alvo**
-  (`min_aprovadas` aprovadas no alvo). O veredito grava a trilha do ♩ (`veredito.etapas[k].andamento`).
+- **Regra de andamento num plano**: `"andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2,
+  "piso": 40}` numa etapa aplica a regra de andamento sozinha (3 limpas → +4; 2 falhas → −4, nunca abaixo do
+  `piso`) e só aprova **no ♩ alvo** (`min_aprovadas` aprovadas no alvo). **Ponha o `piso`**: o padrão é
+  max(30, ini − 3×passo), e ♩ lento demais também atrapalha (aula 2: o Sol ME desceu até 30 e ficou impossível
+  contar as colcheias; o combinado foi piso 44). O veredito grava a trilha do ♩ (`veredito.etapas[k].andamento`).
   Exemplos: `planos/exemplo-tec-01-pentacordes.json`, `planos/exemplo-esc-01-do-maior.json`.
 - **Teoria no piano** (TEO-01 tom/semitom, TEO-02 tríade M/m): o aluno lê a pergunta e responde **tocando**.
   Página: modo "Teoria no piano" (ou etapa de plano `{"modo": "teoria", "tipos": "passo,triade", "n": 10,
