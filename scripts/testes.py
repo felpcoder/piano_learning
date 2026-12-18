@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Testes do avaliador com performances simuladas.  Rode: python3 scripts/testes.py [-v]"""
+"""Testes do avaliador com performances simuladas.  Rode: python3 scripts/testes.py [-v] [-k TEXTO] [-x] [--tempos]
+(-h explica as opções; sem opções roda todos, como o ./verificar.sh)."""
 from __future__ import annotations
 
 import io
@@ -3319,17 +3320,58 @@ def t_aba_aulas_lista_e_detalhe():
             raise AssertionError(f"aceitou {ruim!r}")
 
 
-def main():
-    falhas = 0
-    for fn in TESTES:
+def _argumentos(argv):
+    import argparse
+    ap = argparse.ArgumentParser(prog="python3 scripts/testes.py",
+                                 description="Testes do tutor (avaliador, página simulada, planos, memória, busca). "
+                                             "Sem opções: todos, em ordem — é o que o ./verificar.sh roda.")
+    ap.add_argument("-v", action="store_true", help="mostra o relatório do avaliador nos testes que o imprimem")
+    ap.add_argument("-k", action="append", default=[], metavar="TEXTO",
+                    help="só os testes cujo nome contém TEXTO (repita para somar: -k ouvir -k conduta)")
+    ap.add_argument("-x", action="store_true", help="para na primeira falha")
+    ap.add_argument("--tempos", action="store_true", help="mostra o tempo de cada teste e, no fim, os 10 mais lentos")
+    ap.add_argument("--lista", action="store_true", help="só lista os nomes (com -k, os escolhidos)")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    import time
+    a = _argumentos(sys.argv[1:] if argv is None else argv)
+    escolhidos = [fn for fn in TESTES if not a.k or any(k in fn.__name__ for k in a.k)]
+    if not escolhidos:
+        sys.exit(f"nenhum teste com {' ou '.join(repr(k) for k in a.k)} no nome (veja --lista)")
+    if a.lista:
+        print("\n".join(fn.__name__ for fn in escolhidos))
+        return
+    falhas, rodados, tempos = 0, 0, []
+    for fn in escolhidos:
+        t0 = time.perf_counter()
+        erro = None
         try:
             fn()
-            print(f"ok    {fn.__name__}")
         except Exception:
+            erro = traceback.format_exc()
+        dt = time.perf_counter() - t0
+        rodados += 1
+        tempos.append((dt, fn.__name__))
+        quanto = f"  ({dt:.1f} s)" if a.tempos else ""
+        if erro is None:
+            print(f"ok    {fn.__name__}{quanto}")
+        else:
             falhas += 1
-            print(f"FALHA {fn.__name__}")
-            traceback.print_exc()
-    print(f"\n{len(TESTES) - falhas}/{len(TESTES)} testes passaram.")
+            print(f"FALHA {fn.__name__}{quanto}", flush=True)
+            sys.stderr.write(erro)
+            sys.stderr.flush()
+            if a.x:
+                break
+    if a.tempos:
+        print("\nMais lentos:")
+        for dt, nome in sorted(tempos, reverse=True)[:10]:
+            print(f"  {dt:6.1f} s  {nome}")
+        print(f"  total {sum(dt for dt, _ in tempos):.0f} s")
+    if rodados < len(escolhidos):
+        print(f"\n(parou na primeira falha; não rodaram: {len(escolhidos) - rodados})")
+    print(f"\n{rodados - falhas}/{rodados} testes passaram.")
     sys.exit(1 if falhas else 0)
 
 

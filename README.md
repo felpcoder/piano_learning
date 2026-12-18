@@ -98,7 +98,9 @@ Nada sai deste computador.
 - O WSL não vê o MIDI USB; `./piano` chama o Python do **Anaconda no Windows**
   (`C:\Users\felp\AppData\Local\anaconda3\python.exe`, com mido 1.3.3 + python-rtmidi 1.5.8).
   O Python 3.14 (`C:\Python314`) não tem pacote pronto do python-rtmidi.
-- Testes com performances simuladas: `python3 scripts/testes.py` (`-v` mostra os relatórios) e o desenho da
+- Antes de commitar: `./verificar.sh` (testes Python, desenho da partitura, planos válidos). Para iterar num
+  assunto: `python3 scripts/testes.py -k ouvir -k conduta` (só os testes com esses trechos no nome; `-x` para na
+  1ª falha, `--tempos` mostra os mais lentos, `--lista` lista os nomes, `-v` mostra os relatórios). Desenho da
   partitura sem navegador: `node web/testes.js`.
 - Gravação da aula e ponte do piano: `scripts/aula.py`. A página (único processo com o piano aberto) repassa
   cada nota, com o instante exato (`perf_counter`, o mesmo relógio para todos os processos no Windows), aos

@@ -365,5 +365,6 @@ da memória. Revisão do avaliador (13/12, com os casos e o antes × depois): `a
   o Python 3.14 em `C:\Python314` **não** tem wheel do python-rtmidi — use o Anaconda).
 - Timing sempre "atrasado" igual em tudo → `./piano calibrar --click <modo>`.
 - Pedal: notas com pedal não entram na medida de articulação (o relatório avisa).
-- Testes (sem piano): `python3 scripts/testes.py` (avaliador, página simulada, planos) e `node web/testes.js`
-  (desenho da partitura). Rode os dois antes de qualquer commit.
+- Testes (sem piano): antes de qualquer commit, `./verificar.sh` (roda `python3 scripts/testes.py`, `node
+  web/testes.js` e `./piano planos --validar`). Para iterar: `python3 scripts/testes.py -k <trecho do nome>`
+  (repita `-k` para somar; `-x` para na 1ª falha; `--tempos` mostra os mais lentos; `--lista`).
