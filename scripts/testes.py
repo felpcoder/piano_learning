@@ -1281,6 +1281,38 @@ def t_trecho_nao_perde_a_marca_mais_nova():
 
 
 @teste
+def t_resumo_aula_compara_o_mesmo_exercicio():
+    """Aula 2: o resumo juntou o RIT-00 (terminal, só contagem) com o RIT-01 (página) pelo título e comparou a ÚLTIMA
+    tentativa da aula anterior (outra habilidade, 193 ms) com a MELHOR de hoje; o D5 e o D1 saíam juntos como "D5"."""
+    import memoria as M
+    import resumo_aula as R
+    rit, esc = "Leitura rítmica — nível 1 — 4/4", "Escala de Dó maior — mão direita"
+    linhas = [  # (quando, exercício, habilidade, degrau, aprovado, ♩, desvio)
+        ("2026-12-13T16:05:00", rit, None, None, 1, 70, 6.2),
+        ("2026-12-13T16:05:30", rit, None, None, 0, 70, 29.8),
+        ("2026-12-13T16:13:00", rit, "RIT-00", None, 0, 72, 193.4),
+        ("2026-12-13T16:14:00", esc, None, None, 1, 60, 13.5),
+        ("2026-12-17T16:53:00", esc, None, "D5", 0, 60, 31.5),
+        ("2026-12-17T17:06:00", rit, None, "D1", 1, 70, 28.8),
+        ("2026-12-17T17:07:00", rit, None, "D1", 0, 70, 81.0),
+        ("2026-12-17T17:13:00", esc, None, "D1", 0, 60, 111.5),
+        ("2026-12-17T17:15:00", esc, None, "D1", 1, 60, 30.7)]
+    with _tmp.TemporaryDirectory() as d:
+        con = M.conectar(Path(d) / "memoria.db")
+        for k, (q, ex, hab, deg, ap, bpm, dv) in enumerate(linhas):
+            con.execute("INSERT INTO execucao (arquivo, hash, quando, data, exercicio, exercicio_titulo, habilidade, "
+                        "degrau, valida, aprovado, bpm_alvo, desvio_medio_ms) VALUES (?,?,?,?,?,?,?,?,1,?,?,?)",
+                        (f"g/{k}.json", str(k), q, q[:10], ex, ex, hab, deg, ap, bpm, dv))
+        txt = R.gerar(con, Path(d), data="2026-12-17")["texto"]
+        con.close()
+    assert "193.4" not in txt, txt                                     # o RIT-00 não entra na comparação
+    assert f"{rit} (D1): 2 tentativa(s), 1 aprovada(s)" in txt, txt
+    assert "vs 2026-12-13 (melhor de cada aula): desvio 6.2 → 28.8 ms" in txt, txt
+    assert f"{esc} (D5): 1 tentativa(s), 0 aprovada(s)" in txt and f"{esc} (D1): 2 tentativa(s), 1 aprovada(s)" in txt
+    assert "desvio 13.5 → 30.7 ms" in txt and "desvio 13.5 → 31.5 ms" in txt, txt
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL

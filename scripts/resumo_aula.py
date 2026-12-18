@@ -63,6 +63,23 @@ def _do_historico(raiz: Path, data: str) -> dict:
     return achado
 
 
+def _melhor(rs):
+    """A melhor tentativa: aprovadas primeiro; depois ♩ mais alto, menor desvio, maior acerto."""
+    ap = [r for r in rs if r["aprovado"]]
+    return max(ap or rs, key=lambda r: ((r["bpm_alvo"] or 0),
+                                        -(1e9 if r["desvio_medio_ms"] is None else r["desvio_medio_ms"]),
+                                        r["acerto_pct"] or 0))
+
+
+def _melhor_anterior(con, ex, hab, data):
+    """Melhor tentativa da última aula antes de `data` com o mesmo exercício e a mesma habilidade (sem = sem)."""
+    onde = "valida=1 AND COALESCE(exercicio, exercicio_titulo)=? AND habilidade IS ? AND data < ?"
+    ult = con.execute(f"SELECT MAX(data) FROM execucao WHERE {onde}", (ex, hab, data)).fetchone()[0]
+    if not ult:
+        return None
+    return _melhor(con.execute(f"SELECT * FROM execucao WHERE {onde} AND data=?", (ex, hab, data, ult)).fetchall())
+
+
 def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = None) -> dict:
     raiz = Path(raiz)
     aula = None
@@ -86,16 +103,15 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
     dur = f"{round(aula['duracao_s'] / 60)} min gravados · " if aula and aula["duracao_s"] else ""
     L.append(f"- [métrica] {dur}{len(validas)} execuções válidas ({sum(1 for r in validas if r['aprovado'])} aprovadas)"
              + (f" · {len(inval)} inválida(s), fora das estatísticas" if inval else ""))
-    # 2. por exercício
+    # 2. por exercício, habilidade e degrau (aula 2: o pulso interno RIT-00 do terminal e o RIT-01 da página têm o
+    #    mesmo título; o D5 a frio e o D1 da mesma escala saíam juntos, rotulados "D5")
     por_ex = defaultdict(list)
     for r in validas:
-        por_ex[r["exercicio"] or r["exercicio_titulo"]].append(r)
-    for ex, rs in sorted(por_ex.items(), key=lambda kv: -len(kv[1]))[:5]:
+        por_ex[(r["exercicio"] or r["exercicio_titulo"], r["habilidade"], r["degrau"])].append(r)
+    for (ex, hab, deg), rs in sorted(por_ex.items(), key=lambda kv: -len(kv[1]))[:5]:
         ap = [r for r in rs if r["aprovado"]]
-        hab = next((r["habilidade"] for r in rs if r["habilidade"]), None)
-        deg = next((r["degrau"] for r in rs if r["degrau"]), None)
         partes = [f"{len(rs)} tentativa(s), {len(ap)} aprovada(s)"]
-        melhor = max(ap or rs, key=lambda r: ((r["bpm_alvo"] or 0), -(r["desvio_medio_ms"] or 1e9), r["acerto_pct"] or 0))
+        melhor = _melhor(rs)
         if melhor["bpm_alvo"]:
             partes.append(f"melhor ♩={melhor['bpm_alvo']:g}")
         if melhor["desvio_medio_ms"] is not None:
@@ -108,11 +124,11 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
         tag = " #micro" if hab else ""
         tags |= {"micro"} if hab else set()
         L.append(f"- [métrica] {ex}{rot}: " + ", ".join(partes) + tag)
-        # comparação com a aula anterior do mesmo exercício (fato, não juízo)
-        ant = con.execute("SELECT desvio_medio_ms, bpm_alvo, data FROM execucao WHERE valida=1 AND exercicio=? "
-                          "AND data < ? ORDER BY quando DESC LIMIT 1", (ex, data)).fetchone()
-        if ant and ant["desvio_medio_ms"] is not None and melhor["desvio_medio_ms"] is not None and len(rs) >= 1:
-            L.append(f"  - [métrica] vs {ant['data']}: desvio {ant['desvio_medio_ms']:g} → {melhor['desvio_medio_ms']:g} ms"
+        # comparação com a aula anterior (fato, não juízo): melhor × melhor, mesmo exercício e mesma habilidade
+        ant = _melhor_anterior(con, ex, hab, data)
+        if ant and ant["desvio_medio_ms"] is not None and melhor["desvio_medio_ms"] is not None:
+            L.append(f"  - [métrica] vs {ant['data']} (melhor de cada aula): desvio {ant['desvio_medio_ms']:g} → "
+                     f"{melhor['desvio_medio_ms']:g} ms"
                      + (f", ♩ {ant['bpm_alvo']:g} → {melhor['bpm_alvo']:g}" if ant["bpm_alvo"] and melhor["bpm_alvo"] else ""))
     # 2b. conduta (conduta-exercicios.md): a frio / primeira vista respeitados? (selo à parte do veredito)
     ids_c = [r["id"] for r in validas]
