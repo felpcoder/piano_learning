@@ -247,7 +247,7 @@ def gerar_md(st: dict):
          "> Gerado por `scripts/progresso.py` a partir de `progresso.json` e `exercicios/habilidades.json`. Não edite à mão.", "",
          f"- Atualizado em: {d}",
          f"- Início do curso: {st.get('inicio_curso') or '—'}",
-         f"- Ementa: " + (f"em vigor desde {carregar_ementa()['inicio']} · semana atual: {sem}" if sem
+         "- Ementa: " + (f"em vigor desde {carregar_ementa()['inicio']} · semana atual: {sem}" if sem
                           else ("escrita, aguardando aprovação do aluno" if EMENTA.exists()
                                 else "ainda não existe (é escrita depois da aula de investigação)")),
          f"- Aulas registradas: {len(st['aulas'])}" + (f" · última: {st['aulas'][-1]['data']}" if st["aulas"] else ""),

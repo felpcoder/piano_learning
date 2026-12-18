@@ -16,7 +16,7 @@ import shlex
 import statistics as st
 import sys
 import time
-from datetime import datetime, date
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +28,7 @@ from arquivos import gravar_json, gravar_texto  # noqa: E402
 from exercicios import (NIVEIS_RITMO, carregar_habilidades, carregar_peca, construir_acordes,  # noqa: E402
                         construir_escala, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo)
 from notacao import clave_para, cor, figuras_por_compasso, grade_ritmo, partitura, pauta, teclado  # noqa: E402
-from teoria import (Nota, eh_tecla_preta, ler_nota, nome_pt, sem_acento, soletrar,  # noqa: E402
+from teoria import (eh_tecla_preta, ler_nota, nome_pt, sem_acento, soletrar,  # noqa: E402
                     tempos_por_compasso, unidade_clique)
 
 RAIZ = Path(os.path.abspath(__file__)).parent.parent

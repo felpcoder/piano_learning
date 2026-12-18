@@ -6,7 +6,6 @@ conexão externa. Também: nada fora de tutor/ e musicas/ nem arquivos de config
 incremental por hash; limite de tempo; filtros; "não encontrei no material".
 """
 import importlib.util
-import json
 import shutil
 import socket
 import sys

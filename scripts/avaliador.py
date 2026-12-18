@@ -18,7 +18,6 @@ Como funciona
 """
 from __future__ import annotations
 
-import math
 import statistics as st
 
 from teoria import DINAMICAS, ler_nota, localizar, nome_duracao, nome_pt
@@ -1295,7 +1294,7 @@ def _medidas_sem_gabarito(toc, grade=None):
             if abs(perto - n["t"]) <= 0.12:
                 dts.append((perto - n["t"]) * 1000)
         out["maos_estimadas"] = {
-            "estimativa": f"MD = do Dó central para cima, ME = abaixo (pelo registro; o MIDI não diz a mão)",
+            "estimativa": "MD = do Dó central para cima, ME = abaixo (pelo registro; o MIDI não diz a mão)",
             "notas_MD": len(md), "notas_ME": len(me),
             "vel_media_MD": _r(_media([n["vel"] for n in md])), "vel_media_ME": _r(_media([n["vel"] for n in me])),
             "juntas": len(dts), "assincronia_media_ms": _r(_media([abs(x) for x in dts])) if dts else None,

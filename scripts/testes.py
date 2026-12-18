@@ -2966,7 +2966,7 @@ def t_tecla_do_piano_vale_espaco_e_enter():
             MI.COMANDO_E_ENTER = False
             MI.limpar_stdin()
     # desligada no config: Lá0 volta a ser nota
-    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
+    with _raiz_temporaria(), _ctx.redirect_stdout(io.StringIO()):
         srv, url = W.criar_servidor({"tecla_comando": None}, porta=18806, simular=True)
         try:
             assert MI.TECLA_COMANDO is None and not MI.eh_comando({"tipo": "on", "nota": 21, "canal": 0})
