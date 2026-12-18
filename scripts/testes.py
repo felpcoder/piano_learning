@@ -3370,6 +3370,109 @@ def t_gancho_que_falha_avisa_e_nao_perde_a_gravacao():
         assert "não consegui saber a aula gravando — KeyError" in txt, txt
 
 
+# ---------------------------------------------------------------- documentação × CLI
+DOCS_VIGENTES = ["CLAUDE.md", "processo-aula.md", "conduta-exercicios.md", "README.md", "catalogo-habilidades.md",
+                 "historico/_modelo.md", "prompts/auditoria.md", "prompts/engenharia.md"]
+
+
+def _cli_do_tutor():
+    """{comando: (opções, subcomandos)} de ./piano (piano.py, progresso.py, busca.py); subcomandos = {nome:
+    opções só dele} (subparser, como em progresso) ou {nome: set()} (ação posicional, como aula/professor)."""
+    import argparse
+    import busca
+    import piano
+    import progresso
+
+    def opcoes(p):
+        return {o for a in p._actions for o in a.option_strings}
+
+    def subs(p):
+        for a in p._actions:
+            if isinstance(a, argparse._SubParsersAction):
+                return {n: opcoes(x) for n, x in a.choices.items()}
+            if not a.option_strings and isinstance(a.choices, (list, tuple)):
+                return {n: set() for n in a.choices}
+        return None
+
+    def comandos(ap):
+        return next(a for a in ap._actions if isinstance(a, argparse._SubParsersAction)).choices.items()
+    cli = {n: (opcoes(p), subs(p)) for n, p in comandos(piano.construir_parser())}
+    pr = progresso.construir_parser()
+    cli["progresso"] = (opcoes(pr), subs(pr))
+    cli.update({n: (opcoes(p), None) for n, p in comandos(busca.construir_parser())})     # buscar, indexar
+    return cli
+
+
+def _citacoes_do_piano(texto):
+    """(nº da linha, trecho) de cada trecho de código — bloco ``` (linha a linha) ou `inline` — com ./piano."""
+    out = []
+
+    def bloco(m):
+        ini = texto.count("\n", 0, m.start()) + 2
+        out.extend((ini + k, ln) for k, ln in enumerate(m.group(1).split("\n")) if "./piano" in ln)
+        return "\n" * m.group(0).count("\n")                        # mantém a numeração das linhas
+    resto = re.sub(r"```[^\n]*\n(.*?)```", bloco, texto, flags=re.S)
+    for m in re.finditer(r"`([^`]{1,600})`", resto):
+        if "./piano" in m.group(1):
+            out.append((resto.count("\n", 0, m.start()) + 1, m.group(1)))
+    return out
+
+
+def conferir_docs_cli(raiz, docs=DOCS_VIGENTES):
+    """Lista de problemas 'arquivo:linha: …' — comando, subcomando ou --opção citado que o CLI não tem."""
+    cli = _cli_do_tutor()
+    problemas = []
+    for nome in docs:
+        f = Path(raiz) / nome
+        if not f.exists():
+            continue
+        for linha, trecho in _citacoes_do_piano(f.read_text(encoding="utf-8")):
+            for parte in re.split(r"(?<![\w/.-])\./piano\b", trecho)[1:]:
+                parte = re.split(r";|&&|\bpython3?\b", parte)[0]
+                parte = re.sub(r"\"[^\"]*\"|'[^']*'", " ", parte).replace("|", " ")   # argumentos entre aspas
+                tokens = parte.split()
+                if not tokens or not re.fullmatch(r"[a-z][a-z-]*", tokens[0]):
+                    continue                                          # -h, <cmd>, …
+                cmd = tokens[0]
+                if cmd not in cli:
+                    problemas.append(f"{nome}:{linha}: comando inexistente: ./piano {cmd}")
+                    continue
+                validas, subs = cli[cmd]
+                if subs is not None:
+                    sub = tokens[1] if len(tokens) > 1 and re.fullmatch(r"[a-z][a-z_-]*", tokens[1]) else None
+                    if sub in subs:
+                        validas = validas | subs[sub]
+                    else:
+                        if sub is not None and not any(s.startswith("--") for s in tokens[1:2]):
+                            problemas.append(f"{nome}:{linha}: subcomando inexistente: ./piano {cmd} {sub}")
+                        validas = validas.union(*subs.values())
+                for op in re.findall(r"(?<![\w-])--[\w-]+", parte):
+                    if op not in validas:
+                        problemas.append(f"{nome}:{linha}: ./piano {cmd}: opção inexistente {op}")
+    return sorted(problemas, key=lambda p: (p.split(":")[0], int(p.split(":")[1])))
+
+
+@teste
+def t_docs_citam_comandos_e_opcoes_que_existem():
+    """Todo ./piano <comando> [sub] --opção citado nas instruções vigentes (CLAUDE.md, processo, conduta, README,
+    catálogo, modelo do histórico, prompts vigentes) existe no CLI. A documentação é o manual de quem conduz a
+    aula; a auditoria conferia isso à mão (480 opções em 2026-12-17)."""
+    raiz = Path(__file__).resolve().parent.parent
+    problemas = conferir_docs_cli(raiz)
+    assert not problemas, "\n".join(problemas)
+    # o conferidor pega o que deve pegar
+    with _tmp.TemporaryDirectory() as d:
+        (Path(d) / "CLAUDE.md").write_text("Use `./piano web --aula --voar` e `./piano aula decolar`.\n"
+                                           "```bash\n./piano progresso registrar X aprovado --nota 3\n```\n"
+                                           "`./piano voar` · `./piano <cmd> --opção` · `./piano ver \"escala --tom G\"`\n",
+                                           encoding="utf-8")
+        assert conferir_docs_cli(d, ["CLAUDE.md"]) == [
+            "CLAUDE.md:1: ./piano web: opção inexistente --voar",
+            "CLAUDE.md:1: subcomando inexistente: ./piano aula decolar",
+            "CLAUDE.md:3: ./piano progresso: opção inexistente --nota",
+            "CLAUDE.md:5: comando inexistente: ./piano voar"], conferir_docs_cli(d, ["CLAUDE.md"])
+
+
 # ---------------------------------------------------------------- escrita atômica dos arquivos de estado
 @teste
 def t_gravar_atomico_nao_deixa_arquivo_pela_metade():

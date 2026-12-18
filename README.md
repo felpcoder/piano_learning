@@ -101,7 +101,9 @@ Nada sai deste computador.
 - Antes de commitar: `./verificar.sh` (testes Python em paralelo, desenho da partitura, planos válidos; ~1,5
   min). Para iterar num assunto: `python3 scripts/testes.py -k ouvir -k conduta` (só os testes com esses trechos
   no nome; `-x` para na 1ª falha, `--tempos` mostra os mais lentos, `--lista` lista os nomes, `-v` mostra os
-  relatórios, `-j 6` em 6 processos). Desenho da partitura sem navegador: `node web/testes.js`.
+  relatórios, `-j 6` em 6 processos). Desenho da partitura sem navegador: `node web/testes.js`. O verificar
+  também confere que todo `./piano <comando> --opção` citado nas instruções (`CLAUDE.md`, processo, conduta,
+  README, catálogo, modelo do histórico, prompts vigentes) existe.
 - Arquivo que guarda estado (gravação, sessão, progresso, config, plano, catálogo, resumo) se grava por
   `scripts/arquivos.py` (`gravar_json`/`gravar_texto`: temporário + `os.replace`, nunca fica pela metade se o
   processo cair). O teste `t_escritas_persistentes_sao_atomicas` recusa `write_text`/`json.dump` direto.

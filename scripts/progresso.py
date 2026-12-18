@@ -299,7 +299,7 @@ def gerar_tabela_catalogo(cat: dict | None = None):
     gravar_texto(CAT_MD, topo + "\n".join(L) + "\n")
 
 
-def main():
+def construir_parser():
     ap = argparse.ArgumentParser(description="Progresso e repetição espaçada do tutor de piano")
     sp = ap.add_subparsers(dest="cmd")
     p = sp.add_parser("hoje")
@@ -333,7 +333,11 @@ def main():
     p.add_argument("--aprovar", action="store_true", help="registra a aprovação do aluno (a ementa passa a valer)")
     p.add_argument("--data")
     sp.add_parser("md")
-    args = ap.parse_args()
+    return ap
+
+
+def main():
+    args = construir_parser().parse_args()
     st = carregar()
     if args.cmd == "hoje":
         cmd_hoje(st, args)

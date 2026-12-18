@@ -53,8 +53,10 @@ Faça uma **auditoria completa** do tutor de piano em `/home/user_poc/piano_lear
 ### B. Documentação × código
 - Todo `./piano <cmd> [sub] --opção`, caminho, endpoint e critério citado em `CLAUDE.md`, `processo-aula.md`,
   `conduta-exercicios.md`, `README.md`, `catalogo-habilidades.md`, `historico/_modelo.md`, prompts vigentes e
-  memórias existe de fato (`./piano -h`, `./piano <cmd> -h`, `scripts/`, `web/`). E o contrário: o que o código
-  faz e o professor precisa saber está documentado.
+  memórias existe de fato (`./piano -h`, `./piano <cmd> -h`, `scripts/`, `web/`). Comandos e opções nos `.md`
+  vigentes o `./verificar.sh` já confere (`t_docs_citam_comandos_e_opcoes_que_existem`); à mão ficam as
+  memórias, caminhos, endpoints e critérios. E o contrário: o que o código faz e o professor precisa saber está
+  documentado.
 - Mapa da pasta e lista de níveis batem com as pastas reais.
 - **Hierarquia**: `processo-aula.md` > `CLAUDE.md` > o resto. Nada em docs, modelo do histórico, mensagens da
   página, código ou memórias contradiz o processo nem as decisões do aluno registradas nas memórias.

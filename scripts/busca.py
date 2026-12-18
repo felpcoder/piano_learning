@@ -394,7 +394,7 @@ def texto_busca(r: dict, lim: float | None, mostrar=400) -> str:
 
 
 # ----------------------------------------------------------------- CLI
-def main(argv=None):
+def construir_parser():
     ap = argparse.ArgumentParser(prog="piano", description="busca local no material do tutor")
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("indexar")
@@ -410,7 +410,11 @@ def main(argv=None):
     p.add_argument("--modo", choices=("hibrido", "palavras", "sentido"), default="hibrido")
     p.add_argument("--raiz", default=str(AQUI.parent))
     p.add_argument("--json", action="store_true")
-    a = ap.parse_args(argv)
+    return ap
+
+
+def main(argv=None):
+    a = construir_parser().parse_args(argv)
     raiz = Path(a.raiz).resolve()
     cfg = {}
     try:
