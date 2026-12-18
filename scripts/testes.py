@@ -1340,6 +1340,43 @@ def t_resumo_aula_ignora_texto_do_modelo():
 
 
 @teste
+def t_progresso_hoje_mostra_a_proxima_aula():
+    """`progresso hoje` procurava "Dever de casa" (não existe no processo) e não mostrava os testes a frio
+    previstos na "Próxima aula" do último histórico — o 1º item da preparação."""
+    import io
+    import shutil
+    import tempfile
+    from contextlib import redirect_stdout
+    import progresso as PR
+    d = Path(tempfile.mkdtemp(prefix="hoje-"))
+    velhos = (PR.HIST, PR.ARQ, PR.MD)
+    try:
+        PR.HIST, PR.ARQ, PR.MD = d, d / "progresso.json", d / "progresso.md"
+        shutil.copy2(velhos[0] / "_modelo.md", d / "_modelo.md")
+        modelo = (d / "_modelo.md").read_text(encoding="utf-8")
+        (d / "2026-12-17.md").write_text(
+            modelo.replace("- Testes a frio previstos (o que passou de D4 hoje + \"dominado provisório\"):",
+                           "- A frio: LEI-02 (primeiro, antes de qualquer nota)")
+            + "\n## Dever de casa\n- escalas todo dia\n", encoding="utf-8")
+        (d / "2026-12-20.md").write_text("## Próxima aula\n- A frio: depois da data pedida\n", encoding="utf-8")
+        st = PR.carregar()
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            PR.cmd_hoje(st, type("A", (), {"data": "2026-12-18"})())
+        out = buf.getvalue()
+        assert "A frio: LEI-02 (primeiro" in out and "2026-12-17.md" in out, out
+        assert "Dever de casa" not in out and "escalas todo dia" not in out, out
+        assert "Assunto previsto (se o núcleo" not in out, out              # linha do modelo sem preencher
+        assert "depois da data pedida" not in out, out                     # histórico depois de --data
+        (d / "2026-12-17.md").write_text("## Aula 1\n### Próxima aula\n- A frio: X\n## Aula 2\n"
+                                         "### Próxima aula\n- A frio: Y\n", encoding="utf-8")
+        assert PR.proxima_aula(d / "2026-12-17.md") == "- A frio: Y"        # 2 aulas no dia: vale a última
+    finally:
+        PR.HIST, PR.ARQ, PR.MD = velhos
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL

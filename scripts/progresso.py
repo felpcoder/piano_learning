@@ -156,15 +156,27 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None):
     return it
 
 
-def ultimo_historico() -> Path | None:
-    arqs = sorted(p for p in HIST.glob("*.md") if re.match(r"\d{4}-\d{2}-\d{2}", p.name))
+def ultimo_historico(ate: str | None = None) -> Path | None:
+    arqs = sorted(p for p in HIST.glob("*.md") if re.match(r"\d{4}-\d{2}-\d{2}", p.name)
+                  and (ate is None or p.name[:10] <= ate))
     return arqs[-1] if arqs else None
 
 
-def dever_de_casa(p: Path) -> str | None:
-    txt = p.read_text(encoding="utf-8")
-    m = re.search(r"^##\s*Dever de casa.*?$(.*?)(?=^##\s|\Z)", txt, re.S | re.M | re.I)
-    return m.group(1).strip() if m else None
+def _secao_proxima_aula(txt: str) -> str:
+    """Corpo da última seção "Próxima aula" (## ou ###: com 2 aulas no dia, vale a da última)."""
+    achadas = re.findall(r"^#{2,3}\s*Próxima aula[^\n]*\n(.*?)(?=^#{1,3}\s|\Z)", txt, re.S | re.M | re.I)
+    return achadas[-1].strip() if achadas else ""
+
+
+def proxima_aula(p: Path) -> str | None:
+    """O que o professor deixou previsto no histórico (testes a frio, assunto), sem as linhas do modelo vazias.
+    (O processo não tem dever de casa: tudo acontece dentro da aula.)"""
+    modelo = HIST / "_modelo.md"
+    vazias = ({ln.strip() for ln in _secao_proxima_aula(modelo.read_text(encoding="utf-8")).splitlines()}
+              if modelo.exists() else set())
+    linhas = [ln for ln in _secao_proxima_aula(p.read_text(encoding="utf-8")).splitlines()
+              if ln.strip() and ln.strip() not in vazias]
+    return "\n".join(linhas) or None
 
 
 def cmd_hoje(st, args):
@@ -186,11 +198,11 @@ def cmd_hoje(st, args):
         ult = st["aulas"][-1]
         dias = (date.fromisoformat(d) - date.fromisoformat(ult["data"])).days
         print(f"Última aula: {ult['data']} (há {dias} dia(s)); total de aulas: {len(st['aulas'])}.")
-    h = ultimo_historico()
+    h = ultimo_historico(d)
     if h:
-        dc = dever_de_casa(h)
-        if dc:
-            print(f"\n## Dever de casa passado ({h.name})\n{dc}")
+        pa = proxima_aula(h)
+        if pa:
+            print(f"\n## Previsto na última aula ({h.name}, \"Próxima aula\") — testes a frio primeiro\n{pa}")
     vencidas, estudo, novas = [], [], []
     for hid, c in cat.items():
         it = st["habilidades"].get(hid)
