@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import itertools
 import re
 import os
 import sys
@@ -23,6 +24,16 @@ TESTES = []
 
 def teste(fn):
     TESTES.append(fn)
+    return fn
+
+
+SERIAIS: set = set()
+
+
+def serial(fn):
+    """Teste que mede tempo real com folga de poucos ms: com -j ele roda sozinho, depois dos outros (sem
+    disputar CPU com testes em paralelo). Use abaixo de @teste."""
+    SERIAIS.add(fn.__name__)
     return fn
 
 
@@ -1807,6 +1818,7 @@ def t_transcrever_na_cli():
 
 # ---------------------------------------------------------------- ouvir a gravação (item 4a)
 @teste
+@serial
 def t_agenda_pontual():
     """Defeito (I1 da auditoria de 2026-12-17): no WSL o sleep às vezes acorda 5–16 ms atrasado; a Agenda
     (metrônomo, Ouvir a gravação) dormia até 2 ms antes de cada ação e chegava a sair 13 ms fora — e o teste de
@@ -1822,6 +1834,7 @@ def t_agenda_pontual():
 
 
 @teste
+@serial
 def t_ouvir_gravacao_ordem_tempos_e_parar():
     with _pagina_simulada(18775) as (P, url, req):
         ex = construir_escala(tom="C", tipo="pentacorde", maos="MD", figura="e", bpm=120)
@@ -3346,7 +3359,43 @@ def _argumentos(argv):
     ap.add_argument("-x", action="store_true", help="para na primeira falha")
     ap.add_argument("--tempos", action="store_true", help="mostra o tempo de cada teste e, no fim, os 10 mais lentos")
     ap.add_argument("--lista", action="store_true", help="só lista os nomes (com -k, os escolhidos)")
+    ap.add_argument("-j", type=int, default=1, metavar="N",
+                    help="roda em N processos ao mesmo tempo (cada teste já usa pasta e porta próprias); os marcados "
+                         "@serial rodam sozinhos no fim. Padrão 1 (um de cada vez, na ordem)")
     return ap.parse_args(argv)
+
+
+def _rodar_um(nome, capturar=False):
+    """Roda um teste; devolve (nome, traceback ou None, segundos, o que ele imprimiu se capturar)."""
+    import contextlib
+    import time
+    fn = next(f for f in TESTES if f.__name__ == nome)
+    buf = io.StringIO()
+    t0 = time.perf_counter()
+    erro = None
+    try:
+        with contextlib.redirect_stdout(buf) if capturar else contextlib.nullcontext():
+            fn()
+    except Exception:
+        erro = traceback.format_exc()
+    return nome, erro, time.perf_counter() - t0, buf.getvalue()
+
+
+def _em_paralelo(nomes, j, parar_na_falha):
+    """Gera os resultados de _rodar_um à medida que os processos terminam (fork: herdam os módulos já
+    carregados; o estado global que um teste mexe fica no processo dele)."""
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    ex = ProcessPoolExecutor(j, mp_context=mp.get_context("fork"))
+    try:
+        futuros = [ex.submit(_rodar_um, n, True) for n in nomes]
+        for f in as_completed(futuros):
+            r = f.result()
+            yield r
+            if r[1] is not None and parar_na_falha:
+                break
+    finally:
+        ex.shutdown(wait=True, cancel_futures=True)
 
 
 def main(argv=None):
@@ -3359,22 +3408,24 @@ def main(argv=None):
         print("\n".join(fn.__name__ for fn in escolhidos))
         return
     falhas, rodados, tempos = 0, 0, []
-    for fn in escolhidos:
-        t0 = time.perf_counter()
-        erro = None
-        try:
-            fn()
-        except Exception:
-            erro = traceback.format_exc()
-        dt = time.perf_counter() - t0
+    t_ini = time.perf_counter()
+    nomes = [fn.__name__ for fn in escolhidos]
+    if a.j > 1:
+        resultados = itertools.chain(_em_paralelo([n for n in nomes if n not in SERIAIS], a.j, a.x),
+                                     (_rodar_um(n) for n in nomes if n in SERIAIS))
+    else:
+        resultados = (_rodar_um(n) for n in nomes)
+    for nome, erro, dt, saida in resultados:
         rodados += 1
-        tempos.append((dt, fn.__name__))
+        tempos.append((dt, nome))
+        if saida:
+            print(saida, end="" if saida.endswith("\n") else "\n")
         quanto = f"  ({dt:.1f} s)" if a.tempos else ""
         if erro is None:
-            print(f"ok    {fn.__name__}{quanto}")
+            print(f"ok    {nome}{quanto}", flush=True)
         else:
             falhas += 1
-            print(f"FALHA {fn.__name__}{quanto}", flush=True)
+            print(f"FALHA {nome}{quanto}", flush=True)
             sys.stderr.write(erro)
             sys.stderr.flush()
             if a.x:
@@ -3383,7 +3434,7 @@ def main(argv=None):
         print("\nMais lentos:")
         for dt, nome in sorted(tempos, reverse=True)[:10]:
             print(f"  {dt:6.1f} s  {nome}")
-        print(f"  total {sum(dt for dt, _ in tempos):.0f} s")
+        print(f"  soma {sum(dt for dt, _ in tempos):.0f} s · relógio {time.perf_counter() - t_ini:.0f} s")
     if rodados < len(escolhidos):
         print(f"\n(parou na primeira falha; não rodaram: {len(escolhidos) - rodados})")
     print(f"\n{rodados - falhas}/{rodados} testes passaram.")
