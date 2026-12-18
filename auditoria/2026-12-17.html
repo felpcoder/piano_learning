@@ -1,0 +1,154 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Auditoria do tutor — 2026-12-17</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1150px;margin:2em auto;padding:0 1em;line-height:1.4}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5em;font-size:.9em}td,th{border:1px solid #bbb;padding:.4em;vertical-align:top}
+th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color:#c60}.g{color:#070}.b{color:#05a}
+.brief{border-left:4px solid #05a;padding:.2em 1em;margin:.8em 0;background:#f7fbff}</style></head><body>
+<h1>Auditoria do tutor — 2026-12-17</h1>
+<p>Feita com o prompt geral novo (<code>prompts/auditoria.md</code>). Escopo: tudo, com foco no que mudou desde a auditoria de 13/12
+(<code>e5702b9..763a269</code>: 20 commits, aulas 1 e 2 reais, conduta, conversa pela página, aba Aulas, memória e busca).</p>
+<p><b>Resumo:</b> <span class="r">🔴 Urgente: 8 (todos corrigidos)</span> · <span class="o">🟠 Importante: 9</span> · <span class="g">🟢 Melhoria: 6</span> ·
+<span class="b">💡 Perspectivas: 11</span> (Top 3 com mini-brief).</p>
+<p><b>Testes antes:</b> <code>./verificar.sh</code> com a máquina ocupada → <b>96/98</b> (2 falhas por tempo, ver I1); com a máquina parada → <b>98/98</b> + 23/23 da página + planos válidos (os 2 que falharam passam).
+<b>Depois das correções:</b> <b>104/104</b> + 23/23 + planos válidos (verificar depois do U6).</p>
+<div class="brief"><b>O que mudou hoje</b> (um commit por correção, cada um depois do <code>./verificar.sh</code> passar):
+<ul>
+<li><code>9a4d431</code> prompt geral de auditoria — este relatório é a 1ª aplicação</li>
+<li><code>109f100</code> U1 — a habilidade da etapa é a régua da rodada (na aula 2, 90% aprovou LEI-03, que pede 95%)</li>
+<li><code>0c9bd93</code> U8 — "aula recente" não perde a marca mais nova (era também parte da instabilidade do verificar)</li>
+<li><code>33225b4</code> U2 — o resumo da aula compara o mesmo exercício (o "193,4 → 28,8 ms" era falso)</li>
+<li><code>85ae3fd</code> U3 — o resumo não grava texto do modelo como "dito na aula"</li>
+<li><code>4376983</code> U4 — <code>progresso hoje</code> mostra a "Próxima aula" (testes a frio), não "Dever de casa"</li>
+<li><code>832637d</code> U5 — regressão volta para "em estudo", como manda o processo</li>
+<li><code>505ff3b</code> U6 — piso da regra de andamento documentado</li>
+<li>U7 — 2 memórias atualizadas (fora do repositório)</li>
+</ul>
+<b>Depende de você:</b> I2 (LEI-02 → em estudo) e I6 (regerar o resumo de 17/12), porque são registros de aula; I1 (como estabilizar o teste de tempo).</div>
+
+<h2>Status da auditoria anterior (13/12)</h2>
+<table><tr><th>Achado de 13/12</th><th>Status hoje</th><th>Evidência</th></tr>
+<tr><td>U1 resumo grava texto do modelo</td><td><b>corrigido hoje</b> (U3, <code>85ae3fd</code>)</td><td>scripts/resumo_aula.py:43-48 sem mudança</td></tr>
+<tr><td>U2 <code>progresso hoje</code> com "Dever de casa"</td><td><b>corrigido hoje</b> (U4, <code>4376983</code>)</td><td>scripts/progresso.py:164-193</td></tr>
+<tr><td>I1 latência não calibrada</td><td><b>resolvido</b></td><td>config.json <code>"som": 18</code>; historico/2026-12-13.md "Latência calibrada: +18 ms"</td></tr>
+<tr><td>I2 piano não detectado</td><td>ambiente (aulas 1 e 2 funcionaram)</td><td>historico/2026-12-1{3,7}.md</td></tr>
+<tr><td>I3 <code>.servidor.json</code> velho</td><td><b>resolvido</b></td><td>scripts/aula.py:617-627 confere o pid com <code>/api/ping</code></td></tr>
+<tr><td>I4 prompt executado parecendo pendente</td><td>piorou (agora são 4) → I5</td><td>prompts/</td></tr>
+<tr><td>M1 <code>professor</code> fora da lista do Windows</td><td>continua → M1</td><td>CLAUDE.md:62</td></tr>
+<tr><td>M2 <code>verificar.sh</code> não citado</td><td>parcial (citado na regra de commit; "Problemas comuns" ainda diz "rode os dois") → M2</td><td>CLAUDE.md:26 × "Problemas comuns"</td></tr>
+<tr><td>M3 testes da busca com python3 → 0/5 mudo</td><td>continua → M6</td><td>scripts/testes_busca.py:2</td></tr>
+<tr><td>M4 mapa da pasta incompleto</td><td>continua → M3</td><td>CLAUDE.md "Mapa da pasta"</td></tr>
+<tr><td>M5 memórias sem as novidades</td><td>parcial (3 memórias novas); 1 memória agora <b>errada</b> → U7</td><td>memory/processo-aula.md:25</td></tr>
+<tr><td>Sistema da aula 2 ("porta sumiu" falso; Lá0 abre avulsa vazia; vários a frio)</td><td><b>resolvidos, com teste</b></td><td>testes.py: <code>t_piano_porta_aberta_nao_e_porta_sumida</code>, <code>t_tecla_depois_do_plano_nao_inicia_avulsa</code>, <code>t_professor_abrir_substitui_avulsa_sem_notas</code>, <code>t_a_frio_em_serie_nao_aquece_com_o_teste_anterior</code></td></tr>
+</table>
+
+<h2>O que está conforme (verificado)</h2>
+<ul>
+<li><b>Docs × CLI:</b> 480 opções <code>./piano &lt;cmd&gt; [sub] --opção</code> citadas em CLAUDE.md, processo-aula.md, conduta, README, catálogo, ementa, modelo, prompts e memórias — todas existem.</li>
+<li><b>Catálogo de habilidades:</b> <code>catalogo-habilidades.md</code> × <code>habilidades.json</code>: mesmos IDs, nível, nome, critério e comando (0 divergências em 55 linhas). <code>ementa.json</code> só usa IDs que existem; <code>./piano progresso ementa</code> confere (aprovada em 2026-12-13).</li>
+<li><b>Gerados:</b> <code>progresso.md</code> regenerado numa cópia = atual; catálogo regenerado numa cópia = atual (65 peças, 0 erros).</li>
+<li><b>musicas/:</b> <code>_fontes.tsv</code> × arquivos sem diferença; só "Parabéns" sem PDF, como o LEIAME declara.</li>
+<li><b>Nada sai da máquina, no código:</b> servidor em <code>127.0.0.1</code> com checagem de <code>Host</code> (web.py:1693, 2120); o único cliente HTTP é o terminal falando com a página local (aula.py:603-627); nenhuma URL externa em <code>scripts/</code> e <code>web/</code>; busca offline (busca.py liga <code>HF_HUB_OFFLINE</code> e afins antes dos imports).</li>
+<li><b>Aulas 1 e 2:</b> cada uma tem gravação da aula, histórico, resumo e registros no progresso; ids <code>aula 1 - 20261213</code>, <code>aula 2 - 20261217</code>; tentativas descartadas/vazias de 13/12 marcadas.</li>
+<li><b>Registros "aprovado" da aula 2</b> (ESC-01, ESC-03, LEI-03) conferidos contra as gravações: cumprem os critérios da habilidade (LEI-03 foi registrado pela sessão refeita a 95%).</li>
+</ul>
+
+<h2 class="r">🔴 Urgente</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Ação</th></tr>
+<tr><td>U1</td><td><b>A habilidade escrita na etapa do plano é ignorada</b>, e nos modos <code>notas</code>/<code>leitura</code>/<code>ritmo</code> nem a habilidade do plano aplica a régua do catálogo. Resultado: a etapa é julgada pelo critério padrão do modo, não pelo da habilidade, e a sessão gravada (e a memória) perde a habilidade.</td>
+<td>Os 12 planos reais põem <code>"habilidade"</code> na etapa. <code>170149_plano-sessao-2026-12-17-fa-grave.json</code>, etapa 2 (LEI-03): <b>aprovada com <code>acerto_min_pct: 90</code></b>; LEI-03 pede 95 — é o "Erros meus 1" de historico/2026-12-17.md. Na memória, todas as rodadas de plano das aulas 1–2 têm <code>habilidade = NULL</code>.</td>
+<td>scripts/planos.py:213; scripts/web.py:1580 (só a do plano), 499 (critérios do modo), 1549 (etapas gravadas sem habilidade); scripts/memoria.py:469-471</td>
+<td><b class="g">✅ corrigido</b> em <code>109f100</code> · teste <code>t_habilidade_da_etapa_e_a_regua_da_rodada</code> · verificar ok (também CLAUDE.md e o cabeçalho de planos.py). Sessões antigas não reescritas (ver I7).</td></tr>
+<tr><td>U2</td><td><b>Resumo automático compara coisas diferentes.</b> Agrupa só pelo título (junta RIT-00 do terminal com RIT-01 da página; um grupo com D5 e D1 sai rotulado "D5") e o "vs aula anterior" compara a <b>última</b> tentativa da aula anterior — de outra habilidade — com a <b>melhor</b> de hoje.</td>
+<td>historico/resumos/2026-12-17-1649.md: "Leitura rítmica — nível 1 (D1) … vs 2026-12-13: desvio <b>193.4 → 28.8 ms</b>" — 193,4 ms é o RIT-00 (pulso interno, só contagem) das 16:13; o RIT-01 de 13/12 teve 22–30 ms. "Escala de Dó maior — MD (D5): 4 tentativas, 1 aprovada" — a aprovada é a D1 do plano <code>-sol-me</code>.</td>
+<td>scripts/resumo_aula.py:92-96, 112-116</td>
+<td><b class="g">✅ corrigido</b> em <code>33225b4</code> · teste <code>t_resumo_aula_compara_o_mesmo_exercicio</code> · verificar ok. O resumo já gravado fica como está (I6).</td></tr>
+<tr><td>U3</td><td>Resumo grava <b>texto do modelo</b> como "[dito na aula]" quando a linha do histórico não é preenchida (aberto desde 13/12).</td>
+<td>Modelo sem preencher → <code>macro: "`Semana N · X/Y …`"</code>, <code>decisoes: "manter a semana, subir ♩, trocar peça):"</code> (a regex corta no ":" de "ex.:").</td>
+<td>scripts/resumo_aula.py:43-48; historico/_modelo.md</td>
+<td><b class="g">✅ corrigido</b> em <code>85ae3fd</code> · teste <code>t_resumo_aula_ignora_texto_do_modelo</code> · verificar ok</td></tr>
+<tr><td>U4</td><td><code>./piano progresso hoje</code> ainda procura <b>"Dever de casa"</b> (abolido pelo processo) e não mostra o que o processo pede na preparação: os <b>testes a frio</b> previstos na "Próxima aula" do último histórico.</td>
+<td><code>progresso hoje --data 2026-12-18</code> não cita a frio; historico/2026-12-17.md "Próxima aula: A frio: LEI-02 (primeiro…)".</td>
+<td>scripts/progresso.py:164-193; processo-aula.md:2 (ideia central 2) e "0. Preparação"</td>
+<td><b class="g">✅ corrigido</b> em <code>4376983</code> · teste <code>t_progresso_hoje_mostra_a_proxima_aula</code> · verificar ok. Agora: "## Previsto na última aula (2026-12-17.md) — testes a frio primeiro".</td></tr>
+<tr><td>U5</td><td><b>Regressão não volta para "em estudo".</b> Reprovado num item dominado vira "revisão" (caixa 2); o processo manda voltar para "em estudo".</td>
+<td>LEI-02 (dominado provisório) falhou o teste a frio válido em 17/12 → estado <code>revisao</code>, caixa 2.</td>
+<td>scripts/progresso.py:144 × processo-aula.md:110, 169</td>
+<td><b class="g">✅ corrigido</b> em <code>832637d</code> · teste <code>t_regressao_volta_para_em_estudo</code> · verificar ok. O estado gravado de LEI-02 não foi mexido (I2).</td></tr>
+<tr><td>U6</td><td>CLAUDE.md não ensina o <b><code>piso</code></b> da regra de andamento (padrão <code>max(30, ini − 3×passo)</code>) — o professor errou por isso na aula 2.</td>
+<td>historico/2026-12-17.md "Erros meus 2: a regra de andamento do Sol ME desceu até 30, lento demais … usar piso 44".</td>
+<td>CLAUDE.md:181; scripts/planos.py:40-41, 103</td>
+<td><b class="g">✅ corrigido</b> em <code>505ff3b</code> (só documentação: CLAUDE.md e o cabeçalho de planos.py) · verificar ok</td></tr>
+<tr><td>U7</td><td>Memória <b>desatualizada</b>: diz que a latência nunca foi calibrada (foi: +18 ms em 13/12). <code>aluno-piano</code> diz "usa metrônomo no celular" sem dizer que na aula o clique é o do PC e não se pergunta.</td>
+<td>config.json <code>"som": 18</code>; memória <code>clique-e-a-regua</code>.</td>
+<td>memory/processo-aula.md:25; memory/aluno-piano.md:13</td>
+<td><b class="g">✅ corrigido</b> nas memórias (fora do repositório, sem commit): latência +18 ms desde 13/12; metrônomo do celular só fora da aula.</td></tr>
+<tr><td>U8</td><td><b><code>aula recente</code> ("o que eu fiz agora?") podia perder a marca mais nova</b>: o fim do trecho vinha do relógio de parede (âncoras), que fica alguns ms atrás do relógio das notas e marcas. A marca criada logo antes da consulta (fim do exercício, terminal fechou, resposta do aluno) ficava de fora. Achado ao investigar o verificar instável.</td><td>Falhas ao acaso de <code>t_aula_grava_tudo_e_le_trecho</code> ("exercicio_fim" ausente), <code>t_aula_terminal_usa_piano_da_pagina</code> ("terminal_fechou" ausente) e <code>t_conversa_professor_aluno</code> (resposta ausente) — todas marcas criadas logo antes do <code>recente</code>; o teste novo reproduz sem depender de tempo (marca em 5,25 s, relógio em 5,1 s → sumia).</td><td>scripts/aula.py:384-385 (<code>trecho</code>)</td><td><b class="g">✅ corrigido</b> em <code>0c9bd93</code> · teste <code>t_trecho_nao_perde_a_marca_mais_nova</code> · verificar ok. Nas 6 rodadas completas seguintes, nenhuma falha desses 3 testes.</td></tr>
+</table>
+
+<h2 class="o">🟠 Importante (só reportado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
+<tr><td>I1</td><td><code>./verificar.sh</code> ainda <b>instável</b> num teste de tempo real: <code>t_ouvir_gravacao_ordem_tempos_e_parar</code> (clique da reprodução fora de ±5 ms). Trava a regra "commit só depois do verificar" — hoje custou 4 rodadas extras de ~6 min.</td><td>13 rodadas completas hoje: esse teste falhou em 4 (isolado: 3 de 3 passam; a suíte até ele passou nas duas versões, antes e depois das correções). Causa provável: durante a reprodução o teste consulta <code>/api/status</code> a cada 20 ms; cada consulta segura o GIL, e o Python só troca de thread a cada 5 ms (<code>sys.getswitchinterval()</code>) — exatamente a tolerância do teste. (As outras 2 falhas ao acaso eram o U8, já corrigido.)</td><td>scripts/testes.py:1837 (numeração atual); scripts/midi_io.py:410 (<code>Agenda</code>)</td><td>No teste, não consultar durante a reprodução (esperar o tempo conhecido e só então conferir), ou medir contra os horários agendados da <code>Agenda</code>. Não afrouxar os ±5 ms sem decidir com você.</td></tr>
+<tr><td>I2</td><td>LEI-02 está em "revisão"; pelo processo deveria estar em "em estudo" (consequência de U5 nos dados).</td><td>progresso.json LEI-02: reprovado a frio 17/12 → <code>revisao</code>, caixa 2.</td><td>progresso.json</td><td>Com o seu ok: <code>./piano progresso estado LEI-02 em_estudo --data 2026-12-17</code> (dado de aula: não mexi).</td></tr>
+<tr><td>I3</td><td><code>progresso hoje</code> põe em "Revisões vencidas" habilidades <b>acima da fronteira</b> que a ementa só abre depois — leva a revisar o que nem começou.</td><td>ESC-06 (semana 2), ESC-08 (semana 8), RIT-04 (semana 2) como "vencidas em 12-14" na semana 1.</td><td>scripts/progresso.py:197-201</td><td>Item sem nenhuma aprovação e com semana da ementa &gt; semana atual → seção "Acima da fronteira (entra na semana N)", fora das revisões.</td></tr>
+<tr><td>I4</td><td>Sessão livre gravada <b>sem modo</b> (<code>none-sessao-web</code>): rodada feita depois do fim de um plano (repetir o exercício do plano pelo botão Tocar) cai na sessão livre, que nunca recebeu modo.</td><td>gravacoes/2026-12-17/170328_none-sessao-web.json: <code>"modo": null, "titulo": null</code>, 1 rodada de 0/30 notas.</td><td>scripts/web.py:1069, 1251, 1843-1845</td><td>Ao anexar rodada à sessão livre sem modo, herdar modo/chave/título da rodada; não gravar sessão só com rodada sem notas.</td></tr>
+<tr><td>I5</td><td>4 prompts já executados continuam em <code>prompts/</code> como se fossem tarefas abertas.</td><td><code>gravacao-da-aula.md</code> ainda manda implementar e ler "⚠️ A implementar"; <code>conduta-dos-exercicios.md</code>, <code>sessoes-ligadas-a-aula.md</code>, <code>visualizacao-das-aulas.md</code> já estão no código.</td><td>prompts/</td><td>Cabeçalho "✅ Executado em AAAA-MM-DD (commit …)" ou mover para <code>prompts/feitos/</code>.</td></tr>
+<tr><td>I6</td><td>O resumo de 17/12 já gravado traz a comparação errada (193,4 → 28,8 ms) e o rótulo D5.</td><td>historico/resumos/2026-12-17-1649.md:12-16</td><td>historico/resumos/</td><td>Depois de U2, regenerar com <code>./piano resumo-aula</code> (registro de aula: decisão sua).</td></tr>
+<tr><td>I7</td><td>Plano executado da aula 1 com a habilidade errada numa etapa (ESC-09, era ESC-08). Hoje inofensivo (a habilidade da etapa não era lida), mas um "backfill" levaria o erro para a memória.</td><td>planos/2026-12-13-inv-escala-sol-2oit.json etapa 4; historico/2026-12-13.md registra o engano.</td><td>planos/</td><td>Não fazer backfill das sessões antigas sem um jeito de corrigir registro com trilha (perspectiva P8).</td></tr>
+<tr><td>I8</td><td>Habilidades de repertório <b>sem critérios numéricos</b>: <code>treino</code> delas não tem régua. REP-04 entra na semana 5 com números só no texto.</td><td>REP-01, REP-03, REP-04 (♩=90, ≥ 97%, ≤ 60 ms no texto), REP-06: <code>criterios</code> vazio.</td><td>exercicios/habilidades.json</td><td>Preencher <code>criterios</code> (ex.: REP-04 <code>precisao_min_pct 97, desvio_medio_max_ms 60, hesitacoes_max 0</code>) antes da semana 5.</td></tr>
+<tr><td>I9</td><td><code>./piano memoria</code> lista <b>106 divergências</b> gravado × avaliador atual (1 inverte aprovação). São esperadas (revisão do avaliador de 13/12; "vale o gravado"), mas o volume esconde uma divergência nova de verdade.</td><td><code>2026-12-13/160226_ritmo-web.json: aprovado gravado false × agora true</code> + 105 de pontuação/medidas.</td><td>scripts/memoria.py</td><td>Gravar a versão do avaliador em cada execução e agrupar as divergências por versão (perspectiva P11).</td></tr>
+</table>
+
+<h2 class="g">🟢 Melhoria (só reportado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Sugestão</th></tr>
+<tr><td>M1</td><td>Lista de comandos que rodam no Windows sem <code>professor</code>.</td><td>piano:12 inclui <code>professor</code></td><td>CLAUDE.md:62</td><td>Acrescentar.</td></tr>
+<tr><td>M2</td><td>"Problemas comuns" manda rodar dois testes antes do commit; a regra é <code>./verificar.sh</code>.</td><td>CLAUDE.md:26 × última linha de "Problemas comuns"</td><td>CLAUDE.md</td><td>Trocar por <code>./verificar.sh</code>.</td></tr>
+<tr><td>M3</td><td>Mapa da pasta sem <code>verificar.sh</code>, <code>web/</code>, <code>analise-lacunas-*.md</code>, <code>plano-*.md</code>, <code>requirements-busca.txt</code>; cita <code>anotacoes/</code>, que ainda não existe.</td><td><code>ls tutor/</code></td><td>CLAUDE.md "Mapa da pasta"</td><td>Completar; mover documentos de software para <code>docs/</code>.</td></tr>
+<tr><td>M4</td><td><code>ementa.md</code> ainda diz "Só vale depois que o aluno aprovar" — já aprovada.</td><td><code>ementa.json</code> <code>aprovada_em: 2026-12-13</code></td><td>ementa.md:3</td><td>"Aprovada pelo aluno em 2026-12-13."</td></tr>
+<tr><td>M5</td><td>O critério em texto não cita todos os critérios numéricos (o aluno lê menos do que é cobrado).</td><td>ESC-03…09: desvio máximo 100–110 ms fora do texto; ACO-02/03/04, IND-01: desvio médio 45–50 ms fora do texto.</td><td>exercicios/habilidades.json; catalogo-habilidades.md</td><td>Gerar o texto a partir dos números, ou acrescentar os que faltam.</td></tr>
+<tr><td>M6</td><td><code>python3 scripts/testes_busca.py</code> (sem a venv) dá 0/5 sem dizer por quê.</td><td>auditoria de 13/12</td><td>scripts/testes_busca.py:2</td><td>Abortar com "rode com .venv-busca/bin/python".</td></tr>
+</table>
+
+<h2 class="b">💡 Perspectivas — features e ferramentas (só proposta)</h2>
+<p>Consultadas as decisões já tomadas (<code>memory/ideias-descartadas.md</code>): o som do piano pelo PC foi recusado pelo atraso e não volta aqui.</p>
+<h3>Aula e aluno</h3>
+<table><tr><th>#</th><th>Problema (evidência)</th><th>Proposta</th><th>Valor</th><th>Esforço</th><th>Riscos e limites</th><th>Próximo passo</th></tr>
+<tr><td>P1</td><td>RIT-00 (pulso interno) está na <b>semana 1</b> da ementa e o D3 do processo usa "clique só na contagem", mas a página não tem esse modo: na aula 1 o pulso foi pelo terminal (historico/2026-12-13.md); grep sem <code>so_contagem</code> em web/.</td><td>"Clique só na contagem" (e "clique some depois de N compassos") na página e nas etapas de plano.</td><td>alto</td><td>M</td><td>A grade continua valendo em silêncio (memória <code>clique-e-a-regua</code>).</td><td>Top 3 #2</td></tr>
+<tr><td>P2</td><td>"Ele achou difícil contar e tocar em colcheias muito lentas" (historico/2026-12-17.md, ESC-02 ME a 48).</td><td>Clique subdividido (colcheias) opcional em andamentos lentos.</td><td>médio</td><td>P–M</td><td>Medida continua contra o tempo; mesma latência calibrada.</td><td>Prompt curto</td></tr>
+<tr><td>P3</td><td>Soltar nota longa antes (semibreve em 3,5 t) apareceu nas duas aulas e é o 2º "o que mais pesou" (historico/2026-12-13.md Mapa; 2026-12-17 RIT-01).</td><td>Durante a rodada de ensino, uma barra que enche até o fim do valor da nota segurada; exercício de notas longas.</td><td>alto</td><td>M</td><td>Desligado em primeira vista e a frio (não pode virar ajuda no exercício medido).</td><td>Prompt</td></tr>
+<tr><td>P4</td><td>O acompanhamento visual do progresso é um processo que o aluno vai definir (processo-aula.md:4).</td><td>Só para conversar: mapa por área com a escada D1–D5 e a semana da ementa (os dados já existem em <code>progresso.json</code> + <code>memoria.db</code>).</td><td>?</td><td>M</td><td>Decisão do aluno.</td><td>Levar à conversa</td></tr>
+</table>
+<h3>Professor (Claude)</h3>
+<table><tr><th>#</th><th>Problema (evidência)</th><th>Proposta</th><th>Valor</th><th>Esforço</th><th>Riscos e limites</th><th>Próximo passo</th></tr>
+<tr><td>P5</td><td>Registros feitos à mão, longos, a partir de várias sessões; erros reais: ESC-09 no lugar de ESC-08 (aula 1), LEI-02 com estado errado (aula 2).</td><td><code>./piano progresso registrar --sessao &lt;arquivo&gt;</code>: lê veredito, habilidade, degrau e conduta (a frio válido?) e propõe a linha; o professor confirma.</td><td>alto</td><td>M</td><td>Quem decide continua sendo o professor; a régua é a da habilidade.</td><td>Top 3 #1</td></tr>
+<tr><td>P6</td><td>Preparar a aula 2 exigiu cruzar 4 fontes (progresso, histórico, perfil-erros, ementa) e <code>progresso hoje</code> sugere revisar o que está acima da fronteira (I3).</td><td><code>./piano aula preparar</code>: agenda com testes a frio devidos (inclui "dominado provisório" sem D5 válido), dificuldades abertas, revisões e semana da ementa.</td><td>alto</td><td>M</td><td>Não decide avanço (o processo decide).</td><td>Prompt</td></tr>
+<tr><td>P7</td><td>Aula 2: régua de 90% num item de 95% e andamento até 30 — <code>planos --validar</code> não avisou.</td><td>Validar avisa: campo desconhecido na etapa, critério da etapa mais frouxo que o da habilidade, piso de andamento abaixo de um mínimo por figura.</td><td>alto</td><td>P</td><td>Aviso, não erro (o professor pode afrouxar de propósito).</td><td>Junto com P5</td></tr>
+<tr><td>P8</td><td>Não há como corrigir a habilidade de uma sessão gravada sem editar o registro (I7).</td><td><code>./piano sessao &lt;arquivo&gt; --habilidade ID --motivo "..."</code>, guardando original e correção.</td><td>médio</td><td>P</td><td>Registro histórico: nunca apagar o original.</td><td>Junto com P5</td></tr>
+</table>
+<h3>Manutenção</h3>
+<table><tr><th>#</th><th>Problema (evidência)</th><th>Proposta</th><th>Valor</th><th>Esforço</th><th>Riscos e limites</th><th>Próximo passo</th></tr>
+<tr><td>P9</td><td>I1 (96/98 sob carga) e o verificar leva minutos (busca incluída).</td><td>Testes que esperam por condição; <code>./verificar.sh --rapido</code> para iterar e o completo antes do commit.</td><td>alto</td><td>P</td><td>O completo continua obrigatório no commit.</td><td>Top 3 #3</td></tr>
+<tr><td>P10</td><td>Documentação muda rápido (480 opções citadas).</td><td>O verificar confere que todo <code>./piano &lt;cmd&gt; --opção</code> citado nos .md e memórias existe (o script desta auditoria).</td><td>médio</td><td>P</td><td>—</td><td>Junto com P9</td></tr>
+<tr><td>P11</td><td>I9: 106 divergências esperadas escondem as novas.</td><td>Versão do avaliador em cada gravação; <code>memoria</code> agrupa divergências por versão.</td><td>médio</td><td>P–M</td><td>Gravações antigas ficam "versão desconhecida".</td><td>Prompt curto</td></tr>
+</table>
+
+<h3>Top 3 — mini-briefs prontos para virar prompt</h3>
+<div class="brief"><b>#1 — Registro a partir da sessão (P5 + P7 + P8).</b> <i>Objetivo:</i> o professor registra o progresso a partir do que a página gravou, sem transcrever à mão. <i>Onde:</i> <code>scripts/progresso.py</code> (<code>registrar --sessao</code>), <code>scripts/planos.py</code> (avisos do validar), <code>scripts/piano.py</code> (<code>sessao --habilidade --motivo</code>). <i>Não pode quebrar:</i> a régua é a da habilidade; a frio com conduta violada não conta como D5; o professor confirma antes de gravar; registros antigos intocados. <i>Pronto quando:</i> rodar <code>registrar --sessao</code> nas sessões da aula 2 propõe exatamente os registros que estão no progresso (menos o estado de LEI-02, que sai certo), com teste.</div>
+<div class="brief"><b>#2 — Clique só na contagem na página (P1, com P2 opcional).</b> <i>Objetivo:</i> RIT-00 e os D3 "menos apoio" pela página, sem terminal. <i>Onde:</i> <code>scripts/web.py</code> (parâmetro da rodada), <code>web/app.js</code> (seletor), <code>scripts/planos.py</code> (campo na etapa). <i>Não pode quebrar:</i> a grade do clique continua sendo a régua em silêncio; latência calibrada aplicada; gravação marca "só contagem". <i>Pronto quando:</i> uma etapa <code>{"modo": "ritmo", "so_contagem": true}</code> mede como <code>./piano treino RIT-00</code> (mesmo relatório), com teste simulado.</div>
+<div class="brief"><b>#3 — <code>verificar.sh</code> estável e rápido (P9 + P10).</b> <i>Objetivo:</i> o verificar não falha por tempo e dá retorno rápido. <i>Onde:</i> <code>scripts/testes.py</code> (esperas por condição nos testes de página/aula), <code>verificar.sh</code> (<code>--rapido</code>), novo teste docs × CLI. <i>Não pode quebrar:</i> nenhum teste removido; o completo continua antes de cada commit. <i>Pronto quando:</i> 5 execuções seguidas com a máquina ocupada (ex.: <code>./piano memoria</code> rodando junto) passam 100%.</div>
+
+<h2>Não verificado</h2>
+<ul>
+<li><b><code>./piano portas --teste 5</code></b>: precisa do aluno tocando; não havia aula.</li>
+<li><b>Página no navegador</b> (aba Aulas, conversa pela página, cartão do exercício): só pelos testes simulados do <code>verificar</code>; não abri a página.</li>
+<li><b>Avaliador em casos de borda</b>: não refiz à mão; vale a revisão de 13/12 (<code>auditoria/2026-12-13-avaliador.md</code>) + os testes.</li>
+<li><b>I4</b> (sessão sem modo): causa achada pela leitura do código e pela gravação real; não reproduzi com <code>--simular</code>.</li>
+<li><b>Critérios em texto × números</b>: comparação automática aproximada (porcentagens, s, ms); itens com critério só em palavras não foram conferidos.</li>
+</ul>
+
+<h2>Como foi feito</h2>
+<ul>
+<li>Cópia do <code>tutor/</code> no scratchpad (sem <code>modelos/</code> e <code>.venv-busca/</code>, ligados por link): <code>./piano progresso md</code>, <code>./piano catalogo</code>, <code>./piano memoria</code> + <code>diff</code>.</li>
+<li><code>./verificar.sh</code> antes, depois de cada correção e repetido quando falhou por tempo; testes instáveis isolados 3×; a suíte até o teste de reprodução rodada num <i>worktree</i> temporário do commit anterior ao U1 (removido depois).</li>
+<li>Script que extrai todo <code>./piano …</code> dos .md e confere com o <code>-h</code>; script que compara <code>catalogo-habilidades.md</code> × <code>habilidades.json</code>; consultas SQL na <code>memoria.db</code> da cópia.</li>
+<li>Leitura das aulas 1 e 2 (históricos, resumos, sessões de plano) e do código citado. As linhas citadas nos 🔴 são as de antes da correção.</li>
+</ul>
+</body></html>
