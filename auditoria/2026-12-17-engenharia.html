@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Engenharia do tutor — 2026-12-17</title>
+<style>
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 1100px; margin: 2em auto; padding: 0 1em; color: #1d1d1f; }
+  h1 { font-size: 1.6em; margin-bottom: .2em; }
+  h2 { font-size: 1.25em; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+  h3 { font-size: 1.05em; margin-top: 1.4em; }
+  table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; font-size: .93em; }
+  th, td { border: 1px solid #ddd; padding: .35em .5em; text-align: left; vertical-align: top; }
+  th { background: #f4f4f6; }
+  code { background: #f2f2f4; padding: 0 .25em; border-radius: 3px; font-size: .92em; }
+  .num { text-align: right; white-space: nowrap; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .ruim { color: #b42318; font-weight: 600; }
+  .caixa { background: #f7f9fc; border: 1px solid #dfe6f0; border-radius: 6px; padding: .6em 1em; margin: .8em 0; }
+  .brief { background: #fbfaf5; border-left: 4px solid #c9a227; padding: .5em 1em; margin: .8em 0; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Engenharia de software do tutor — 2026-12-17</h1>
+<p>Primeira rodada do prompt <code>prompts/engenharia.md</code> (commit <code>ac85a80</code>). Escopo: <code>tutor/</code>.
+Os commits estão datados de 17/12, quando a rodada começou; ela terminou na madrugada de 18/12.
+Regra seguida: o comportamento não muda. Cada melhoria tem seu commit, feito depois do <code>./verificar.sh</code> passar.</p>
+
+<div class="caixa">
+<strong>Resumo:</strong> 9 melhorias aplicadas (9 commits) · 10 propostas · 3 descartadas.
+<table>
+<tr><th>Métrica</th><th class="num">Antes</th><th class="num">Depois</th></tr>
+<tr><td>Tempo do <code>./verificar.sh</code></td><td class="num">246–251 s</td><td class="num ok">65–69 s</td></tr>
+<tr><td>Testes Python</td><td class="num">104</td><td class="num">109 (+5)</td></tr>
+<tr><td>Teste instável (<code>t_ouvir_gravacao_ordem_tempos_e_parar</code>)</td><td class="num ruim">falhou em 4 de 8 execuções isoladas e nos 2 verificar seguidos</td><td class="num ok">0 falhas em 14 isoladas + 12 suítes completas</td></tr>
+<tr><td>Arquivos de estado gravados sem proteção contra queda</td><td class="num ruim">17</td><td class="num ok">0 (com teste de varredura)</td></tr>
+<tr><td>Código conferido no Python do Windows (onde a aula roda)</td><td class="num ruim">não</td><td class="num ok">sim: 28 arquivos, 13 módulos</td></tr>
+<tr><td>Comandos e opções da documentação conferidos automaticamente</td><td class="num">0</td><td class="num ok">255 citações · 483 opções</td></tr>
+<tr><td>Ganchos da gravação que falhavam calados</td><td class="num">2</td><td class="num ok">0</td></tr>
+<tr><td>Avisos do pyflakes (<code>ruff --select F</code>)</td><td class="num">8</td><td class="num ok">0</td></tr>
+<tr><td>Seleção de teste por nome, tempo por teste, parar na 1ª falha</td><td class="num">não</td><td class="num ok"><code>-k -x --tempos --lista -j</code></td></tr>
+</table>
+</div>
+
+<h2>1. Status do que estava aberto</h2>
+<p>Não havia relatório de engenharia anterior. Itens de manutenção da auditoria de 17/12 (<code>auditoria/2026-12-17.html</code>):</p>
+<table>
+<tr><th>Item</th><th>Status</th><th>Evidência</th></tr>
+<tr><td>I1: verificar instável no teste de reprodução</td><td class="ok">resolvido (a8db876)</td><td>A causa <em>não</em> era o GIL (a hipótese da auditoria). Com a consulta a cada 1 s, em vez de 20 ms, o teste continuava a falhar, e o coletor de lixo não tinha pausas acima de 2 ms. A causa é o WSL: o <code>sleep</code> às vezes acorda 5–16 ms atrasado, e a <code>Agenda</code> dormia até 2 ms antes de cada ação. A tolerância de ±5 ms <strong>não mudou</strong>.</td></tr>
+<tr><td>P9: verificar estável e rápido</td><td class="ok">resolvido (a8db876 + f1bcec1)</td><td>250 s → 65 s; 12 suítes completas seguidas sem falha</td></tr>
+<tr><td>P10: docs × CLI automático</td><td class="ok">resolvido (f8df788)</td><td><code>t_docs_citam_comandos_e_opcoes_que_existem</code></td></tr>
+<tr><td>M2: "Problemas comuns" mandava rodar dois testes</td><td class="ok">resolvido (ad46eac, f1bcec1)</td><td>CLAUDE.md agora aponta para <code>./verificar.sh</code></td></tr>
+<tr><td>M6: <code>testes_busca.py</code> fora da venv dava "0/5" sem motivo</td><td class="ok">resolvido (5d33407)</td><td>sai com "falta numpy, sentence_transformers — rode com .venv-busca/bin/python"</td></tr>
+<tr><td>P11: versão do avaliador nas gravações</td><td>continua → proposta E3</td><td>muda o formato da gravação: precisa da sua decisão</td></tr>
+<tr><td>M1 / M3: lista de comandos do Windows sem <code>professor</code>; mapa da pasta incompleto</td><td>continua → proposta E9</td><td>CLAUDE.md "Como os exercícios rodam" e "Mapa da pasta"</td></tr>
+</table>
+
+<h2>2. O que foi investigado (Parte 1)</h2>
+<h3>A. Testes e verificação</h3>
+<ul>
+<li>Tempo, rodando um teste de cada vez: 209 s na suíte principal + 50 s da busca (que roda à parte, na <code>.venv-busca</code>). Os mais lentos:
+  <code>t_plano_com_andamento_simulado</code> 33 s · <code>t_memoria_backfill_…</code> 30 s · <code>t_resumo_da_aula_e_pos_aula</code> 29 s ·
+  <code>t_a_frio_em_serie…</code> 21 s. São lentos porque <strong>esperam em tempo real</strong> (rodadas simuladas tocando de verdade), não porque fazem conta: daí o ganho com processos paralelos.</li>
+<li>Instabilidade: o teste de reprodução falhou em 4 de 8 execuções isoladas, no código sem nenhuma mudança. Medi o atraso da <code>Agenda</code>
+  sozinha: no WSL, de 6 a 9 ms com ações a cada 250 ms; no Python do Windows, 0,01 ms. Com margem de 20 ms no WSL, o pior atraso caiu para 0,4 ms.</li>
+<li>Isolamento: numa cópia, nenhum teste deixou arquivo no <code>tutor/</code>. Rodando em ordem embaralhada (processos paralelos), 109/109 passam: os testes não dependem da ordem.
+  Ponto fraco: <code>_raiz_temporaria</code> só troca <code>piano.RAIZ/GRAV</code>. <code>RAIZ</code> está definido em 6 módulos
+  (<code>exercicios.py:21 memoria.py:25 musicas.py:26 piano.py:34 planos.py:56 progresso.py:45</code>) → proposta E1.</li>
+<li>Portas: 18771 aparece em 2 testes. Isso é inofensivo, porque <code>criar_servidor</code> tenta as 10 portas seguintes, e também em paralelo.</li>
+<li>Os dois Pythons: os testes rodavam só no 3.12 do WSL, mas a aula roda no 3.11 do Windows. Hoje tudo compila e importa lá. O novo passo do verificar pega, por exemplo, uma f-string com aspas iguais dentro (sintaxe só do 3.12): testado com um arquivo de mentira.</li>
+</ul>
+<h3>B. Integridade dos dados</h3>
+<ul>
+<li>Só a gravação da aula (<code>aula.py</code>) usava temporário + <code>os.replace</code>. Eram gravados direto: <code>progresso.json</code>, <code>config.json</code>,
+  cada gravação e o <code>ultimo.txt</code>, além de <strong>registros já existentes regravados</strong>: <code>./piano sessao --comentario</code>, <code>avaliar --salvar</code> e a marca de aula pela página (<code>web.py marcar_aula</code>).
+  Também catálogo, resumos, <code>habilidades.json</code>, <code>ementa.json</code>, <code>avaliacao-busca.json</code> e <code>.servidor.json</code>. Se o processo cair no meio, o arquivo fica vazio ou com JSON pela metade.</li>
+<li>Concorrência: <code>progresso.json</code> tem um escritor só (WSL). Gravações: <code>salvar_gravacao</code> confere se o nome existe e depois escreve. Dois processos no mesmo segundo, com o mesmo rótulo, sobrescreveriam um ao outro. É raro → proposta E8.</li>
+<li>Leitura defensiva: listagens pulam JSON quebrado (<code>except: continue</code>); a memória marca "JSON corrompido" com motivo. Está ok.</li>
+</ul>
+<h3>C. Estrutura</h3>
+<ul>
+<li>Tamanho: <code>testes.py</code> 3637 linhas · <code>web.py</code> 2215 · <code>piano.py</code> 1929 · <code>avaliador.py</code> 1331 · <code>web/app.js</code> 1115.</li>
+<li>16 funções com mais de 80 linhas. As maiores: <code>avaliador.avaliar</code> 314 · <code>piano.construir_parser</code> 263 (declarativa, aceitável) ·
+  <code>web.Handler.do_POST</code> 227 · <code>avaliador._observacoes</code> 143 · <code>resumo_aula.gerar</code> 123 · <code>web._rodada_notas</code> 118 · <code>do_GET</code> 104.</li>
+<li>Linter (ruff numa venv do scratchpad, regras F e B): 8 achados reais do pyflakes, todos corrigidos. Os avisos B são falsos positivos: os <code>zip</code> sem <code>strict</code> são intencionais (pares vizinhos), e os padrões de lambda capturam o valor de propósito (<code>web.py:984</code>).</li>
+</ul>
+<h3>D. Erros e observabilidade</h3>
+<ul>
+<li>65 <code>except Exception</code> fora dos testes, 29 deles seguidos de <code>pass</code>/<code>continue</code>. Os perigosos eram os dois ganchos de <code>salvar_gravacao</code>
+  (marca na aula e aula gravando): agora avisam. Os outros são, na maioria, listagens que pulam arquivo ilegível ou limpeza de recursos MIDI → proposta E2 (log local).</li>
+</ul>
+<h3>E. Ferramentas</h3>
+<ul>
+<li>Docs × CLI: 255 citações de <code>./piano</code>, 483 opções, 0 problemas. Agora conferido a cada verificar.</li>
+<li>Ambiente: o README já registra mido 1.3.3 + python-rtmidi 1.5.8 (conferido no Windows) e <code>requirements-busca.txt</code> fixa a busca. Não falta nada.</li>
+</ul>
+<h3>F. Segurança local</h3>
+<ul><li>Nenhum <code>shell=True</code>, <code>eval</code> ou <code>exec</code> com dado de fora. O servidor e a checagem de <code>Host</code> continuam como a auditoria verificou, e os endpoints com caminho recusam <code>../</code> (testes existentes).</li></ul>
+
+<h2>3. ✅ Aplicadas</h2>
+<table>
+<tr><th>#</th><th>Melhoria</th><th>Por quê</th><th>Commit</th><th>Como foi verificado</th></tr>
+<tr><td>A1</td><td><code>testes.py</code> com <code>-k</code>, <code>-x</code>, <code>--tempos</code>, <code>--lista</code></td><td>Antes era rodar tudo (~4 min) ou montar um <code>python3 -c</code> por teste</td><td><code>ad46eac</code></td><td>Sem opções, a saída é a mesma. Testado com uma falha de mentira (<code>-x</code>, traceback, código de saída)</td></tr>
+<tr><td>A2</td><td><code>Agenda</code> pontual também no WSL (I1)</td><td>O verificar falhava em ~metade das vezes e travava a regra de commit</td><td><code>a8db876</code></td><td>Windows igual (margem de 2 ms, mesma condição). Teste novo <code>t_agenda_pontual</code>: com a margem antiga, chegou a 7,8 ms de atraso. Reprodução: 14/14</td></tr>
+<tr><td>A3</td><td>Verificar em ~65 s: <code>-j N</code>, processos paralelos e <code>@serial</code></td><td>Cada commit custava ~4 min de espera</td><td><code>f1bcec1</code></td><td>5 rodadas paralelas seguidas com 105/105. Falha em paralelo mostra o traceback e sai com código 1. <code>J=1 ./verificar.sh</code> volta ao modo antigo</td></tr>
+<tr><td>A4</td><td>Arquivos de estado gravados de forma atômica (<code>scripts/arquivos.py</code>)</td><td>Queda no meio = registro vazio ou pela metade</td><td><code>436cd8c</code></td><td><strong>Mesmos bytes</strong> antes × depois (progresso.md, catálogo e as 65 peças, <code>avaliar --salvar</code>, <code>sessao --comentario</code>). Do Windows, escrevendo na pasta do WSL: 20 regravações, permissão 0644, nenhum temporário sobrando. Testes de queda simulada, Windows ocupado e varredura</td></tr>
+<tr><td>A5</td><td>Verificar confere o Python do Windows (<code>scripts/conferir_windows.py</code>)</td><td>Os testes rodavam numa versão diferente da usada na aula</td><td><code>ad30e4d</code></td><td>Um arquivo com sintaxe só do 3.12 faz o passo falhar; ~1 s; não abre porta nem grava</td></tr>
+<tr><td>A6</td><td>Gancho da gravação que falha avisa no stderr</td><td>O exercício sumia da gravação da aula sem rastro</td><td><code>521bf0a</code></td><td><code>t_gancho_que_falha_avisa_e_nao_perde_a_gravacao</code> (falha no código antigo)</td></tr>
+<tr><td>A7</td><td>Testes da busca fora da venv dizem o que fazer (M6)</td><td>"0/5" sem motivo</td><td><code>5d33407</code></td><td><code>find_spec</code> (não importa nada), depois do bloqueio da rede, que continua sendo a 1ª linha do arquivo; 5/5 na venv</td></tr>
+<tr><td>A8</td><td>Imports e variável sem uso (pyflakes 8 → 0)</td><td>Ruído e falsa dependência</td><td><code>6b8c6f7</code></td><td>Nenhum dos nomes é usado por outro módulo; verificar ok</td></tr>
+<tr><td>A9</td><td>Docs × CLI no verificar (P10)</td><td>A documentação é o manual de quem conduz a aula</td><td><code>f8df788</code></td><td>0 problemas nas instruções vigentes. A autochecagem com um .md de mentira acha opção, subcomando e comando inexistentes</td></tr>
+</table>
+<p><small>Todo commit foi feito com o <code>./verificar.sh</code> verde. Exceção de ordem: A1 foi verificado junto com A2, porque sem A2 o verificar falhava ao acaso no teste de reprodução (defeito anterior a esta rodada).</small></p>
+
+<h2>4. 📋 Propostas</h2>
+<table>
+<tr><th>#</th><th>Problema (evidência)</th><th>Proposta</th><th>Valor</th><th>Esforço</th><th>Risco</th></tr>
+<tr><td>E1</td><td><code>RAIZ</code> em 6 módulos. Os testes trocam caminhos globais em 2 deles, e <code>_raiz_temporaria</code> só troca os de <code>piano</code>. Um teste novo que grave por <code>memoria</code>/<code>musicas</code>/<code>progresso</code> escreveria nos dados do aluno</td><td>Um <code>caminhos.py</code> com <code>raiz()</code> (variável <code>TUTOR_RAIZ</code> ou o padrão), lido na hora do uso. Os testes trocam um lugar só</td><td>alto</td><td>M</td><td>Mexe em muitos módulos; precisa funcionar nos dois Pythons</td></tr>
+<tr><td>E2</td><td>29 <code>except Exception: pass/continue</code>: falha sem rastro</td><td><code>registrar_erro(contexto, e)</code> → <code>logs/erros.log</code> (local, com data e traceback curto); usar nos que não são "arquivo ilegível esperado"</td><td>médio</td><td>M</td><td>Log não pode derrubar nada (o próprio registro protegido)</td></tr>
+<tr><td>E3</td><td>P11: <code>./piano memoria</code> mostra 106 divergências esperadas, que escondem uma nova</td><td>Versão do avaliador em cada gravação; a memória agrupa por versão</td><td>médio</td><td>P–M</td><td><strong>Muda o formato da gravação</strong>: precisa da sua decisão</td></tr>
+<tr><td>E4</td><td><code>web.Handler.do_POST</code> 227 linhas, <code>do_GET</code> 104; <code>web.py</code> 2215</td><td>Tabela de rotas (<code>{"/api/x": função}</code>) e funções por rota, em passos pequenos</td><td>médio</td><td>G</td><td>É a página da aula: só com os testes simulados verdes em cada passo</td></tr>
+<tr><td>E5</td><td><code>avaliador.avaliar</code> 314 linhas</td><td>Separar em etapas (alinhar → tempo → dinâmica → articulação → critérios), sem mudar números</td><td>médio</td><td>G</td><td>É a régua: comparar a avaliação de <strong>todas</strong> as gravações antes × depois (<code>./piano memoria</code> com 0 divergência nova)</td></tr>
+<tr><td>E6</td><td><code>testes.py</code> com 3637 linhas</td><td>Pacote <code>scripts/testes/</code> por assunto (avaliador, página, aula, memória…), com o mesmo executor</td><td>baixo–médio</td><td>M</td><td>O <code>-k</code> já resolve boa parte</td></tr>
+<tr><td>E7</td><td><code>web/app.js</code> 1115 linhas sem teste (o <code>testes.js</code> cobre o desenho)</td><td>Testar no node as funções puras do app (estado da rodada, formatação), separadas do DOM</td><td>médio</td><td>G</td><td>Só faz sentido junto com uma mudança grande na página</td></tr>
+<tr><td>E8</td><td>Nome de gravação: confere se existe e depois escreve. Dois processos no mesmo segundo, com o mesmo rótulo, sobrescrevem um ao outro</td><td>Reservar o nome com criação exclusiva (<code>open(…, "x")</code>) antes de gravar</td><td>baixo</td><td>P</td><td>Raro (página + terminal no mesmo segundo)</td></tr>
+<tr><td>E9</td><td>M1/M3: a lista de comandos do Windows no CLAUDE.md não tem <code>professor</code>; o mapa da pasta não tem <code>verificar.sh</code> nem <code>web/</code></td><td>Corrigir e acrescentar ao teste docs × CLI a comparação com o <code>case</code> do atalho <code>piano</code></td><td>baixo</td><td>P</td><td>—</td></tr>
+<tr><td>E10</td><td>Linter só no scratchpad</td><td><code>ruff --select F</code> opcional no verificar (pulado se não instalado), numa <code>.venv-dev</code></td><td>baixo–médio</td><td>P</td><td>Dependência nova de desenvolvimento: decisão sua</td></tr>
+</table>
+
+<h3>Mini-briefs das 3 mais valiosas</h3>
+<div class="brief"><strong>E1 — Caminhos num lugar só.</strong> <em>Objetivo:</em> um teste nunca escreve nos dados do aluno, mesmo esquecendo de trocar um global.
+<em>Onde:</em> novo <code>scripts/caminhos.py</code>; trocar <code>RAIZ/GRAV/PLANOS</code> de <code>piano, planos, memoria, musicas, exercicios, progresso</code> por chamadas;
+<code>_raiz_temporaria</code>/<code>_pagina_com_planos</code> passam a trocar só <code>caminhos</code>. <em>Não pode quebrar:</em> o atalho no Windows (o caminho vem de <code>__file__</code>),
+a busca (<code>--raiz</code>), <code>pos_aula --raiz</code>. <em>Pronto quando:</em> nenhum <code>RAIZ =</code> fora de <code>caminhos.py</code>; os testes não trocam global de módulo nenhum;
+verificar verde; os comandos da cópia (resumo, ultimo, progresso md, catálogo, memoria) dão a mesma saída antes × depois.</div>
+<div class="brief"><strong>E2 — Erros que hoje somem.</strong> <em>Objetivo:</em> todo erro engolido deixa uma linha em <code>logs/erros.log</code>.
+<em>Onde:</em> helper em <code>scripts/arquivos.py</code> (ou <code>registro.py</code>); revisar os 29 <code>except … pass/continue</code> e classificar cada um (esperado = sem log; o resto = log).
+<em>Não pode quebrar:</em> nenhum <code>except</code> passa a derrubar a página ou a gravação; nada sai da máquina. <em>Pronto quando:</em> um teste força uma falha num gancho e numa listagem
+e acha a linha no log; o <code>./piano aula status</code> (ou o <code>professor status</code>) mostra "N erros no log desde HH:MM".</div>
+<div class="brief"><strong>E3 — Versão do avaliador nas gravações</strong> (depende do seu ok, porque muda o formato). <em>Objetivo:</em> a divergência nova não se perde no meio das 106 esperadas.
+<em>Onde:</em> constante <code>VERSAO_AVALIADOR</code> em <code>avaliador.py</code>, gravada em <code>avaliacao.versao</code>; <code>memoria.py</code> agrupa as divergências por versão.
+<em>Não pode quebrar:</em> gravações antigas ("versão desconhecida"), a regra "vale o gravado". <em>Pronto quando:</em> <code>./piano memoria</code> mostra
+"106 divergências de antes da versão N (esperadas) · 0 novas", com teste.</div>
+
+<h3>🗑 Descartadas</h3>
+<ul>
+<li>Montar a gravação-base de <code>_raiz_com_gravacoes</code> uma vez só (~25 s × 2): com <code>-j</code>, os dois testes já rodam juntos e o ganho fica em poucos segundos.</li>
+<li><code>requirements-windows.txt</code>: o README já registra mido 1.3.3 + python-rtmidi 1.5.8, conferido no Windows.</li>
+<li>Avisos B do ruff (<code>zip</code> sem <code>strict</code>, chamada em padrão de lambda): são intencionais.</li>
+</ul>
+
+<h2>5. Bugs de comportamento achados no caminho (para a próxima auditoria)</h2>
+<ul>
+<li>A <code>Agenda</code> no WSL (só testes e <code>--simular</code>) saía até 13 ms fora: corrigido em A2. No Windows já era exata.</li>
+<li>Corrida de nome de gravação entre processos: proposta E8 (teórica; nenhum caso visto nas gravações).</li>
+</ul>
+
+<h2>6. Não verificado</h2>
+<ul>
+<li>Página no navegador e piano de verdade: não havia aula, e só rodaram os testes simulados. No Windows, a <code>Agenda</code> foi medida sozinha (0,01 ms), não tocando pela porta MIDI.</li>
+<li><code>os.replace</code> no Windows com a página lendo o mesmo arquivo ao mesmo tempo: só o <code>PermissionError</code> simulado (com nova tentativa). O caminho real (Windows → pasta do WSL) foi testado sem disputa.</li>
+<li>Testes paralelos com a máquina ocupada por outro programa: só com a máquina parada (12 núcleos). Os dois testes sensíveis a tempo rodam sozinhos no fim.</li>
+<li>Docs × CLI: só trechos de código com <code>./piano</code>. Opção citada solta no texto (sem o comando), memórias e prompts já executados ficam de fora.</li>
+</ul>
+
+<h2>7. Como foi feito</h2>
+<ul>
+<li>Cópia do <code>tutor/</code> no scratchpad (sem <code>modelos/</code>, <code>.venv-busca/</code>, <code>backups/</code>, <code>logs/</code>; links onde precisou). Cronômetro por teste (script próprio), contagem de threads vivas entre testes e amostragem de pilhas durante a reprodução.</li>
+<li>Medidas da <code>Agenda</code>: margens de 2, 5, 10, 15 e 20 ms no WSL e no Python do Windows; reprodução com consulta a cada 20 ms × 1 s; coletor de lixo (callbacks, <code>gc.freeze</code>, <code>gc.disable</code>).</li>
+<li><code>ruff check --select F,B</code> numa venv do scratchpad; contagem de funções longas com <code>ast</code>; <code>grep</code> das escritas e dos <code>except</code>.</li>
+<li>Comparação de bytes antes × depois (A4): <code>./piano progresso md</code>, <code>./piano catalogo</code>, <code>./piano avaliar … --salvar</code> e <code>./piano sessao … --comentario</code> na cópia, com o código antigo (<code>git stash</code>) e o novo, e depois <code>diff -r</code>.</li>
+<li>Python do Windows: <code>py_compile</code>/<code>import</code> de todos os módulos e escrita atômica na pasta do WSL pelo caminho <code>\\wsl.localhost\…</code>.</li>
+<li><code>./verificar.sh</code> antes de cada commit (12 suítes completas verdes depois de A2).</li>
+</ul>
+</body>
+</html>
