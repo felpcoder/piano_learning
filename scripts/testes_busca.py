@@ -5,6 +5,7 @@ O principal: indexar e buscar com a REDE BLOQUEADA (socket monkeypatch) — falh
 conexão externa. Também: nada fora de tutor/ e musicas/ nem arquivos de configuração/estado entram no índice;
 incremental por hash; limite de tempo; filtros; "não encontrei no material".
 """
+import importlib.util
 import json
 import shutil
 import socket
@@ -31,6 +32,12 @@ def _bloquear_rede():
 _bloquear_rede()                                    # antes de importar qualquer coisa do Hugging Face
 AQUI = Path(__file__).resolve().parent
 TUTOR = AQUI.parent
+# Sem a venv, cada teste falhava com ModuleNotFoundError e o resumo era só "0/5". find_spec só procura o módulo
+# (não importa nada, então não esbarra no bloqueio da rede).
+_falta = [m for m in ("numpy", "sentence_transformers") if importlib.util.find_spec(m) is None]
+if _falta:
+    sys.exit(f"✗ falta {', '.join(_falta)} — os testes da busca rodam no Python da busca: "
+             ".venv-busca/bin/python scripts/testes_busca.py (o python3 scripts/testes.py já faz isso)")
 sys.path.insert(0, str(AQUI))
 import busca as B  # noqa: E402
 
