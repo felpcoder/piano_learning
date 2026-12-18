@@ -38,14 +38,25 @@ def _do_historico(raiz: Path, data: str) -> dict:
     if not f.exists():
         return {}
     sec = secoes_md(f.read_text(encoding="utf-8"))
+    modelo = raiz / "historico" / "_modelo.md"
+    if not modelo.exists():
+        modelo = Path(__file__).resolve().parent.parent / "historico" / "_modelo.md"
+    sec_modelo = secoes_md(modelo.read_text(encoding="utf-8")) if modelo.exists() else {}
     achado = {}
 
-    def bullet(secao, rotulo):
-        for ln in (sec.get(secao) or "").splitlines():
-            m = re.match(rf"^\s*-\s*\**{rotulo}\**[^:]*:\s*(.+)$", ln, re.I)
-            if m and m.group(1).strip() and "..." not in m.group(1) and not m.group(1).startswith("o que fechou"):
+    def valor(secoes, secao, rotulo):
+        # "- **Rótulo** (dica, pode ter ':'): valor" · "- **Rótulo:** valor" · "- Rótulo: valor"
+        for ln in (secoes.get(secao) or "").splitlines():
+            m = re.match(rf"^\s*-\s*\**\s*{re.escape(rotulo)}(?:\([^)]*\)|[^:(])*:\s*(.*)$", ln, re.I)
+            if m:
                 return m.group(1).strip().strip("*").strip()
         return None
+
+    def bullet(secao, rotulo):
+        v = valor(sec, secao, rotulo)
+        if not v or "..." in v or v == valor(sec_modelo, secao, rotulo):     # vazio ou texto do modelo
+            return None
+        return v
 
     achado["micro"] = bullet("Objetivos", "Micro")
     achado["macro"] = bullet("Objetivos", "Macro")

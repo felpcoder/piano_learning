@@ -1313,6 +1313,33 @@ def t_resumo_aula_compara_o_mesmo_exercicio():
 
 
 @teste
+def t_resumo_aula_ignora_texto_do_modelo():
+    """Histórico com as linhas do modelo sem preencher: o resumo gravava o texto do modelo como "[dito na aula]"
+    (macro "`Semana N · X/Y …`", decisões "manter a semana, subir ♩, trocar peça):")."""
+    import memoria as M
+    import resumo_aula as R
+    modelo = (Path(__file__).resolve().parent.parent / "historico" / "_modelo.md").read_text(encoding="utf-8")
+    assert "- Prioridade 1:" in modelo and "- **Macro**" in modelo
+    with _tmp.TemporaryDirectory() as d:
+        (Path(d) / "historico").mkdir()
+        (Path(d) / "historico" / "2026-12-17.md").write_text(
+            modelo.replace("- Prioridade 1:", "- Prioridade 1: polegar da ME"), encoding="utf-8")
+        con = M.conectar(Path(d) / "memoria.db")
+        txt = R.gerar(con, Path(d), data="2026-12-17")["texto"]
+        (Path(d) / "historico" / "2026-12-17.md").write_text(
+            "## Objetivos\n- **Micro:** LEI-03 passou D1.\n- **Macro** (semana): Semana 1 · 0/3 fechados\n"
+            "## Observações do professor\n- Decisões (ex.: manter a semana): manter a semana 1\n", encoding="utf-8")
+        txt2 = R.gerar(con, Path(d), data="2026-12-17")["texto"]
+        con.close()
+    assert "[dito na aula] prioridade: polegar da ME" in txt, txt
+    for lixo in ("Semana N", "no ritmo | adiantado", "trocar peça", "o que fechou"):
+        assert lixo not in txt, (lixo, txt)
+    assert "macro: não registrado" in txt, txt
+    for certo in ("micro: LEI-03 passou D1.", "macro: Semana 1 · 0/3 fechados", "decisões: manter a semana 1"):
+        assert "[dito na aula] " + certo in txt2, (certo, txt2)       # preenchido continua entrando
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL
