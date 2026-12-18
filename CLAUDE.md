@@ -48,8 +48,8 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 | `piano` | Atalho de todos os comandos (`./piano -h`; `./piano progresso …` roda `scripts/progresso.py`) |
 | `planos/<id>.json` | Planos de sessão da página (`./piano planos --validar`) |
 | `gravacoes/_testes/` | Gravações de teste do sistema (fora de `resumo`/`ultimo`; não são aula) |
-| `prompts/` | Prompts de manutenção (ex.: `auditoria.md`, `gravacao-da-aula.md`) |
-| `auditoria/AAAA-MM-DD.html` | Relatórios de auditoria (arquivo local) |
+| `prompts/` | Prompts de manutenção (ex.: `auditoria.md` — bugs e features; `engenharia.md` — testes, dados, estrutura do código) |
+| `auditoria/AAAA-MM-DD.html` · `auditoria/AAAA-MM-DD-engenharia.html` | Relatórios de auditoria e de engenharia (arquivos locais) |
 | `memoria.db` | Banco **derivado** (métricas por execução, erros, aulas, resumos e índice da busca); apagável: `./piano reconstruir` |
 | `historico/resumos/` | Resumos automáticos de cada aula (gerados no `aula encerrar`) |
 | `anotacoes/` | Anotações livres (markdown) que entram na busca |
