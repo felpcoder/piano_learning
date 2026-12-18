@@ -382,7 +382,8 @@ def trecho(d: dict, s: float | None = None, desde: str | None = None, ate: str |
     inicio = datetime.fromisoformat(d["inicio"])
     rel = Relogio(d.get("ancoras") or [(0.0, inicio)])
     fim_t = d["duracao_s"] if d.get("estado") != "gravando" else rel.t_de(datetime.now())
-    fim_t = max(fim_t, max([e["t"] for e in d["eventos"]] + [0.0]))
+    # o relógio de parede (âncoras) pode ficar uns ms atrás do relógio das notas e marcas: o fim nunca corta a mais nova
+    fim_t = max([fim_t] + [e["t"] for e in d["eventos"]] + [m["t"] for m in d.get("marcas") or []])
 
     def t_de(hora: str) -> float:
         partes = [float(x) for x in hora.split(":")]

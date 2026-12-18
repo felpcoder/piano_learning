@@ -1264,6 +1264,23 @@ def t_catalogo_sem_semana_e_ementa_so_aprovada():
 
 
 @teste
+def t_trecho_nao_perde_a_marca_mais_nova():
+    """`aula recente` ("o que eu fiz agora?") cortava a marca recém-criada: o fim do trecho vinha do relógio de
+    parede (âncoras), que pode ficar uns ms atrás do relógio das marcas. Derrubava testes ao acaso (terminal_fechou,
+    exercicio_fim, resposta do aluno)."""
+    import aula as A
+    from datetime import datetime, timedelta
+    ini = (datetime.now() - timedelta(seconds=5.1)).isoformat(timespec="milliseconds")
+    d = {"inicio": ini, "estado": "gravando", "duracao_s": 5.2, "ancoras": [[0.0, ini]],
+         "eventos": [{"t": 4.0, "tipo": "on", "nota": 60, "vel": 70, "canal": 0},
+                     {"t": 4.5, "tipo": "off", "nota": 60, "vel": 0, "canal": 0}],
+         "marcas": [{"t": 5.25, "hora": "-", "tipo": "exercicio_fim", "arquivo": "gravacoes/x.json", "aprovado": True}]}
+    r = A.trecho(d, s=10)                                   # relógio de parede ≈ 5,1 s; a marca está em 5,25 s
+    assert [m["tipo"] for m in r["marcas"]] == ["exercicio_fim"], r["marcas"]
+    assert "gravacoes/x.json" in A.texto_trecho(r)
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL
