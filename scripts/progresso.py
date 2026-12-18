@@ -141,7 +141,7 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None):
     elif resultado == "parcial":
         it["caixa"] = max(1, it["caixa"] - 1)
     elif resultado == "reprovado":
-        it["caixa"] = 2 if it["estado"] == "dominado" else 1
+        it["caixa"] = 1                  # regressão (dominado/revisão que falhou) volta para "em estudo" (processo-aula.md)
         it.pop("forcado", None)
     else:
         sys.exit("resultado deve ser: aprovado | parcial | reprovado")

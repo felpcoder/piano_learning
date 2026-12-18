@@ -1377,6 +1377,23 @@ def t_progresso_hoje_mostra_a_proxima_aula():
 
 
 @teste
+def t_regressao_volta_para_em_estudo():
+    """Aula 2: LEI-02 (dominado provisório) falhou o teste a frio e ficou em "revisão"; o processo manda voltar
+    para "em estudo" (processo-aula.md: "Falhou a frio → volta para em estudo"; "Regressão … volta para em estudo")."""
+    import progresso as PR
+    st = {"habilidades": {}, "aulas": []}
+    PR.registrar(st, "LEI-02", "aprovado", d="2026-12-13")
+    it = st["habilidades"]["LEI-02"]
+    it.update(caixa=max(it["caixa"], 4), forcado="dominado")              # = progresso estado LEI-02 dominado
+    PR._recalcular_estado(it)
+    assert it["estado"] == "dominado"
+    PR.registrar(st, "LEI-02", "reprovado", d="2026-12-17")
+    assert it["estado"] == "em_estudo" and it["caixa"] == 1 and it["proxima_revisao"] == "2026-12-18", it
+    PR.registrar(st, "LEI-02", "aprovado", d="2026-12-18")                 # e volta a subir pelas aprovações
+    assert it["estado"] == "revisao", it
+
+
+@teste
 def t_planos_aceitam_teoria():
     import random
     import planos as PL
