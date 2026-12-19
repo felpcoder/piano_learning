@@ -75,6 +75,13 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   enquanto um comando de terminal usa o piano a página não começa rodada, e vice-versa (erro claro nos dois lados).
   Resultados: rodadas `leitura-web` / `ritmo-web` / `notas-web` e sessões `*-sessao-web` em `gravacoes/`;
   leia com `./piano resumo --desde <data>` e `./piano ultimo --n 6`.
+- **Rodada com clique = partitura parada e limpa** (pedido do aluno, desde **2026-12-19**; leitura, ritmo, técnica e
+  peça): da contagem ao fim não há cursor, cor, marca nem bolinhas do metrônomo; o tempo vem só do som do clique e a
+  correção aparece inteira no fim. Não mande "seguir o cursor": mande contar. O cursor só anda no Ouvir e em "Ouvir a
+  gravação"; "Só notas" e teoria mantêm o retorno imediato; no metrônomo "só visual" as bolinhas são o clique e
+  continuam. Partitura que não cabe na altura da tela é reduzida (até 60%) em vez de rolar.
+  **Comparar com cuidado**: até a aula 3 (2026-12-19, inclusive) havia cursor; desvios de antes e de depois não são
+  diretamente comparáveis (uma piora logo depois da mudança não é regressão do aluno).
 - **Gravação da aula inteira** (vive dentro da página; detalhes em `processo-aula.md`):
   iniciar — `./piano web --aula` (em segundo plano, já grava) ou `./piano aula iniciar` com a página aberta;
   **uma página só**: `./piano web` com outra página viva não abre a 2ª nem toca no piano — com `--aula` liga a

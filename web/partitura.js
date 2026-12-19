@@ -584,7 +584,7 @@ function desenharPartitura(alvo, ex, op = {}) {
   });
   let camadaTocadas = "";
   // com o resultado na tela (marcas), as bolinhas do que foi tocado saem: ficavam na barra/um degrau fora e
-  // pareciam erros numa rodada boa. O resultado já diz tudo (cor, ms, "tocou", ✕ a mais). Ao vivo continuam.
+  // pareciam erros numa rodada boa. O resultado já diz tudo (cor, ms, "tocou", ✕ a mais).
   const comResultado = marcas.some(Boolean);
   (comResultado ? [] : op.tocadas || []).forEach(t => {
     const q = yDaNota(t.b, t.p); if (!q) return;
@@ -618,23 +618,31 @@ function desenharPartitura(alvo, ex, op = {}) {
     }
   });
 
-  alvo.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="${H}" viewBox="0 0 ${largura} ${H}" class="partitura">` +
+  const tela = op.tela || largura;      // largura na tela; menor que a do desenho = partitura reduzida (caberNaAltura)
+  alvo.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${tela}" height="${H * tela / largura}" viewBox="0 0 ${largura} ${H}" class="partitura">` +
     svg + `<g class="tocadas">${camadaTocadas}</g>` + camadaDin + camadaMarcas + camadaExtras +
-    `<g class="overlay"><line class="cursor" x1="-10" x2="-10" y1="0" y2="0"/><g class="ao-vivo"></g></g></svg>`;
+    `<g class="overlay"><line class="cursor" x1="-10" x2="-10" y1="0" y2="0"/></g></svg>`;
   const svgEl = alvo.querySelector("svg");
   return {
-    svg: svgEl, xDoTempo, yDaNota, glifos, bpc,
+    svg: svgEl, xDoTempo, yDaNota, glifos, bpc, altura: H,
     moverCursor(b) {
       const c = svgEl.querySelector(".cursor");
       const p = b === null ? null : xDoTempo(b);
       if (!p) { c.setAttribute("x1", -10); c.setAttribute("x2", -10); return; }
       c.setAttribute("x1", p.x); c.setAttribute("x2", p.x); c.setAttribute("y1", p.y0); c.setAttribute("y2", p.y1);
     },
-    aoVivo(tocadas) {
-      const g = svgEl.querySelector(".ao-vivo");
-      g.innerHTML = (tocadas || []).map(t => { const q = yDaNota(t.b, t.p); return q ? el("circle", { cx: q.x, cy: q.y, r: 4.5, class: "tocada" }) : ""; }).join("");
-    },
   };
+}
+// Reduz a partitura que não cabe na altura: desenha mais larga (menos sistemas) e mostra na mesma largura de tela.
+// Devolve as opções { largura, tela }; nunca abaixo de ESCALA_MIN (menor que isso não se lê do banco do piano).
+const ESCALA_MIN = 0.6;
+function caberNaAltura(ex, op, alturaMax) {
+  const tela = op.largura;
+  for (let pct = 100; ; pct -= 5) {
+    const e = Math.max(pct / 100, ESCALA_MIN), largura = tela / e;
+    const rascunho = { innerHTML: "", querySelector: () => null };
+    if (e <= ESCALA_MIN || !(desenharPartitura(rascunho, ex, { ...op, largura }).altura * e > alturaMax)) return { largura, tela };
+  }
 }
 
 function corDaNota(i, marcas, op) {
@@ -706,7 +714,7 @@ function desenharTeoria(alvo, ex, op = {}) {
     return `<li class="${cls}" data-i="${i}"><span class="simb">${simb}</span> ${h(q.texto)}${resp}${fim ? tent : ""}</li>`;
   }).join("") + `</ol>`;
   alvo.innerHTML = `<div class="teoria">${html}</div>`;
-  return { moverCursor() {}, aoVivo() {} };
+  return { moverCursor() {} };
 }
 
-window.Partitura = { desenharPartitura, desenharTeoria, tecladoSvg, nomePt, nomeDeMidi, temposPorCompasso, COR };
+window.Partitura = { desenharPartitura, caberNaAltura, desenharTeoria, tecladoSvg, nomePt, nomeDeMidi, temposPorCompasso, COR };

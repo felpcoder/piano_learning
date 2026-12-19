@@ -854,6 +854,27 @@ def t_pagina_rodada_de_tecnica_e_peca_simulada():
 
 
 @teste
+def t_pagina_nao_manda_seguir_o_cursor():
+    """Pedido de 2026-12-19: na rodada com clique não há cursor; nenhum texto manda segui-lo nem a página recebe as
+    notas tocadas antes do fim."""
+    import web as W
+    for par in ({"modo": "leitura"}, {"modo": "ritmo"}, {"modo": "tecnica", "comando": "escala --tom C"},
+                {"modo": "peca", "nome": "ode-alegria-mj", "compassos": "1-2"}):
+        modo, ex = W.novo_exercicio(par)
+        for conduta in ("ensino", "primeira_vista", "a_frio", "aquecimento"):
+            e = W.explicacao(dict(ex, conduta=conduta), modo)
+            assert "cursor" not in " ".join([e["o_que"], *e["passos"]]).lower(), (modo, conduta, e)
+    with _pagina_simulada(18777) as (P, url, req):
+        req("/api/novo", {"modo": "leitura", "bpm": 160, "compassos": 2, "compasso": "2/4"})
+        assert req("/api/simular/proxima", {"jitter_ms": 5})["ok"] and req("/api/tocar", {}).get("ok")
+        vistos = []
+        assert _esperar(lambda: vistos.append(req("/api/status")) or vistos[-1]["fase"] == "resultado", 15)
+        tocando = [s for s in vistos if s["fase"] == "tocando"]
+        assert tocando and all("beat" in s and "tocadas" not in s and "resultado" not in s for s in tocando), tocando[:2]
+        assert vistos[-1]["resultado"]["marcas"]
+
+
+@teste
 def t_planos_aceitam_tecnica_e_peca():
     import planos as PL
     import web as W

@@ -49,6 +49,7 @@ svg.partitura .tocada { fill: var(--azul); opacity: .45; }
 .batidas { display: flex; gap: 8px; height: 18px; margin: 2px 0 8px; }
 .batidas span { width: 16px; height: 16px; border-radius: 50%; background: #e3e1db; transition: background .06s; }
 .batidas span.forte { width: 18px; height: 18px; }
+body.em-rodada .batidas:not(.visual) { visibility: hidden; }     /* rodada valendo: o tempo vem só do som */
 .batidas span.ligada { background: var(--azul); }
 .batidas span.ligada.forte { background: var(--laranja); }
 .contagem-grande { position: absolute; right: 22px; top: 10px; font: 700 54px/1 Georgia, serif; color: var(--laranja); }

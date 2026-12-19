@@ -72,7 +72,7 @@ teste("teoria: mostra a pergunta da vez, o nº e marca a nota de partida no tecl
   ok(html.includes(`<div class="teoria-texto">${ex.perguntas[i].texto}</div>`), "texto da pergunta");
   const ref = [...html.matchAll(/<circle ([^>]*)\/>/g)].map(m => attrs(m[1]));
   igual(ref.map(r => [r.class, Number(r["data-p"])]), [["marca-tecla ref", ex.perguntas[i].mostrar[0]]]);
-  ok(typeof d.moverCursor === "function" && typeof d.aoVivo === "function", "API de desenho compatível");
+  ok(typeof d.moverCursor === "function", "API de desenho compatível");
   ok(!html.includes(ex.perguntas[i].resposta + "</small>"), "não entrega a resposta antes");
 });
 teste("teoria: teclado tem 7 brancas por oitava e pretas no lugar certo", () => {
@@ -292,11 +292,13 @@ teste("resultado: sem as bolinhas do que foi tocado (pareciam erros); sem result
 
 // ---------------------------------------------------------------- página (web/app.js) com DOM de mentira
 // Carrega o app.js de verdade; cada elemento aceita qualquer coisa e guarda os ouvintes. `rotas` = respostas da API.
-function carregarApp(rotas) {
+function carregarApp(rotas, op = {}) {
   const els = {}, pedidos = [], doc = {};
   const elemento = () => {
+    const classes = new Set();
     const ouvintes = {}, dados = { hidden: false, disabled: false, value: "", textContent: "", innerHTML: "", children: [], dataset: {}, style: {}, clientWidth: 800,
-      classList: { add() {}, remove() {}, toggle() {}, contains: () => false } };
+      classList: { add: c => classes.add(c), remove: c => classes.delete(c), contains: c => classes.has(c),
+        toggle: (c, sim = !classes.has(c)) => { if (sim) classes.add(c); else classes.delete(c); } } };
     dados.addEventListener = (t, f) => (ouvintes[t] = f);
     dados.disparar = (t, e = {}) => ouvintes[t] && ouvintes[t](e);
     return new Proxy(dados, { get: (o, k) => (k in o ? o[k] : typeof k === "string" ? () => null : undefined), set: (o, k, v) => ((o[k] = v), true) });
@@ -306,7 +308,7 @@ function carregarApp(rotas) {
   const ouvDoc = {};
   doc.addEventListener = (t, f) => (ouvDoc[t] = f);
   const c = { console, Math, JSON, String, Number, Object, Array, Set, Map, Promise, Error, URLSearchParams, decodeURIComponent, encodeURIComponent,
-    document: doc, location: { hash: "" }, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem() {} }, Option: function () {},
+    document: doc, location: { hash: "" }, performance: { now: () => 0 }, localStorage: op.localStorage || { getItem: () => null, setItem() {} }, Option: function () {},
     setTimeout: () => 0, clearTimeout() {}, setInterval: () => 1, clearInterval() {}, requestAnimationFrame() {}, confirm: () => true,
     fetch: async (caminho, op) => {
       const rota = caminho.split("?")[0], corpo = op && op.body ? JSON.parse(op.body) : null;
@@ -316,7 +318,7 @@ function carregarApp(rotas) {
       return { ok: !r.erro, statusText: "", json: async () => r };
     } };
   c.window = c; c.addEventListener = () => {};
-  c.Partitura = P;
+  c.Partitura = op.Partitura || P;
   vm.createContext(c);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "app.js"), "utf8"), c);
   return { $, pedidos, tecla: k => ouvDoc.keydown({ key: k, target: { matches: () => false }, preventDefault() {} }),
@@ -348,6 +350,70 @@ teste("página: rodada descartada pelo professor (fase volta a 'pronto') solta a
   a.eval(`st.ex = ${EX_TELA}; st.fase = "tocando"; st.poll = 7; $("#tocar").disabled = true; $("#parar").disabled = false;`);
   await a.eval("consultar()");
   igual([a.eval("st.poll"), a.eval("emRodada()"), a.$("#tocar").disabled, a.$("#parar").disabled], [null, false, false, true]);
+});
+
+// Roda uma rodada de mentira no app.js de verdade: guarda cada desenho, cada movimento do cursor e cada bolinha acesa.
+async function rodadaDeMentira(nome, { click = "som", beats, resultado }) {
+  const reg = { desenhos: [], cursor: [], batidas: [], contagem: [] }, rotas = { "/api/tocar": { ok: true }, "/api/ouvir": { ok: true } };
+  const Partitura = { ...P, desenharPartitura(alvo, ex, op) {
+    const d = P.desenharPartitura(alvo, ex, op);
+    reg.desenhos.push(alvo.innerHTML);
+    return { ...d, moverCursor: b => reg.cursor.push(b) };
+  } };
+  const a = carregarApp(rotas, { Partitura });
+  a.$("#click").value = click;
+  a.eval(`st.ex = ${JSON.stringify(EX[nome])}; st.fase = "pronto"; var acesas = []; acenderBatida = b => acesas.push(b);`);
+  const passo = async status => { rotas["/api/status"] = status; await a.eval("consultar()"); a.eval("animar()"); };
+  const ler = () => ({ ...reg, batidas: a.eval("acesas.filter(b => b !== null)"), cursor: reg.cursor.filter(b => b !== null) });
+  return { a, passo, ler, reg,
+    async tocar() {
+      reg.desenhos.length = 0;
+      await a.eval('tocar("botao")');
+      for (const beat of beats) await passo({ fase: "tocando", beat, contagem_b: 4 });
+      const durante = JSON.parse(JSON.stringify(ler()));
+      if (resultado) await passo({ fase: "resultado", resultado });
+      return durante;
+    } };
+}
+const CORES = Object.entries(P.COR).filter(([k]) => k !== "normal").map(([, v]) => v);
+const pintada = svg => CORES.some(c => svg.includes(c)) || /class="(tocada|rotulo[^"]*|extra)"/.test(svg);
+
+teste("rodada com clique: sem cursor, sem cor e sem bolinhas da contagem ao fim; a correção aparece só no fim", async () => {
+  for (const nome of ["leitura", "ritmo", "escala_mj", "ode_trecho"]) {
+    const ex = EX[nome];
+    const marcas = ex.notas.map((n, i) => (i ? { status: "ok", classe: "bom", desvio_ms: 50 } : { status: "errada", tocada: "F#4" }));
+    const resultado = { aprovado: false, notas: { certas: 1, total: 2, erradas: 1, faltando: 0, extras: 0 }, observacoes: [], marcas, extras: [], tocadas: [] };
+    const r = await rodadaDeMentira(nome, { beats: [-3.9, -1.5, 0, 1.2, ex.duracao_b - 0.1, ex.duracao_b + 0.4], resultado });
+    const d = await r.tocar();
+    igual([d.cursor, d.batidas], [[], []], nome + ": cursor e bolinhas parados");
+    igual(d.desenhos.length, 1, nome + ": desenhada uma vez só, no começo");
+    ok(!pintada(d.desenhos[0]), nome + ": partitura preta durante a rodada");
+    ok(pintada(r.reg.desenhos[r.reg.desenhos.length - 1]), nome + ": correção no fim");
+  }
+});
+
+teste("Ouvir continua com cursor e bolinhas; metrônomo 'só visual' mantém só as bolinhas (são o clique)", async () => {
+  const o = await rodadaDeMentira("leitura", { beats: [] });
+  o.a.eval("redesenhar()");
+  await o.a.eval("ouvir()");
+  await o.passo({ fase: "ouvindo", beat: 1.5 });
+  igual([o.ler().cursor, o.ler().batidas], [[1.5], [1.5]], "Ouvir");
+  const v = await (await rodadaDeMentira("leitura", { click: "visual", beats: [0.5, 1.5] })).tocar();
+  igual([v.cursor, v.batidas], [[], [0.5, 1.5]], "só visual");
+});
+
+teste("partitura que não cabe na altura é reduzida inteira (até 60%); a que cabe não muda", () => {
+  const ex = EX.escala_mj_2oit, op = { modo: ex.modo, largura: 700 };
+  const altura = o => desenhar("escala_mj_2oit", o).d.altura * (o.tela || o.largura) / o.largura;
+  const cheia = altura(op);
+  igual(P.caberNaAltura(ex, op, cheia + 1), { largura: 700, tela: 700 }, "cabe: igual");
+  igual(P.caberNaAltura(ex, op, Infinity), { largura: 700, tela: 700 }, "sem limite: igual");
+  const alvo = cheia * 0.6, r = { ...op, ...P.caberNaAltura(ex, op, alvo) };
+  ok(r.largura > 700 && altura(r) <= alvo, `coube: ${Math.round(altura(r))} em ${Math.round(alvo)}`);
+  const { svg } = desenhar("escala_mj_2oit", r);
+  ok(svg.includes('width="700"'), "mesma largura na tela");
+  igual(cabecas(svg).length, ex.notas.length, "nenhuma nota perdida");
+  igual(P.caberNaAltura(ex, op, 10).largura, 700 / 0.6, "nunca menor que 60%");
 });
 
 // ---------------------------------------------------------------- execução

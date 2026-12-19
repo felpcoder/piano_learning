@@ -218,7 +218,7 @@ def explicacao(ex, modo):
         passos = ["Antes de valer, leia o ritmo e conte em voz alta (\"1 e 2 e\").",
                   "Bata o ritmo na perna uma vez, contando.",
                   "🔊 Ouvir (O) se quiser conferir como soa (não conta rodada).",
-                  "Espaço: ouça a contagem e toque junto com o cursor, sem parar para corrigir."]
+                  "Espaço: ouça a contagem e toque com o clique, contando, sem parar para corrigir."]
     elif modo in MODOS_TOCAR:
         o_que = (f"{'Técnica' if modo == 'tecnica' else 'Peça'}: {ex.get('titulo')}. Vale nota certa, tempo "
                  f"(♩ = {bpm:g}), mãos, articulação e volume — o mesmo exercício do terminal.") if bpm else \
@@ -228,12 +228,12 @@ def explicacao(ex, modo):
                   "🔊 Ouvir (O) para ouvir no andamento (não conta rodada).",
                   "Espaço: ouça a contagem e toque inteiro, sem parar para corrigir."]
     else:                                                   # leitura (notas + ritmo)
-        o_que = (f"Leitura: notas + ritmo (♩ = {bpm:g}). O metrônomo conta, o cursor anda e você toca junto. "
-                 "Vale nota certa e tempo certo.") if bpm else "Leitura: notas + ritmo."
+        o_que = (f"Leitura: notas + ritmo (♩ = {bpm:g}). O metrônomo conta e você toca com o clique. "
+                 "Vale nota certa e tempo certo; a correção aparece no fim.") if bpm else "Leitura: notas + ritmo."
         passos = ["Antes de valer, leia a partitura inteira: clave, armadura, compasso, nota mais aguda e mais grave.",
                   "Conte o ritmo em voz alta (\"1 e 2 e\") e bata na perna uma vez."]
         passos += [_PROVA] if prova else [_ENSAIO, "🔊 Ouvir (O) se quiser ouvir como soa (não conta rodada)."]
-        passos.append("Espaço: ouça a contagem e toque junto com o cursor, sem parar para corrigir.")
+        passos.append("Espaço: ouça a contagem e toque com o clique, contando, sem parar para corrigir.")
     if prova and modo != "leitura":
         passos = [p for p in passos if p != _ENSAIO and not p.startswith("🔊")] + [_PROVA]
     if conduta in CONDUTA_PASSOS:                         # o guia de conduta manda nos passos
@@ -1777,7 +1777,6 @@ class Handler(BaseHTTPRequestHandler):
                             g = E.grade
                             out["beat"] = round((E.ent.agora() - g["t0"]) / g["spb"], 3)
                             out["contagem_b"] = g.get("contagem_b")
-                            out["tocadas"] = _tocadas(E.ent.copiar_eventos(), g)
                         if E.prog:
                             out["prog"] = E.prog
                     if E.fase in ("resultado", "erro"):

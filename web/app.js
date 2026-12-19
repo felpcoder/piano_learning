@@ -225,7 +225,7 @@ function mostrarEstado(info) {
   const r = info.resultado;
   if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
   else { limparResultado(); redesenhar(); }
-  if (["contagem", "tocando", "avaliando"].includes(st.fase)) { st.spb = 60 / st.ex.bpm; st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
+  if (tocandoAgora()) { st.spb = 60 / st.ex.bpm; st.visual = $("#click").value === "visual"; marcarRodada(); st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
 }
 
 // ----------------------------------------------------------------- professor → página (sem F5)
@@ -359,18 +359,31 @@ function mostrarDicas(ex) {
   const linhas = (ex && ex.texto || []).map(t => String(t).trim()).filter(t => t && !/^(MD|ME) (notas|dedos):/.test(t));
   $("#dicas-ex").innerHTML = linhas.map(esc).join("<br>");
 }
+const comTempo = ex => !!ex && ex.modo !== "notas" && ex.modo !== "teoria";     // exercício com clique
 function redesenhar(op = {}) {
   if (!st.ex) return;
   if (st.ex.modo === "teoria") {
     st.desenho = P.desenharTeoria($("#partitura"), st.ex, op);
     return;
   }
-  st.desenho = P.desenharPartitura($("#partitura"), st.ex, { modo: st.ex.modo, largura: Math.max(600, $("#partitura").clientWidth - 4), ...op });
+  const o = { modo: st.ex.modo, largura: Math.max(600, $("#partitura").clientWidth - 4), ...op };
+  // antes e durante a rodada com clique a partitura cabe inteira na tela (nada rola enquanto ele toca); a
+  // correção volta ao tamanho normal
+  if (comTempo(st.ex) && !op.marcas) Object.assign(o, P.caberNaAltura(st.ex, o, alturaLivre()));
+  st.desenho = P.desenharPartitura($("#partitura"), st.ex, o);
+}
+// altura que sobra para a partitura com a caixa dela no topo da janela e o cartão recolhido (como fica na rodada)
+function alturaLivre() {
+  const a = $("#partitura").getBoundingClientRect(), b = $(".partitura-box").getBoundingClientRect();
+  if (!a || !b) return Infinity;
+  const cartao = [...document.querySelectorAll("#explica-ex details")].reduce((s, d) => s + d.getBoundingClientRect().height, 0);
+  return window.innerHeight - (a.top - b.top - cartao) - 20;
 }
 function montarBatidas() {
   const b = $("#batidas");
   if (!st.ex || st.ex.modo === "notas" || st.ex.modo === "teoria") { b.innerHTML = ""; return; }
   const n = Math.round(P.temposPorCompasso(st.ex.compasso));
+  b.classList.toggle("visual", $("#click").value === "visual");    // "só visual": as bolinhas são o clique
   b.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i === 0 ? "forte" : ""}"></span>`).join("");
 }
 function acenderBatida(beat) {
@@ -398,8 +411,13 @@ async function tocar(via) {
   const semTempo = st.ex.modo === "notas" || st.ex.modo === "teoria";
   st.fase = semTempo ? "tocando" : "contagem";
   st.prog = ""; st.ultimoBeat = null;
+  st.visual = !semTempo && $("#click").value === "visual";
   limparResultado();
+  montarBatidas();
+  marcarRodada();
   redesenhar({ atual: semTempo ? 0 : undefined });
+  const caixa = $(".partitura-box").getBoundingClientRect();
+  if (!semTempo && caixa && caixa.bottom > window.innerHeight) $(".partitura-box").scrollIntoView({ block: "start" });
   $("#tocar").disabled = true; $("#nova").disabled = true; $("#ouvir").disabled = true; $("#parar").disabled = false;
   $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
   $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar."
@@ -440,7 +458,6 @@ async function consultar() {
   }
   st.fase = s.fase;
   if (s.beat !== undefined) { st.ultimoBeat = s.beat; st.ultimoT = performance.now(); }
-  if (s.tocadas && st.desenho && st.ex.modo !== "notas" && st.ex.modo !== "teoria") st.desenho.aoVivo(s.tocadas);
   if (s.prog) {
     const chave = JSON.stringify(s.prog);
     if (chave !== st.prog) { st.prog = chave; redesenhar({ marcas: s.prog.marcas, atual: s.prog.idx, grupo: s.prog.grupo, ultimo: s.prog.ultimo }); }
@@ -484,12 +501,12 @@ function animar() {
       const n = Math.round(bpc);
       const k = ((Math.floor(b + 1e-6) % n) + n) % n + 1;
       $("#contagem-grande").textContent = k;
-      st.desenho.moverCursor(null);
-    } else {
-      $("#contagem-grande").textContent = "";
-      st.desenho.moverCursor(b <= (st.ex.duracao_b || 0) + 0.25 ? b : null);
-    }
-    acenderBatida(b);
+    } else $("#contagem-grande").textContent = "";
+    // Rodada valendo: a partitura fica parada e limpa, e o tempo vem só do som do clique (pedido do aluno,
+    // 2026-12-19: ele seguia a tela em vez de contar). O cursor e as bolinhas andam só no Ouvir; no metrônomo
+    // "só visual" as bolinhas são o clique e continuam.
+    if (st.ouvindo) st.desenho.moverCursor(b >= 0 && b <= (st.ex.duracao_b || 0) + 0.25 ? b : null);
+    if (st.ouvindo || st.visual) acenderBatida(b);
   }
   requestAnimationFrame(animar);
 }
@@ -1108,8 +1125,8 @@ $("#prof-abrir").addEventListener("click", () => recolherProfessor(false));
 if (localStorage.getItem("prof_recolhido") === "1") recolherProfessor(true);
 atualizarSino(); montarRapidas();
 // durante a rodada: o cartão recolhe (fica selo + lembretes) e o sino espera
+function marcarRodada() { document.body.classList.toggle("em-rodada", tocandoAgora()); }
 setInterval(() => {
-  const r = tocandoAgora();
-  document.body.classList.toggle("em-rodada", r);
-  if (!r && cv.somPendente) { cv.somPendente = false; sino(); }
+  marcarRodada();
+  if (!tocandoAgora() && cv.somPendente) { cv.somPendente = false; sino(); }
 }, 250);
