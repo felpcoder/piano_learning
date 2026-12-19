@@ -70,6 +70,25 @@ function unidadeBatida(c) {
   return (d === 8 && n % 3 === 0) ? 1.5 : 4 / d;
 }
 
+function unidadeClique(c) {          // tempos entre dois cliques (igual a unidade_clique em scripts/teoria.py)
+  const [n, d] = c.split("/").map(Number);
+  return d !== 8 ? 1 : n % 3 === 0 && n > 3 ? 1.5 : 0.5;
+}
+
+// ----------------------------------------------------------------- contagem de entrada
+// Partes de um compasso contado em voz alta: número em cada clique e, se o exercício tiver nota ou pausa começando no
+// meio do tempo (colcheias), "e" no meio entre dois cliques. [{t: "1", b: 0}, {t: "e", b: 0.5}, …]
+function partesDaContagem(ex) {
+  const uc = unidadeClique(ex.compasso), n = Math.round(temposPorCompasso(ex.compasso) / uc), anac = ex.anacruse || 0;
+  const noMeio = b => { const r = (((b - anac) % uc) + uc) % uc; return Math.abs(r - uc / 2) < 1e-3; };
+  const comE = uc === 1 && montarCompassos(ex).compassos.some(c => c.itens.some(it => noMeio(it.b)));
+  return Array.from({ length: n }, (_, i) => [{ t: String(i + 1), b: i * uc }].concat(comE ? [{ t: "e", b: (i + 0.5) * uc }] : [])).flat();
+}
+function parteAcesa(partes, ex, beat) {          // índice da parte que vale no tempo `beat` (negativo = antes da música)
+  const bpc = temposPorCompasso(ex.compasso), pos = (((beat - (ex.anacruse || 0) + 1e-6) % bpc) + bpc) % bpc;
+  return partes.reduce((k, p, i) => (p.b <= pos ? i : k), 0);
+}
+
 // ----------------------------------------------------------------- estrutura (compassos, itens, pausas)
 function montarCompassos(ex) {
   const bpc = temposPorCompasso(ex.compasso);
@@ -717,4 +736,4 @@ function desenharTeoria(alvo, ex, op = {}) {
   return { moverCursor() {} };
 }
 
-window.Partitura = { desenharPartitura, caberNaAltura, desenharTeoria, tecladoSvg, nomePt, nomeDeMidi, temposPorCompasso, COR };
+window.Partitura = { desenharPartitura, caberNaAltura, partesDaContagem, parteAcesa, desenharTeoria, tecladoSvg, nomePt, nomeDeMidi, temposPorCompasso, COR };

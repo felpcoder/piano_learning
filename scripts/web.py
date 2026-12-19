@@ -606,16 +606,19 @@ def _ver_descarte(eventos):
         raise RodadaDescartada
 
 
-def _rodada_tempo(ex, modo, click, contagem):
+CONTAGEM_COMPASSOS = 1        # na página a contagem de entrada é sempre de 1 compasso (pedido do aluno, 2026-12-19)
+
+
+def _rodada_tempo(ex, modo, click):
     from midi_io import Clique
     bpm = ex["bpm"]
     if E.simular:
-        eventos, grade = _simular_tempo(ex, contagem)
+        eventos, grade = _simular_tempo(ex)
     else:
         clique = Clique(click, E.cfg.get("porta_saida"))
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                eventos, grade = P.capturar_exercicio(E.ent, ex, clique, bpm, contagem, False, E.cfg,
+                eventos, grade = P.capturar_exercicio(E.ent, ex, clique, bpm, CONTAGEM_COMPASSOS, False, E.cfg,
                                                       parar=lambda: E.parar, ao_iniciar=_set_grade)
         finally:
             clique.fechar()
@@ -653,7 +656,7 @@ def _tocadas(eventos, grade):
             for e in eventos if e["tipo"] == "on" and e.get("canal") != 9]
 
 
-def _simular_tempo(ex, contagem):
+def _simular_tempo(ex):
     from simular import simular
     bpc = P.tempos_por_compasso(ex["compasso"])
     spb = 60.0 / ex["bpm"]
@@ -671,11 +674,13 @@ def _simular_tempo(ex, contagem):
         ev, gr = simular(ex, bpm_real=ex["bpm"], jitter_ms=E.rng.choice([12, 30, 70]), com_grade=True,
                          semente=E.rng.randrange(10 ** 6), erradas=erradas)
     agora = E.ent.agora()
-    t0 = agora + 0.4 + contagem * bpc * spb
+    anac = ex.get("anacruse") or 0.0                  # como em piano.capturar_exercicio: completa o compasso da anacruse
+    n_cont = CONTAGEM_COMPASSOS * bpc + ((bpc - anac) % bpc if anac else 0.0)
+    t0 = agora + 0.4 + n_cont * spb
     desloc = t0 - gr["t0"]
     for e in ev:
         e["t"] += desloc
-    gr = dict(gr, t0=t0, contagem_b=contagem * bpc, clique="simulado")
+    gr = dict(gr, t0=t0, contagem_b=n_cont, clique="simulado")
     E.ent.zerar()
     E.ent.agendar(ev)
     _set_grade(gr)
@@ -1052,7 +1057,7 @@ def _ouvir(click):
         E.fase = E.fase_antes or "pronto"
 
 
-def _executar(click, contagem):
+def _executar(click):
     ex, modo = E.ex, E.modo
     E.hub.marcar("exercicio_inicio", rotulo=ex.get("titulo"), origem="página", modo=modo,
                  plano=E.plano["def"].get("id") if E.plano else None)
@@ -1062,7 +1067,7 @@ def _executar(click, contagem):
         elif modo == "teoria":
             res, rodada = _rodada_teoria(ex)
         else:
-            res, rodada = _rodada_tempo(ex, modo, click, contagem)
+            res, rodada = _rodada_tempo(ex, modo, click)
         if E.plano and ex.get("conduta") == "a_frio":          # um teste a frio não é aquecimento do próximo
             E.plano["janelas_frio"].append((E.rodada_perf0, time.perf_counter()))
         rodada["params"] = dict(E.params)
@@ -1752,7 +1757,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({
                     "piano": E.ent.nome if E.ent else None, "erro_piano": E.erro_piano, "simulado": E.simular,
                     "click_padrao": E.cfg.get("click_padrao", "som"),
-                    "contagem_padrao": E.cfg.get("contagem_padrao", 1),
                     "faixas": {k: [v[0], nome_pt(ler_nota(v[1]).midi), nome_pt(ler_nota(v[2]).midi)]
                                for k, v in P.FAIXAS.items()},
                     "niveis": {k: v[0] for k, v in NIVEIS_RITMO.items()},
@@ -1893,7 +1897,6 @@ class Handler(BaseHTTPRequestHandler):
                 click = par.get("click") or E.cfg.get("click_padrao", "som")
                 if click == "nenhum":
                     click = "visual"
-                contagem = int(par.get("contagem") or E.cfg.get("contagem_padrao", 1))
                 if E.plano and E.plano.pop("espera_aluno", False):     # aberto pelo professor: conta daqui
                     agora = time.time()
                     E.plano["t0"] = agora
@@ -1904,7 +1907,7 @@ class Handler(BaseHTTPRequestHandler):
                     E.parar, E.resultado, E.prog, E.grade = False, None, None, None
                     E.descartar, E.rodada_perf0, E.rodada_seq0 = False, time.perf_counter(), E.hub.seq
                     E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
-                threading.Thread(target=_executar, args=(click, contagem), daemon=True).start()
+                threading.Thread(target=_executar, args=(click,), daemon=True).start()
                 return self._json({"ok": True})
             if u.path == "/api/professor/abrir":
                 out, ocupado = professor_abrir(par)

@@ -25,7 +25,7 @@ function aviso(msg, erro = false, ms = 4000) {
 }
 
 // ----------------------------------------------------------------- preferências
-const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "juntas", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click", "contagem",
+const CAMPOS = ["modo", "faixa", "de", "ate", "acidentes", "juntas", "nivel", "saltos", "compasso", "compassos", "n", "bpm", "click",
   "t_tipo", "t_tom", "t_modo", "t_maos", "t_oitavas", "t_figura", "t_art", "t_din", "t_mov", "t_prog", "t_estilo", "p_nome", "p_comp",
   "q_passo", "q_intervalo", "q_triade", "q_escala", "q_qual", "q_inv", "q_n"];
 const valor = e => (e.type === "checkbox" ? e.checked : e.value);
@@ -199,7 +199,6 @@ async function iniciar() {
   const nv = $("#nivel");
   Object.entries(st.info.niveis).forEach(([k, v]) => nv.add(new Option(`${k} · ${v}`, k)));
   $("#click").value = st.info.click_padrao === "nenhum" ? "som" : st.info.click_padrao;
-  $("#contagem").value = String(st.info.contagem_padrao || 1);
   await carregarPecas();
   carregarPrefs();
   ajustarCampos();
@@ -225,7 +224,7 @@ function mostrarEstado(info) {
   const r = info.resultado;
   if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
   else { limparResultado(); redesenhar(); }
-  if (tocandoAgora()) { st.spb = 60 / st.ex.bpm; st.visual = $("#click").value === "visual"; marcarRodada(); st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
+  if (tocandoAgora()) { st.spb = 60 / st.ex.bpm; st.visual = $("#click").value === "visual"; st.contagemB = Infinity; if (comTempo(st.ex)) montarContagem(); marcarRodada(); st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
 }
 
 // ----------------------------------------------------------------- professor → página (sem F5)
@@ -287,7 +286,7 @@ function comandoTecnica() {
 }
 function parametros() {
   const m = $("#modo").value;
-  const tempo = { bpm: $("#bpm").value, click: $("#click").value, contagem: $("#contagem").value };
+  const tempo = { bpm: $("#bpm").value, click: $("#click").value };
   if (m === "tecnica") return { modo: m, comando: comandoTecnica(), ...tempo };
   if (m === "teoria") {
     const tipos = ["passo", "intervalo", "triade", "escala"].filter(t => $("#q_" + t).checked);
@@ -381,7 +380,8 @@ function alturaLivre() {
 }
 function montarBatidas() {
   const b = $("#batidas");
-  if (!st.ex || st.ex.modo === "notas" || st.ex.modo === "teoria") { b.innerHTML = ""; return; }
+  $(".faixa-tempo").hidden = !comTempo(st.ex);
+  if (!comTempo(st.ex)) { b.innerHTML = ""; return; }
   const n = Math.round(P.temposPorCompasso(st.ex.compasso));
   b.classList.toggle("visual", $("#click").value === "visual");    // "só visual": as bolinhas são o clique
   b.innerHTML = Array.from({ length: n }, (_, i) => `<span class="${i === 0 ? "forte" : ""}"></span>`).join("");
@@ -393,6 +393,20 @@ function acenderBatida(beat) {
   for (let i = 0; i < n; i++) spans[i].classList.toggle("ligada", i === k);
 }
 
+// Contagem de entrada: o compasso inteiro em linha ("1 e 2 e 3 e 4 e"), uma parte acesa de cada vez. `beat` vem da
+// grade do clique (servidor): < 0 = contando; null = ainda não começou; ≥ 0 = a música começou e a contagem some.
+function montarContagem() {
+  st.partes = P.partesDaContagem(st.ex);
+  $("#contagem-grande").innerHTML = st.partes.map(p => `<span class="${p.t === "e" ? "e" : "num"}">${p.t}</span>`).join("");
+}
+function mostrarContagem(beat, contando = beat === null || beat < 0) {
+  $("#contagem-grande").hidden = !contando;
+  $(".faixa-tempo").classList.toggle("contando", contando);
+  if (!contando) return;
+  const k = beat === null || beat < -st.contagemB - 1e-6 ? -1 : P.parteAcesa(st.partes, st.ex, beat);
+  [...$("#contagem-grande").children].forEach((s, i) => s.classList.toggle("ligada", i === k));
+}
+
 // ----------------------------------------------------------------- tocar
 // via: "botao" (clique em Tocar) ou "tecla" (Espaço, Enter ou Lá0). Com a aula gravando e o plano já terminado, o
 // servidor recusa a tecla ("Aguarde o próximo exercício do professor"); o botão continua valendo.
@@ -402,7 +416,7 @@ async function tocar(via) {
   st.ocupado = true;
   salvarPrefs();
   try {
-    await api("/api/tocar", { click: $("#click").value, contagem: $("#contagem").value, via });
+    await api("/api/tocar", { click: $("#click").value, via });
     if (st.plano && st.plano.esperando_aluno) {      // aberto pelo professor: o relógio começa agora
       st.plano.esperando_aluno = false; st.plano.decorrido_s = 0; st.planoT = performance.now();
     }
@@ -414,6 +428,8 @@ async function tocar(via) {
   st.visual = !semTempo && $("#click").value === "visual";
   limparResultado();
   montarBatidas();
+  st.contagemB = Infinity;
+  if (!semTempo) { montarContagem(); mostrarContagem(null); }
   marcarRodada();
   redesenhar({ atual: semTempo ? 0 : undefined });
   const caixa = $(".partitura-box").getBoundingClientRect();
@@ -457,6 +473,7 @@ async function consultar() {
     return;
   }
   st.fase = s.fase;
+  if (s.contagem_b != null) st.contagemB = s.contagem_b;
   if (s.beat !== undefined) { st.ultimoBeat = s.beat; st.ultimoT = performance.now(); }
   if (s.prog) {
     const chave = JSON.stringify(s.prog);
@@ -465,14 +482,14 @@ async function consultar() {
   if (s.fase === "avaliando") $("#resultado").textContent = "Avaliando…";
   if (s.fase === "pronto" || s.fase === "ocioso") {      // o professor trocou uma rodada avulsa ainda sem notas
     clearInterval(st.poll); st.poll = null; st.ultimoBeat = null;
-    $("#contagem-grande").textContent = ""; acenderBatida(null); limparResultado();
+    mostrarContagem(null, false); acenderBatida(null); limparResultado();
     $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
     return;
   }
   if (s.fase === "resultado" || s.fase === "erro") {
     clearInterval(st.poll); st.poll = null;
     st.ultimoBeat = null;
-    $("#contagem-grande").textContent = "";
+    mostrarContagem(null, false);
     acenderBatida(null);
     $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
     if (s.fase === "erro") { aviso("Erro: " + (s.resultado && s.resultado.erro), true, 10000); return; }
@@ -496,12 +513,7 @@ function animar() {
   if (!st.poll) { if (st.desenho) st.desenho.moverCursor(null); return; }
   if (st.ultimoBeat !== null && (st.ex.modo !== "notas" || st.ouvindo)) {
     const b = st.ultimoBeat + (performance.now() - st.ultimoT) / 1000 / st.spb;
-    const bpc = P.temposPorCompasso(st.ex.compasso);
-    if (b < 0) {
-      const n = Math.round(bpc);
-      const k = ((Math.floor(b + 1e-6) % n) + n) % n + 1;
-      $("#contagem-grande").textContent = k;
-    } else $("#contagem-grande").textContent = "";
+    if (!st.ouvindo) mostrarContagem(b);
     // Rodada valendo: a partitura fica parada e limpa, e o tempo vem só do som do clique (pedido do aluno,
     // 2026-12-19: ele seguia a tela em vez de contar). O cursor e as bolinhas andam só no Ouvir; no metrônomo
     // "só visual" as bolinhas são o clique e continuam.

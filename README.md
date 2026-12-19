@@ -11,7 +11,8 @@ A página abre sozinha, desenha a partitura e mostra a avaliação. Ela só exis
 sozinho quando você termina (a página avisa "O professor já recebeu o resultado"); fora delas, diga "pronto".
 
 ## Página de leitura (`./piano web`)
-- **Leitura: notas + ritmo.** Uma partitura nova a cada rodada. O metrônomo conta e você toca com o clique. Enquanto
+- **Leitura: notas + ritmo.** Uma partitura nova a cada rodada. O metrônomo conta 1 compasso (na tela,
+  "1 e 2 e 3 e 4 e" quando há colcheias; senão, só os números) e você toca com o clique. Enquanto
   você toca, a partitura fica parada e sem cor (desde 2026-12-19; antes havia um cursor): o tempo vem só do som. Vale
   também para ritmo, técnica e peça. Se a partitura não couber na tela, ela aparece menor. No fim, cada nota fica colorida: verde no tempo, amarela/laranja fora do tempo, vermelha errada,
   cinza faltou. Embaixo de cada nota aparece quantos ms ela ficou longe do clique; notas a mais aparecem com ✕.

@@ -767,11 +767,11 @@ def t_pagina_erros_claros_sem_traceback():
 
 
 @_ctx.contextmanager
-def _pagina_simulada(porta):
+def _pagina_simulada(porta, cfg=None):
     import aula as A
     import web as W
     with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()):
-        srv, url = W.criar_servidor({"click_padrao": "visual", "contagem_padrao": 1}, porta=porta, simular=True)
+        srv, url = W.criar_servidor({"click_padrao": "visual", "contagem_padrao": 1, **(cfg or {})}, porta=porta, simular=True)
         url = url.rstrip("/")
         _th.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
         try:
@@ -872,6 +872,31 @@ def t_pagina_nao_manda_seguir_o_cursor():
         tocando = [s for s in vistos if s["fase"] == "tocando"]
         assert tocando and all("beat" in s and "tocadas" not in s and "resultado" not in s for s in tocando), tocando[:2]
         assert vistos[-1]["resultado"]["marcas"]
+
+
+@teste
+def t_pagina_contagem_sempre_de_1_compasso():
+    """Pedido de 2026-12-19: 1 compasso, mesmo com 2 na configuração ou vindo de uma página antiga aberta."""
+    import web as W
+    with _pagina_simulada(18779, {"contagem_padrao": 2}) as (P, url, req):
+        assert "contagem_padrao" not in req("/api/info")
+        for comp, bpc in (("4/4", 4), ("3/4", 3), ("2/4", 2)):
+            req("/api/novo", {"modo": "ritmo", "nivel": 1, "compasso": comp, "compassos": 1, "bpm": 240, "contagem": 2})
+            assert req("/api/simular/proxima", {"jitter_ms": 5})["ok"] and req("/api/tocar", {"contagem": 2}).get("ok")
+            assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 15)
+            d = _json.loads((P.RAIZ / req("/api/status")["resultado"]["arquivo"]).read_text(encoding="utf-8"))
+            assert d["grade"]["contagem_b"] == bpc, (comp, d["grade"])
+        # com o piano de verdade, a captura recebe a mesma contagem
+        visto, original = [], P.capturar_exercicio
+        P.capturar_exercicio = lambda ent, ex, clique, bpm, contagem, *a, **k: visto.append(contagem) or 1 / 0
+        W.E.simular = False
+        try:
+            W._rodada_tempo(W.E.ex, W.E.modo, "visual")
+        except ZeroDivisionError:
+            pass
+        finally:
+            P.capturar_exercicio, W.E.simular = original, True
+        assert visto == [1], visto
 
 
 @teste

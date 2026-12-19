@@ -82,6 +82,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   continuam. Partitura que não cabe na altura da tela é reduzida (até 60%) em vez de rolar.
   **Comparar com cuidado**: até a aula 3 (2026-12-19, inclusive) havia cursor; desvios de antes e de depois não são
   diretamente comparáveis (uma piora logo depois da mudança não é regressão do aluno).
+- **Contagem de entrada na página = sempre 1 compasso** (desde **2026-12-19**; sem seletor, e o servidor ignora outro
+  valor; `contagem_padrao` do `config.json` só vale no terminal). Aparece em linha, acendendo com o clique: `1 e 2 e 3 e
+  4 e`; o "e" só entra se o exercício tiver nota ou pausa começando no meio do tempo (compasso composto: só números). O
+  som é só nos números, e a linha some quando a música começa. As rodadas das aulas 1 e 2 tiveram 2 compassos de
+  contagem; as da aula 3, 1.
 - **Gravação da aula inteira** (vive dentro da página; detalhes em `processo-aula.md`):
   iniciar — `./piano web --aula` (em segundo plano, já grava) ou `./piano aula iniciar` com a página aberta;
   **uma página só**: `./piano web` com outra página viva não abre a 2ª nem toca no piano — com `--aula` liga a

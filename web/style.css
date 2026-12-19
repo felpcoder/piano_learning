@@ -46,13 +46,18 @@ svg.partitura .rotulo.nome { fill: #2b7a3d; font-weight: 600; }
 svg.partitura .cursor { stroke: var(--azul); stroke-width: 2; opacity: .55; }
 svg.partitura .tocada { fill: var(--azul); opacity: .45; }
 
-.batidas { display: flex; gap: 8px; height: 18px; margin: 2px 0 8px; }
+/* faixa de altura fixa: as bolinhas e a contagem usam o mesmo lugar, e a partitura não se mexe quando a contagem some */
+.faixa-tempo { position: relative; height: 54px; margin: 2px 0 4px; }
+.batidas { display: flex; gap: 8px; height: 100%; align-items: center; }
 .batidas span { width: 16px; height: 16px; border-radius: 50%; background: #e3e1db; transition: background .06s; }
 .batidas span.forte { width: 18px; height: 18px; }
-body.em-rodada .batidas:not(.visual) { visibility: hidden; }     /* rodada valendo: o tempo vem só do som */
+body.em-rodada .batidas:not(.visual), .faixa-tempo.contando .batidas { visibility: hidden; }     /* rodada valendo: o tempo vem só do som */
 .batidas span.ligada { background: var(--azul); }
 .batidas span.ligada.forte { background: var(--laranja); }
-.contagem-grande { position: absolute; right: 22px; top: 10px; font: 700 54px/1 Georgia, serif; color: var(--laranja); }
+.contagem-grande { position: absolute; left: 2px; top: 0; display: flex; align-items: baseline; gap: 16px; font: 700 46px/54px Georgia, serif; color: #cbc7bd; }
+.contagem-grande[hidden] { display: none; }
+.contagem-grande .e { font-size: 26px; }
+.contagem-grande .ligada { color: var(--laranja); }
 
 .legenda { font-size: 12px; color: var(--suave); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }

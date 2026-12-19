@@ -321,7 +321,7 @@ function carregarApp(rotas, op = {}) {
   c.Partitura = op.Partitura || P;
   vm.createContext(c);
   vm.runInContext(fs.readFileSync(path.join(__dirname, "app.js"), "utf8"), c);
-  return { $, pedidos, tecla: k => ouvDoc.keydown({ key: k, target: { matches: () => false }, preventDefault() {} }),
+  return { $, pedidos, elemento, tecla: k => ouvDoc.keydown({ key: k, target: { matches: () => false }, preventDefault() {} }),
     eval: cod => vm.runInContext(cod, c), espera: () => new Promise(r => setTimeout(r, 20)) };
 }
 const EX_TELA = '{ titulo: "t", modo: "teoria", bpm: 60, compasso: "4/4", notas: [], perguntas: [] }';
@@ -400,6 +400,55 @@ teste("Ouvir continua com cursor e bolinhas; metrônomo 'só visual' mantém só
   igual([o.ler().cursor, o.ler().batidas], [[1.5], [1.5]], "Ouvir");
   const v = await (await rodadaDeMentira("leitura", { click: "visual", beats: [0.5, 1.5] })).tocar();
   igual([v.cursor, v.batidas], [[], [0.5, 1.5]], "só visual");
+});
+
+// ---------------------------------------------------------------- contagem de entrada
+const seq = (compasso, ...ds) => {              // ["1", "r.5"…] → notas em sequência (r = pausa)
+  let b = 0; const notas = [];
+  ds.forEach(d => { const pausa = String(d)[0] === "r", v = Number(String(d).replace("r", "")); if (!pausa) notas.push({ b, d: v, p: 60, nome: "C4" }); b += v; });
+  return { compasso, notas, duracao_b: b, clave: "sol" };
+};
+const contar = ex => P.partesDaContagem(ex).map(p => p.t).join(" ");
+teste("contagem: 'e' só com nota ou pausa no meio do tempo; 4/4, 3/4 e 2/4", () => {
+  igual(contar(seq("4/4", .5, .5, 1, 2)), "1 e 2 e 3 e 4 e");
+  igual(contar(seq("3/4", 1, .5, .5, 1)), "1 e 2 e 3 e");
+  igual(contar(seq("2/4", 1.5, .5)), "1 e 2 e", "semínima pontuada + colcheia");
+  igual(contar(seq("4/4", .5, "r.5", 1, 2)), "1 e 2 e 3 e 4 e", "pausa no meio do tempo");
+  igual([contar(seq("4/4", 1, 1, 2)), contar(seq("3/4", 2, "r1")), contar(seq("2/4", 2))], ["1 2 3 4", "1 2 3", "1 2"], "sem colcheias");
+  igual([contar(EX.escala_me), contar(EX.din_pf)], ["1 e 2 e 3 e 4 e", "1 2 3 4"], "escala em colcheias × pentacorde em semínimas");
+  igual(P.partesDaContagem(seq("2/4", .5, .5, 1)).map(p => p.b), [0, .5, 1, 1.5], "'e' exatamente no meio de dois cliques");
+  const anac = { ...seq("3/4", 1, 1, 1, 1), anacruse: 1 };
+  igual([-5, -3, -2, -1].map(b => P.partesDaContagem(anac)[P.parteAcesa(P.partesDaContagem(anac), anac, b)].t), ["1", "3", "1", "2"], "com anacruse a música entra no 3");
+});
+
+teste("contagem na tela: acende no relógio do clique, nada aceso antes do 1, some quando a música começa", async () => {
+  const status = {}, a = carregarApp({ "/api/tocar": { ok: true }, "/api/status": status });
+  a.eval(`st.ex = ${JSON.stringify(EX.escala_me)}; st.fase = "pronto"; st.ex.bpm = 60;`);
+  await a.eval('tocar("botao")');
+  const alvo = a.$("#contagem-grande");
+  ok(!alvo.hidden && /class="num">1<.*class="e">e<.*class="num">4<.*class="e">e</.test(alvo.innerHTML), "compasso inteiro em linha");
+  alvo.children = Array.from({ length: 8 }, a.elemento);
+  const aceso = async beat => {
+    Object.assign(status, { fase: "tocando", beat, contagem_b: 4 });
+    await a.eval("consultar()"); a.eval("animar()");
+    return alvo.hidden ? "sumiu" : alvo.children.map((e, i) => (e.classList.contains("ligada") ? i : "")).join("");
+  };
+  const vistos = [];
+  for (const b of [-4.4, -4, -3.51, -3.5, -3, -0.5, -0.01, 0, 1.5]) vistos.push(await aceso(b));
+  igual(vistos, ["", "0", "0", "1", "2", "7", "7", "sumiu", "sumiu"]);
+});
+
+teste("contagem: a preferência antiga de 2 compassos é ignorada e sai do navegador", async () => {
+  const guardado = { "piano-prefs": JSON.stringify({ contagem: "2", bpm: "72" }) };
+  const a = carregarApp({ "/api/tocar": { ok: true }, "/api/novo": { ex: EX.leitura } },
+    { localStorage: { getItem: k => guardado[k] ?? null, setItem: (k, v) => (guardado[k] = v) } });
+  a.eval(`carregarPrefs(); $("#modo").value = "leitura"; st.ex = ${JSON.stringify(EX.leitura)}; st.fase = "pronto";`);
+  igual(a.$("#bpm").value, "72", "as outras preferências continuam");
+  await a.eval("nova()"); await a.eval('tocar("botao")');
+  const corpos = a.pedidos.filter(p => ["/api/novo", "/api/tocar"].includes(p.rota)).map(p => p.corpo);
+  ok(corpos.length === 2 && corpos.every(c => !("contagem" in c)), "nada de contagem no pedido: " + JSON.stringify(corpos));
+  ok(!("contagem" in JSON.parse(guardado["piano-prefs"])), "a preferência antiga some no próximo salvar");
+  ok(!/id="contagem"/.test(fs.readFileSync(path.join(__dirname, "index.html"), "utf8")), "sem o seletor");
 });
 
 teste("partitura que não cabe na altura é reduzida inteira (até 60%); a que cabe não muda", () => {
