@@ -1,0 +1,383 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:47:44",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-lightly-row",
+ "titulo": "Lightly Row, c.1–4",
+ "aula": "aula 3 - 20261219",
+ "habilidade": null,
+ "comentario": "Música nova. A primeira etapa é à primeira vista: só olhe, não toque antes.",
+ "aceite": [
+  "Melodia à primeira vista (♩=60): 1 de 1 rodadas aprovadas",
+  "Mão esquerda (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Mãos juntas (♩=50): 1 aprovadas (até 5 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:41:02",
+ "duracao_s": 379,
+ "estimado_s": 154,
+ "degrau": null,
+ "conduta": {
+  "tipo": "primeira_vista",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Melodia à primeira vista (♩=60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/024149_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 1,
+     "notas_total": 13,
+     "erros": 12,
+     "pct_bom": 84.6,
+     "duracao_pct": 90.9,
+     "desvio_medio_ms": 46.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia",
+       "compassos": "1-4"
+      },
+      "conduta": "primeira_vista",
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 24,
+   "estimado_s": 29,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/024254_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 14.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 4 tempos inteiros"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 65,
+   "estimado_s": 59,
+   "estimado_modelo_s": 42
+  },
+  {
+   "titulo": "Mãos juntas (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 5,
+    "aprovadas": 0,
+    "alvo": 5,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024523_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 13,
+     "notas_total": 17,
+     "erros": 4,
+     "pct_bom": 35.3,
+     "duracao_pct": 85.7,
+     "desvio_medio_ms": 89.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a nota da esquerda antes do compasso virar"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024556_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 16,
+     "notas_total": 17,
+     "erros": 1,
+     "pct_bom": 88.2,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 49.6,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a nota da esquerda antes do compasso virar"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024629_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 16,
+     "notas_total": 17,
+     "erros": 1,
+     "pct_bom": 88.2,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 53.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a nota da esquerda antes do compasso virar"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024706_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 1,
+     "pct_bom": 100.0,
+     "duracao_pct": 94.1,
+     "desvio_medio_ms": 24.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a nota da esquerda antes do compasso virar"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024744_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 16,
+     "notas_total": 17,
+     "erros": 1,
+     "pct_bom": 88.2,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Olhe a nota da esquerda antes do compasso virar"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 290,
+   "estimado_s": 66,
+   "estimado_modelo_s": 47
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 5,
+    "aprovadas": 0,
+    "alvo": 5,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Melodia à primeira vista (♩=60), Mãos juntas (♩=50)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 7,
+  "aprovadas": 1,
+  "pct_aprovadas": 14,
+  "pct_notas_certas": 81.4,
+  "desvio_medio_ms": 45.0,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

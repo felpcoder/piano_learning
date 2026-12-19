@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-19-tom-semitom",
+  "titulo": "Tom e semitom no teclado",
+  "habilidade": "TEO-01",
+  "degrau": "D1",
+  "comentario": "Assunto novo, curto e sem clique. Você lê a pergunta e responde tocando.",
+  "etapas": [
+    {"titulo": "Para entender: 10 perguntas",
+     "exercicio": {"modo": "teoria", "tipos": "passo", "n": 10}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Semitom = tecla vizinha", "Tom = pula uma tecla"],
+     "teoria": "**Semitom** é a distância até a tecla imediatamente vizinha, contando as pretas.\n- Dó → Dó♯\n- Mi → Fá e Si → Dó: não há preta entre elas, então duas brancas já são um semitom\n**Tom** são dois semitons: pula exatamente uma tecla.\n- Dó → Ré (pula o Dó♯)\n- Mi → Fá♯ (pula o Fá)",
+     "comentario": "Sem pressa nesta. Errou, a pergunta fica até acertar."},
+    {"titulo": "Valendo: 20 perguntas",
+     "exercicio": {"modo": "teoria", "tipos": "passo", "n": 20}, "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 2,
+     "lembretes": ["Mi–Fá e Si–Dó são semitom"],
+     "comentario": "Alvo: 90% certas de primeira, até 4 s por resposta."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

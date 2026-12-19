@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-19-sol-me",
+  "titulo": "Sol maior, mão esquerda",
+  "habilidade": "ESC-02",
+  "degrau": "D1",
+  "comentario": "Como combinamos: primeiro 1 clique por nota, depois a mesma velocidade em colcheias, e então subimos.",
+  "etapas": [
+    {"titulo": "Semínimas, 1 clique por nota (♩=96)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura q --bpm 96"},
+     "ate_aprovar": true, "min_aprovadas": 2, "max_rodadas": 5,
+     "lembretes": ["Fá♯", "Uma nota em cada clique"],
+     "comentario": "Confira a oitava da 1ª nota. Dedos: 5-4-3-2-1, o 3 passa por cima, 3-2-1."},
+    {"titulo": "Colcheias (♩=48 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura e --bpm 60"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 1, "falhas": 2, "piso": 44},
+     "min_aprovadas": 2, "max_rodadas": 10,
+     "lembretes": ["Conte: 1 e 2 e", "Fá♯"],
+     "comentario": "A 48 é a mesma velocidade de antes: só que agora o clique cai a cada duas notas."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

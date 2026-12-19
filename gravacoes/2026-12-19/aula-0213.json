@@ -1,0 +1,34 @@
+{
+"versao": 1,
+"tipo": "aula",
+"id": "aula 3 - 20261219",
+"estado": "interrompida",
+"inicio": "2026-12-19T02:13:52.044",
+"fim": null,
+"duracao_s": 0.0,
+"porta": "Digital Piano 0",
+"resumo": {
+"notas": 0,
+"exercicios": 0,
+"vel_media": null,
+"extensao": null,
+"arquivos_exercicios": []
+},
+"ancoras": [
+[
+0.0,
+"2026-12-19T02:13:52.044"
+]
+],
+"marcas": [
+{
+"t": 0.002,
+"hora": "02:13:52.04",
+"tipo": "aula_inicio",
+"origem": "./piano web --aula"
+}
+],
+"eventos": [],
+"motivo": "a página foi fechada sem encerrar a aula (processo caiu ou foi morto)",
+"vazia": true
+}

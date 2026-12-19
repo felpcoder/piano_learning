@@ -1,0 +1,496 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:38:40",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-ritmo",
+ "titulo": "Notas longas e 3/4",
+ "aula": "aula 3 - 20261219",
+ "habilidade": null,
+ "comentario": "O ponto é um só: entrar no tempo certo depois da nota longa.",
+ "aceite": [
+  "Semibreve, mínima, semínima (♩=70): 4 de 5 rodadas aprovadas",
+  "Mínima pontuada, 3/4 e 2/4 (♩=60 → 72): 3 aprovadas no ♩=72 (começa em ♩=60; 1 limpas seguidas → +6, 2 falhas → −6; até 8 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:34:55",
+ "duracao_s": 207,
+ "estimado_s": 343,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Semibreve, mínima, semínima (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 1,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 5,
+    "aprovadas": 4,
+    "alvo": 5,
+    "min_aprovadas": 4,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "x/h x/h | x/w",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/023525_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 28.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/q x/q x/h | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/023541_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 80.0,
+     "desvio_medio_ms": 50.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h x/h | x/q x/q x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/023600_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 27.0,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h x/q x/q | x/q x/q x/q x/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/023621_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 85.7,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 25.7,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/q x/q x/h | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/023640_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.1,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 88,
+   "estimado_s": 139,
+   "estimado_modelo_s": 96
+  },
+  {
+   "titulo": "Mínima pontuada, 3/4 e 2/4 (♩=60 → 72)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 3,
+    "bpm": 72
+   },
+   "veredito": {
+    "feitas": 7,
+    "aprovadas": 3,
+    "alvo": 8,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 72.0,
+     "alvo": 72.0,
+     "ini": 60.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      66.0,
+      72.0,
+      72.0,
+      72.0,
+      72.0,
+      72.0
+     ],
+     "aprovadas_no_alvo": 3,
+     "bpm_max_aprovado": 72.0
+    }
+   },
+   "habilidade": "RIT-03",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "x/q x/q | x/h",
+     "compasso": "2/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/023651_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 1,
+     "notas_total": 3,
+     "erros": 2,
+     "pct_bom": 33.3,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 20.6,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 60.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h. x/q | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/023708_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 32.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 60.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h r/q | x/q x/q x/q",
+     "compasso": "3/4",
+     "bpm": 66.0,
+     "arquivo": "gravacoes/2026-12-19/023724_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 43.5,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 66.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/w | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-19/023750_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 11.3,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h. x/q | r/q x/q x/h",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-19/023808_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 28.4,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/h x/q | x/h.",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-19/023823_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 66.7,
+     "desvio_medio_ms": 31.2,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/q x/q | x/h",
+     "compasso": "2/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-19/023839_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 33.0,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72.0,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mínima pontuada: 1-2-3 e solta",
+       "Um toque só por nota longa"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 119,
+   "estimado_s": 204,
+   "estimado_modelo_s": 141
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 5,
+    "aprovadas": 4,
+    "alvo": 5,
+    "min_aprovadas": 4,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 7,
+    "aprovadas": 3,
+    "alvo": 8,
+    "min_aprovadas": 3,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 72.0,
+     "alvo": 72.0,
+     "ini": 60.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      66.0,
+      72.0,
+      72.0,
+      72.0,
+      72.0,
+      72.0
+     ],
+     "aprovadas_no_alvo": 3,
+     "bpm_max_aprovado": 72.0
+    }
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 12,
+  "aprovadas": 9,
+  "pct_aprovadas": 75,
+  "pct_notas_certas": 95.9,
+  "desvio_medio_ms": 30.8,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

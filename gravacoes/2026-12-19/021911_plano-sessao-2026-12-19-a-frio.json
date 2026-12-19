@@ -1,0 +1,354 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:19:11",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-a-frio",
+ "titulo": "Testes a frio",
+ "aula": "aula 3 - 20261219",
+ "habilidade": null,
+ "comentario": "Uma tentativa em cada, sem tocar nada antes e entre um e outro. Errou, segue.",
+ "aceite": [
+  "Clave de Fá, 25 notas: 1 de 1 rodadas aprovadas",
+  "Ritmo com pausas (♩=70): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mão direita (♩=60): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mão esquerda (♩=60): 1 de 1 rodadas aprovadas",
+  "Escala de Dó, mãos juntas (♩=60): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:15:20",
+ "duracao_s": 215,
+ "estimado_s": 187,
+ "degrau": null,
+ "conduta": {
+  "tipo": "a_frio",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Clave de Fá, 25 notas",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "C4",
+    "n": 25
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "B2/q D3/q E3/q F3/q | E3/q E3/q F3/q E3/q | D3/q E3/q F3/q G3/q | A3/q G3/q A3/q G3/q | B3/q C4/q B3/q C4/q | B3/q A3/q B3/q A3/q | G3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/021621_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 25,
+     "notas_total": 25,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.79,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "C4",
+      "n": 25,
+      "conduta": "a_frio",
+      "habilidade": "LEI-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 45,
+   "estimado_s": 81,
+   "estimado_modelo_s": 56
+  },
+  {
+   "titulo": "Ritmo com pausas (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 2,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "RIT-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "x/q r/q r/h | r/q x/q x/q x/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-19/021644_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 0,
+     "notas_total": 4,
+     "erros": 4,
+     "pct_bom": 0.0,
+     "duracao_pct": null,
+     "desvio_medio_ms": null,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70,
+      "conduta": "a_frio",
+      "habilidade": "RIT-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 23,
+   "estimado_s": 28,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Escala de Dó, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/021709_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 39.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MD --figura e --bpm 60",
+      "conduta": "a_frio",
+      "lembretes": [
+       "São 8 notas: vá até o Dó5 e volte"
+      ],
+      "habilidade": "ESC-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 25,
+   "estimado_s": 26,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Escala de Dó, mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/021840_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 35.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos ME --figura e --bpm 60",
+      "conduta": "a_frio",
+      "habilidade": "ESC-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 91,
+   "estimado_s": 26,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Escala de Dó, mãos juntas (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MJ --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-03",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-19/021911_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 60",
+      "conduta": "a_frio",
+      "habilidade": "ESC-03"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 31,
+   "estimado_s": 26,
+   "estimado_modelo_s": 18
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 4,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Ritmo com pausas (♩=70)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 5,
+  "aprovadas": 4,
+  "pct_aprovadas": 80,
+  "pct_notas_certas": 95.5,
+  "desvio_medio_ms": 37.0,
+  "tempo_medio_s": 1.79,
+  "aprovado": false
+ }
+}

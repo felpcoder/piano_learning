@@ -1,0 +1,908 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:34:43",
+ "comando": "web --aula --porta 8775",
+ "tipo": "leitura-notas",
+ "origem": "web",
+ "habilidade": "LEI-03",
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Só notas — Fá2 a Sol5",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 1.0,
+    "d": 1.0,
+    "p": 59,
+    "nome": "B3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 2.0,
+    "d": 1.0,
+    "p": 57,
+    "nome": "A3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 3.0,
+    "d": 1.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 4.0,
+    "d": 1.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 5.0,
+    "d": 1.0,
+    "p": 47,
+    "nome": "B2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "b": 6.0,
+    "d": 1.0,
+    "p": 45,
+    "nome": "A2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": 43,
+    "nome": "G2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 4.0
+   },
+   {
+    "b": 8.0,
+    "d": 1.0,
+    "p": 41,
+    "nome": "F2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "b": 9.0,
+    "d": 1.0,
+    "p": 43,
+    "nome": "G2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "b": 10.0,
+    "d": 1.0,
+    "p": 45,
+    "nome": "A2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 3.0
+   },
+   {
+    "b": 11.0,
+    "d": 1.0,
+    "p": 53,
+    "nome": "F3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 4.0
+   },
+   {
+    "b": 12.0,
+    "d": 1.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 1.0
+   },
+   {
+    "b": 13.0,
+    "d": 1.0,
+    "p": 59,
+    "nome": "B3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 2.0
+   },
+   {
+    "b": 14.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 3.0
+   },
+   {
+    "b": 15.0,
+    "d": 1.0,
+    "p": 65,
+    "nome": "F4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 4.0
+   },
+   {
+    "b": 16.0,
+    "d": 1.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 5,
+    "tempo": 1.0
+   },
+   {
+    "b": 17.0,
+    "d": 1.0,
+    "p": 65,
+    "nome": "F4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 5,
+    "tempo": 2.0
+   },
+   {
+    "b": 18.0,
+    "d": 1.0,
+    "p": 77,
+    "nome": "F5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 5,
+    "tempo": 3.0
+   },
+   {
+    "b": 19.0,
+    "d": 1.0,
+    "p": 76,
+    "nome": "E5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 5,
+    "tempo": 4.0
+   },
+   {
+    "b": 20.0,
+    "d": 1.0,
+    "p": 77,
+    "nome": "F5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 6,
+    "tempo": 1.0
+   },
+   {
+    "b": 21.0,
+    "d": 1.0,
+    "p": 76,
+    "nome": "E5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 6,
+    "tempo": 2.0
+   },
+   {
+    "b": 22.0,
+    "d": 1.0,
+    "p": 77,
+    "nome": "F5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 6,
+    "tempo": 3.0
+   },
+   {
+    "b": 23.0,
+    "d": 1.0,
+    "p": 79,
+    "nome": "G5",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 6,
+    "tempo": 4.0
+   },
+   {
+    "b": 24.0,
+    "d": 1.0,
+    "p": 69,
+    "nome": "A4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 7,
+    "tempo": 1.0
+   },
+   {
+    "b": 25.0,
+    "d": 1.0,
+    "p": 71,
+    "nome": "B4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 7,
+    "tempo": 2.0
+   },
+   {
+    "b": 26.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 7,
+    "tempo": 3.0
+   },
+   {
+    "b": 27.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 7,
+    "tempo": 4.0
+   },
+   {
+    "b": 28.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 8,
+    "tempo": 1.0
+   },
+   {
+    "b": 29.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 8,
+    "tempo": 2.0
+   }
+  ],
+  "dinamicas": [],
+  "avisos": [
+   "MD: a linha não termina em fim de compasso (30 tempos)"
+  ],
+  "partitura": "C4/q B3/q A3/q G3/q | C3/q B2/q A2/q G2/q | F2/q G2/q A2/q F3/q | G3/q B3/q E4/q F4/q | G4/q F4/q F5/q E5/q | F5/q E5/q F5/q G5/q | A4/q B4/q D4/q E4/q | D4/q C4/q",
+  "nivel": null,
+  "armadura": "C",
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  },
+  "anacruse": 0.0,
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 32.0,
+  "habilidade": "LEI-03",
+  "conduta": "ensino",
+  "lembretes": [
+   "Clave primeiro, nota depois"
+  ],
+  "_plano_etapa": [
+   "2026-12-19-pauta-dupla-d2",
+   0
+  ],
+  "_tocada": true
+ },
+ "eventos": [
+  {
+   "t": 1112.2025385000015,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 54,
+   "canal": 0
+  },
+  {
+   "t": 1113.0287959999987,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 1115.0089976000017,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 1116.5185610000044,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1118.5866741000063,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1120.2538873000012,
+   "tipo": "on",
+   "nota": 47,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1121.195054099997,
+   "tipo": "on",
+   "nota": 45,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1122.162131899997,
+   "tipo": "on",
+   "nota": 43,
+   "vel": 23,
+   "canal": 0
+  },
+  {
+   "t": 1123.3323250000103,
+   "tipo": "on",
+   "nota": 41,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 1124.156456800003,
+   "tipo": "on",
+   "nota": 43,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 1125.043556100005,
+   "tipo": "on",
+   "nota": 45,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 1126.3577914000052,
+   "tipo": "on",
+   "nota": 53,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 1127.5239822000003,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1128.7621590000053,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 11,
+   "canal": 0
+  },
+  {
+   "t": 1130.6284784000018,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 1131.4676157000067,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 48,
+   "canal": 0
+  },
+  {
+   "t": 1138.835827300005,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 54,
+   "canal": 0
+  },
+  {
+   "t": 1139.6699113000068,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1142.331338700009,
+   "tipo": "on",
+   "nota": 72,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 1143.2864756000054,
+   "tipo": "on",
+   "nota": 74,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1144.440664499998,
+   "tipo": "on",
+   "nota": 76,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1145.4568099000026,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 46,
+   "canal": 0
+  },
+  {
+   "t": 1146.1909366000036,
+   "tipo": "on",
+   "nota": 69,
+   "vel": 50,
+   "canal": 0
+  },
+  {
+   "t": 1150.1225949000072,
+   "tipo": "on",
+   "nota": 69,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 1150.8006460000033,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1151.3908097000094,
+   "tipo": "on",
+   "nota": 72,
+   "vel": 50,
+   "canal": 0
+  },
+  {
+   "t": 1151.93198210001,
+   "tipo": "on",
+   "nota": 74,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1152.516022900003,
+   "tipo": "on",
+   "nota": 76,
+   "vel": 40,
+   "canal": 0
+  },
+  {
+   "t": 1152.533060700007,
+   "tipo": "on",
+   "nota": 74,
+   "vel": 34,
+   "canal": 0
+  },
+  {
+   "t": 1153.2240798999992,
+   "tipo": "on",
+   "nota": 77,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1156.2087202999974,
+   "tipo": "on",
+   "nota": 76,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 1157.0987534000014,
+   "tipo": "on",
+   "nota": 77,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1157.8788021000073,
+   "tipo": "on",
+   "nota": 76,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 1158.5639361000067,
+   "tipo": "on",
+   "nota": 77,
+   "vel": 51,
+   "canal": 0
+  },
+  {
+   "t": 1159.306054700006,
+   "tipo": "on",
+   "nota": 79,
+   "vel": 35,
+   "canal": 0
+  },
+  {
+   "t": 1161.2577820000006,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 54,
+   "canal": 0
+  },
+  {
+   "t": 1164.7289637000067,
+   "tipo": "on",
+   "nota": 69,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1166.5692540000018,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 42,
+   "canal": 0
+  },
+  {
+   "t": 1169.6076928999973,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 1170.31124190001,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1170.959881200004,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 1171.5889328000048,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 53,
+   "canal": 0
+  }
+ ],
+ "respostas": [
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.79
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.83
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.98
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.51
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.07
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.67
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.94
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.97
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.17
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.82
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.89
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.31
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.17
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.24
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.87
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.84
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 7.37
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.83
+  },
+  {
+   "status": "corrigida",
+   "tentativas": [
+    "C5",
+    "D5",
+    "E5",
+    "B4",
+    "A4",
+    "A4",
+    "B4",
+    "C5",
+    "D5",
+    "E5",
+    "D5"
+   ],
+   "tempo_s": 13.55
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.98
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.89
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.78
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.69
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.74
+  },
+  {
+   "status": "corrigida",
+   "tentativas": [
+    "G4"
+   ],
+   "tempo_s": 5.42
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.84
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.04
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.7
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.65
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.63
+  }
+ ],
+ "avaliacao": {
+  "aprovado": false,
+  "acerto_pct": 93.3,
+  "tempo_medio_s": 2.11,
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  },
+  "observacoes": [
+   "Errou: Fá5 (tocou Dó5, Ré5, Mi5, Si4, Lá4, Lá4, Si4, Dó5, Ré5, Mi5, Ré5); Lá4 (tocou Sol4)",
+   "Demorou em: Dó4, Sol4, Fá5, Lá4, Ré4"
+  ]
+ },
+ "aula": "aula 3 - 20261219"
+}

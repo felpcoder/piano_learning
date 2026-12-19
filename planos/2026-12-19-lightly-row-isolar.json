@@ -1,0 +1,65 @@
+{
+  "id": "2026-12-19-lightly-row-isolar",
+  "titulo": "Lightly Row: os dois pontos que faltam",
+  "comentario": "Dois compassos de cada vez, mãos juntas. Depois a frase inteira.",
+  "etapas": [
+    {
+      "titulo": "Compassos 1–2, mãos juntas (♩=50)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 50,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "1-2"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 2,
+      "max_rodadas": 4,
+      "lembretes": [
+        "c.2: Fá, Ré, Ré"
+      ]
+    },
+    {
+      "titulo": "Compassos 3–4, mãos juntas (♩=50)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 50,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "3-4"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 2,
+      "max_rodadas": 4,
+      "lembretes": [
+        "c.4, esquerda: Dó3"
+      ]
+    },
+    {
+      "titulo": "Frase inteira, c.1–4 (♩=50)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 50,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "1-4"
+        }
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 4,
+      "lembretes": [
+        "c.2: Fá, Ré, Ré",
+        "c.4, esquerda: Dó3"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

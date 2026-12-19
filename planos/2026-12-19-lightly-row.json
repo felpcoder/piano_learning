@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-19-lightly-row",
+  "titulo": "Lightly Row, c.1–4",
+  "comentario": "Música nova. A primeira etapa é à primeira vista: só olhe, não toque antes.",
+  "etapas": [
+    {"titulo": "Melodia à primeira vista (♩=60)", "habilidade": "LEI-PV1", "degrau": "D1", "conduta": "primeira_vista",
+     "exercicio": {"modo": "leitura", "bpm": 60,
+                   "fonte": {"musica": "iniciante-04-lightly-row", "voz": "melodia", "compassos": "1-4"}},
+     "rodadas": 1, "min_aprovadas": 1, "comentario": "Uma tentativa. Errou, entre no próximo tempo."},
+    {"titulo": "Mão esquerda (♩=60)",
+     "exercicio": {"modo": "leitura", "bpm": 60,
+                   "fonte": {"musica": "iniciante-04-lightly-row", "voz": "baixo", "compassos": "1-4"}},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 3,
+     "lembretes": ["Semibreve: 4 tempos inteiros"]},
+    {"titulo": "Mãos juntas (♩=50)",
+     "exercicio": {"modo": "leitura", "bpm": 50,
+                   "fonte": {"musica": "iniciante-04-lightly-row", "voz": "melodia+baixo", "compassos": "1-4"}},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 5,
+     "lembretes": ["Olhe a nota da esquerda antes do compasso virar"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

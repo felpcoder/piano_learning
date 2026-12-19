@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-19-pauta-dupla-d2",
+  "titulo": "Pauta dupla com material novo",
+  "habilidade": "LEI-03",
+  "degrau": "D2",
+  "comentario": "Na aula 2 você fechou 30/30 a 1,47 s. Agora as notas saltam mais.",
+  "etapas": [
+    {"titulo": "Pauta dupla, saltos até a oitava",
+     "exercicio": {"modo": "notas", "de": "F2", "ate": "G5", "n": 30, "saltos": 7},
+     "ate_aprovar": true, "min_aprovadas": 2, "max_rodadas": 4,
+     "lembretes": ["Clave primeiro, nota depois"],
+     "comentario": "Alvo: 95% de acerto, até 2,0 s por nota, duas vezes."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

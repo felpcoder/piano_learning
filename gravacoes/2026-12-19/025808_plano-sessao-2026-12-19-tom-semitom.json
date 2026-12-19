@@ -1,0 +1,208 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:58:08",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-tom-semitom",
+ "titulo": "Tom e semitom no teclado",
+ "aula": "aula 3 - 20261219",
+ "habilidade": "TEO-01",
+ "comentario": "Assunto novo, curto e sem clique. Você lê a pergunta e responde tocando.",
+ "aceite": [
+  "Para entender: 10 perguntas: 1 de 1 rodadas aprovadas",
+  "Valendo: 20 perguntas: 1 aprovadas (até 2 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:52:21",
+ "duracao_s": 318,
+ "estimado_s": 299,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Para entender: 10 perguntas",
+   "exercicio": {
+    "modo": "teoria",
+    "tipos": "passo",
+    "n": 10
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "TEO-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/025419_teoria-web.json",
+     "aprovado": false,
+     "notas_certas": 7,
+     "notas_total": 10,
+     "erros": 3,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 8.83,
+     "acerto_pct": 70.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 10,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semitom = tecla vizinha",
+       "Tom = pula uma tecla"
+      ],
+      "teoria": "**Semitom** é a distância até a tecla imediatamente vizinha, contando as pretas.\n- Dó → Dó♯\n- Mi → Fá e Si → Dó: não há preta entre elas, então duas brancas já são um semitom\n**Tom** são dois semitons: pula exatamente uma tecla.\n- Dó → Ré (pula o Dó♯)\n- Mi → Fá♯ (pula o Fá)",
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 88,
+   "estimado_s": 63,
+   "estimado_modelo_s": 46
+  },
+  {
+   "titulo": "Valendo: 20 perguntas",
+   "exercicio": {
+    "modo": "teoria",
+    "tipos": "passo",
+    "n": 20
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "TEO-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/025620_teoria-web.json",
+     "aprovado": false,
+     "notas_certas": 16,
+     "notas_total": 20,
+     "erros": 4,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 5.67,
+     "acerto_pct": 80.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 20,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mi–Fá e Si–Dó são semitom"
+      ],
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/025808_teoria-web.json",
+     "aprovado": false,
+     "notas_certas": 18,
+     "notas_total": 20,
+     "erros": 2,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 5.1,
+     "acerto_pct": 90.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 20,
+      "conduta": "ensino",
+      "lembretes": [
+       "Mi–Fá e Si–Dó são semitom"
+      ],
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 229,
+   "estimado_s": 236,
+   "estimado_modelo_s": 172
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Para entender: 10 perguntas, Valendo: 20 perguntas"
+  ]
+ },
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 82.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 6.53,
+  "aprovado": false
+ }
+}

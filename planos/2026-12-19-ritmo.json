@@ -1,0 +1,16 @@
+{
+  "id": "2026-12-19-ritmo",
+  "titulo": "Notas longas e 3/4",
+  "comentario": "O ponto é um só: entrar no tempo certo depois da nota longa.",
+  "etapas": [
+    {"titulo": "Semibreve, mínima, semínima (♩=70)", "habilidade": "RIT-01", "degrau": "D1",
+     "exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 70}, "rodadas": 5, "min_aprovadas": 4,
+     "lembretes": ["Semibreve: 1-2-3-4, solta no próximo 1"]},
+    {"titulo": "Mínima pontuada, 3/4 e 2/4 (♩=60 → 72)", "habilidade": "RIT-03", "degrau": "D1",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72},
+     "andamento": {"ini": 60, "alvo": 72, "passo": 6, "limpas": 1, "falhas": 2, "piso": 60},
+     "min_aprovadas": 3, "max_rodadas": 8,
+     "lembretes": ["Mínima pontuada: 1-2-3 e solta", "Um toque só por nota longa"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

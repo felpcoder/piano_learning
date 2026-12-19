@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-19-a-frio",
+  "titulo": "Testes a frio",
+  "comentario": "Uma tentativa em cada, sem tocar nada antes e entre um e outro. Errou, segue.",
+  "etapas": [
+    {"titulo": "Clave de Fá, 25 notas", "habilidade": "LEI-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "notas", "de": "F2", "ate": "C4", "n": 25}, "rodadas": 1, "min_aprovadas": 1,
+     "comentario": "Alvo: 95% de acerto, até 2,0 s por nota. Na aula 2: 20/25, erros em Sol2, Lá2 e Si2."},
+    {"titulo": "Ritmo com pausas (♩=70)", "habilidade": "RIT-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 2, "bpm": 70}, "rodadas": 1, "min_aprovadas": 1,
+     "comentario": "Conte as pausas."},
+    {"titulo": "Escala de Dó, mão direita (♩=60)", "habilidade": "ESC-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60"},
+     "rodadas": 1, "min_aprovadas": 1, "lembretes": ["São 8 notas: vá até o Dó5 e volte"],
+     "comentario": "Na aula 2 você voltou no Sol. Suba até o Dó5."},
+    {"titulo": "Escala de Dó, mão esquerda (♩=60)", "habilidade": "ESC-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos ME --figura e --bpm 60"},
+     "rodadas": 1, "min_aprovadas": 1},
+    {"titulo": "Escala de Dó, mãos juntas (♩=60)", "habilidade": "ESC-03", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 60"},
+     "rodadas": 1, "min_aprovadas": 1}
+  ],
+  "aceite": {"todas_etapas": true}
+}

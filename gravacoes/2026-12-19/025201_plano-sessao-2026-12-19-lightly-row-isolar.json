@@ -1,0 +1,353 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:52:01",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-lightly-row-isolar",
+ "titulo": "Lightly Row: os dois pontos que faltam",
+ "aula": "aula 3 - 20261219",
+ "habilidade": null,
+ "comentario": "Dois compassos de cada vez, mãos juntas. Depois a frase inteira.",
+ "aceite": [
+  "Compassos 1–2, mãos juntas (♩=50): 2 aprovadas (até 4 rodadas)",
+  "Compassos 3–4, mãos juntas (♩=50): 2 aprovadas (até 4 rodadas)",
+  "Frase inteira, c.1–4 (♩=50): 1 aprovadas (até 4 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:48:08",
+ "duracao_s": 181,
+ "estimado_s": 267,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Compassos 1–2, mãos juntas (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-2"
+    }
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024917_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 8,
+     "notas_total": 8,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 35.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-2"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/024939_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 8,
+     "notas_total": 8,
+     "erros": 0,
+     "pct_bom": 62.5,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 55.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-2"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/025011_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 8,
+     "notas_total": 8,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 35.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-2"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 72,
+   "estimado_s": 100,
+   "estimado_modelo_s": 70
+  },
+  {
+   "titulo": "Compassos 3–4, mãos juntas (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "3-4"
+    }
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/025056_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "3-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.4, esquerda: Dó3"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/025124_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "3-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.4, esquerda: Dó3"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 73,
+   "estimado_s": 100,
+   "estimado_modelo_s": 70
+  },
+  {
+   "titulo": "Frase inteira, c.1–4 (♩=50)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 50,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-19/025201_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 88.2,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 41.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 37,
+   "estimado_s": 67,
+   "estimado_modelo_s": 47
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 3,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 5,
+  "pct_aprovadas": 83,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 39.2,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

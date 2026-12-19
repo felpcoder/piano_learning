@@ -1,0 +1,204 @@
+{
+ "versao": 1,
+ "quando": "2026-12-19T02:34:43",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-19-pauta-dupla-d2",
+ "titulo": "Pauta dupla com material novo",
+ "aula": "aula 3 - 20261219",
+ "habilidade": "LEI-03",
+ "comentario": "Na aula 2 você fechou 30/30 a 1,47 s. Agora as notas saltam mais.",
+ "aceite": [
+  "Pauta dupla, saltos até a oitava: 2 aprovadas (até 4 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-19T02:27:48",
+ "duracao_s": 322,
+ "estimado_s": 459,
+ "degrau": "D2",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Pauta dupla, saltos até a oitava",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30,
+    "saltos": 7
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "LEI-03",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "G3/q A3/q E3/q A3/q | B3/q A3/q B3/q A3/q | E3/q F3/q D3/q F3/q | E3/q F3/q G2/q D3/q | C3/q B2/q B2/q D3/q | G2/q A2/q C3/q B2/q | G2/q F2/q D3/q G3/q | F3/q D3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/023054_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 23,
+     "notas_total": 30,
+     "erros": 7,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 3.07,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "D3/q F3/q F4/q A4/q | B4/q D5/q C5/q B4/q | C5/q B4/q D5/q E5/q | D5/q F5/q E5/q F5/q | G5/q F5/q E5/q D5/q | E5/q D5/q B4/q G4/q | C5/q B4/q A4/q C5/q | E5/q F5/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/023221_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 27,
+     "notas_total": 30,
+     "erros": 3,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.96,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "E4/q F4/q G4/q F4/q | C4/q B3/q A3/q B3/q | C4/q A3/q E3/q F3/q | E3/q F3/q E3/q D3/q | E3/q G3/q A3/q G3/q | A3/q D4/q D4/q B3/q | E4/q F4/q B4/q E5/q | F5/q E5/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/023330_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 23,
+     "notas_total": 30,
+     "erros": 7,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.92,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "C4/q B3/q A3/q G3/q | C3/q B2/q A2/q G2/q | F2/q G2/q A2/q F3/q | G3/q B3/q E4/q F4/q | G4/q F4/q F5/q E5/q | F5/q E5/q F5/q G5/q | A4/q B4/q D4/q E4/q | D4/q C4/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-19/023443_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 28,
+     "notas_total": 30,
+     "erros": 2,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 2.11,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 322,
+   "estimado_s": 459,
+   "estimado_modelo_s": 312
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Pauta dupla, saltos até a oitava"
+  ]
+ },
+ "resumo": {
+  "rodadas": 4,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 84.2,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 2.26,
+  "aprovado": false
+ }
+}

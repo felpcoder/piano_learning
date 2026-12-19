@@ -2,11 +2,11 @@
 
 > Gerado por `scripts/progresso.py` a partir de `progresso.json` e `exercicios/habilidades.json`. Não edite à mão.
 
-- Atualizado em: 2026-12-17
+- Atualizado em: 2026-12-19
 - Início do curso: 2026-12-13
 - Ementa: em vigor desde 2026-12-14 · semana atual: 1
-- Aulas registradas: 2 · última: 2026-12-17
-- Habilidades: **0 dominadas** · 5 em revisão · 10 em estudo · 40 novas
+- Aulas registradas: 3 · última: 2026-12-19
+- Habilidades: **2 dominadas** · 4 em revisão · 10 em estudo · 39 novas
 
 ## Próximas revisões
 
@@ -16,12 +16,12 @@
 - 2026-12-14: LEI-08 — Notas juntas na pauta: duplas (intervalos harmônicos) e triplas (tríades e inversões)
 - 2026-12-14: RIT-00 — Pulso interno: manter o andamento depois que o metrônomo para
 - 2026-12-14: RIT-04 — Ritmo nível 4 — colcheias
-- 2026-12-18: ESC-02 — Escala de Sol maior, 1 oitava, mãos separadas
-- 2026-12-18: LEI-PV1 — Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas)
-- 2026-12-18: RIT-01 — Ritmo nível 1 — semibreve, mínima, semínima (4/4)
-- 2026-12-18: RIT-03 — Ritmo nível 3 — mínima pontuada; 3/4 e 2/4
-- 2026-12-19: LEI-02 — Leitura — clave de Fá, Fá2 a Dó4
-- 2026-12-19: LEI-03 — Leitura — pauta dupla (Fá2 a Sol5) e notas-guia
+- 2026-12-20: ESC-02 — Escala de Sol maior, 1 oitava, mãos separadas
+- 2026-12-20: LEI-03 — Leitura — pauta dupla (Fá2 a Sol5) e notas-guia
+- 2026-12-20: LEI-PV1 — Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas)
+- 2026-12-20: TEO-01 — Tom e semitom no teclado (responder tocando)
+- 2026-12-21: RIT-01 — Ritmo nível 1 — semibreve, mínima, semínima (4/4)
+- 2026-12-21: RIT-02 — Ritmo nível 2 — pausas de semínima e mínima
 
 ## Leitura de notas
 
@@ -29,9 +29,9 @@
 |---|---|---|---|---|---|---|---|---|
 | LEI-01 | Leitura — clave de Sol, Dó4 a Sol5 | 1 | 1 | em estudo | 1 | 2026-12-13 | 2026-12-14 | parcial — 25 notas: 88% (22/25), 1,49 s/nota (1ª: 76%, 3,34 s); na pauta dupla, clave de Sol sem erro |
 | LEI-NOMES | Teclas pelo nome (qualquer oitava), sem olhar o desenho do teclado | 1 | 1 | novo | 0 |  |  |  |
-| LEI-02 | Leitura — clave de Fá, Fá2 a Dó4 | 2 |  | revisão | 2 | 2026-12-17 | 2026-12-19 | reprovado — a frio: 20/25 (80%), 3,04 s/nota |
-| LEI-03 | Leitura — pauta dupla (Fá2 a Sol5) e notas-guia | 3 | 1 | revisão | 2 | 2026-12-17 | 2026-12-19 | aprovado — 30/30 (100%), 1,47 s/nota; antes 93,3% duas vezes |
-| LEI-PV1 | Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas) | 3 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | parcial — Au Clair c.1-4 melodia: 11/11, 90,9% no tempo, conduta ok |
+| LEI-02 | Leitura — clave de Fá, Fá2 a Dó4 | 2 |  | revisão | 3 | 2026-12-19 | 2026-12-23 | aprovado — 25/25, 1,79 s/nota |
+| LEI-03 | Leitura — pauta dupla (Fá2 a Sol5) e notas-guia | 3 | 1 | em estudo | 1 | 2026-12-19 | 2026-12-20 | parcial — 27/30 a 1,96 s; 28/30 a 2,11 s (0/4 aprovadas) |
+| LEI-PV1 | Leitura à primeira vista com ritmo — clave de Sol (Dó4–Sol4, semínimas e mínimas) | 3 | 1 | em estudo | 1 | 2026-12-19 | 2026-12-20 | reprovado — Lightly Row c.1-4: 84,6% no tempo, 10 erradas, 2 faltando |
 | LEI-07 | Leitura por intervalos (2ª a 5ª): ler o desenho, não nota a nota | 4 | 2 | novo | 0 |  |  |  |
 | LEI-08 | Notas juntas na pauta: duplas (intervalos harmônicos) e triplas (tríades e inversões) | 5 | 3 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — 12 grupos duplas+triplas Sol: 67% 7,4 s; 50% 6,2 s |
 | LEI-04 | Linhas suplementares — Lá3 a Dó6 (Sol) e Dó2 a Mi4 (Fá) | 6 | 5 | novo | 0 |  |  |  |
@@ -45,9 +45,9 @@
 | ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
 |---|---|---|---|---|---|---|---|---|
 | RIT-00 | Pulso interno: manter o andamento depois que o metrônomo para | 1 | 1 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — ♩72 só contagem: ♩ real 74,6–79,6 (+4 a +10%), 19–25% a ±80 ms; regularidade dp 15–26 ms |
-| RIT-01 | Ritmo nível 1 — semibreve, mínima, semínima (4/4) | 1 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | parcial — 3/5 rodadas a 70, as 3 últimas limpas |
+| RIT-01 | Ritmo nível 1 — semibreve, mínima, semínima (4/4) | 1 | 1 | revisão | 2 | 2026-12-19 | 2026-12-21 | aprovado — 4/5 a 70 |
 | RIT-02 | Ritmo nível 2 — pausas de semínima e mínima | 2 |  | revisão | 3 | 2026-12-17 | 2026-12-21 | parcial — 1 rodada a 70: 4/4 notas, 75% no tempo (uma a 81 ms) |
-| RIT-03 | Ritmo nível 3 — mínima pontuada; 3/4 e 2/4 | 3 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | reprovado — 4/8 rodadas; a 72: 1/4 |
+| RIT-03 | Ritmo nível 3 — mínima pontuada; 3/4 e 2/4 | 3 | 1 | revisão | 2 | 2026-12-19 | 2026-12-21 | aprovado — 5/6 a 72; antes 3/4 a 72 |
 | RIT-04 | Ritmo nível 4 — colcheias | 4 | 2 | em estudo | 1 | 2026-12-13 | 2026-12-14 | reprovado — ♩72: 1/3 rodadas, 50% no tempo, correu até ♩80 |
 | RIT-05 | Ritmo nível 5 — semínima pontuada + colcheia | 5 | 4 | novo | 0 |  |  |  |
 | RIT-06 | Ritmo nível 6 — pausa de colcheia, contratempo e síncope | 6 | 6 | novo | 0 |  |  |  |
@@ -59,7 +59,7 @@
 
 | ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
 |---|---|---|---|---|---|---|---|---|
-| TEO-01 | Tom e semitom no teclado (responder tocando) | 1 | 1 | novo | 0 |  |  |  |
+| TEO-01 | Tom e semitom no teclado (responder tocando) | 1 | 1 | em estudo | 1 | 2026-12-19 | 2026-12-20 | parcial — 18/20 (90%), 5,1 s/resposta |
 | TEO-02 | Tríade maior e menor (4+3 / 3+4) em qualquer tom, responder tocando | 2 | 3 | novo | 0 |  |  |  |
 
 ## Técnica (5 dedos)
@@ -73,9 +73,9 @@
 
 | ID | Habilidade | Nível | Sem. | Estado | Caixa | Última prática | Próxima revisão | Último resultado |
 |---|---|---|---|---|---|---|---|---|
-| ESC-01 | Escala de Dó maior, 1 oitava, mãos separadas | 1 |  | revisão | 5 | 2026-12-17 | 2026-12-31 | estado→revisao |
-| ESC-02 | Escala de Sol maior, 1 oitava, mãos separadas | 2 | 1 | em estudo | 1 | 2026-12-17 | 2026-12-18 | reprovado — MD 60 BPM 0 erros 25 ms ok; ME 0/8, melhor 48 BPM 0 erros 44 ms |
-| ESC-03 | Escala de Dó maior, 1 oitava, mãos juntas | 3 |  | revisão | 5 | 2026-12-17 | 2026-12-31 | estado→revisao |
+| ESC-01 | Escala de Dó maior, 1 oitava, mãos separadas | 1 |  | DOMINADO | 6 | 2026-12-19 | 2027-01-18 | aprovado — MD 0 erros 39,5 ms; ME 0 erros 35,4 ms |
+| ESC-02 | Escala de Sol maior, 1 oitava, mãos separadas | 2 | 1 | em estudo | 1 | 2026-12-19 | 2026-12-20 | reprovado — ME: 96 semínimas 19,6 ms; 48 colcheias 0 erros 34,5 ms; 52 colcheias 0 erros 74 ms |
+| ESC-03 | Escala de Dó maior, 1 oitava, mãos juntas | 3 |  | DOMINADO | 6 | 2026-12-19 | 2027-01-18 | aprovado — 0 erros, 36,0 ms, assincronia 14,1 ms |
 | ESC-04 | Escalas de Ré e Fá maior, 1 oitava, mãos separadas | 4 | 4 | novo | 0 |  |  |  |
 | ESC-05 | Lá menor (natural e harmônica), 1 oitava, mãos separadas | 5 | 5 | novo | 0 |  |  |  |
 | ARP-01 | Arpejos de Dó e Sol maior, 1 oitava, mãos separadas | 6 | 4 | novo | 0 |  |  |  |
