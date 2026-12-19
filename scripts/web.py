@@ -524,9 +524,9 @@ def marcas_de(av, ex):
     for d, n in zip(av["detalhe"], ex["notas"]):
         dev = d.get("vs_metronomo_ms", d.get("desvio_ms"))
         m = {"status": d["status"], "classe": d.get("classe"), "desvio_ms": dev}
-        if d.get("duracao") in ("curta", "longa"):
-            m["duracao"] = d["duracao"]
-            m["dur_tocada_b"], m["valor_b"] = d.get("dur_tocada_b"), d.get("valor_b")
+        if d.get("dur_tocada_b") is not None and d.get("valor_b"):      # barra de duração: só o que o avaliador mediu
+            m["dur_tocada_b"], m["valor_b"] = d["dur_tocada_b"], d["valor_b"]
+            m["duracao"] = d.get("duracao")             # ok | curta | longa | None (não julgada: staccato etc.)
         if d.get("fora_do_lugar"):                   # nota certa tocada fora do lugar (deslocamento em tempos)
             m["fora_do_lugar"] = d["fora_do_lugar"]["desloc_b"]
         if d["status"] == "errada":
@@ -665,7 +665,8 @@ def _simular_tempo(ex):
         erradas = {int(k): ex["notas"][int(k)]["p"] + int(v) for k, v in (roteiro.get("erradas") or {}).items()}
         ev, gr = simular(ex, bpm_real=roteiro.get("bpm_real") or ex["bpm"], jitter_ms=roteiro.get("jitter_ms", 8),
                          com_grade=True, semente=roteiro.get("semente", 1), erradas=erradas,
-                         assinc_me_ms=roteiro.get("assinc_me_ms", 0.0))
+                         assinc_me_ms=roteiro.get("assinc_me_ms", 0.0), faltando=roteiro.get("faltando"),
+                         duracoes={int(k): v for k, v in (roteiro.get("duracoes") or {}).items()})
     else:
         erradas = {}
         if ex["notas"] and ex["notas"][0].get("p") is not None and E.rng.random() < 0.5:
@@ -2042,7 +2043,7 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/simular/proxima":
                 if not E.simular:
                     return self._json({"erro": "só com --simular"}, 403)
-                E.sim_proxima = {k: par[k] for k in ("erradas", "jitter_ms", "bpm_real", "semente", "assinc_me_ms",
+                E.sim_proxima = {k: par[k] for k in ("erradas", "jitter_ms", "bpm_real", "semente", "assinc_me_ms", "faltando", "duracoes",
                                                      "teoria", "notas", "pausa_s")
                                  if k in par}
                 return self._json({"ok": True})

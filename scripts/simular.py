@@ -18,8 +18,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 def simular(ex, bpm_real=None, jitter_ms=12.0, atraso_ms=0.0, erradas=None, faltando=None, extras=None,
             hesitacao=None, vel=(70, 5), legato=1.0, staccato=0.4, assinc_me_ms=0.0, espalhamento_ms=0.0,
-            atrasos_nota=None, vel_por_mao=None, vel_inclinacao=0.0, com_grade=True, latencia_ms=0.0, semente=1):
-    """Devolve (eventos, grade). Índices referem-se a ex['notas'] (ordem por b, altura)."""
+            atrasos_nota=None, vel_por_mao=None, vel_inclinacao=0.0, com_grade=True, latencia_ms=0.0, semente=1,
+            duracoes=None):
+    """Devolve (eventos, grade). Índices referem-se a ex['notas'] (ordem por b, altura).
+    duracoes: {índice: tempos que a tecla fica presa} (o resto segue legato/staccato)."""
     rng = random.Random(semente)
     erradas, faltando = erradas or {}, set(faltando or [])
     atrasos_nota = atrasos_nota or {}
@@ -54,7 +56,7 @@ def simular(ex, bpm_real=None, jitter_ms=12.0, atraso_ms=0.0, erradas=None, falt
                         v = (45 + 45 * frac if s["tipo"] == "cresc" else 90 - 45 * frac) + rng.gauss(0, 3)
         v = int(max(1, min(127, v)))
         razao = staccato if n.get("art") == "st" else legato
-        dur = max(0.03, n["d"] * spb * razao)
+        dur = max(0.03, (duracoes or {}).get(i, n["d"] * razao) * spb)
         eventos.append({"t": round(t, 5), "tipo": "on", "nota": p, "vel": v, "canal": 0})
         eventos.append({"t": round(t + dur, 5), "tipo": "off", "nota": p, "vel": 0, "canal": 0})
     for b, p in extras or []:

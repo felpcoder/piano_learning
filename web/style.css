@@ -43,6 +43,11 @@ svg.partitura .tercina { font: italic 600 12px Georgia, serif; fill: #1d1d1f; }
 svg.partitura .rotulo { font-size: 11px; font-weight: 600; }
 svg.partitura .rotulo.erro { fill: var(--vermelho); }
 svg.partitura .rotulo.nome { fill: #2b7a3d; font-weight: 600; }
+svg.partitura .dur-valor { fill: #dedbd3; }
+svg.partitura .dur-tocada { fill: #8f9a94; }
+svg.partitura .dur.sem-juizo .dur-tocada { fill: #b9bdb6; }
+svg.partitura .dur.ruim .dur-tocada { fill: var(--vermelho); }
+svg.partitura .dur-texto { font-size: 10.5px; font-weight: 600; fill: var(--vermelho); }
 svg.partitura .cursor { stroke: var(--azul); stroke-width: 2; opacity: .55; }
 svg.partitura .tocada { fill: var(--azul); opacity: .45; }
 

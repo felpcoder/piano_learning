@@ -19,6 +19,7 @@ const COR = {
   errada: "#d62828", faltou: "#adb5bd", corrigida: "#e8590c", atual: "#1c6fd6", normal: "#1d1d1f",
 };
 const EPS = 1e-6;
+const ALT_ROTULO = 11;         // altura de uma linha de texto das barras de duração
 // armaduras: ordem dos sustenidos (Fá Dó Sol Ré Lá Mi Si) e dos bemóis (Si Mi Lá Ré Sol Dó Fá)
 const ORDEM_SUST = "FCGDAEB", ORDEM_BEM = "BEADGCF";
 const N_ARM = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6 };
@@ -243,6 +244,9 @@ function desenharPartitura(alvo, ex, op = {}) {
     });
   }
   const ALT_NOME = 12;
+  // barras de duração (correção): só se a gravação traz a medida do avaliador; ruim = curta ou longa
+  const temBarras = op.modo !== "notas" && marcas.some(m => m && m.valor_b);
+  const durRuim = m => !!m && (m.duracao === "curta" || m.duracao === "longa");
 
   // posição vertical (grau) de cada nota
   const grau = n => {
@@ -301,7 +305,7 @@ function desenharPartitura(alvo, ex, op = {}) {
       if (t.b >= sis.compassos[0].ini - EPS && t.b <= sis.compassos[sis.compassos.length - 1].fim + EPS)
         (graus[pa] || (graus[pa] = [])).push(lerNome(nomeDeMidi(t.p)).pos);
     });
-    const topos = {}, faixaDin = {};
+    const topos = {}, faixaDin = {}, yBarra = {};
     let y = yCursor;
     pautas.forEach((pa, k) => {
       const cl = CLAVES[pa];
@@ -313,9 +317,16 @@ function desenharPartitura(alvo, ex, op = {}) {
       const abaixo = Math.max(0, ...gs.map(g => cl.base - g)) * HS;
       y += 4 * LS + Math.max(k === pautas.length - 1 ? 40 : 18, abaixo + 34) + (temDedos && pa === "fa" ? 14 : 0)
         + (linhasNomes[pa] || 0) * ALT_NOME;
+      if (temBarras) {                    // uma linha de barras por pauta, abaixo dos nomes e dos ms, com lugar próprio
+        const desce = Math.max(0, ...gs.map(g => cl.topo - g)) * HS;
+        yBarra[pa] = topos[pa] + Math.max(desce + 3.6 * LS, (ritmo ? 3 : 4) * LS + 26) + (temDedos && (pa === "fa" || !dupla) ? 14 : 0)
+          + (linhasNomes[pa] || 0) * ALT_NOME + 7;
+        const ruins = ex.notas.filter((n, i) => durRuim(marcas[i]) && (dupla ? pautaDaNota(n) : pautas[0]) === pa).length;
+        y = Math.max(y, yBarra[pa] + 12 + Math.min(ruins, 2) * ALT_ROTULO);
+      }
       if (pautasComDin.has(pa)) { faixaDin[pa] = y + 16; y += 34; }   // abaixo dos números de ms
     });
-    infoSis.push({ topos, y0: yCursor, y1: y, faixaDin });
+    infoSis.push({ topos, y0: yCursor, y1: y, faixaDin, yBarra });
     const yTopo = (pa) => topos[pa];
     const yDe = (pa, g) => yTopo(pa) + (CLAVES[pa].topo - g) * HS;
     const x0 = 6, x1 = x0 + sis.pref + sis.soma * escala;
@@ -550,20 +561,6 @@ function desenharPartitura(alvo, ex, op = {}) {
       camadaMarcas += texto(g.x, yAbaixo, (v > 0 ? "+" : "") + v, { class: "rotulo", fill: g.cor, "text-anchor": "middle" });
     }
   });
-  // duração: nota solta cedo ("curta") ou segurada demais ("longa"), em cima da nota (1 por coluna)
-  const durFeita = {};
-  ex.notas.forEach((n, i) => {
-    const g = glifos[i]; const m = marcas[i];
-    if (!g || !m || op.modo === "notas" || (m.duracao !== "curta" && m.duracao !== "longa") || m.status === "errada") return;
-    const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
-    if (durFeita[k]) return;
-    durFeita[k] = true;
-    const topoP = infoSis[g.sis].topos[g.pa];
-    const y = Math.min(g.y - 2.6 * LS, topoP - 14, yDedoTopo[n.b] !== undefined ? yDedoTopo[n.b] - 13 : Infinity);
-    const seg = m.dur_tocada_b != null ? ` ${String(Math.round(m.dur_tocada_b * 10) / 10).replace(".", ",")}t` : "";
-    camadaMarcas += texto(g.x, y, m.duracao + seg, { class: "rotulo erro", "text-anchor": "middle" });
-  });
-
   const H = yCursor + 6;
   const xDoTempo = (b) => {
     // devolve {x, sis} interpolando pelas âncoras
@@ -592,6 +589,50 @@ function desenharPartitura(alvo, ex, op = {}) {
     const g = lerNome(nomeDeMidi(p)).pos;
     return { x: pos.x, y: s.topos[pa] + (CLAVES[pa].topo - g) * HS, pa, g, sis: pos.sis };
   };
+
+  const camadaBarras = temBarras ? barrasDeDuracao() : "";
+  function barrasDeDuracao() {
+    // uma barra por coluna e pauta (acorde: a pior nota manda, com "×2" se houver mais de uma ruim)
+    const cols = new Map();
+    ex.notas.forEach((n, i) => {
+      const g = glifos[i], m = marcas[i];
+      if (!g || !m) return;
+      const k = `${g.sis}:${g.pa}:${g.x.toFixed(1)}`;
+      const peso = durRuim(m) ? 10 + Math.abs(m.dur_tocada_b / m.valor_b - 1) : m.duracao ? 2 : m.valor_b ? 1 : 0;
+      const c = cols.get(k) || { peso: -1, ruins: 0 };
+      if (durRuim(m)) c.ruins++;
+      if (peso > c.peso) Object.assign(c, { peso, n, m, g });
+      cols.set(k, c);
+    });
+    const num = v => String(Math.round(v * 10) / 10).replace(".", ",");
+    const valorTxt = v => String(Math.round(v * 100) / 100).replace(".", ",");
+    const fimRotulo = {};                   // pauta e linha → onde acabou o último rótulo (para não sobrepor)
+    let s = "";
+    [...cols.values()].sort((a, b) => a.n.b - b.n.b).forEach(({ n, m, g, ruins }) => {
+      const valor = m.valor_b || n.d, x0 = g.x - 6, y = infoSis[g.sis].yBarra[g.pa];
+      // o cinza ocupa 80% do espaço até o fim da nota; os 20% que sobram mostram quem segurou demais
+      const cinza = Math.max(8, (xFimDaNota(n.b + valor, g.sis) - g.x) * 0.8), max = cinza * 1.25 - 3;
+      const ruim = durRuim(m), medida = m.valor_b && m.dur_tocada_b != null;
+      const dica = !medida ? "" : `segurou ${valorTxt(m.dur_tocada_b)} de ${valorTxt(valor)} t` + (m.duracao ? "" : " (não julgada)");
+      s += `<g class="dur${ruim ? " ruim" : ""}${medida ? "" : " faltou"}${medida && !m.duracao ? " sem-juizo" : ""}">` + (dica ? `<title>${dica}</title>` : "") +
+        el("rect", { x: x0, y, width: cinza, height: 6, rx: 2, class: "dur-valor" });
+      if (medida) s += el("rect", { x: x0, y: y + 1, width: Math.max(2, Math.min(max, cinza * m.dur_tocada_b / valor)), height: 4, rx: 2, class: "dur-tocada" });
+      if (ruim) {
+        const t = `${num(m.dur_tocada_b)} de ${valorTxt(valor)} t${ruins > 1 ? ` ×${ruins}` : ""}`;
+        const k = `${g.sis}:${g.pa}:`, linha2 = (fimRotulo[k + 0] ?? -Infinity) > x0 - 4 ? 1 : 0;
+        fimRotulo[k + linha2] = x0 + t.length * 5.6;
+        s += texto(x0, y + 16 + linha2 * ALT_ROTULO, t, { class: "dur-texto" });
+      }
+      s += "</g>";
+    });
+    return s;
+  }
+  function xFimDaNota(b, sis) {             // x onde a nota termina, sem passar da barra de compasso nem do sistema
+    const doSis = ancoras.filter(p => p.sis === sis), fim = doSis.filter(p => p.fim);
+    const barra = fim.find(p => Math.abs(p.b - b) < EPS), ultima = fim[fim.length - 1];
+    if (barra || b > ultima.b) return (barra || ultima).x;
+    return xDoTempo(b).x;
+  }
 
   let camadaExtras = "";
   (op.extras || []).forEach(t => {
@@ -639,7 +680,7 @@ function desenharPartitura(alvo, ex, op = {}) {
 
   const tela = op.tela || largura;      // largura na tela; menor que a do desenho = partitura reduzida (caberNaAltura)
   alvo.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${tela}" height="${H * tela / largura}" viewBox="0 0 ${largura} ${H}" class="partitura">` +
-    svg + `<g class="tocadas">${camadaTocadas}</g>` + camadaDin + camadaMarcas + camadaExtras +
+    svg + `<g class="tocadas">${camadaTocadas}</g>` + camadaDin + camadaMarcas + camadaBarras + camadaExtras +
     `<g class="overlay"><line class="cursor" x1="-10" x2="-10" y1="0" y2="0"/></g></svg>`;
   const svgEl = alvo.querySelector("svg");
   return {

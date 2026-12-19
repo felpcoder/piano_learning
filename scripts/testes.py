@@ -900,6 +900,31 @@ def t_pagina_contagem_sempre_de_1_compasso():
 
 
 @teste
+def t_pagina_recebe_a_duracao_de_cada_nota():
+    """A barra de duração usa o que o avaliador mediu (ok, curta, longa, não julgada); faltou e gravação antiga: sem dado."""
+    import web as W
+    from exercicios import construir_leitura
+    ex = construir_leitura("C4/q D4/q E4/h | F4/q r/q G4/h |", "4/4", 60)
+    ex["notas"][1]["art"] = "st"
+    ev, gr = simular(ex, jitter_ms=3, legato=0.95, faltando=[4], duracoes={2: 1.2, 3: 1.9})
+    av = avaliar(ex, ev, gr)
+    marcas, _ = W.marcas_de(av, ex)
+    assert [m.get("duracao") for m in marcas] == ["ok", None, "curta", "longa", None], marcas
+    assert [(m.get("valor_b"), m.get("dur_tocada_b")) for m in marcas] == \
+        [(1, 0.95), (1, 0.4), (2, 1.2), (1, 1.9), (None, None)], marcas
+    for d in av["detalhe"]:                                     # gravação antiga: avaliação sem as medidas por nota
+        for k in ("valor_b", "dur_tocada_b", "duracao"):
+            d.pop(k, None)
+    assert all("valor_b" not in m and "duracao" not in m for m in W.marcas_de(av, ex)[0])
+    # da rodada simulada até reabrir em Sessões salvas
+    with _pagina_simulada(18780) as (P, url, req):
+        req("/api/novo", {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura q --bpm 240"})
+        res = _rodada(req, {"jitter_ms": 2, "duracoes": {"0": 0.2}})
+        assert res["marcas"][0]["duracao"] == "curta" and res["marcas"][2]["duracao"] == "ok", res["marcas"][:3]
+        assert req("/api/gravacao?arquivo=" + res["arquivo"])["resultado"]["marcas"] == res["marcas"]
+
+
+@teste
 def t_planos_aceitam_tecnica_e_peca():
     import planos as PL
     import web as W

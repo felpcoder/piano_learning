@@ -19,6 +19,11 @@ function desenhar(nome, op = {}) {
   const d = P.desenharPartitura(alvo, ex, { modo: ex.modo, largura: op.largura || 1000, ...op });
   return { svg: alvo.innerHTML, d, ex };
 }
+function desenharEx(ex, op = {}) {
+  const alvo = { innerHTML: "", querySelector: () => null };
+  P.desenharPartitura(alvo, ex, { modo: "leitura", largura: 1000, ...op });
+  return alvo.innerHTML;
+}
 const attrs = s => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
 const textos = (svg, classe) => [...svg.matchAll(new RegExp(`<text ([^>]*class="${classe}"[^>]*)>([^<]*)</text>`, "g"))]
   .map(m => ({ ...attrs(m[1]), t: m[2] }));
@@ -400,6 +405,47 @@ teste("Ouvir continua com cursor e bolinhas; metrônomo 'só visual' mantém só
   igual([o.ler().cursor, o.ler().batidas], [[1.5], [1.5]], "Ouvir");
   const v = await (await rodadaDeMentira("leitura", { click: "visual", beats: [0.5, 1.5] })).tocar();
   igual([v.cursor, v.batidas], [[], [0.5, 1.5]], "só visual");
+});
+
+// ---------------------------------------------------------------- barra de duração
+const medida = (duracao, dur_tocada_b, valor_b) => ({ status: "ok", classe: "perfeito", desvio_ms: 1, duracao, dur_tocada_b, valor_b });
+const barras = svg => [...svg.matchAll(/<g class="dur([^"]*)">(.*?)<\/g>/g)].map(m => {
+  const r = [...m[2].matchAll(/<rect ([^>]*)\/>/g)].map(x => attrs(x[1]));
+  return { classe: m[1].trim(), x: Number(r[0].x), y: Number(r[0].y), valor: Number(r[0].width), tocada: r[1] ? Number(r[1].width) : null,
+    texto: (m[2].match(/<text [^>]*>([^<]*)</) || [])[1] || "" };
+});
+teste("barra de duração: certa discreta, curta e longa com número, não julgada sem erro, faltou sem barra tocada", () => {
+  const ex = seq("4/4", 2, 1, 1, 1, 1, 2);
+  const marcas = [medida("curta", 1.6, 2), medida("ok", 0.9, 1), medida("longa", 1.9, 1), medida(null, 0.2, 1), { status: "faltou" }, medida("ok", 2, 2)];
+  const svg = desenharEx(ex, { marcas }), b = barras(svg);
+  igual(b.map(x => [x.classe, x.texto]), [["ruim", "1,6 de 2 t"], ["", ""], ["ruim", "1,9 de 1 t"], ["sem-juizo", ""], ["faltou", ""], ["", ""]]);
+  ok(Math.abs(b[0].tocada / b[0].valor - 0.8) < 0.01, "proporção da curta");
+  ok(b[2].tocada > b[2].valor, "longa passa do cinza");
+  igual(b[4].tocada, null, "faltou: só o valor escrito");
+});
+teste("barra de duração: gravação antiga sem o dado abre sem barra, do mesmo tamanho de antes", () => {
+  const ex = seq("4/4", 2, 1, 1), marcas = ex.notas.map(() => ({ status: "ok", desvio_ms: 1 }));
+  igual(barras(desenharEx(ex, { marcas })).length, 0);
+  igual(barras(desenhar("notas_triplas", { marcas: EX.notas_triplas.notas.map(() => medida("ok", 1, 1)) }).svg).length, 0, "Só notas");
+  igual(barras(desenhar("escala_mj").svg).length, 0, "antes da correção");
+});
+teste("barras não se sobrepõem em pauta dupla com mãos juntas, nem com todas longas ou curtas", () => {
+  for (const nome of ["escala_mj", "escala_mj_2oit", "cadencia_mj", "ode_trecho", "ritmo"]) for (const [tipo, f] of [["longa", 3], ["curta", 0.2]]) for (const largura of [640, 1000]) {
+    const marcas = EX[nome].notas.map(n => medida(tipo, n.d * f, n.d)), { svg } = desenhar(nome, { marcas, largura });
+    const b = barras(svg), porY = {};
+    ok(b.length > 0, nome);
+    b.forEach(x => (porY[x.y] = porY[x.y] || []).push(x));
+    Object.values(porY).forEach(l => l.sort((p, q) => p.x - q.x).forEach((x, i) =>
+      ok(!i || l[i - 1].x + Math.max(l[i - 1].valor, l[i - 1].tocada) <= x.x, `${nome} ${tipo} ${largura}: barras em cima uma da outra`)));
+    const ys = Object.keys(porY).map(Number).sort((p, q) => p - q), pauta = linhasPauta(svg);
+    ok(ys.every(y => pauta.every(l => l < y - 2 || l > y + 8 + 22)), `${nome} ${largura}: barra ou número em cima da pauta`);
+    const outros = [...textos(svg, "rotulo"), ...textos(svg, "rotulo nome")].map(t => Number(t.y));
+    ok(ys.every(y => outros.every(t => t <= y + 0.01 || t > y + 14)), `${nome} ${largura}: barra em cima de nome ou ms`);
+    const tx = textos(svg, "dur-texto"), linhas = {};
+    tx.forEach(t => (linhas[t.y] = linhas[t.y] || []).push(t));
+    Object.values(linhas).forEach(l => l.sort((p, q) => p.x - q.x).forEach((t, i) =>
+      ok(!i || Number(l[i - 1].x) + l[i - 1].t.length * 5.2 <= Number(t.x), `${nome} ${tipo} ${largura}: números em cima um do outro (${l[i - 1] && l[i - 1].t} | ${t.t})`)));
+  }
 });
 
 // ---------------------------------------------------------------- contagem de entrada
