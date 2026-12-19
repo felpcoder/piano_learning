@@ -17,7 +17,7 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
   também para ritmo, técnica e peça. Se a partitura não couber na tela, ela aparece menor; e a
   página rola sozinha para centralizar o exercício a cada partitura nova. No fim, cada nota fica colorida: verde no tempo, amarela/laranja fora do tempo, vermelha errada,
   cinza faltou. Embaixo de cada nota aparece quantos ms ela ficou longe do clique; notas a mais aparecem com ✕.
-  A barra sob a nota mostra quanto ela devia durar (cinza) e quanto você segurou; vermelha, com número, se soltou
+  A barra sob a nota mostra quanto ela devia durar (cinza) e quanto você segurou (azul), com o percentual; vermelha, com número, se soltou
   cedo ou segurou demais.
 - **Só notas.** Sem tempo: a nota azul é a da vez; acertou, avança; errou, fica até acertar (conta como erro).
 - **Só ritmo.** Qualquer tecla, só o ritmo conta.

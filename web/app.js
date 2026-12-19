@@ -264,7 +264,7 @@ function desenharLegenda() {
     ? [[C.atual, "nota da vez"], [C.perfeito, "acertou de primeira"], [C.corrigida, "acertou depois de errar"]]
     : [[C.perfeito, "no tempo (±40 ms)"], [C.bom, "±80 ms"], [C.ok, "±120 ms (menos nas notas rápidas)"], [C.fora, "fora do tempo"], [C.errada, "nota errada"], [C.faltou, "faltou · +0,5 t = nota certa fora do lugar (entrou ½ tempo depois)"]];
   $("#legenda").innerHTML = itens.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("") +
-    (st.modo === "notas" ? "" : `<span>números embaixo = ms em relação ao clique (+ atrasado, − adiantado)</span><span>barra = valor da nota (cinza) e quanto você segurou; vermelha = curta ou longa demais</span>`) +
+    (st.modo === "notas" ? "" : `<span>números embaixo = ms em relação ao clique: + entrou atrasado (depois do clique), − entrou adiantado (antes)</span><span>barra = valor da nota (cinza) e quanto você segurou (azul), com o % do valor; vermelha = curta ou longa demais</span>`) +
     (st.modo === "tecnica" || st.modo === "peca" ? `<span>números pequenos em cima (MD) / embaixo (ME) = dedos</span>` : "");
 }
 

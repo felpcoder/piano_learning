@@ -92,7 +92,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   som é só nos números, e a linha some quando a música começa. As rodadas das aulas 1 e 2 tiveram 2 compassos de
   contagem; as da aula 3, 1.
 - **Barra de duração na correção** (desde 2026-12-19; também em Sessões salvas e Aulas, inclusive rodadas antigas que
-  já tinham a medida): sob cada nota, cinza = valor escrito, por cima = quanto ele segurou. Vermelha com número
+  já tinham a medida): sob cada nota, cinza = valor escrito, por cima, em azul = quanto ele segurou, com o % do valor (só nas julgadas). Vermelha com número
   ("1,6 de 2 t") só se o avaliador julgou curta ou longa; não julgada (staccato…) fica neutra; nota que faltou só tem o
   cinza. Acorde: uma barra por mão, a da pior nota ("×2" = duas ruins). Não há régua nova: é o `duracao_min_pct`.
 - **Gravação da aula inteira** (vive dentro da página; detalhes em `processo-aula.md`):

@@ -322,7 +322,7 @@ function desenharPartitura(alvo, ex, op = {}) {
         yBarra[pa] = topos[pa] + Math.max(desce + 3.6 * LS, (ritmo ? 3 : 4) * LS + 26) + (temDedos && (pa === "fa" || !dupla) ? 14 : 0)
           + (linhasNomes[pa] || 0) * ALT_NOME + 7;
         const ruins = ex.notas.filter((n, i) => durRuim(marcas[i]) && (dupla ? pautaDaNota(n) : pautas[0]) === pa).length;
-        y = Math.max(y, yBarra[pa] + 12 + Math.min(ruins, 2) * ALT_ROTULO);
+        y = Math.max(y, yBarra[pa] + 16 + (1 + Math.min(ruins, 2)) * ALT_ROTULO);
       }
       if (pautasComDin.has(pa)) { faixaDin[pa] = y + 16; y += 34; }   // abaixo dos números de ms
     });
@@ -615,13 +615,15 @@ function desenharPartitura(alvo, ex, op = {}) {
       const ruim = durRuim(m), medida = m.valor_b && m.dur_tocada_b != null;
       const dica = !medida ? "" : `segurou ${valorTxt(m.dur_tocada_b)} de ${valorTxt(valor)} t` + (m.duracao ? "" : " (não julgada)");
       s += `<g class="dur${ruim ? " ruim" : ""}${medida ? "" : " faltou"}${medida && !m.duracao ? " sem-juizo" : ""}">` + (dica ? `<title>${dica}</title>` : "") +
-        el("rect", { x: x0, y, width: cinza, height: 6, rx: 2, class: "dur-valor" });
-      if (medida) s += el("rect", { x: x0, y: y + 1, width: Math.max(2, Math.min(max, cinza * m.dur_tocada_b / valor)), height: 4, rx: 2, class: "dur-tocada" });
+        el("rect", { x: x0, y, width: cinza, height: 10, rx: 3, class: "dur-valor" });
+      if (medida) s += el("rect", { x: x0, y: y + 1, width: Math.max(2, Math.min(max, cinza * m.dur_tocada_b / valor)), height: 8, rx: 3, class: "dur-tocada" });
+      // % do valor escrito que ficou segurado (só nas julgadas: num staccato o número pareceria erro)
+      if (medida && m.duracao) s += texto(x0, y + 20, Math.round(100 * m.dur_tocada_b / valor) + "%", { class: "dur-pct" });
       if (ruim) {
         const t = `${num(m.dur_tocada_b)} de ${valorTxt(valor)} t${ruins > 1 ? ` ×${ruins}` : ""}`;
         const k = `${g.sis}:${g.pa}:`, linha2 = (fimRotulo[k + 0] ?? -Infinity) > x0 - 4 ? 1 : 0;
         fimRotulo[k + linha2] = x0 + t.length * 5.6;
-        s += texto(x0, y + 16 + linha2 * ALT_ROTULO, t, { class: "dur-texto" });
+        s += texto(x0, y + 20 + (1 + linha2) * ALT_ROTULO, t, { class: "dur-texto" });
       }
       s += "</g>";
     });

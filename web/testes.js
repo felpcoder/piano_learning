@@ -426,13 +426,14 @@ const medida = (duracao, dur_tocada_b, valor_b) => ({ status: "ok", classe: "per
 const barras = svg => [...svg.matchAll(/<g class="dur([^"]*)">(.*?)<\/g>/g)].map(m => {
   const r = [...m[2].matchAll(/<rect ([^>]*)\/>/g)].map(x => attrs(x[1]));
   return { classe: m[1].trim(), x: Number(r[0].x), y: Number(r[0].y), valor: Number(r[0].width), tocada: r[1] ? Number(r[1].width) : null,
-    texto: (m[2].match(/<text [^>]*>([^<]*)</) || [])[1] || "" };
+    texto: (m[2].match(/class="dur-texto">([^<]*)</) || [])[1] || "", pct: (m[2].match(/class="dur-pct">([^<]*)</) || [])[1] || "" };
 });
 teste("barra de duração: certa discreta, curta e longa com número, não julgada sem erro, faltou sem barra tocada", () => {
   const ex = seq("4/4", 2, 1, 1, 1, 1, 2);
   const marcas = [medida("curta", 1.6, 2), medida("ok", 0.9, 1), medida("longa", 1.9, 1), medida(null, 0.2, 1), { status: "faltou" }, medida("ok", 2, 2)];
   const svg = desenharEx(ex, { marcas }), b = barras(svg);
   igual(b.map(x => [x.classe, x.texto]), [["ruim", "1,6 de 2 t"], ["", ""], ["ruim", "1,9 de 1 t"], ["sem-juizo", ""], ["faltou", ""], ["", ""]]);
+  igual(b.map(x => x.pct), ["80%", "90%", "190%", "", "", "100%"], "% em cada nota julgada");
   ok(Math.abs(b[0].tocada / b[0].valor - 0.8) < 0.01, "proporção da curta");
   ok(b[2].tocada > b[2].valor, "longa passa do cinza");
   igual(b[4].tocada, null, "faltou: só o valor escrito");
@@ -452,9 +453,9 @@ teste("barras não se sobrepõem em pauta dupla com mãos juntas, nem com todas 
     Object.values(porY).forEach(l => l.sort((p, q) => p.x - q.x).forEach((x, i) =>
       ok(!i || l[i - 1].x + Math.max(l[i - 1].valor, l[i - 1].tocada) <= x.x, `${nome} ${tipo} ${largura}: barras em cima uma da outra`)));
     const ys = Object.keys(porY).map(Number).sort((p, q) => p - q), pauta = linhasPauta(svg);
-    ok(ys.every(y => pauta.every(l => l < y - 2 || l > y + 8 + 22)), `${nome} ${largura}: barra ou número em cima da pauta`);
+    ok(ys.every(y => pauta.every(l => l < y - 2 || l > y + 20 + 22)), `${nome} ${largura}: barra ou número em cima da pauta`);
     const outros = [...textos(svg, "rotulo"), ...textos(svg, "rotulo nome")].map(t => Number(t.y));
-    ok(ys.every(y => outros.every(t => t <= y + 0.01 || t > y + 14)), `${nome} ${largura}: barra em cima de nome ou ms`);
+    ok(ys.every(y => outros.every(t => t <= y + 0.01 || t > y + 18)), `${nome} ${largura}: barra em cima de nome ou ms`);
     const tx = textos(svg, "dur-texto"), linhas = {};
     tx.forEach(t => (linhas[t.y] = linhas[t.y] || []).push(t));
     Object.values(linhas).forEach(l => l.sort((p, q) => p.x - q.x).forEach((t, i) =>

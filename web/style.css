@@ -44,9 +44,11 @@ svg.partitura .rotulo { font-size: 11px; font-weight: 600; }
 svg.partitura .rotulo.erro { fill: var(--vermelho); }
 svg.partitura .rotulo.nome { fill: #2b7a3d; font-weight: 600; }
 svg.partitura .dur-valor { fill: #dedbd3; }
-svg.partitura .dur-tocada { fill: #8f9a94; }
-svg.partitura .dur.sem-juizo .dur-tocada { fill: #b9bdb6; }
+svg.partitura .dur-tocada { fill: #62a3ea; }
+svg.partitura .dur.sem-juizo .dur-tocada { fill: #bfd6ef; }
 svg.partitura .dur.ruim .dur-tocada { fill: var(--vermelho); }
+svg.partitura .dur-pct { font-size: 10px; font-weight: 600; fill: #2f74c0; }
+svg.partitura .dur.ruim .dur-pct { font-weight: 700; fill: var(--vermelho); }
 svg.partitura .dur-texto { font-size: 10.5px; font-weight: 600; fill: var(--vermelho); }
 svg.partitura .cursor { stroke: var(--azul); stroke-width: 2; opacity: .55; }
 svg.partitura .tocada { fill: var(--azul); opacity: .45; }
