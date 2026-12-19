@@ -82,6 +82,10 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   continuam. Partitura que não cabe na altura da tela é reduzida (até 60%) em vez de rolar.
   **Comparar com cuidado**: até a aula 3 (2026-12-19, inclusive) havia cursor; desvios de antes e de depois não são
   diretamente comparáveis (uma piora logo depois da mudança não é regressão do aluno).
+- **Exercício centralizado** (pedido do aluno, 2026-12-19): a página rola sozinha para o exercício com a partitura a cada
+  partitura ou etapa nova, quando você abre algo, no Espaço (antes da contagem) e na correção; nunca com a música
+  andando. Se cartão e partitura não couberem juntos, a partitura inteira tem prioridade: prefira explicações curtas. Na
+  correção, "O que é" e "Como fazer" aparecem fechados (um clique abre).
 - **Contagem de entrada na página = sempre 1 compasso** (desde **2026-12-19**; sem seletor, e o servidor ignora outro
   valor; `contagem_padrao` do `config.json` só vale no terminal). Aparece em linha, acendendo com o clique: `1 e 2 e 3 e
   4 e`; o "e" só entra se o exercício tiver nota ou pausa começando no meio do tempo (compasso composto: só números). O

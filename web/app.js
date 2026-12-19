@@ -225,6 +225,7 @@ function mostrarEstado(info) {
   if (r && !r.erro) { redesenhar({ marcas: r.marcas, extras: r.extras, tocadas: r.tocadas }); mostrarResultado($("#resultado"), r, st.ex.modo); }
   else { limparResultado(); redesenhar(); }
   if (tocandoAgora()) { st.spb = 60 / st.ex.bpm; st.visual = $("#click").value === "visual"; st.contagemB = Infinity; if (comTempo(st.ex)) montarContagem(); marcarRodada(); st.poll = setInterval(consultar, 45); requestAnimationFrame(animar); }
+  else centralizar();
 }
 
 // ----------------------------------------------------------------- professor → página (sem F5)
@@ -326,7 +327,8 @@ async function nova() {
     redesenhar();
     montarBatidas();
     $("#tocar").disabled = false; travarOuvir();
-    $("#tocar").focus();
+    $("#tocar").focus({ preventScroll: true });
+    centralizar();
   } catch (e) { aviso(e.message, true); }
   finally { st.ocupado = false; }
 }
@@ -370,6 +372,19 @@ function redesenhar(op = {}) {
   // correção volta ao tamanho normal
   if (comTempo(st.ex) && !op.marcas) Object.assign(o, P.caberNaAltura(st.ex, o, alturaLivre()));
   st.desenho = P.desenharPartitura($("#partitura"), st.ex, o);
+}
+// Centraliza na janela o exercício (do título ao fim da partitura): a cada partitura nova, quando o professor abre um
+// exercício, no Espaço (antes da contagem) e na correção. Nunca com a música andando. O aluno fica longe do mouse.
+function rolagemCentral(topo, topoPartitura, fim, janela) {
+  if (fim - topo <= janela - 16) return topo - (janela - (fim - topo)) / 2;       // cabe tudo: no meio
+  return fim - topoPartitura <= janela - 16 ? fim - janela + 8 : topoPartitura - 8;   // senão, a partitura inteira manda
+}
+function centralizar() {
+  if ($("#aba-praticar").hidden || !st.ex || st.ultimoBeat !== null) return;
+  const b = $(".partitura-box").getBoundingClientRect(), p = $("#partitura").getBoundingClientRect();
+  if (!b || !p || !p.height) return;
+  const y = window.scrollY;
+  window.scrollTo(0, Math.max(0, Math.round(rolagemCentral(b.top + y, p.top + y, p.bottom + y, window.innerHeight))));
 }
 // altura que sobra para a partitura com a caixa dela no topo da janela e o cartão recolhido (como fica na rodada)
 function alturaLivre() {
@@ -432,8 +447,7 @@ async function tocar(via) {
   if (!semTempo) { montarContagem(); mostrarContagem(null); }
   marcarRodada();
   redesenhar({ atual: semTempo ? 0 : undefined });
-  const caixa = $(".partitura-box").getBoundingClientRect();
-  if (!semTempo && caixa && caixa.bottom > window.innerHeight) $(".partitura-box").scrollIntoView({ block: "start" });
+  centralizar();
   $("#tocar").disabled = true; $("#nova").disabled = true; $("#ouvir").disabled = true; $("#parar").disabled = false;
   $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
   $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar."
@@ -501,11 +515,13 @@ async function consultar() {
       mostrarPlano(null);
       mostrarFimPlano(r.plano_fim);
       st.fase = "pronto";
-      carregarPlanos();
+      carregarPlanos().then(centralizar);       // a lista de planos volta para cima da partitura e a empurra
     } else if (r.plano) {
       mostrarPlano(r.plano);    // traz decorrido_s atualizado do servidor
       $("#tocar").innerHTML = 'Próxima rodada <kbd>Espaço</kbd>';
     } else mostrarSessao(s.sessao);
+    document.querySelectorAll("#explica-ex details").forEach(d => (d.open = false));   // já leu: abre espaço para a correção
+    centralizar();
   }
 }
 

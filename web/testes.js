@@ -407,6 +407,20 @@ teste("Ouvir continua com cursor e bolinhas; metrônomo 'só visual' mantém só
   igual([v.cursor, v.batidas], [[], [0.5, 1.5]], "só visual");
 });
 
+teste("centralizar: no meio se couber; senão a partitura inteira aparece; nunca com a música andando", async () => {
+  const a = carregarApp({ "/api/novo": { ex: EX.leitura }, "/api/tocar": { ok: true } });
+  igual(a.eval("rolagemCentral(600, 700, 1000, 800)"), 400, "cabe: 200 px de sobra em cima e embaixo");
+  igual(a.eval("rolagemCentral(600, 1000, 1500, 800)"), 708, "cartão comprido: o fim da partitura fica na tela");
+  igual(a.eval("rolagemCentral(600, 700, 1700, 800)"), 692, "partitura maior que a tela: começa pelo topo dela");
+  const rolou = a.eval(`var rolou = []; window.innerHeight = 800; window.scrollY = 0; window.scrollTo = (x, y) => rolou.push(y);
+    $(".partitura-box").getBoundingClientRect = () => ({ top: 600, bottom: 1100 });
+    $("#partitura").getBoundingClientRect = () => ({ top: 700, bottom: 1000, height: 300 });
+    $("#aba-praticar").hidden = false; $("#modo").value = "leitura"; st.fase = "pronto"; rolou`);
+  await a.eval("nova()"); igual([...rolou], [400], "partitura nova");
+  await a.eval('tocar("tecla")'); igual([...rolou], [400, 400], "Espaço: antes da contagem");
+  a.eval("st.ultimoBeat = 1.5; centralizar()"); igual(rolou.length, 2, "música andando: não rola");
+});
+
 // ---------------------------------------------------------------- barra de duração
 const medida = (duracao, dur_tocada_b, valor_b) => ({ status: "ok", classe: "perfeito", desvio_ms: 1, duracao, dur_tocada_b, valor_b });
 const barras = svg => [...svg.matchAll(/<g class="dur([^"]*)">(.*?)<\/g>/g)].map(m => {
