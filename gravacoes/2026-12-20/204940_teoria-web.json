@@ -1,0 +1,596 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:49:40",
+ "comando": "web --aula --porta 8775",
+ "tipo": "teoria",
+ "modo": "teoria",
+ "origem": "web",
+ "habilidade": "TEO-01",
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "titulo": "Teoria no piano — tom/semitom (20 perguntas)",
+  "tipo": "teoria",
+  "perguntas": [
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ACIMA de Lá4",
+    "raiz": "A4",
+    "esperado": [
+     71
+    ],
+    "resposta": "Si4",
+    "mostrar": [
+     69
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ABAIXO de Lá4",
+    "raiz": "A4",
+    "esperado": [
+     68
+    ],
+    "resposta": "Sol♯4/Lá♭4",
+    "mostrar": [
+     69
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ABAIXO de Mi4",
+    "raiz": "E4",
+    "esperado": [
+     63
+    ],
+    "resposta": "Ré♯4/Mi♭4",
+    "mostrar": [
+     64
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Sol4",
+    "raiz": "G4",
+    "esperado": [
+     65
+    ],
+    "resposta": "Fá4",
+    "mostrar": [
+     67
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Lá4",
+    "raiz": "A4",
+    "esperado": [
+     67
+    ],
+    "resposta": "Sol4",
+    "mostrar": [
+     69
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Mi4",
+    "raiz": "E4",
+    "esperado": [
+     62
+    ],
+    "resposta": "Ré4",
+    "mostrar": [
+     64
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ACIMA de Fá4",
+    "raiz": "F4",
+    "esperado": [
+     67
+    ],
+    "resposta": "Sol4",
+    "mostrar": [
+     65
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Dó4",
+    "raiz": "C4",
+    "esperado": [
+     58
+    ],
+    "resposta": "Lá♯3/Si♭3",
+    "mostrar": [
+     60
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Mi4",
+    "raiz": "E4",
+    "esperado": [
+     62
+    ],
+    "resposta": "Ré4",
+    "mostrar": [
+     64
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ACIMA de Dó4",
+    "raiz": "C4",
+    "esperado": [
+     62
+    ],
+    "resposta": "Ré4",
+    "mostrar": [
+     60
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ACIMA de Ré4",
+    "raiz": "D4",
+    "esperado": [
+     63
+    ],
+    "resposta": "Ré♯4/Mi♭4",
+    "mostrar": [
+     62
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ACIMA de Mi4",
+    "raiz": "E4",
+    "esperado": [
+     65
+    ],
+    "resposta": "Fá4",
+    "mostrar": [
+     64
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ABAIXO de Sol4",
+    "raiz": "G4",
+    "esperado": [
+     66
+    ],
+    "resposta": "Fá♯4/Sol♭4",
+    "mostrar": [
+     67
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ABAIXO de Ré4",
+    "raiz": "D4",
+    "esperado": [
+     61
+    ],
+    "resposta": "Dó♯4/Ré♭4",
+    "mostrar": [
+     62
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Sol4",
+    "raiz": "G4",
+    "esperado": [
+     65
+    ],
+    "resposta": "Fá4",
+    "mostrar": [
+     67
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ACIMA de Sol4",
+    "raiz": "G4",
+    "esperado": [
+     68
+    ],
+    "resposta": "Sol♯4/Lá♭4",
+    "mostrar": [
+     67
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ACIMA de Lá4",
+    "raiz": "A4",
+    "esperado": [
+     71
+    ],
+    "resposta": "Si4",
+    "mostrar": [
+     69
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ABAIXO de Lá4",
+    "raiz": "A4",
+    "esperado": [
+     68
+    ],
+    "resposta": "Sol♯4/Lá♭4",
+    "mostrar": [
+     69
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um semitom ACIMA de Dó4",
+    "raiz": "C4",
+    "esperado": [
+     61
+    ],
+    "resposta": "Dó♯4/Ré♭4",
+    "mostrar": [
+     60
+    ],
+    "explicacao": "semitom = 1 tecla vizinha (contando as pretas)"
+   },
+   {
+    "tipo": "passo",
+    "texto": "Toque um tom ABAIXO de Si4",
+    "raiz": "B4",
+    "esperado": [
+     69
+    ],
+    "resposta": "Lá4",
+    "mostrar": [
+     71
+    ],
+    "explicacao": "tom = 2 teclas vizinhas (pulando uma)"
+   }
+  ],
+  "notas": [],
+  "compasso": "4/4",
+  "bpm": 60,
+  "criterios": {
+   "acerto_min_pct": 90,
+   "tempo_medio_max_s": 4.0
+  },
+  "params": {
+   "tipos": [
+    "passo"
+   ],
+   "n": 20,
+   "qualidades": [
+    "M",
+    "m"
+   ]
+  },
+  "habilidade": "TEO-01",
+  "conduta": "ensino",
+  "lembretes": [
+   "Semitom = vizinha",
+   "Tom = pula uma",
+   "Mi–Fá e Si–Dó são semitom"
+  ],
+  "_plano_etapa": [
+   "2026-12-20-tom-semitom",
+   0
+  ],
+  "_tocada": true
+ },
+ "eventos": [
+  {
+   "t": 1725.146933299984,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 36,
+   "canal": 0
+  },
+  {
+   "t": 1731.3195537999854,
+   "tipo": "on",
+   "nota": 68,
+   "vel": 40,
+   "canal": 0
+  },
+  {
+   "t": 1735.9632887000043,
+   "tipo": "on",
+   "nota": 63,
+   "vel": 46,
+   "canal": 0
+  },
+  {
+   "t": 1739.752838299988,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1743.628464999987,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 35,
+   "canal": 0
+  },
+  {
+   "t": 1747.1770062999858,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1749.625436900009,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1755.4173037,
+   "tipo": "on",
+   "nota": 58,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1760.4021376000019,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 1762.8735280999972,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 46,
+   "canal": 0
+  },
+  {
+   "t": 1765.5739585999982,
+   "tipo": "on",
+   "nota": 63,
+   "vel": 38,
+   "canal": 0
+  },
+  {
+   "t": 1768.3387794999871,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 35,
+   "canal": 0
+  },
+  {
+   "t": 1771.2558298000076,
+   "tipo": "on",
+   "nota": 66,
+   "vel": 36,
+   "canal": 0
+  },
+  {
+   "t": 1774.0133627000032,
+   "tipo": "on",
+   "nota": 61,
+   "vel": 40,
+   "canal": 0
+  },
+  {
+   "t": 1777.1888161000097,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 47,
+   "canal": 0
+  },
+  {
+   "t": 1784.7280535000027,
+   "tipo": "on",
+   "nota": 68,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 1788.1565593999985,
+   "tipo": "on",
+   "nota": 71,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 1791.5995267999824,
+   "tipo": "on",
+   "nota": 68,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 1795.5637515999842,
+   "tipo": "on",
+   "nota": 61,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1799.2373457000067,
+   "tipo": "on",
+   "nota": 69,
+   "vel": 45,
+   "canal": 0
+  }
+ ],
+ "respostas": [
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.45,
+   "tocado": "Si4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 6.17,
+   "tocado": "Sol♯4/Lá♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 4.64,
+   "tocado": "Ré♯4/Mi♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.79,
+   "tocado": "Fá4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.88,
+   "tocado": "Sol4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.55,
+   "tocado": "Ré4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.45,
+   "tocado": "Sol4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 5.79,
+   "tocado": "Lá♯3/Si♭3"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 4.98,
+   "tocado": "Ré4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.47,
+   "tocado": "Ré4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.7,
+   "tocado": "Ré♯4/Mi♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.76,
+   "tocado": "Fá4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.92,
+   "tocado": "Fá♯4/Sol♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.76,
+   "tocado": "Dó♯4/Ré♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.18,
+   "tocado": "Fá4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 7.54,
+   "tocado": "Sol♯4/Lá♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.43,
+   "tocado": "Si4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.44,
+   "tocado": "Sol♯4/Lá♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.96,
+   "tocado": "Dó♯4/Ré♭4"
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 3.67,
+   "tocado": "Lá4"
+  }
+ ],
+ "avaliacao": {
+  "aprovado": true,
+  "acerto_pct": 100.0,
+  "tempo_medio_s": 3.88,
+  "certas": 20,
+  "total": 20,
+  "erradas": 0,
+  "faltando": 0,
+  "criterios": {
+   "acerto_min_pct": {
+    "valor": 100.0,
+    "alvo": 90,
+    "ok": true,
+    "desc": "certas de primeira ≥ 90%"
+   },
+   "tempo_medio_max_s": {
+    "valor": 3.88,
+    "alvo": 4.0,
+    "ok": true,
+    "desc": "tempo médio para responder ≤ 4.0 s"
+   }
+  },
+  "observacoes": [
+   "Demorou em: Toque um semitom ABAIXO de Lá4; Toque um semitom ACIMA de Sol4"
+  ]
+ },
+ "aula": "aula 4 - 20261220"
+}

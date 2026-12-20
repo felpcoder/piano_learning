@@ -1,0 +1,316 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:55:23",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-20-lightly-row",
+ "titulo": "Lightly Row c.1–4, mãos juntas: 50 → 60",
+ "aula": "aula 4 - 20261220",
+ "habilidade": null,
+ "comentario": "Ontem fechou a 50 depois de isolar. Hoje sobe até 60.",
+ "aceite": [
+  "Frase c.1–4, mãos juntas (♩=50 → 60): 2 aprovadas no ♩=60 (começa em ♩=50; 1 limpas seguidas → +5, 2 falhas → −5; até 8 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-20T20:49:51",
+ "duracao_s": 226,
+ "estimado_s": 146,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Frase c.1–4, mãos juntas (♩=50 → 60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 6,
+    "aprovadas": 2,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 50.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      50.0,
+      55.0,
+      55.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-20/205204_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 82.4,
+     "duracao_pct": 82.4,
+     "desvio_medio_ms": 54.2,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-20/205245_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 88.2,
+     "desvio_medio_ms": 26.6,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-20/205324_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 82.4,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 46.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-20/205357_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 35.6,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/205427_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 94.1,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.9,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/205523_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 17,
+     "notas_total": 17,
+     "erros": 0,
+     "pct_bom": 88.2,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 30.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-4"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.2: Fá, Ré, Ré",
+       "c.4, esquerda: Dó3",
+       "Mínima: segure até o próximo tempo"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 226,
+   "estimado_s": 146,
+   "estimado_modelo_s": 110
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 6,
+    "aprovadas": 2,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 50.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      50.0,
+      55.0,
+      55.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 4,
+  "pct_aprovadas": 67,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 37.3,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

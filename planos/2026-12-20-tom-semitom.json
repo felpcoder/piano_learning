@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-20-tom-semitom",
+  "titulo": "Tom e semitom: mais rápido",
+  "habilidade": "TEO-01",
+  "degrau": "D1",
+  "comentario": "Ontem: 70% → 80% → 90%, a 5,1 s. Falta só a velocidade: até 4 s por resposta.",
+  "etapas": [
+    {"titulo": "Valendo: 20 perguntas",
+     "exercicio": {"modo": "teoria", "tipos": "passo", "n": 20}, "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 3,
+     "lembretes": ["Semitom = vizinha", "Tom = pula uma", "Mi–Fá e Si–Dó são semitom"],
+     "comentario": "Leia a palavra 'tom' ou 'semitom' antes de olhar a nota."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-20-rit03",
+  "titulo": "Mínima pontuada a 72: fechar o D1",
+  "habilidade": "RIT-03",
+  "degrau": "D1",
+  "comentario": "Ontem: 5/6 a 72, mas a última falhou. Hoje: 6 ritmos novos, 5 aprovados e a última aprovada.",
+  "etapas": [
+    {"titulo": "Mínima pontuada, 3/4 e 2/4 (♩=72)",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72}, "rodadas": 6, "min_aprovadas": 5,
+     "lembretes": ["Solte a nota longa só no tempo seguinte", "Veja o compasso antes: 2, 3 ou 4 cliques"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

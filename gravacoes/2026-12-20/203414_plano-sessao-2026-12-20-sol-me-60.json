@@ -1,0 +1,225 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:34:14",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-20-sol-me-60",
+ "titulo": "Sol maior ME: de 56 a 60",
+ "aula": "aula 4 - 20261220",
+ "habilidade": "ESC-02",
+ "comentario": "Acabaram as rodadas a 56 com você limpo. Mesmo jeito: falando '1 e 2 e'.",
+ "aceite": [
+  "Mão esquerda, colcheias (♩=56 → 60): 2 aprovadas no ♩=60 (começa em ♩=56; 1 limpas seguidas → +4, 2 falhas → −4; até 6 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-20T20:32:34",
+ "duracao_s": 85,
+ "estimado_s": 100,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Mão esquerda, colcheias (♩=56 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 6,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 56.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-20/203305_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 30.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯"
+      ],
+      "bpm": 56.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203329_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 83.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203351_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203414_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 31.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 85,
+   "estimado_s": 100,
+   "estimado_modelo_s": 74
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 6,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 56.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 4,
+  "aprovadas": 3,
+  "pct_aprovadas": 75,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 45.6,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

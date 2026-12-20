@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-20-sol-me-60",
+  "titulo": "Sol maior ME: de 56 a 60",
+  "habilidade": "ESC-02",
+  "degrau": "D1",
+  "comentario": "Acabaram as rodadas a 56 com você limpo. Mesmo jeito: falando '1 e 2 e'.",
+  "etapas": [
+    {"titulo": "Mão esquerda, colcheias (♩=56 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura e --bpm 60"},
+     "andamento": {"ini": 56, "alvo": 60, "passo": 4, "limpas": 1, "falhas": 2, "piso": 52},
+     "min_aprovadas": 2, "max_rodadas": 6,
+     "lembretes": ["Fale: 1 e 2 e", "Fá♯"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

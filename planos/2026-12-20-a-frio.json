@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-20-a-frio",
+  "titulo": "Testes a frio",
+  "comentario": "Uma tentativa em cada, sem tocar nada antes e entre um e outro. A contagem agora é de 1 compasso: 4 cliques e entra.",
+  "etapas": [
+    {"titulo": "Ritmo com pausas (♩=70)", "habilidade": "RIT-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 2, "bpm": 70}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Conte as pausas", "Entra depois de 1 compasso de contagem"],
+     "comentario": "Ontem ficou sem tocar por causa da contagem nova. Leia o compasso antes do Espaço."},
+    {"titulo": "Semibreve, mínima, semínima (♩=70)", "habilidade": "RIT-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 70}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Semibreve: 1-2-3-4, solta no próximo 1"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

@@ -1,0 +1,217 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:21:21",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-20-a-frio",
+ "titulo": "Testes a frio",
+ "aula": "aula 4 - 20261220",
+ "habilidade": null,
+ "comentario": "Uma tentativa em cada, sem tocar nada antes e entre um e outro. A contagem agora é de 1 compasso: 4 cliques e entra.",
+ "aceite": [
+  "Ritmo com pausas (♩=70): 1 de 1 rodadas aprovadas",
+  "Semibreve, mínima, semínima (♩=70): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-20T20:20:04",
+ "duracao_s": 34,
+ "estimado_s": 53,
+ "degrau": null,
+ "conduta": {
+  "tipo": "a_frio",
+  "respeitada": false,
+  "violacoes": [
+   {
+    "tipo": "aquecido_antes",
+    "notas": 10,
+    "minutos": 0.1,
+    "rodada": 1,
+    "etapa": 1
+   },
+   {
+    "tipo": "aquecido_antes",
+    "notas": 10,
+    "minutos": 0.1,
+    "rodada": 1,
+    "etapa": 2
+   }
+  ]
+ },
+ "etapas": [
+  {
+   "titulo": "Ritmo com pausas (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 2,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "RIT-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "aquecido_antes",
+      "notas": 10,
+      "minutos": 0.1,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": "x/q x/q x/q x/q | x/q r/q x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-20/202059_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 5,
+     "notas_total": 6,
+     "erros": 1,
+     "pct_bom": 66.7,
+     "duracao_pct": 40.0,
+     "desvio_medio_ms": 54.1,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70,
+      "conduta": "a_frio",
+      "lembretes": [
+       "Conte as pausas",
+       "Entra depois de 1 compasso de contagem"
+      ],
+      "habilidade": "RIT-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "aquecido_antes",
+        "notas": 10,
+        "minutos": 0.1
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 13,
+   "estimado_s": 27,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Semibreve, mínima, semínima (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 1,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": false,
+    "violacoes": [
+     {
+      "tipo": "aquecido_antes",
+      "notas": 10,
+      "minutos": 0.1,
+      "rodada": 1
+     }
+    ]
+   },
+   "rodadas": [
+    {
+     "partitura": "x/h x/q x/q | x/h x/q x/q",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-20/202121_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 38.6,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "a_frio",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": false,
+      "violacoes": [
+       {
+        "tipo": "aquecido_antes",
+        "notas": 10,
+        "minutos": 0.1
+       }
+      ]
+     }
+    }
+   ],
+   "duracao_s": 22,
+   "estimado_s": 26,
+   "estimado_modelo_s": 19
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Ritmo com pausas (♩=70)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 1,
+  "pct_aprovadas": 50,
+  "pct_notas_certas": 91.7,
+  "desvio_medio_ms": 46.4,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

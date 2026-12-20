@@ -1,0 +1,727 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:32:11",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-20-sol-me",
+ "titulo": "Sol maior: colcheias até 60",
+ "aula": "aula 4 - 20261220",
+ "habilidade": "ESC-02",
+ "comentario": "Ontem: a 48 passou, a 52 correu entre os cliques (0 erros, 74 ms). Hoje: conte '1 e 2 e' em voz alta, uma sílaba por nota.",
+ "aceite": [
+  "Mão esquerda, semínimas (♩=96): 1 aprovadas (até 3 rodadas)",
+  "Mão esquerda, colcheias (♩=48 → 60): 2 aprovadas no ♩=60 (começa em ♩=48; 2 limpas seguidas → +4, 2 falhas → −4; até 12 rodadas)",
+  "Mão direita, colcheias (♩=60): 2 aprovadas (até 4 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-20T20:21:36",
+ "duracao_s": 565,
+ "estimado_s": 381,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Mão esquerda, semínimas (♩=96)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura q --bpm 96"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 96.0,
+     "arquivo": "gravacoes/2026-12-20/202300_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 2,
+     "notas_total": 15,
+     "erros": 13,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 154.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura q --bpm 96",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Uma nota em cada clique"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 96.0,
+     "arquivo": "gravacoes/2026-12-20/202324_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura q --bpm 96",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Uma nota em cada clique"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 38,
+   "estimado_s": 50,
+   "estimado_modelo_s": 37
+  },
+  {
+   "titulo": "Mão esquerda, colcheias (♩=48 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 12,
+    "aprovadas": 0,
+    "alvo": 12,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 56.0,
+     "alvo": 60.0,
+     "ini": 48.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      48.0,
+      48.0,
+      44.0,
+      44.0,
+      44.0,
+      44.0,
+      48.0,
+      48.0,
+      52.0,
+      52.0,
+      56.0,
+      56.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 56.0
+    }
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-20/202353_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 21.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-20/202421_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 32.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-20/202501_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 40.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 44.0,
+     "arquivo": "gravacoes/2026-12-20/202554_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 1,
+     "notas_total": 15,
+     "erros": 14,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 98.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 44.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 44.0,
+     "arquivo": "gravacoes/2026-12-20/202622_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 60.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 44.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 44.0,
+     "arquivo": "gravacoes/2026-12-20/202726_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 28.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 44.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 44.0,
+     "arquivo": "gravacoes/2026-12-20/202804_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 31.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 44.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-20/202836_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-20/202900_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-20/202925_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-20/202955_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 22.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-20/203018_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 18.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "O 'e' cai entre os cliques: espere por ele",
+       "Fá♯"
+      ],
+      "bpm": 56.0,
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 414,
+   "estimado_s": 259,
+   "estimado_modelo_s": 193
+  },
+  {
+   "titulo": "Mão direita, colcheias (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203100_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 58.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Fale: 1 e 2 e"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203124_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 26.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Fale: 1 e 2 e"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203144_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 40.1,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Fale: 1 e 2 e"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-20/203211_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 25.1,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fá♯",
+       "Fale: 1 e 2 e"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 113,
+   "estimado_s": 72,
+   "estimado_modelo_s": 54
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 12,
+    "aprovadas": 0,
+    "alvo": 12,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 56.0,
+     "alvo": 60.0,
+     "ini": 48.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      48.0,
+      48.0,
+      44.0,
+      44.0,
+      44.0,
+      44.0,
+      48.0,
+      48.0,
+      52.0,
+      52.0,
+      56.0,
+      56.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 56.0
+    }
+   },
+   {
+    "feitas": 4,
+    "aprovadas": 2,
+    "alvo": 4,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Mão esquerda, colcheias (♩=48 → 60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 18,
+  "aprovadas": 11,
+  "pct_aprovadas": 61,
+  "pct_notas_certas": 90.0,
+  "desvio_medio_ms": 44.5,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

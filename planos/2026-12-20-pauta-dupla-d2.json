@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-20-pauta-dupla-d2",
+  "titulo": "Pauta dupla com saltos (D2)",
+  "habilidade": "LEI-03",
+  "degrau": "D2",
+  "comentario": "Ontem: 23 → 27 → 23 → 28 em 30, 2,11 s na última. Alvo: 29/30, até 2,0 s, duas vezes.",
+  "etapas": [
+    {"titulo": "Pauta dupla, saltos até a oitava",
+     "exercicio": {"modo": "notas", "de": "F2", "ate": "G5", "n": 30, "saltos": 7},
+     "ate_aprovar": true, "min_aprovadas": 2, "max_rodadas": 4,
+     "lembretes": ["Clave primeiro, nota depois", "Fá5 × Sol5: confira a linha de cima"],
+     "comentario": "Não chute: olhe a clave, ache a nota-guia mais perto, toque."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

@@ -1,0 +1,142 @@
+{
+ "versao": 1,
+ "quando": "2026-12-20T20:49:40",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-20-tom-semitom",
+ "titulo": "Tom e semitom: mais rápido",
+ "aula": "aula 4 - 20261220",
+ "habilidade": "TEO-01",
+ "comentario": "Ontem: 70% → 80% → 90%, a 5,1 s. Falta só a velocidade: até 4 s por resposta.",
+ "aceite": [
+  "Valendo: 20 perguntas: 1 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-20T20:46:16",
+ "duracao_s": 190,
+ "estimado_s": 230,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Valendo: 20 perguntas",
+   "exercicio": {
+    "modo": "teoria",
+    "tipos": "passo",
+    "n": 20
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "TEO-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-20/204817_teoria-web.json",
+     "aprovado": false,
+     "notas_certas": 19,
+     "notas_total": 20,
+     "erros": 1,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 5.32,
+     "acerto_pct": 95.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 20,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semitom = vizinha",
+       "Tom = pula uma",
+       "Mi–Fá e Si–Dó são semitom"
+      ],
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-20/204940_teoria-web.json",
+     "aprovado": true,
+     "notas_certas": 20,
+     "notas_total": 20,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 3.88,
+     "acerto_pct": 100.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 20,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semitom = vizinha",
+       "Tom = pula uma",
+       "Mi–Fá e Si–Dó são semitom"
+      ],
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 190,
+   "estimado_s": 230,
+   "estimado_modelo_s": 172
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 1,
+  "pct_aprovadas": 50,
+  "pct_notas_certas": 97.5,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 4.6,
+  "aprovado": true
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-20-sol-me",
+  "titulo": "Sol maior: colcheias até 60",
+  "habilidade": "ESC-02",
+  "degrau": "D1",
+  "comentario": "Ontem: a 48 passou, a 52 correu entre os cliques (0 erros, 74 ms). Hoje: conte '1 e 2 e' em voz alta, uma sílaba por nota.",
+  "etapas": [
+    {"titulo": "Mão esquerda, semínimas (♩=96)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura q --bpm 96"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 3,
+     "lembretes": ["Fá♯", "Uma nota em cada clique"],
+     "comentario": "Para pegar o tamanho da nota: esta é a velocidade das colcheias a 48."},
+    {"titulo": "Mão esquerda, colcheias (♩=48 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura e --bpm 60"},
+     "andamento": {"ini": 48, "alvo": 60, "passo": 4, "limpas": 2, "falhas": 2, "piso": 44},
+     "min_aprovadas": 2, "max_rodadas": 12,
+     "lembretes": ["Fale: 1 e 2 e", "O 'e' cai entre os cliques: espere por ele", "Fá♯"],
+     "comentario": "Sobe 4 a cada 2 limpas; 2 falhas desce 4. Aprova com 2 limpas a 60."},
+    {"titulo": "Mão direita, colcheias (♩=60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos MD --figura e --bpm 60"},
+     "ate_aprovar": true, "min_aprovadas": 2, "max_rodadas": 4,
+     "lembretes": ["Fá♯", "Fale: 1 e 2 e"],
+     "comentario": "Conferir a direita no mesmo andamento."}
+  ],
+  "aceite": {"todas_etapas": true}
+}

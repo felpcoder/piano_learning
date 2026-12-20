@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-20-lightly-row",
+  "titulo": "Lightly Row c.1–4, mãos juntas: 50 → 60",
+  "comentario": "Ontem fechou a 50 depois de isolar. Hoje sobe até 60.",
+  "etapas": [
+    {"titulo": "Frase c.1–4, mãos juntas (♩=50 → 60)",
+     "exercicio": {"modo": "leitura", "bpm": 60,
+                   "fonte": {"musica": "iniciante-04-lightly-row", "voz": "melodia+baixo", "compassos": "1-4"}},
+     "andamento": {"ini": 50, "alvo": 60, "passo": 5, "limpas": 1, "falhas": 2, "piso": 46},
+     "min_aprovadas": 2, "max_rodadas": 8,
+     "lembretes": ["c.2: Fá, Ré, Ré", "c.4, esquerda: Dó3", "Mínima: segure até o próximo tempo"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}
