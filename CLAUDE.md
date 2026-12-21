@@ -144,7 +144,8 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   (curtos!) e `"teoria": "..."` (aceita `**negrito**`, linhas `- item`); durante a rodada só ficam selo e lembretes.
   **Conversa pela página** (pedido do aluno: ele fica longe do mouse e não quer abrir o chat): na aula, **fale com
   ele pela página, não pelo chat** — `./piano professor dizer "texto" [--tipo fala|teoria|dica|lembrete|feedback]
-  [--detalhe "..."] [--pergunta]` (`-` no lugar do texto ou do detalhe = lê da entrada, bom para heredoc).
+  [--detalhe "..."] [--pergunta]` (`-` no lugar do texto **ou** do detalhe = lê da entrada, bom para heredoc;
+  **só um dos dois** pode ser `-` — os dois = erro, nada enviado; o outro vai como argumento. Entrada vazia = erro).
   `lembrete` também fica fixo no cartão até o próximo `abrir` (`--limpar-lembretes` tira). `--pergunta` = ele
   responde: Lá0 vira ✅ Pronto até responder. Ele responde **pelo piano**: Lá0 (Pronto/Espaço), Si♭0 (❓ Não
   entendi), Si0 (🔁 Repete/explica de novo), Dó1 (⏸ Pausa) — não entram no exercício nem na gravação da aula;

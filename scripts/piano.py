@@ -1269,6 +1269,9 @@ def _texto_evento(ev: dict) -> str:
 
 def cmd_professor(args, cfg):
     import aula as A
+    if args.acao == "dizer" and args.id == "-" and args.detalhe == "-":     # a entrada só se lê uma vez
+        sys.exit("✗ use `-` em só um dos dois (texto ou --detalhe); o outro vai como argumento — a entrada só pode "
+                 "ser lida uma vez. Nada foi enviado.")
     url = _url_pagina()
     if args.acao == "status":
         s = A._req(url + "/api/professor/status", timeout=10)
@@ -1305,7 +1308,11 @@ def cmd_professor(args, cfg):
         return
     if args.acao == "dizer":
         texto = sys.stdin.read() if args.id == "-" else (args.id or "")
+        if args.id == "-" and not texto.strip():
+            sys.exit("✗ o texto veio vazio da entrada (`-`): nada foi enviado")
         detalhe = sys.stdin.read() if args.detalhe == "-" else args.detalhe
+        if args.detalhe == "-" and not detalhe.strip():
+            sys.exit("✗ o detalhe veio vazio da entrada (`--detalhe -`): nada foi enviado")
         if not texto.strip() and not args.limpar_lembretes:
             sys.exit('✗ diga o texto: ./piano professor dizer "..." [--tipo teoria|dica|lembrete|feedback]')
         r = A._req(url + "/api/professor/dizer", {"texto": texto, "tipo": args.tipo, "detalhe": detalhe,
@@ -1874,7 +1881,8 @@ def construir_parser():
                    help="abrir: se já houver plano em andamento, salva-o como interrompido e abre o novo")
     p.add_argument("--tipo", choices=["fala", "teoria", "dica", "lembrete", "feedback"], default="fala",
                    help="dizer: tipo da mensagem (lembrete também fica fixo no cartão do exercício)")
-    p.add_argument("--detalhe", help="dizer: texto que abre em 'ver detalhe' ('-' = lê da entrada)")
+    p.add_argument("--detalhe", help="dizer: texto que abre em 'ver detalhe' ('-' = lê da entrada; `-` em só um "
+                                     "dos dois: texto ou detalhe)")
     p.add_argument("--pergunta", action="store_true", help="dizer: espera resposta (Lá0 vira Pronto até ele responder)")
     p.add_argument("--limpar-lembretes", action="store_true", help="dizer: tira os lembretes fixos do cartão")
     p.add_argument("--ate", choices=["fim_sessao", "fim_rodada", "resposta"], default="fim_sessao",

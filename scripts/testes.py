@@ -2043,6 +2043,40 @@ def t_web_aula_plano_com_pagina_ja_aberta():
             assert "--plano vai com --aula" in str(e)
 
 
+@teste
+def t_professor_dizer_entrada_so_uma_vez():
+    """Aula 5: `dizer - --detalhe -` perdia o detalhe em silêncio. Agora: erro claro, nada enviado; entrada vazia
+    também é erro; um `-` só (texto ou detalhe) funciona."""
+    import aula as A
+    with _pagina_com_planos(18819) as (P, url, req, PL):
+        antigo, entrada = A.servidor_url, sys.stdin
+        A.servidor_url = lambda: url
+        try:
+            def cli(stdin, *argv):
+                sys.stdin = io.StringIO(stdin)
+                args = P.construir_parser().parse_args(["professor", "dizer", *argv])
+                with _ctx.redirect_stdout(io.StringIO()) as buf:
+                    try:
+                        args.func(args, {})
+                    except SystemExit as e:
+                        return f"SAIU: {e}"
+                return buf.getvalue()
+            n0 = req("/api/professor/status")["conversa"]["mensagens"]
+            out = cli("Texto\n", "-", "--detalhe", "-")
+            assert out.startswith("SAIU: ✗ use `-` em só um dos dois") and "Nada foi enviado" in out, out
+            assert cli("   \n", "-").startswith("SAIU: ✗ o texto veio vazio"), "texto vazio"
+            assert cli("", "Oi", "--detalhe", "-").startswith("SAIU: ✗ o detalhe veio vazio"), "detalhe vazio"
+            assert req("/api/professor/status")["conversa"]["mensagens"] == n0          # nada chegou à página
+            assert "✓ Na página" in cli("Linha 1\nLinha 2\n", "-", "--detalhe", "Ver c.7")
+            assert "✓ Na página" in cli("Detalhe do heredoc\n", "Feedback do bloco", "--detalhe", "-",
+                                        "--tipo", "feedback")
+            ms = A._req(url + "/api/conversa?desde=0")["mensagens"]
+            assert [(m["texto"].strip(), (m.get("detalhe") or "").strip()) for m in ms[-2:]] == [
+                ("Linha 1\nLinha 2", "Ver c.7"), ("Feedback do bloco", "Detalhe do heredoc")], ms[-2:]
+        finally:
+            A.servidor_url, sys.stdin = antigo, entrada
+
+
 def _ocupados(url):
     import web as W
     return W.E.prof["aguardando"]
