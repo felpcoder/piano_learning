@@ -1341,7 +1341,8 @@ def ex_escala(args):
     return construir_escala(tom=args.tom, modo=args.modo, tipo=args.tipo, oitavas=args.oitavas, maos=args.maos,
                             direcao=args.direcao, figura=args.figura, bpm=args.bpm, articulacao=args.articulacao,
                             art_md=args.art_md, art_me=args.art_me, dinamica=args.dinamica,
-                            movimento=args.movimento)
+                            movimento=args.movimento, inicio=getattr(args, "inicio", 1),
+                            oitava=getattr(args, "oitava", None))
 
 
 def ex_acordes(args):
@@ -1363,7 +1364,11 @@ def ex_peca(args):
 
 
 def cmd_escala(args, cfg):
-    rodar_exercicio(ex_escala(args), args, cfg)
+    try:
+        ex = ex_escala(args)
+    except ValueError as e:
+        raise SystemExit(f"escala: {e}")
+    rodar_exercicio(ex, args, cfg)
 
 
 def cmd_acordes(args, cfg):
@@ -1430,7 +1435,10 @@ def cmd_ver(args, cfg):
         return
     if args.alvo.startswith(("escala", "acordes", "tocar")):
         sub = construir_parser().parse_args(shlex.split(args.alvo))
-        ex = {"escala": ex_escala, "acordes": ex_acordes, "tocar": ex_peca}[sub.cmd](sub)
+        try:
+            ex = {"escala": ex_escala, "acordes": ex_acordes, "tocar": ex_peca}[sub.cmd](sub)
+        except ValueError as e:
+            raise SystemExit(f"{sub.cmd}: {e}")
     else:
         ns = argparse.Namespace(nome=args.alvo, compassos=args.compassos, bpm=None, so_mao=None)
         ex = ex_peca(ns)
@@ -1876,6 +1884,13 @@ def construir_parser():
     p.add_argument("--art-me", choices=["legato", "staccato"])
     p.add_argument("--dinamica", help="p, f, mf, p-f, f-p, cresc-dim, md-forte, me-forte")
     p.add_argument("--movimento", default="paralelo", choices=["paralelo", "contrario"])
+    p.add_argument("--oitava", type=int, metavar="N",
+                   help="oitava da 1ª nota (ex.: --tom G --oitava 5 começa no Sol5; com MJ, a da MD — a ME fica uma "
+                        "oitava abaixo). Variação de D2: outra oitava")
+    p.add_argument("--inicio", type=int, default=1, choices=range(1, 8), metavar="GRAU",
+                   help="começa no grau 1–7 da escala, sobe até a mesma nota (--oitavas) e desce (ex.: --tom G "
+                        "--inicio 5 = Ré4 Mi4 Fá#4 … Ré5: a nota do grau mais perto da tônica de sempre); o dedo fica preso à nota (dedilhado contínuo de 2 oitavas, "
+                        "sem o 5º dos extremos). Só escala, movimento paralelo. Variação de D2: começar do meio")
     _comuns(p)
     p.set_defaults(func=cmd_escala)
 

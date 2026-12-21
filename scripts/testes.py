@@ -1096,6 +1096,103 @@ def t_criterio_null_pagina_plano_e_avulso():
         assert not r.get("ok") and "legato_min_pct" in _json.dumps(r, ensure_ascii=False), r
 
 
+# ---------------------------------------------------------------- escala: --oitava e --inicio (variações de D2)
+def _escala_cli(comando):
+    import piano as P
+    return P.ex_escala(_parse_cli(comando))
+
+
+def _nd(ex, mao):
+    return [f"{n['nome']}/{n['dedo']}" for n in ex["notas"] if n["mao"] == mao]
+
+
+@teste
+def t_escala_inicio_notas_dedos_titulo():
+    """O dedo fica preso à nota (dedilhado contínuo de 2 oitavas, sem o 5º dos extremos); 1ª nota = a do grau mais
+    perto da tônica de sempre; sobe até a mesma nota e desce."""
+    ex = _escala_cli("escala --tom C --maos MD --inicio 5")
+    assert _nd(ex, "MD") == ["G3/2", "A3/3", "B3/4", "C4/1", "D4/2", "E4/3", "F4/1", "G4/2",
+                             "F4/1", "E4/3", "D4/2", "C4/1", "B3/4", "A3/3", "G3/2"], _nd(ex, "MD")
+    assert ex["titulo"] == "Escala de Dó maior — mão direita — 1 oitava — começando no Sol — ♩=60 em colcheias"
+    ex = _escala_cli("escala --tom G --maos ME --inicio 4")
+    assert _nd(ex, "ME")[:8] == ["C4/2", "D4/1", "E4/3", "F#4/2", "G4/1", "A4/4", "B4/3", "C5/2"], _nd(ex, "ME")
+    assert _nd(ex, "ME")[8:] == _nd(ex, "ME")[:7][::-1] and "começando no Dó" in ex["titulo"]
+    ex = _escala_cli("escala --tom G --maos MD --inicio 5")
+    assert [n["nome"] for n in ex["notas"]][:8] == ["D4", "E4", "F#4", "G4", "A4", "B4", "C5", "D5"]
+    # MJ: as duas mãos no mesmo grau, uma oitava entre elas; 2 oitavas; figura/articulação/dinâmica passam
+    ex = _escala_cli("escala --tom G --maos MJ --inicio 2 --oitavas 2 --figura q --articulacao staccato "
+                     "--dinamica p-f")
+    md, me = _nd(ex, "MD"), _nd(ex, "ME")
+    assert len(md) == len(me) == 29 and md[0] == "A4/2" and me[0] == "A3/4" and md[14] == "A6/2", (md[:3], me[:3])
+    assert {n["art"] for n in ex["notas"]} == {"st"} and [s["tipo"] for s in ex["dinamicas"]] == ["p", "f"]
+    assert ex["params"]["inicio"] == 2 and "começando no Lá" in ex["titulo"]
+    # Fá maior MD (padrão próprio): Sib = 4, Dó = 1
+    assert _nd(_escala_cli("escala --tom F --maos MD --inicio 4"), "MD")[:3] == ["Bb4/4", "C5/1", "D5/2"]
+
+
+@teste
+def t_escala_oitava_e_inicio_1_identico():
+    import json as J
+    ex = _escala_cli("escala --tom C --maos MJ --oitava 5")
+    assert [n["nome"] for n in ex["notas"] if n["mao"] == "MD"][:8] == [f"{x}5" for x in "CDEFGAB"] + ["C6"]
+    assert [n["nome"] for n in ex["notas"] if n["mao"] == "ME"][0] == "C4" and " — Dó5 — " in ex["titulo"]
+    assert _nd(ex, "MD") == [x.replace("4/", "5/").replace("5/5", "6/5") for x in
+                             _nd(_escala_cli("escala --tom C --maos MJ"), "MD")]      # mesmos dedos
+    ex = _escala_cli("escala --tom G --maos MD --oitava 5")
+    assert ex["notas"][0]["nome"] == "G5" and " — Sol5 — " in ex["titulo"]
+    ex = _escala_cli("escala --tom C --maos MD --inicio 5 --oitava 4")
+    assert ex["notas"][0]["nome"] == "G4" and "começando no Sol4" in ex["titulo"]
+    for c in ("escala --tom C --maos MD", "escala --tom G --maos MJ --oitavas 2 --figura q --articulacao staccato",
+              "escala --tom F --maos ME --dinamica p-f", "escala --tipo arpejo --tom G --maos MJ",
+              "escala --tipo pentacorde --tom C --maos MJ --movimento contrario"):
+        assert J.dumps(_escala_cli(c), sort_keys=True) == J.dumps(_escala_cli(c + " --inicio 1"), sort_keys=True), c
+    # erros claros
+    for c, trecho in (("escala --tom C --maos MD --oitava 2", "grave demais"),
+                      ("escala --tom C --maos ME --oitava 6", "agudo demais"),
+                      ("escala --tom C --maos MD --oitava 8", "fora do piano"),
+                      ("escala --tom G --maos ME --oitava 0", "fora do piano"),
+                      ("escala --tipo arpejo --inicio 3", "só vale para escala"),
+                      ("escala --maos MJ --movimento contrario --inicio 2", "contrario")):
+        try:
+            _escala_cli(c)
+            raise AssertionError(f"deveria recusar: {c}")
+        except ValueError as e:
+            assert trecho in str(e), (c, e)
+    err = io.StringIO()
+    with _ctx.redirect_stderr(err):
+        try:
+            _parse_cli("escala --inicio 8")
+            raise AssertionError("--inicio 8 deveria ser recusado")
+        except SystemExit:
+            pass
+
+
+@teste
+def t_escala_inicio_na_pagina_plano_e_avaliacao():
+    """O mesmo texto de comando na página e nos planos; polegar e legato continuam medidos."""
+    import random
+    import planos as PL
+    import web as W
+    from avaliador import avaliar
+    c = "escala --tom C --maos MD --figura e --bpm 60 --inicio 5"
+    modo, ex = W.novo_exercicio({"modo": "tecnica", "comando": c, "habilidade": "ESC-01"})
+    assert ex["titulo"] == _escala_cli(c)["titulo"] and _nd(ex, "MD") == _nd(_escala_cli(c), "MD")
+    assert ex["criterios"]["legato_min_pct"] == 80
+    evs, gr = simular(ex, jitter_ms=5, semente=3)
+    av = avaliar(ex, evs, gr)
+    assert av["aprovado"], av["criterios"]
+    pas = av["dedilhado"]["passagens"]
+    assert {(p["nota"], p["dedos"]) for p in pas} >= {("Dó4", "4→1"), ("Fá4", "3→1"), ("Mi4", "1→3"), ("Si3", "1→4")}, pas
+    construir = lambda par: W.novo_exercicio(par, random.Random(0))       # noqa: E731
+    for cmd in (c, "escala --tom G --maos MJ --figura e --bpm 60 --oitava 5"):
+        d = PL.normalizar({"titulo": "t", "etapas": [{"exercicio": {"modo": "tecnica", "comando": cmd}}]}, "t")
+        assert PL.validar(d, construir) == [], cmd
+    d = PL.normalizar({"titulo": "t", "etapas": [{"exercicio": {"modo": "tecnica",
+                                                                 "comando": "escala --maos MD --oitava 1"}}]}, "t")
+    erros = PL.validar(d, construir)
+    assert len(erros) == 1 and "grave demais" in erros[0], erros
+
+
 # ---------------------------------------------------------------- regra de andamento nos planos (item 1b)
 def _rods(seq, bpms=None):
     return [{"aprovado": c == "o", "bpm": (bpms[i] if bpms else None)} for i, c in enumerate(seq)]

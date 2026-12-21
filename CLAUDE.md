@@ -205,6 +205,13 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   "compassos": "5-8", "so_mao": "MD", "bpm": 60}`. É o mesmo exercício e a mesma avaliação do terminal; com
   `"habilidade"` na etapa (ou no plano), os critérios da habilidade valem. Critério de articulação sem notas para medir
   (ex.: `legato_min_pct` num pentacorde sem `--articulacao legato`) é recusado na validação — tire-o com `null`.
+  **Variações de D2 da escala** (mudam só o material, sem assunto novo): `--oitava N` (oitava da 1ª nota; com MJ, a
+  da MD, e a ME fica uma oitava abaixo: `escala --tom G --maos MD --oitava 5` começa no Sol5) e `--inicio G` (começa
+  no grau 1–7, sobe até a mesma nota — `--oitavas` vale — e desce: `escala --tom G --inicio 5` = Ré4 Mi4 Fá♯4 … Ré5;
+  a 1ª nota é a do grau mais perto da tônica de sempre da mão). Dedos do `--inicio`: **o dedo fica preso à nota** —
+  o de cada nota no dedilhado contínuo de 2 oitavas, sem o 5º dos extremos (Dó MD do Sol: 2 3 4 1 2 3 1 2). Só
+  `escala` em movimento paralelo; fora do piano ou da mão (MD abaixo de Dó3, ME acima de Dó6) = erro. O título diz
+  a variação ("— começando no Ré", "— Sol5"). Vale no terminal, no `ver`, na página e nos planos.
   Resultado: notas, desvio, ♩ real, mãos juntas (qual atrasa), acordes, legato/staccato, volume, polegar e a
   lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão
   (`leitura-sessao`, `modo: tecnica|peca`) é o que aparece no `resumo`.

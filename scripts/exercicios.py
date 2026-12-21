@@ -64,21 +64,55 @@ def _dinamica_spans(dinamica: str | None, fim_b: float, meio_b: float, maos: lis
     return [{"de_b": 0, "ate_b": fim_b, "tipo": dinamica, "mao": None}], None
 
 
+# extensão do piano e limites de cada mão para --oitava/--inicio (fora disso é engano de digitação, não exercício)
+PIANO_MIN, PIANO_MAX = 21, 108            # Lá0–Dó8
+MAO_MD_MIN, MAO_ME_MAX = 48, 84           # MD não abaixo de Dó3; ME não acima de Dó6
+
+
+def dedos_por_grau(ton: Nota, modo: str, mao: str) -> list[int] | None:
+    """Dedo de cada grau (índice 0 = tônica) no dedilhado padrão CONTÍNUO de 2 oitavas: o padrão do meio, sem o
+    5º dedo dos extremos (a tônica do meio usa o polegar). É a regra do `--inicio`: o dedo fica preso à nota."""
+    d = dedilhado_escala(ton, modo, 2, mao)
+    return d[7:14] if d else None
+
+
 def construir_escala(tom="C", modo="maior", tipo="escala", oitavas=1, maos="MD", direcao="sobe-desce",
                      figura="e", bpm=60, articulacao=None, art_md=None, art_me=None, dinamica=None,
-                     movimento="paralelo", compasso="4/4") -> dict:
-    """Escala, arpejo ou pentacorde (5 dedos), mãos separadas ou juntas."""
+                     movimento="paralelo", compasso="4/4", inicio=1, oitava=None) -> dict:
+    """Escala, arpejo ou pentacorde (5 dedos), mãos separadas ou juntas.
+
+    `inicio` (1–7): começa no grau `inicio` da escala, sobe `oitavas` oitava(s) até a mesma nota e desce; cada nota
+    usa o dedo que tem no dedilhado contínuo de 2 oitavas (`dedos_por_grau`). `inicio=1` = a escala de sempre.
+    A 1ª nota é a do grau mais perto da tônica de sempre da mão (Sol MD início 5 = Ré4; Dó MD início 5 = Sol3).
+    `oitava`: a oitava da primeira nota (com MJ, a da MD; a ME fica uma oitava abaixo, como sempre)."""
+    inicio = int(inicio or 1)
+    if not 1 <= inicio <= 7:
+        raise ValueError(f"--inicio precisa ser um grau de 1 a 7 (veio: {inicio})")
+    if inicio != 1 and tipo != "escala":
+        raise ValueError(f"--inicio só vale para escala (não para {tipo})")
+    if inicio != 1 and movimento == "contrario":
+        raise ValueError("--inicio com --movimento contrario não faz sentido (as mãos saem da tônica, uma para "
+                         "cada lado): use --inicio só com movimento paralelo")
     base = ler_nota(tom, oitava_padrao=4)
     fig = ler_duracao(figura)
     lista_maos = ["MD", "ME"] if maos == "MJ" else [maos]
     bpc = tempos_por_compasso(compasso)
     notas, texto = [], []
+    desloc = None                       # oitavas a somar (--oitava), medido na 1ª mão (MD em MJ)
+    primeira = None
     art_padrao = ART[articulacao] if articulacao else ("leg" if tipo in ("escala", "arpejo") else None)
     arts = {"MD": ART[art_md] if art_md else art_padrao, "ME": ART[art_me] if art_me else art_padrao}
     for mao in lista_maos:
         oit = 4 if mao == "MD" else 3
         ton = Nota(base.letra, base.acid, oit)
-        if tipo == "escala":
+        if tipo == "escala" and inicio != 1:
+            g = inicio - 1                    # a nota do grau mais perto da tônica de sempre (acima ou abaixo)
+            larga = escala(Nota(ton.letra, ton.acid, ton.oit - 1), modo, oitavas + 2)
+            k0 = g + 7 if larga[g + 7].midi - ton.midi <= 6 else g
+            seq = larga[k0:k0 + 7 * oitavas + 1]
+            por_grau = dedos_por_grau(ton, modo, mao)
+            ded = [por_grau[(g + k) % 7] for k in range(len(seq))] if por_grau else None
+        elif tipo == "escala":
             seq = escala(ton, modo, oitavas)
             ded = dedilhado_escala(ton, modo, oitavas, mao)
         elif tipo == "arpejo":
@@ -98,6 +132,14 @@ def construir_escala(tom="C", modo="maior", tipo="escala", oitavas=1, maos="MD",
             else:
                 seq = list(reversed([Nota(n.letra, n.acid, n.oit - oitavas) for n in seq]))
                 ded = list(reversed(ded)) if ded else None
+        if oitava is not None:
+            if desloc is None:
+                desloc = int(oitava) - seq[0].oit
+            seq = [Nota(n.letra, n.acid, n.oit + desloc) for n in seq]
+        if primeira is None:
+            primeira = seq[0]
+        if inicio != 1 or oitava is not None:
+            _conferir_extensao(seq, mao)
         if direcao == "sobe-desce":
             seq = seq + seq[-2::-1]
             ded = (ded + ded[-2::-1]) if ded else None
@@ -119,6 +161,8 @@ def construir_escala(tom="C", modo="maior", tipo="escala", oitavas=1, maos="MD",
     titulo = (f"{nome_tipo} de {base.pt(False)} {modo_txt} — {NOME_MAOS[maos]}"
               + (f" — {oitavas} oitava{'s' if oitavas > 1 else ''}" if tipo != "pentacorde" else "")
               + (" — movimento contrário" if movimento == "contrario" else "")
+              + (f" — começando no {primeira.pt(oitava is not None)}" if inicio != 1
+                 else f" — {primeira.pt()}" if oitava is not None else "")
               + f" — ♩={bpm:g} em {nome_duracao(fig)}s")
     extras = []
     if arts["MD"] or arts["ME"]:
@@ -132,6 +176,10 @@ def construir_escala(tom="C", modo="maior", tipo="escala", oitavas=1, maos="MD",
           "bpm": bpm, "notas": notas, "dinamicas": spans, "texto": texto, "art_padrao": None,
           "params": {"tom": tom, "modo": modo, "tipo": tipo, "oitavas": oitavas, "maos": maos,
                      "figura": figura, "direcao": direcao, "movimento": movimento}}
+    if inicio != 1:
+        ex["params"]["inicio"] = inicio
+    if oitava is not None:
+        ex["params"]["oitava"] = int(oitava)
     ex["criterios"] = {}
     if equilibrio:
         ex["equilibrio"] = equilibrio
@@ -140,6 +188,18 @@ def construir_escala(tom="C", modo="maior", tipo="escala", oitavas=1, maos="MD",
     if maos == "MJ":
         ex["criterios"]["assincronia_media_max_ms"] = 35
     return _finalizar(ex)
+
+
+def _conferir_extensao(seq: list[Nota], mao: str):
+    lo, hi = min(seq, key=lambda n: n.midi), max(seq, key=lambda n: n.midi)
+    if lo.midi < PIANO_MIN or hi.midi > PIANO_MAX:
+        raise ValueError(f"{mao}: a escala iria de {lo.pt()} a {hi.pt()}, fora do piano (Lá0–Dó8): mude --oitava")
+    if mao == "MD" and lo.midi < MAO_MD_MIN:
+        raise ValueError(f"MD: a escala desceria até {lo.pt()}, grave demais para a mão direita (limite Dó3): "
+                         "suba --oitava")
+    if mao == "ME" and hi.midi > MAO_ME_MAX:
+        raise ValueError(f"ME: a escala subiria até {hi.pt()}, agudo demais para a mão esquerda (limite Dó6): "
+                         "desça --oitava")
 
 
 def construir_acordes(tom="C", modo="maior", tipo="cadencia", progressao="I IV V I", maos="MD",
