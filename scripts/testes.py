@@ -2517,6 +2517,154 @@ def t_memoria_consultas():
         assert "desligada" in cli("perfil-erros", cfg={"memoria": False})
 
 
+def _rodada_sint(P, quando, ex, rotulo, **kw):
+    from avaliador import avaliar
+    evs, gr = simular(ex, **kw)
+    return _gravar_em(P, quando, rotulo, {"tipo": ex.get("tipo"), "exercicio": ex, "grade": gr, "eventos": evs,
+                                          "avaliacao": avaliar(ex, evs, gr)})
+
+
+def _aulas_com_padroes(P, dias=("10", "11", "12", "13"), blocos=3, primeira_ruim=True, aquecimento=True):
+    """Cada dia: `blocos` exercícios com 3 rodadas (a 1ª adiantada e solta se `primeira_ruim`); a partir do 2º dia,
+    um pentacorde em mínimas com a nota 3 segurada demais e a 4 faltando; nos 2 últimos dias, a escala de Sol ME com
+    3 notas erradas; no último, um aquecimento (sessão com conduta) com a 1ª rodada ruim."""
+    exs = [construir_escala(tom=t, maos="MD", figura="q", bpm=60) for t in ("C", "G", "D")][:blocos]
+    minimas = construir_escala(tom="C", tipo="pentacorde", maos="MD", figura="h", bpm=60)   # sem legato: mede "longa"
+    sol_me = construir_escala(tom="G", maos="ME", figura="q", bpm=60)
+    for n, dia in enumerate(dias):
+        for b, ex in enumerate(exs):
+            for r in range(3):
+                ruim = primeira_ruim and r == 0
+                _rodada_sint(P, f"2026-12-{dia}T10:{b}{r}:00", ex, f"bloco{b}", atraso_ms=-90 if ruim else 0,
+                             jitter_ms=45 if ruim else 6, semente=100 * n + 10 * b + r)
+        if n >= 1:
+            _rodada_sint(P, f"2026-12-{dia}T11:00:00", minimas, "minimas", jitter_ms=6, duracoes={2: 2.9},
+                         faltando={3}, semente=n)
+        if n >= len(dias) - 2:
+            _rodada_sint(P, f"2026-12-{dia}T11:10:00", sol_me, "sol-me", jitter_ms=6,
+                         erradas={1: 56, 2: 58, 3: 61}, semente=n)
+    if aquecimento:
+        dia = dias[-1]
+        f_ex = construir_escala(tom="F", maos="MD", figura="q", bpm=60)
+        arqs = [_rodada_sint(P, f"2026-12-{dia}T09:0{r}:00", f_ex, "aquec", atraso_ms=-90 if r == 0 else 0,
+                             jitter_ms=120 if r == 0 else 6, semente=r) for r in range(2)]
+        _gravar_em(P, f"2026-12-{dia}T09:05:00", "plano-sessao-aquec",
+                   {"tipo": "plano-sessao", "plano": "t-aquec", "titulo": "aquecimento", "status": "concluida",
+                    "etapas": [{"conduta": {"tipo": "aquecimento", "respeitada": True},
+                                "rodadas": [{"arquivo": a.relative_to(P.RAIZ).as_posix()} for a in arqs]}]})
+
+
+@teste
+def t_perfil_padroes_de_comportamento():
+    import consultas as C
+    import memoria as M
+    with _raiz_temporaria() as P:
+        _aulas_com_padroes(P)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        p = C.perfil_erros(con, 6)
+        pad = {x["item"]: x for x in p["padroes"]}
+        # 1) 1ª rodada pior: os 3 blocos da última aula (o aquecimento fica fora), em todas as 4 aulas
+        pr = pad["1ª rodada pior"]
+        assert (pr["piores"], pr["blocos"], pr["dias"], pr["de"]) == (3, 3, 4, 4), pr
+        assert pr["desvio_primeira_ms"] > pr["desvio_seguintes_ms"] + 30, pr
+        assert "em 3 de 3 blocos na última aula" in pr["texto"] and "em 4 das últimas 4 aulas" in pr["texto"], pr
+        assert all("Escala de Fá" not in (b["exercicio"] or "") for b in pr["blocos_detalhe"])
+        # 2) entra adiantado só na 1ª rodada (o aquecimento conta, marcado)
+        ad = pad["entra adiantado"]
+        assert ad["quando"] == "só na 1ª rodada" and ad["aquecimento"] == 1 and ad["seguintes_adiantadas"] == 0, ad
+        assert ad["adiantadas"] == 4 and ad["primeiras"] == 6, ad          # 3 blocos + aquecimento de 6 primeiras
+        assert "(1 de aquecimento)" in ad["texto"] and "1ºs ataques -" in ad["texto"], ad["texto"]
+        # 3) mínima segurada demais e a seguinte faltando, em 3 das 4 aulas
+        lg = pad["nota longa engole a seguinte"]
+        assert (lg["vezes"], lg["dias"], lg["de"]) == (3, 3, 4), lg
+        assert lg["exemplo"]["valor_b"] == 2 and lg["exemplo"]["segurou_b"] > 2.5 and lg["exemplo"]["compasso"] == 2
+        assert "segurou 2,9 t de 2 t" in lg["texto"] or "segurou 2,8" in lg["texto"], lg["texto"]
+        # 4) as 3 notas erradas da escala de Sol ME viram uma linha só
+        textos = [a["texto"] for a in p["achados"]]
+        assert any(t.startswith("Escala de Sol maior — mão esquerda") and "3 notas diferentes" in t
+                   and "em 2 das últimas 4 aulas" in t for t in textos), textos
+        assert not any(t.startswith("erra ") and "(ME)" in t for t in textos), textos
+        # texto curto: padrões primeiro
+        txt = C.texto_perfil(p)
+        assert txt.splitlines()[1].startswith("  ▸ 1ª rodada pior") and len(txt.splitlines()) <= 10, txt
+        con.close()
+        # --json traz os padrões
+        args = P.construir_parser().parse_args(["perfil-erros", "--json"])
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            args.func(args, {})
+        assert {x["item"] for x in _json.loads(out.getvalue())["padroes"]} >= {"1ª rodada pior", "entra adiantado"}
+
+
+@teste
+def t_perfil_padroes_insuficientes_e_sem_falso_positivo():
+    import consultas as C
+    import memoria as M
+    with _raiz_temporaria() as P:                   # 2 aulas, 2 blocos: nada vira tendência
+        _aulas_com_padroes(P, dias=("10", "11"), blocos=2, aquecimento=False)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        p = C.perfil_erros(con, 6)
+        itens = {x["item"]: x for x in p["padroes"]}
+        assert not itens.keys() & {"1ª rodada pior", "nota longa engole a seguinte"}, itens.keys()
+        ins = " | ".join(p["insuficientes"])
+        assert "1ª rodada × seguintes (2 bloco(s) na última aula)" in ins, ins
+        assert "nota longa engolindo a seguinte (2 aula(s) com duração medida)" in ins, ins
+        # a contagem da última aula (4 primeiras rodadas) pode sair, mas nunca como tendência entre aulas
+        if "entra adiantado" in itens:
+            assert "dados insuficientes nas outras aulas (2 aula(s) com dado)" in itens["entra adiantado"]["texto"]
+            assert "das últimas" not in itens["entra adiantado"]["texto"]
+        con.close()
+    with _raiz_temporaria() as P:                   # 1 aula com 2 primeiras rodadas com clique: insuficiente
+        _aulas_com_padroes(P, dias=("10",), blocos=2, aquecimento=False)
+        os.remove(next((P.GRAV / "2026-12-10").glob("*sol-me.json")))
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        p = C.perfil_erros(con, 6)
+        assert p["padroes"] == [] and "entra adiantado (2 bloco(s) com clique na última aula)" in p["insuficientes"]
+        con.close()
+    with _raiz_temporaria() as P:                   # 1ª rodada tão boa quanto as outras: nada a dizer
+        _aulas_com_padroes(P, primeira_ruim=False, aquecimento=False)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        itens = {x["item"] for x in C.perfil_erros(con, 6)["padroes"]}
+        assert not itens & {"1ª rodada pior", "entra adiantado"}, itens
+        con.close()
+
+
+@teste
+def t_memoria_migracao_5_rele_as_gravacoes():
+    """Banco antigo (schema 4): a migração 5 acrescenta ♩ do início e duração da nota e a próxima sincronização
+    relê as gravações para preenchê-las (backup antes, como toda migração)."""
+    import memoria as M
+    with _raiz_temporaria() as P:
+        antigo = M.BACKUPS
+        M.BACKUPS = P.RAIZ / "backups"
+        try:
+            _aulas_com_padroes(P, dias=("10",), blocos=1, aquecimento=False)
+            db = P.RAIZ / "memoria.db"
+            con = M.conectar(db)
+            M.sincronizar(con, P.RAIZ)
+            with con:                               # volta o banco ao schema 4 (como estava antes da aula 5)
+                for t, c in (("execucao", "bpm_inicio"), ("nota", "duracao"), ("nota", "valor_b"),
+                             ("nota", "dur_tocada_b")):
+                    con.execute(f"ALTER TABLE {t} DROP COLUMN {c}")
+                con.execute("UPDATE meta SET valor='4' WHERE chave='schema_versao'")
+            con.close()
+            con = M.conectar(db)
+            assert M.versao_schema(con) == max(n for n, _ in M.MIGRACOES)
+            n = con.execute("SELECT COUNT(*) FROM execucao").fetchone()[0]
+            st = M.sincronizar(con, P.RAIZ)
+            assert st["atualizadas"] == n and st["novas"] == 0, st
+            assert con.execute("SELECT COUNT(*) FROM execucao WHERE bpm_inicio IS NULL").fetchone()[0] == 0
+            assert con.execute("SELECT COUNT(*) FROM nota WHERE duracao IS NOT NULL").fetchone()[0] > 0
+            assert M.sincronizar(con, P.RAIZ)["iguais"] == n
+            con.close()
+            assert list(M.BACKUPS.glob("memoria-*antes-migracao-4-para-*.db")), list(M.BACKUPS.iterdir())
+        finally:
+            M.BACKUPS = antigo
+
+
 # ---------------------------------------------------------------- resumo da aula + pós-aula (passo c)
 HIST_PREENCHIDO = """# Aula de {data} — semana 1 da ementa
 

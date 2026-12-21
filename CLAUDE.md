@@ -276,8 +276,15 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
 
 ## Memória do desempenho e busca no material
 - **Memória** (`memoria.db`, derivada das gravações; nada novo é julgado: são os números do avaliador que
-  gravou cada rodada). `./piano perfil-erros [--aulas 6]` — o que se repete nas últimas aulas (ex.: "ME atrasa
+  gravou cada rodada). `./piano perfil-erros [--aulas 6] [--json]` — o que se repete nas últimas aulas (ex.: "ME atrasa
   ~40 ms nas passagens do polegar em 5 das últimas 6 aulas"): **use no começo da aula** para escolher o foco.
+  Primeiro vêm os **padrões de comportamento** (▸), que atravessam exercícios: **1ª rodada pior** que as seguintes
+  (por bloco = mesma sessão/etapa e exercício, 2+ rodadas: desvio vs clique > 10 ms acima da mediana das outras,
+  ou reprovada com as outras aprovadas), **entra adiantado/correndo** (♩ do início ≥ 6% acima do alvo ou 1ºs
+  ataques > 40 ms antes do clique; diz se é "só na 1ª rodada" ou "sempre"), **nota longa segurada demais com a
+  seguinte faltando**. Cada um com a contagem na última aula, um exemplo com números (confira no `./piano ultimo`/
+  `resumo`) e em quantas aulas. Notas erradas que se concentram num exercício viram uma linha ("Escala de Sol — ME:
+  5 notas diferentes, sobretudo na passagem do polegar"). Aquecimento fica fora (no "entra adiantado" é contado e marcado).
   `./piano historico --exercicio "<parte do título>"` (ou `--habilidade ID`) — tentativas, melhor, tendência e
   onde erra: **use antes do feedback de bloco**. `./piano aulas` (últimas aulas e resumos), `./piano resumo-aula`
   (o do encerrar, sob demanda), `./piano memoria` (atualiza e lista inválidas e **divergências** entre o veredito

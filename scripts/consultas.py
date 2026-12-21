@@ -4,6 +4,15 @@
 Regras: só execuções válidas; menos de MIN_AMOSTRAS → "dados insuficientes" (nunca vira tendência);
 os limites usados para dizer "atrasa", "irregular" etc. são os mesmos com que o avaliador escreve as
 observações (não há critério novo aqui): deriva ≥ 6%, passagem do polegar > 40 ms, CV > 20%, assincronia > 30 ms.
+
+Padrões de comportamento (atravessam exercícios; só números já gravados):
+- 1ª rodada pior: em cada bloco (mesma sessão/etapa e mesmo exercício, 2+ rodadas), a 1ª contra a mediana das
+  outras — desvio vs clique mais de LIM_PIOR_MS acima, ou reprovada com a maioria das outras aprovada;
+- entra adiantado/correndo: ♩ do início ≥ 6% acima do alvo (a deriva do avaliador) ou os primeiros ataques
+  em média > 40 ms antes do clique; separa a 1ª rodada das seguintes;
+- nota longa segurada demais (duração "longa" do avaliador) com a nota seguinte da mesma mão faltando;
+- notas erradas que se concentram num exercício viram uma linha só.
+Aquecimento (`conduta: aquecimento`) fica fora, salvo no "entra adiantado" (contado e marcado à parte).
 """
 from __future__ import annotations
 
@@ -18,6 +27,8 @@ LIM_ASSINC_MS = 30          # avaliador: mãos juntas desencontradas acima de 30
 NOME_ERRO = {"errada": "nota errada", "faltou": "nota faltando", "hesitacao": "hesitação", "tempo_fora": "fora do tempo",
              "passagem_suspeita": "passagem do polegar atrasada/desigual", "extra": "nota a mais", "insercao": "nota inserida"}
 MARGEM = {"desvio_medio_ms": 4, "precisao_pct": 1, "bpm_alvo": 1, "assincronia_ms": 4}   # as do comparar
+LIM_PIOR_MS = 10            # 1ª rodada "pior": desvio mais de 10 ms acima da mediana das outras (2,5× a margem do comparar)
+PRIMEIROS_ATAQUES = 4       # "entra adiantado": média vs clique das primeiras notas certas
 
 
 def _med(xs):
@@ -158,11 +169,213 @@ def _dias(con, n_aulas):
                                       "ORDER BY data DESC LIMIT ?", (n_aulas,))][::-1]
 
 
+def _curto(ex):
+    """Nome curto do exercício (os dois primeiros pedaços do título): "Escala de Sol maior — mão esquerda"."""
+    partes = [p for p in (ex or "?").split(" — ") if p]
+    return " — ".join(partes[:2])
+
+
+def _num(v):
+    return f"{v:g}".replace(".", ",") if isinstance(v, (int, float)) else "?"
+
+
+def _nome_nota(nome):
+    """Nome em português (as gravações de "Só notas" guardam A2; as de partitura, Lá2)."""
+    try:
+        from teoria import ler_nota
+        return ler_nota(nome).pt()
+    except Exception:
+        return nome
+
+
+def _altura_nome(nome):
+    try:
+        from teoria import ler_nota
+        return ler_nota(nome).midi
+    except Exception:
+        return 999
+
+
+def _blocos(con, dias):
+    """{(dia, sessão, etapa, exercício): [execuções em ordem]} — sem sessão (terminal): o exercício no dia."""
+    q = ",".join("?" * len(dias))
+    out = defaultdict(list)
+    for r in con.execute(f"SELECT id, data, quando, sessao_id, etapa, exercicio, conduta, aprovado, bpm_alvo, "
+                         f"bpm_inicio, bpm_real, COALESCE(metronomo_desvio_medio_ms, desvio_medio_ms) desvio, "
+                         f"metronomo_desvio_medio_ms clique FROM execucao WHERE valida=1 AND data IN ({q}) "
+                         f"ORDER BY quando, arquivo", dias):
+        out[(r["data"], r["sessao_id"], r["etapa"], r["exercicio"])].append(dict(r))
+    return out
+
+
+def _por_aula(por_dia, dias):
+    """{dia: (positivo, com_dado)} → (k dias positivos, n dias com dado)."""
+    com = [d for d in dias if por_dia.get(d, (False, False))[1]]
+    return sum(1 for d in com if por_dia[d][0]), len(com)
+
+
+def _recorrencia(k, n):
+    if n < MIN_AMOSTRAS:
+        return f"dados insuficientes nas outras aulas ({n} aula(s) com dado)"
+    return f"em {k} das últimas {n} aulas"
+
+
+def _padrao_primeira_rodada(blocos, dias, insuf):
+    por_dia, ult = {}, None
+    for d in dias:
+        bs = []
+        for (dia, *_), rs in blocos.items():
+            if dia != d or len(rs) < 2 or rs[0]["conduta"] == "aquecimento" or rs[0]["desvio"] is None:
+                continue
+            outras = [r for r in rs[1:] if r["desvio"] is not None]
+            if not outras:
+                continue
+            med = _med([r["desvio"] for r in outras])
+            ap = [bool(r["aprovado"]) for r in outras]
+            pior = (rs[0]["desvio"] - med > LIM_PIOR_MS
+                    or (not rs[0]["aprovado"] and sum(ap) * 2 >= len(ap) and any(ap)))
+            bs.append({"exercicio": rs[0]["exercicio"], "primeira": rs[0]["desvio"], "outras": med, "pior": pior,
+                       "rodadas": len(rs)})
+        np_ = sum(b["pior"] for b in bs)
+        por_dia[d] = (bool(bs) and np_ * 2 >= len(bs), bool(bs))
+        if d == dias[-1]:
+            ult = bs
+    if not ult:
+        insuf.append("1ª rodada × seguintes (nenhum bloco com 2+ rodadas na última aula)")
+        return None
+    if len(ult) < MIN_AMOSTRAS:
+        insuf.append(f"1ª rodada × seguintes ({len(ult)} bloco(s) na última aula)")
+        return None
+    k, n = _por_aula(por_dia, dias)
+    np_ = sum(b["pior"] for b in ult)
+    if np_ * 2 < len(ult) and not (n >= MIN_AMOSTRAS and k >= max(2, (n + 1) // 2)):
+        return None
+    a, b = _med([x["primeira"] for x in ult]), _med([x["outras"] for x in ult])
+    pior = max(ult, key=lambda x: x["primeira"] - x["outras"])
+    return {"item": "1ª rodada pior", "blocos": len(ult), "piores": np_, "desvio_primeira_ms": a,
+            "desvio_seguintes_ms": b, "dias": k, "de": n, "dia": dias[-1],
+            "exemplo": {"exercicio": pior["exercicio"], "primeira_ms": pior["primeira"], "seguintes_ms": pior["outras"]},
+            "blocos_detalhe": ult,
+            "texto": f"1ª rodada pior que as seguintes em {np_} de {len(ult)} blocos na última aula (desvio mediano "
+                     f"{_num(a)} × {_num(b)} ms; ex.: {_curto(pior['exercicio'])} {_num(pior['primeira'])} × "
+                     f"{_num(pior['outras'])} ms); {_recorrencia(k, n)}"}
+
+
+def _primeiros_ataques(con, ids):
+    """{execução: média vs clique (ms, com sinal) das primeiras notas certas}."""
+    if not ids:
+        return {}
+    q = ",".join("?" * len(ids))
+    por = defaultdict(list)
+    for r in con.execute(f"SELECT execucao_id, vs_metronomo_ms v FROM nota WHERE execucao_id IN ({q}) AND status='ok' "
+                         f"AND vs_metronomo_ms IS NOT NULL ORDER BY execucao_id, i", ids):
+        if len(por[r["execucao_id"]]) < PRIMEIROS_ATAQUES:
+            por[r["execucao_id"]].append(r["v"])
+    return {k: round(sum(v) / len(v), 1) for k, v in por.items() if v}
+
+
+def _padrao_adiantado(con, blocos, dias, insuf):
+    execs = [(rs, k, r) for rs in blocos.values() for k, r in enumerate(rs) if r["clique"] is not None]
+    ataque = _primeiros_ataques(con, [r["id"] for _, _, r in execs])
+    por_dia, ult = {}, None
+    for d in dias:
+        c = {"n1": 0, "a1": 0, "n2": 0, "a2": 0, "aq": 0, "ex": []}
+        for rs, k, r in execs:
+            if r["data"] != d:
+                continue
+            at = ataque.get(r["id"])
+            ini = r["bpm_inicio"] or r["bpm_real"]         # sem a deriva (poucas notas no tempo): o ♩ real
+            rapido = bool(ini and r["bpm_alvo"] and ini >= r["bpm_alvo"] * (1 + LIM_DERIVA_PCT / 100))
+            cedo = at is not None and at < -LIM_ATRASO_MS
+            sim = rapido or cedo
+            c["n1" if k == 0 else "n2"] += 1
+            if sim:
+                c["a1" if k == 0 else "a2"] += 1
+                if r["conduta"] == "aquecimento":
+                    c["aq"] += 1
+                if k == 0:
+                    c["ex"].append({"exercicio": r["exercicio"], "bpm_inicio": ini if rapido else None,
+                                    "bpm_alvo": r["bpm_alvo"], "primeiros_ms": at if cedo else None,
+                                    "aquecimento": r["conduta"] == "aquecimento"})
+        por_dia[d] = (c["n1"] > 0 and c["a1"] * 2 >= c["n1"], c["n1"] > 0)
+        if d == dias[-1]:
+            ult = c
+    if not ult or ult["n1"] < MIN_AMOSTRAS:
+        insuf.append(f"entra adiantado ({ult['n1'] if ult else 0} bloco(s) com clique na última aula)")
+        return None
+    k, n = _por_aula(por_dia, dias)
+    if ult["a1"] * 2 < ult["n1"] and not (n >= MIN_AMOSTRAS and k >= max(2, (n + 1) // 2)):
+        return None
+    t1 = ult["a1"] / ult["n1"]
+    t2 = ult["a2"] / ult["n2"] if ult["n2"] else None
+    if t2 is not None and t2 >= 0.5:
+        quando = "sempre (também nas seguintes)"
+    elif t2 is None or t2 <= t1 / 2:
+        quando = "só na 1ª rodada"
+    else:
+        quando = "na 1ª rodada e às vezes nas seguintes"
+    exs = sorted(ult["ex"], key=lambda e: -(abs(e["primeiros_ms"] or 0) + 10 * ((e["bpm_inicio"] or 0) -
+                                                                              (e["bpm_alvo"] or 0))))[:2]
+
+    def ex_txt(e):
+        p = []
+        if e["bpm_inicio"]:
+            p.append(f"♩{_num(e['bpm_inicio'])} com o clique a {_num(e['bpm_alvo'])}")
+        if e["primeiros_ms"] is not None:
+            p.append(f"1ºs ataques {_num(e['primeiros_ms'])} ms")
+        return f"{_curto(e['exercicio'])}{' (aquecimento)' if e['aquecimento'] else ''}: " + ", ".join(p)
+    seg = f"; nas seguintes, {ult['a2']} de {ult['n2']}" if ult["n2"] else ""
+    aq = f" ({ult['aq']} de aquecimento)" if ult["aq"] else ""
+    return {"item": "entra adiantado", "primeiras": ult["n1"], "adiantadas": ult["a1"], "seguintes": ult["n2"],
+            "seguintes_adiantadas": ult["a2"], "aquecimento": ult["aq"], "quando": quando, "dias": k, "de": n,
+            "dia": dias[-1], "exemplos": exs,
+            "texto": f"entra adiantado/correndo {quando}: 1ª rodada em {ult['a1']} de {ult['n1']} blocos na última "
+                     f"aula{aq}{seg} (ex.: {'; '.join(ex_txt(e) for e in exs)}); {_recorrencia(k, n)}"}
+
+
+def _padrao_longa_engole(con, dias, insuf):
+    q = ",".join("?" * len(dias))
+    por_dia, exemplo, total, com_dado = {}, None, 0, set()
+    atual, ant = None, None
+    for r in con.execute(f"SELECT x.data, x.exercicio, n.execucao_id e, n.mao, n.i, n.compasso, n.tempo, n.status, "
+                         f"n.duracao, n.valor_b, n.dur_tocada_b FROM nota n JOIN execucao x ON x.id=n.execucao_id "
+                         f"WHERE x.valida=1 AND x.data IN ({q}) AND COALESCE(x.conduta, '') != 'aquecimento' "
+                         f"ORDER BY n.execucao_id, n.mao, n.i", dias):
+        if r["duracao"] is not None:
+            com_dado.add(r["data"])
+        chave = (r["e"], r["mao"])
+        if chave != atual:
+            atual, ant = chave, None
+        if ant is not None and ant["duracao"] == "longa" and r["status"] == "faltou":
+            total += 1
+            por_dia.setdefault(r["data"], set()).add(r["e"])
+            if exemplo is None or (ant["dur_tocada_b"] or 0) - (ant["valor_b"] or 0) > \
+                    (exemplo["segurou_b"] or 0) - (exemplo["valor_b"] or 0):
+                exemplo = {"exercicio": ant["exercicio"], "compasso": ant["compasso"], "tempo": ant["tempo"],
+                           "mao": ant["mao"], "valor_b": ant["valor_b"], "segurou_b": ant["dur_tocada_b"],
+                           "dia": ant["data"]}
+        ant = r
+    n = len([d for d in dias if d in com_dado])
+    k = len(por_dia)
+    if n < MIN_AMOSTRAS:
+        insuf.append(f"nota longa engolindo a seguinte ({n} aula(s) com duração medida)")
+        return None
+    if k < 2:
+        return None
+    e = exemplo
+    lugar = f"c.{e['compasso']} t.{_num(e['tempo'])} {e['mao'] or ''}".strip()
+    return {"item": "nota longa engole a seguinte", "vezes": total,
+            "execucoes": sum(len(v) for v in por_dia.values()), "dias": k, "de": n, "exemplo": e,
+            "texto": f"segura a nota longa demais e a seguinte falta: {total} vez(es), em {k} das últimas {n} aulas "
+                     f"(ex.: {_curto(e['exercicio'])} {lugar}: segurou {_num(e['segurou_b'])} t de "
+                     f"{_num(e['valor_b'])} t)"}
+
+
 def perfil_erros(con, aulas=6) -> dict:
     dias = _dias(con, aulas)
     achados, insuf = [], []
     if not dias:
-        return {"dias": [], "achados": [], "insuficientes": ["sem execuções válidas"]}
+        return {"dias": [], "achados": [], "padroes": [], "insuficientes": ["sem execuções válidas"]}
     q = ",".join("?" * len(dias))
 
     def recorrente(nome, por_dia, cond, desc):
@@ -221,15 +434,53 @@ def perfil_erros(con, aulas=6) -> dict:
     recorrente("hesitações", {d: (100 * hes.get(d, 0) / ex_dia[d]) for d in ex_dia}, lambda v: v > 0,
                lambda v: f"para (hesitação) em ~{v:g}% das execuções")
     notas = defaultdict(set)
-    for r in con.execute(f"SELECT x.data, e.esperada, e.mao FROM erro e JOIN execucao x ON x.id=e.execucao_id "
-                         f"WHERE e.tipo IN ('errada','faltou','resposta') AND x.data IN ({q}) AND e.esperada IS NOT NULL", dias):
-        notas[(r["esperada"], r["mao"])].add(r["data"])
-    repetidas = sorted(((len(ds), n, m) for (n, m), ds in notas.items() if len(ds) >= 2), reverse=True)[:5]
-    for k, n, m in repetidas:
+    onde = defaultdict(list)                     # (nota, mão) → [(exercício, contexto, dia)]
+    for r in con.execute(f"SELECT x.data, x.exercicio, e.esperada, e.mao, e.contexto FROM erro e JOIN execucao x "
+                         f"ON x.id=e.execucao_id WHERE e.tipo IN ('errada','faltou','resposta') AND x.data IN ({q}) "
+                         f"AND e.esperada IS NOT NULL AND COALESCE(x.conduta, '') != 'aquecimento'", dias):
+        n = _nome_nota(r["esperada"])
+        notas[(n, r["mao"])].add(r["data"])
+        onde[(n, r["mao"])].append((r["exercicio"], r["contexto"], r["data"]))
+    repetidas = {(n, m): ds for (n, m), ds in notas.items() if len(ds) >= 2}
+    # muitas notas do mesmo exercício (ex.: a escala de Sol ME inteira) = um problema do exercício, não de cada nota
+    por_ex = defaultdict(set)
+    for (n, m) in repetidas:
+        if n == "x":
+            continue
+        for ex, _, _ in onde[(n, m)]:
+            por_ex[(ex, m)].add(n)
+    agrupadas = set()
+    for (ex, m), ns in sorted(por_ex.items(), key=lambda a: -len(a[1])):
+        livres = [n for n in ns if (n, m) not in agrupadas]
+        if len(livres) < 3:
+            continue
+        ocorr = [(c, d) for n in livres for e2, c, d in onde[(n, m)] if e2 == ex]
+        k = len({d for _, d in ocorr})
+        if k < 2:                                # num dia só não é padrão: as notas seguem soltas
+            continue
+        ctx = Counter(c for c, _ in ocorr if c).most_common(1)
+        sobre = f", sobretudo na {ctx[0][0]}" if ctx and ctx[0][1] * 2 >= len(ocorr) else ""
+        agrupadas |= {(n, m) for n in livres}
+        livres = sorted(livres, key=_altura_nome)
+        lista = ", ".join(livres[:6]) + (" …" if len(livres) > 6 else "")
+        achados.append({"item": f"exercício {ex}", "dias": k, "de": len(dias), "notas": livres,
+                        "texto": f"{_curto(ex)}{' (' + m + ')' if m and m not in _curto(ex) else ''}: "
+                                 f"{len(livres)} notas diferentes erradas ({lista}){sobre}, "
+                                 f"em {k} das últimas {len(dias)} aulas"})
+    soltas = sorted(((len(ds), n, m) for (n, m), ds in repetidas.items() if (n, m) not in agrupadas), reverse=True)
+    for k, n, m in soltas[:5]:
+        if n == "x":                             # ritmo: "x" é qualquer tecla — o erro é de lugar, não de nota
+            achados.append({"item": "ritmo x", "dias": k, "de": len(dias),
+                            "texto": f"leitura rítmica: nota faltando ou fora do lugar em {k} das últimas "
+                                     f"{len(dias)} aulas"})
+            continue
         achados.append({"item": f"nota {n}", "dias": k, "de": len(dias),
                         "texto": f"erra {n}{' (' + m + ')' if m else ''} em {k} das últimas {len(dias)} aulas"})
     achados.sort(key=lambda a: (-a["dias"] / max(1, a["de"]), -a["dias"]))
-    return {"dias": dias, "achados": achados, "insuficientes": insuf}
+    blocos = _blocos(con, dias)
+    padroes = [p for p in (_padrao_primeira_rodada(blocos, dias, insuf), _padrao_adiantado(con, blocos, dias, insuf),
+                           _padrao_longa_engole(con, dias, insuf)) if p]
+    return {"dias": dias, "padroes": padroes, "achados": achados, "insuficientes": insuf}
 
 
 def texto_perfil(p: dict) -> str:
@@ -238,9 +489,11 @@ def texto_perfil(p: dict) -> str:
     L = [f"Perfil de erros — {len(p['dias'])} aula(s) com execuções ({p['dias'][0]} a {p['dias'][-1]}):"]
     if len(p["dias"]) < MIN_AMOSTRAS:
         L.append(f"  dados insuficientes: menos de {MIN_AMOSTRAS} aulas — nada aqui é tendência ainda.")
-    for a in p["achados"][:8]:
+    for a in p.get("padroes") or []:
+        L.append(f"  ▸ {a['texto']}")
+    for a in p["achados"][:max(3, 8 - len(p.get("padroes") or []))]:
         L.append(f"  · {a['texto']}")
-    if not p["achados"] and len(p["dias"]) >= MIN_AMOSTRAS:
+    if not p["achados"] and not p.get("padroes") and len(p["dias"]) >= MIN_AMOSTRAS:
         L.append("  nenhum problema se repete na maioria das aulas.")
     return "\n".join(L)
 

@@ -91,6 +91,15 @@ MIGRACOES = [
     ALTER TABLE execucao ADD COLUMN conduta_ok INTEGER;
     ALTER TABLE execucao ADD COLUMN conduta_motivo TEXT;
     """),
+    # 5 = padrões de comportamento do perfil-erros: ♩ do início e a duração de cada nota (já gravados pelo
+    # avaliador). Hash zerado = a próxima sincronização relê as gravações para preencher as colunas novas.
+    (5, """
+    ALTER TABLE execucao ADD COLUMN bpm_inicio REAL;
+    ALTER TABLE nota ADD COLUMN duracao TEXT;
+    ALTER TABLE nota ADD COLUMN valor_b REAL;
+    ALTER TABLE nota ADD COLUMN dur_tocada_b REAL;
+    UPDATE execucao SET hash = '';
+    """),
 ]
 
 
@@ -240,6 +249,7 @@ def extrair(dados: dict) -> dict:
         "tendencia_ms": _pegar(av, "tempo.tendencia_vs_metronomo_ms"),
         "estabilidade_dp_ms": _pegar(av, "tempo.regularidade_dp_ms"),
         "deriva_pct": _pegar(av, "tempo.deriva.variacao_pct"), "hesitacoes": _pegar(av, "tempo.hesitacoes"),
+        "bpm_inicio": _pegar(av, "tempo.deriva.bpm_inicio"),
         "assincronia_ms": _pegar(av, "maos.assincronia_media_ms"), "md_menos_me_ms": _pegar(av, "maos.md_menos_me_ms"),
         "vel_media": _pegar(av, "dinamica.vel_media"), "vel_cv_pct": _pegar(av, "dinamica.cv_pct"),
     })
@@ -250,7 +260,8 @@ def extrair(dados: dict) -> dict:
         notas.append({"i": d.get("i"), "compasso": d.get("comp"), "tempo": d.get("tempo"), "mao": d.get("mao"),
                       "esperada": d.get("esperada"), "status": d.get("status"), "tocada": d.get("tocada"),
                       "vel": d.get("vel"), "desvio_ms": d.get("desvio_ms"), "vs_metronomo_ms": d.get("vs_metronomo_ms"),
-                      "contexto": c})
+                      "contexto": c, "duracao": d.get("duracao"), "valor_b": d.get("valor_b"),
+                      "dur_tocada_b": d.get("dur_tocada_b")})
         if d.get("status") in ("errada", "faltou"):
             erros.append({"tipo": d["status"], "compasso": d.get("comp"), "tempo": d.get("tempo"), "mao": d.get("mao"),
                           "esperada": d.get("esperada"), "tocada": d.get("tocada"), "contexto": c})
