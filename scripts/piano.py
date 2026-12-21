@@ -1065,7 +1065,15 @@ def cmd_catalogo(args, cfg):
 # ----------------------------------------------------------------- página no navegador
 def cmd_web(args, cfg):
     import web
-    web.servir(cfg, porta=args.porta, abrir=not args.sem_abrir, simular=args.simular, aula=args.aula)
+    if (args.plano or args.comentario) and not args.aula:
+        raise SystemExit("✗ --plano vai com --aula (./piano web --aula --plano <id>): a página abre gravando e já "
+                         "com o plano; sem aula, use ./piano professor abrir <id>")
+    if args.comentario and not args.plano:
+        raise SystemExit("✗ --comentario vai com --plano")
+    codigo = web.servir(cfg, porta=args.porta, abrir=not args.sem_abrir, simular=args.simular, aula=args.aula,
+                        plano=args.plano, comentario=args.comentario)
+    if codigo:
+        sys.exit(codigo)
 
 
 def cmd_aula(args, cfg):
@@ -1800,6 +1808,11 @@ def construir_parser():
     p.add_argument("--sem-abrir", action="store_true", help="não abre o navegador sozinho")
     p.add_argument("--simular", action="store_true", help="piano simulado (para testar a página)")
     p.add_argument("--aula", action="store_true", help="já começa gravando a aula inteira")
+    p.add_argument("--plano", metavar="ID",
+                   help="com --aula: abre já com este plano (validado como no professor abrir; inválido = a página "
+                        "nem abre). A 1ª coisa que o aluno vê é a 1ª partitura com o selo (ex.: 🧊 a frio). Com outra "
+                        "página viva, liga a gravação e abre o plano nela")
+    p.add_argument("--comentario", help="com --plano: comentário do professor que aparece com o plano")
     p.set_defaults(func=cmd_web)
 
     p = sp.add_parser("memoria", help="atualiza o banco de métricas (memoria.db) e mostra inválidas/divergências")
@@ -1852,7 +1865,7 @@ def construir_parser():
     p.add_argument("id", nargs="?", help="abrir: id do plano em planos/ · dizer: o texto ('-' = lê da entrada)")
     p.add_argument("--exercicio", help="abrir: exercício avulso no formato de uma etapa de plano (JSON)")
     p.add_argument("--titulo", help="abrir avulso: título")
-    p.add_argument("--comentario", help="abrir avulso: comentário do professor")
+    p.add_argument("--comentario", help="abrir: comentário do professor (plano ou avulso)")
     p.add_argument("--habilidade", help="abrir avulso: habilidade (critérios dela valem; ou \"habilidade\" no JSON)")
     p.add_argument("--degrau", help="abrir avulso: degrau D1–D5 (ou \"degrau\" no JSON)")
     p.add_argument("--conduta", choices=["ensino", "primeira_vista", "a_frio", "aquecimento"],

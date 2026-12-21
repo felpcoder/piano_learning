@@ -9,6 +9,7 @@ import re
 import os
 import sys
 import traceback
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -1939,6 +1940,107 @@ def t_professor_aguardar_fim_de_sessao():
         # desde=agora: ignora o que já passou
         assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.2&desde=0")["evento"] == "fim_rodada"
         assert req("/api/professor/aguardar?ate=fim_rodada&timeout=0.2&desde=agora")["evento"] == "timeout"
+
+
+def _plano_a_frio(PL, ident):
+    (PL.PLANOS / f"{ident}.json").write_text(_json.dumps({
+        "titulo": "Testes a frio", "degrau": "D5", "comentario": "Uma tentativa.",
+        "etapas": [{"titulo": "Ritmo a frio", "conduta": "a_frio", "rodadas": 1,
+                    "exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 200, "compassos": 1}}]}), encoding="utf-8")
+
+
+@teste
+def t_web_aula_plano_abre_ja_com_o_plano():
+    """`./piano web --aula --plano <id>`: gravação e plano prontos antes da 1ª requisição — nenhum instante com a
+    página "vazia" gravando; o 1º HTML já traz o aviso do teste a frio; plano inválido = a página nem abre."""
+    import aula as A
+    import planos as PL
+    import web as W
+    with _raiz_temporaria() as P, _ctx.redirect_stdout(io.StringIO()) as saida:
+        antigo = (PL.RAIZ, PL.PLANOS, PL.GRAV)
+        PL.RAIZ, PL.PLANOS, PL.GRAV = P.RAIZ, P.RAIZ / "planos", P.GRAV
+        PL.PLANOS.mkdir()
+        srv = None
+        try:
+            (PL.PLANOS / "ruim.json").write_text(_json.dumps({"titulo": "ruim", "etapas": [
+                {"exercicio": {"modo": "teoria", "tipos": "acorde"}}]}), encoding="utf-8")
+            for ruim, trecho in (("ruim", "plano inválido"), ("nao-existe", "não existe")):
+                try:
+                    W.preparar({"click_padrao": "visual"}, porta=18817, simular=True, aula=True, plano=ruim)
+                    raise AssertionError(ruim)
+                except SystemExit as e:
+                    assert trecho in str(e) and "não foi aberta" in str(e), e
+                assert not A.estado_servidor().exists() and A.servidor_url() is None     # nem abriu
+            _plano_a_frio(PL, "t-frio")
+            srv, url = W.preparar({"click_padrao": "visual", "contagem_padrao": 1}, porta=18817, simular=True,
+                                  aula=True, plano="t-frio", comentario="Só uma vez, sem aquecer.")
+            assert W.E.hub.aula is not None and W.E.plano and W.E.plano["def"]["id"] == "t-frio"   # antes de servir
+            url = url.rstrip("/")
+            _th.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True).start()
+            req = lambda c, d=None: A._req(url + c, d)          # noqa: E731
+            info = req("/api/info")                              # a 1ª coisa que a página pede
+            assert info["plano"]["id"] == "t-frio" and info["fase"] == "pronto" and info["ex"], info.get("plano")
+            assert info["ex"]["explicacao"]["conduta"] == "a_frio" and "🧊" in info["ex"]["explicacao"]["selo"]
+            assert info["plano"]["comentario"] == "Só uma vez, sem aquecer."
+            assert req("/api/status")["fase"] == "pronto"
+            ps = req("/api/professor/status")
+            assert ps["plano"]["id"] == "t-frio" and ps["plano"]["esperando_aluno_comecar"], ps
+            assert req("/api/aula")["ativa"], req("/api/aula")
+            html = urllib.request.urlopen(url + "/", timeout=5).read().decode("utf-8")
+            assert 'class="aviso-inicial frio"' in html and "Teste a frio em seguida: não toque" in html
+            assert "✓ Plano aberto na página: Testes a frio" in saida.getvalue(), saida.getvalue()
+            # depois que o aluno começa, o HTML volta ao normal
+            _rodada(req, {"jitter_ms": 5})
+            html = urllib.request.urlopen(url + "/", timeout=5).read().decode("utf-8")
+            assert '<div id="aviso-inicial" hidden></div>' in html and "não toque" not in html
+            # outra conduta: aviso neutro
+            W.E.aviso_inicial = None
+            (PL.PLANOS / "t-ensino.json").write_text(_json.dumps({"titulo": "Ensino", "etapas": [
+                {"exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 200, "compassos": 1}, "rodadas": 1}]}),
+                encoding="utf-8")
+            assert req("/api/professor/abrir", {"plano": "t-ensino"}).get("ok")
+            W.E.aviso_inicial = {"plano": "t-ensino", "conduta": "ensino", "texto": W.AVISO_NEUTRO}
+            html = urllib.request.urlopen(url + "/", timeout=5).read().decode("utf-8")
+            assert '<div id="aviso-inicial" class="aviso-inicial">Aguarde o professor</div>' in html
+        finally:
+            if srv:
+                srv.shutdown()
+                W.encerrar_servidor(srv)
+            PL.RAIZ, PL.PLANOS, PL.GRAV = antigo
+
+
+@teste
+def t_web_aula_plano_com_pagina_ja_aberta():
+    """Com outra página viva: liga a gravação nela e abre o plano (código 0); ocupada = recusa como o professor
+    abrir (código 1) e não liga a gravação."""
+    import web as W
+    with _pagina_com_planos(18818) as (P, url, req, PL):
+        _plano_a_frio(PL, "t-frio")
+        _plano_teoria(PL, "p1", rodadas=1)
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            assert W.usar_pagina_aberta(url, aula=False, abrir=False, plano="p1") == 0
+        assert "✓ Plano aberto na página" in out.getvalue() and not req("/api/aula")["ativa"]
+        assert req("/api/simular/proxima", {"teoria": [["certa"]], "pausa_s": 2.5})["ok"]
+        assert req("/api/tocar", {})["ok"]                          # no meio de uma rodada do plano
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            assert W.usar_pagina_aberta(url, aula=True, abrir=False, plano="t-frio") == 1
+        assert "não foi aberto" in out.getvalue() and "meio de uma rodada" in out.getvalue(), out.getvalue()
+        assert not req("/api/aula")["ativa"]                    # recusado: nada mudou
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 15)
+        with _ctx.redirect_stdout(io.StringIO()) as out:
+            assert W.usar_pagina_aberta(url, aula=True, abrir=False, plano="t-frio", comentario="Agora.") == 0
+        txt = out.getvalue()
+        assert "✓ Plano aberto na página: Testes a frio" in txt and "Gravando a aula na página existente" in txt, txt
+        assert f"Endereço: {url}/" in txt
+        info = req("/api/info")
+        assert info["plano"]["id"] == "t-frio" and info["plano"]["comentario"] == "Agora." and req("/api/aula")["ativa"]
+        # CLI: --plano sem --aula é recusado antes de tudo
+        args = P.construir_parser().parse_args(["web", "--plano", "t-frio", "--sem-abrir"])
+        try:
+            args.func(args, {})
+            raise AssertionError("--plano sem --aula deveria ser recusado")
+        except SystemExit as e:
+            assert "--plano vai com --aula" in str(e)
 
 
 def _ocupados(url):

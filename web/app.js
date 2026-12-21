@@ -212,6 +212,8 @@ async function iniciar() {
   st.profPedido = st.info.professor_pedido;
   mostrarPlano(st.info.plano);
   if (st.info.ex) mostrarEstado(st.info);   // recarregou a página: mostra o que estava na tela
+  const avisoIni = $("#aviso-inicial");     // `web --aula --plano`: o aviso do carregamento sai quando o plano aparece
+  if (avisoIni) avisoIni.remove();
 }
 function mostrarEstado(info) {
   st.ex = info.ex; st.fase = info.fase;

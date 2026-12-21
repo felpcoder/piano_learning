@@ -103,6 +103,8 @@ body.em-rodada .batidas:not(.visual), .faixa-tempo.contando .batidas { visibilit
 .visor { padding: 14px 16px; min-height: 200px; }
 .visor .resultado { border: none; padding: 8px 0 0; }
 
+.aviso-inicial { margin: 10px auto; max-width: 900px; padding: 18px 22px; border-radius: 10px; background: #fff4cc; border: 2px solid #e0b100; font-size: 24px; font-weight: 600; text-align: center; }
+.aviso-inicial.frio { background: #e3f2ff; border-color: #2a7bd4; color: #0d3d73; }
 .aviso { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; max-width: 80vw; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .aviso.erro { background: var(--vermelho); }
 .planos-barra { display: flex; align-items: center; gap: 10px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }

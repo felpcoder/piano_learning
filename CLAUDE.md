@@ -97,8 +97,13 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   cinza. Acorde: uma barra por mão, a da pior nota ("×2" = duas ruins). Não há régua nova: é o `duracao_min_pct`.
 - **Gravação da aula inteira** (vive dentro da página; detalhes em `processo-aula.md`):
   iniciar — `./piano web --aula` (em segundo plano, já grava) ou `./piano aula iniciar` com a página aberta;
+  **com testes a frio: `./piano web --aula --plano <id> [--comentario "…"]`** — abre a página, liga a gravação e
+  abre o plano na mesma operação (a 1ª coisa que o aluno vê é a 1ª partitura com o selo; enquanto carrega, "🧊 Teste
+  a frio em seguida: não toque", ou "Aguarde o professor" em outra conduta). Mesma validação e recusas do `professor
+  abrir`: plano inválido = a página nem abre, com o motivo;
   **uma página só**: `./piano web` com outra página viva não abre a 2ª nem toca no piano — com `--aula` liga a
-  gravação na existente, abre o navegador nela, imprime o endereço e sai (código 0);
+  gravação na existente (com `--plano`, abre o plano nela; no meio de uma rodada, recusa como o `professor abrir`,
+  código 1), abre o navegador nela, imprime o endereço e sai (código 0);
   conferir — `./piano aula status` (traz a linha do piano: "piano: ok · última nota 15:44"; "sem sinal
   desde … (porta aberta, nenhuma nota recebida)" = ainda não chegou nota; "a porta … sumiu" = cabo ou piano
   desligado — confira o piano antes de culpar o aluno); **"o que eu fiz agora?"** — `./piano aula recente` (30 s), `--s 90`,
@@ -319,7 +324,7 @@ O passo a passo (investigação na 1ª aula, blocos da aula regular, escada de s
 mínimo micro/macro, ritmo da programação, gravação da aula) está em **`processo-aula.md`**. Leia-o no começo de
 toda aula. Comandos de apoio para os blocos:
 - Preparação: `./piano progresso hoje` · último `historico/*.md` · `./piano perfil-erros` · `./piano portas` · `./piano catalogo` ·
-  `./piano web --aula` (segundo plano; piano ligado antes) · `./piano aula status`.
+  plano a frio → `./piano web --aula --plano <id-a-frio>` (segundo plano; piano ligado antes) · `./piano aula status`.
 - Planos na página: escreva `planos/<id>.json` → `./piano planos --validar` → `./piano professor abrir <id>` →
   `./piano professor aguardar` (segundo plano) → feedback do bloco com o relatório que ele devolve, **dito na
   página** (`./piano professor dizer ... --tipo feedback --detalhe ...`).

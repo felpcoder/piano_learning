@@ -96,6 +96,7 @@ class Estado:
         self.lock = threading.Lock()
         self.ent = None
         self.erro_piano = None
+        self.aviso_inicial = None        # `web --aula --plano`: aviso no 1º desenho da página (aviso_inicial())
         self.ex = None
         self.modo = None
         self.params = {}
@@ -1360,6 +1361,8 @@ def professor_abrir(par):
     """Valida e abre um plano (ou um exercício avulso no formato de uma etapa) já pronto para o aluno tocar."""
     if par.get("plano"):
         d = PL.carregar(str(par["plano"]))
+        if par.get("comentario"):                        # o comentário de agora vence o escrito no plano
+            d["comentario"] = str(par["comentario"])
     elif par.get("etapa") or par.get("exercicio"):
         etapa = dict(par.get("etapa") or {"exercicio": par["exercicio"]})
         if "exercicio" not in etapa and "modo" in etapa:      # mandou só o exercício: vira uma etapa
@@ -1735,9 +1738,14 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass                     # o cliente (ex.: comando de terminal que terminou) já foi embora
 
-    def _arquivo(self, caminho: Path):
+    def _arquivo(self, caminho: Path, aviso=None):
         tipos = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}
         dados = caminho.read_bytes()
+        if aviso:                                     # aviso visível já no 1º desenho, antes do JS montar o plano
+            import html as H
+            cls = "aviso-inicial frio" if aviso["conduta"] == "a_frio" else "aviso-inicial"
+            dados = dados.replace(b'<div id="aviso-inicial" hidden></div>',
+                                  f'<div id="aviso-inicial" class="{cls}">{H.escape(aviso["texto"])}</div>'.encode())
         self.send_response(200)
         self.send_header("Content-Type", tipos.get(caminho.suffix, "application/octet-stream") + "; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
@@ -1752,7 +1760,7 @@ class Handler(BaseHTTPRequestHandler):
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         try:
             if u.path in ("/", "/index.html"):
-                return self._arquivo(WEB / "index.html")
+                return self._arquivo(WEB / "index.html", aviso=aviso_inicial())
             if u.path == "/api/tecla":                  # long-poll: a tecla de comando do piano = Espaço na página
                 seq = E.hub.tecla_desde(int(q.get("desde") or 0), float(q.get("espera") or 20))
                 return self._json({"seq": seq, "tecla": E.tecla_comando})
@@ -2199,10 +2207,56 @@ def encerrar_servidor(srv):
             pass
 
 
-def usar_pagina_aberta(url, aula=False, abrir=True):
+def validar_plano_para_abrir(ident):
+    """`web --aula --plano`: a mesma validação do `professor abrir`, ANTES de abrir a página (inválido = nem abre)."""
+    try:
+        d = PL.carregar(str(ident))
+    except ValueError as e:
+        raise SystemExit(f"✗ {e} — a página não foi aberta")
+    erros = PL.validar(d, lambda q: novo_exercicio(q, random.Random(0)))
+    if erros:
+        raise SystemExit("✗ plano inválido: " + "; ".join(erros) + " — a página não foi aberta")
+    return d
+
+
+AVISO_A_FRIO = "🧊 Teste a frio em seguida: não toque no piano"
+AVISO_NEUTRO = "Aguarde o professor"
+
+
+def aviso_inicial():
+    """Aviso que a página mostra enquanto carrega (antes de desenhar o plano), se foi aberta com `--plano` e o
+    aluno ainda não começou: a frio = "não toque"; outra conduta = neutro."""
+    a = getattr(E, "aviso_inicial", None) if E else None
+    if not a or not E.plano or E.plano["def"]["id"] != a["plano"] or not E.plano.get("espera_aluno"):
+        return None
+    return a
+
+
+def _imprimir_aberto(r):
+    pl = r["plano"]
+    for a in r.get("avisos") or []:
+        print(f"⚠ {a}")
+    print(f"✓ Plano aberto na página: {pl['titulo']} ({len(pl['etapas'])} etapa(s)) — 1ª partitura: {r['exercicio']}")
+    print(f"  aula {r.get('aula') or '-'} · habilidade {r.get('habilidade') or '-'}"
+          + (f" · degrau {r['degrau']}" if r.get("degrau") else ""))
+    print("  O aluno aperta Espaço para começar. Depois: ./piano professor aguardar")
+
+
+def usar_pagina_aberta(url, aula=False, abrir=True, plano=None, comentario=None):
     """`./piano web` com outra página viva: não abre a 2ª nem toca no piano. Com --aula, liga a gravação na
-    existente (o mesmo que ./piano aula iniciar). Devolve 0 (sucesso)."""
+    existente (o mesmo que ./piano aula iniciar); com --plano, abre o plano nela (o mesmo que ./piano professor
+    abrir, com as mesmas recusas: rodada em andamento, terminal usando o piano, outro plano). Devolve 0 (sucesso)
+    ou 1 (o plano foi recusado)."""
     print(f"Já existe uma página aberta em {url}/ — ela segura o piano. Não abri outra.")
+    codigo = 0
+    if plano:                                     # antes da gravação: recusado = nada muda na página
+        corpo = {"plano": plano, **({"comentario": comentario} if comentario else {})}
+        r = A._req(url + "/api/professor/abrir", corpo, timeout=60)
+        if r.get("erro"):
+            print(f"✗ O plano não foi aberto: {r['erro']}")
+            print(f"Endereço: {url}/")
+            return 1
+        _imprimir_aberto(r)
     if aula:
         r = A._req(url + "/api/aula/iniciar", {"origem": "./piano web --aula (página já aberta)"})
         if r.get("erro"):
@@ -2215,22 +2269,47 @@ def usar_pagina_aberta(url, aula=False, abrir=True):
         import webbrowser
         webbrowser.open(url + "/")
     print(f"Endereço: {url}/")
-    return 0
+    return codigo
 
 
-def servir(cfg, porta=8765, abrir=True, simular=False, aula=False):
-    try:
-        srv, url = criar_servidor(cfg, porta, simular)
-    except PaginaJaAberta as e:
-        return usar_pagina_aberta(e.url, aula=aula, abrir=abrir)
+def preparar(cfg, porta=8765, simular=False, aula=False, plano=None, comentario=None):
+    """Cria o servidor e deixa tudo pronto ANTES de servir a 1ª requisição: gravação da aula e, com `plano`, o
+    plano já aberto na 1ª partitura — a página nunca aparece "vazia" gravando (aula 4: notas nesse intervalo
+    invalidaram os testes a frio). Devolve (srv, url) ou levanta PaginaJaAberta."""
+    if plano:
+        validar_plano_para_abrir(plano)              # inválido: a página nem abre
+    srv, url = criar_servidor(cfg, porta, simular)
     print(f"Página de exercícios em {url}  (só nesta máquina)")
     print(f"Piano: {E.ent.nome if E.ent else '— ' + str(E.erro_piano)}")
     if aula:
         if E.ent:
-            E.hub.iniciar_aula(E.ent.nome, origem="./piano web --aula")
+            E.hub.iniciar_aula(E.ent.nome, origem="./piano web --aula" + (f" --plano {plano}" if plano else ""))
             print(f"● Gravando a aula: {E.hub.aula.arquivo}")
         else:
             print("✗ Sem piano: a gravação da aula não começou.")
+    if plano:
+        try:
+            r, ocupado = professor_abrir({"plano": plano, **({"comentario": comentario} if comentario else {})})
+        except Exception:
+            encerrar_servidor(srv)
+            raise
+        if ocupado:                                   # página nova: não acontece; por garantia, não serve pela metade
+            encerrar_servidor(srv)
+            raise SystemExit(f"✗ O plano não foi aberto: {ocupado}")
+        primeira = E.plano["def"]["etapas"][0]
+        E.aviso_inicial = {"plano": E.plano["def"]["id"], "conduta": primeira.get("conduta"),
+                           "texto": AVISO_A_FRIO if primeira.get("conduta") == "a_frio" else AVISO_NEUTRO}
+        _imprimir_aberto(r)
+    return srv, url
+
+
+def servir(cfg, porta=8765, abrir=True, simular=False, aula=False, plano=None, comentario=None):
+    try:
+        srv, url = preparar(cfg, porta, simular, aula, plano, comentario)
+    except PaginaJaAberta as e:
+        if plano:
+            validar_plano_para_abrir(plano)
+        return usar_pagina_aberta(e.url, aula=aula, abrir=abrir, plano=plano, comentario=comentario)
     print("Para encerrar: botão 'Encerrar' na página, ou Ctrl+C aqui. As sessões ficam em gravacoes/.")
     if abrir:
         import webbrowser

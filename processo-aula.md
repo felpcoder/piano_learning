@@ -48,6 +48,11 @@ O aluno abre o Claude Code em `tutor/` e diz **"estou pronto pra aula"** (ou "au
 **dentro da página** (`./piano web`), que é quem segura o piano durante a aula inteira:
 1. Preparação: abrir a página **com o piano já ligado** (`./piano web --aula`, em segundo plano, já começa
    gravando; ou `./piano web` e depois `./piano aula iniciar`). Conferir com `./piano aula status`.
+   **Com testes a frio** (o normal): escreva antes o plano a frio e abra **já com ele** —
+   `./piano web --aula --plano <id-a-frio> [--comentario "…"]`: a gravação e o plano ficam prontos na mesma
+   operação, a 1ª coisa que o aluno vê é a 1ª partitura com o selo 🧊 (enquanto carrega: "Teste a frio em seguida:
+   não toque"). Sem isso, entre o `web --aula` e o `professor abrir` a página fica "vazia" gravando e qualquer
+   nota conta como `aquecido_antes` (aula 4: 10 notas nesse intervalo invalidaram os dois testes a frio).
 2. Durante a aula, **tudo** passa pela página: as rodadas dela e também os comandos de terminal
    (`escala acordes tocar treino capturar notas ritmo leitura calibrar portas --teste`), que recebem as notas
    da página em vez de abrir o piano (avisam "piano pela página aberta"). O relatório e a gravação separada de
@@ -155,7 +160,8 @@ Divisão típica — o professor ajusta pelo próprio juízo e pela meta da sema
 ### 0. Preparação (silenciosa)
 `progresso hoje` · último `historico/` · **`./piano perfil-erros`** (o que se repete nas últimas aulas: ajuda a
 escolher o foco da revisão de dificuldades; "dados insuficientes" não é tendência) · `./piano aulas` (últimos
-resumos) · `portas` · `catalogo` · ligar a gravação da aula (`./piano web --aula` com o piano ligado; `./piano aula status`).
+resumos) · `portas` · `catalogo` · escrever o plano dos testes a frio e ligar a gravação **já com ele**
+(`./piano web --aula --plano <id-a-frio>` com o piano ligado; `./piano aula status`).
 Monta: objetivos micro/macro do dia, **testes a frio** devidos, **dificuldades abertas**.
 
 ### 1. Abertura
