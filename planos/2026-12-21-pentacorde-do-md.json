@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-21-pentacorde-do-md",
+  "titulo": "Pentacorde de Dó MD: de 52 a 60",
+  "habilidade": "TEC-01",
+  "degrau": "D1",
+  "comentario": "Faltou só esta parte chegar a 60. A 52 você fez 30 ms, legato 100%. Sobe de 4 em 4.",
+  "etapas": [
+    {"titulo": "Dó, mão direita (♩=56 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 56, "alvo": 60, "passo": 4, "limpas": 1, "falhas": 2, "piso": 52},
+     "min_aprovadas": 1, "max_rodadas": 5,
+     "lembretes": ["Conte 1 compasso inteiro antes de entrar", "Fale: 1 e 2 e"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

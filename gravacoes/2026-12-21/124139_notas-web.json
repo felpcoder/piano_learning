@@ -1,0 +1,358 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T12:41:39",
+ "comando": "web --aula --porta 8775",
+ "tipo": "leitura-notas",
+ "origem": "web",
+ "habilidade": "LEI-03",
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Só notas — Fá2 a Ré3",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 1.0,
+    "p": 47,
+    "nome": "B2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 1.0,
+    "d": 1.0,
+    "p": 45,
+    "nome": "A2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 2.0,
+    "d": 1.0,
+    "p": 47,
+    "nome": "B2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 3.0,
+    "d": 1.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 4.0,
+    "d": 1.0,
+    "p": 47,
+    "nome": "B2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 5.0,
+    "d": 1.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "b": 6.0,
+    "d": 1.0,
+    "p": 50,
+    "nome": "D3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 4.0
+   },
+   {
+    "b": 8.0,
+    "d": 1.0,
+    "p": 50,
+    "nome": "D3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "b": 9.0,
+    "d": 1.0,
+    "p": 48,
+    "nome": "C3",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "b": 10.0,
+    "d": 1.0,
+    "p": 45,
+    "nome": "A2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 3.0
+   },
+   {
+    "b": 11.0,
+    "d": 1.0,
+    "p": 45,
+    "nome": "A2",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 4.0
+   }
+  ],
+  "dinamicas": [],
+  "avisos": [],
+  "partitura": "B2/q A2/q B2/q C3/q | B2/q C3/q D3/q C3/q | D3/q C3/q A2/q A2/q",
+  "nivel": null,
+  "armadura": "C",
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  },
+  "anacruse": 0.0,
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 12.0,
+  "habilidade": "LEI-03",
+  "conduta": "ensino",
+  "lembretes": [
+   "Sol2 = 1ª linha",
+   "Fá2 = logo abaixo dela",
+   "Si2 = 2ª linha",
+   "Ré3 = 3ª linha"
+  ],
+  "_plano_etapa": [
+   "2026-12-21-pauta-dupla",
+   0
+  ],
+  "_tocada": true
+ },
+ "eventos": [
+  {
+   "t": 295.24584190000314,
+   "tipo": "on",
+   "nota": 47,
+   "vel": 38,
+   "canal": 0
+  },
+  {
+   "t": 295.99398660002043,
+   "tipo": "on",
+   "nota": 45,
+   "vel": 40,
+   "canal": 0
+  },
+  {
+   "t": 296.77515349996975,
+   "tipo": "on",
+   "nota": 47,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 297.5774251999683,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 299.93558429996483,
+   "tipo": "on",
+   "nota": 47,
+   "vel": 41,
+   "canal": 0
+  },
+  {
+   "t": 300.857683499984,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 48,
+   "canal": 0
+  },
+  {
+   "t": 301.69488079997245,
+   "tipo": "on",
+   "nota": 50,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 302.91908299998613,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 303.8322545000119,
+   "tipo": "on",
+   "nota": 50,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 304.6797692999826,
+   "tipo": "on",
+   "nota": 48,
+   "vel": 45,
+   "canal": 0
+  },
+  {
+   "t": 305.5385017999797,
+   "tipo": "on",
+   "nota": 45,
+   "vel": 43,
+   "canal": 0
+  },
+  {
+   "t": 306.3076409000205,
+   "tipo": "on",
+   "nota": 45,
+   "vel": 44,
+   "canal": 0
+  }
+ ],
+ "respostas": [
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.3
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.75
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.78
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.8
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 2.36
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.92
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.84
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 1.22
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.91
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.85
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.86
+  },
+  {
+   "status": "ok",
+   "tentativas": [],
+   "tempo_s": 0.77
+  }
+ ],
+ "avaliacao": {
+  "aprovado": true,
+  "acerto_pct": 100.0,
+  "tempo_medio_s": 1.11,
+  "criterios": {
+   "acerto_min_pct": 95,
+   "tempo_medio_max_s": 2.0
+  },
+  "observacoes": []
+ },
+ "aula": "aula 5 - 20261221"
+}

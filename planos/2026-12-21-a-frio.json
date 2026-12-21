@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-21-a-frio",
+  "titulo": "Testes a frio",
+  "comentario": "Uma tentativa em cada. Nada de tocar antes nem entre um e outro: mãos encostadas, sem apertar. Lá0 = Espaço.",
+  "etapas": [
+    {"titulo": "Ritmo com pausas (♩=70)", "habilidade": "RIT-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 2, "bpm": 70}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Conte as pausas", "Nota longa: solte no tempo seguinte"],
+     "comentario": "Ontem: faltou a nota do c.1 t.2 e a mínima do c.2 ficou com 1,5 t. Leia o compasso inteiro antes do Espaço."},
+    {"titulo": "Semibreve, mínima, semínima (♩=70)", "habilidade": "RIT-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 1, "bpm": 70}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Semibreve: 1-2-3-4, solta no próximo 1"]},
+    {"titulo": "Mínima pontuada, 3/4 e 2/4 (♩=72)", "habilidade": "RIT-03", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72}, "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Veja o compasso: 2, 3 ou 4 cliques"]},
+    {"titulo": "Sol maior, mão esquerda, colcheias (♩=60)", "habilidade": "ESC-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos ME --figura e --bpm 60"},
+     "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Fale: 1 e 2 e", "Fá♯", "Começa no Sol2"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

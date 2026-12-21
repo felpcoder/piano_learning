@@ -1,0 +1,628 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:13:13",
+ "comando": "web --aula --porta 8775",
+ "tipo": "tecnica",
+ "modo": "tecnica",
+ "origem": "web",
+ "habilidade": "TEC-01",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "tecnica",
+  "titulo": "Pentacorde (5 dedos) de Sol maior — mão esquerda — ♩=60 em colcheias",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 0.5,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "dedo": 5,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 0.5,
+    "d": 0.5,
+    "p": 57,
+    "nome": "A3",
+    "mao": "ME",
+    "dedo": 4,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 1.5
+   },
+   {
+    "b": 1.0,
+    "d": 0.5,
+    "p": 59,
+    "nome": "B3",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 1.5,
+    "d": 0.5,
+    "p": 60,
+    "nome": "C4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 2.5
+   },
+   {
+    "b": 2.0,
+    "d": 0.5,
+    "p": 62,
+    "nome": "D4",
+    "mao": "ME",
+    "dedo": 1,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 2.5,
+    "d": 0.5,
+    "p": 60,
+    "nome": "C4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 3.5
+   },
+   {
+    "b": 3.0,
+    "d": 0.5,
+    "p": 59,
+    "nome": "B3",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 3.5,
+    "d": 0.5,
+    "p": 57,
+    "nome": "A3",
+    "mao": "ME",
+    "dedo": 4,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 4.5
+   },
+   {
+    "b": 4.0,
+    "d": 4.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "dedo": 5,
+    "art": "leg",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 1.0
+   }
+  ],
+  "dinamicas": [],
+  "texto": [
+   "  ME notas: Sol  Lá   Si   Dó   Ré   Dó   Si   Lá   Sol ",
+   "  ME dedos: 5    4    3    2    1    2    3    4    5   ",
+   "  articulação: ME legato"
+  ],
+  "art_padrao": null,
+  "params": {
+   "tom": "G",
+   "modo": "maior",
+   "tipo": "pentacorde",
+   "oitavas": 1,
+   "maos": "ME",
+   "figura": "e",
+   "direcao": "sobe-desce",
+   "movimento": "paralelo"
+  },
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "hesitacoes_max": 0,
+   "legato_min_pct": 80,
+   "vel_cv_max_pct": 20,
+   "bpm_tolerancia_pct": 6
+  },
+  "anacruse": 0.0,
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato",
+  "habilidade": "TEC-01",
+  "conduta": "ensino",
+  "lembretes": [
+   "5º dedo no Sol"
+  ],
+  "_plano_etapa": [
+   "2026-12-21-pentacordes",
+   3
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 2190.1305670000147,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 2190.20425,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 2190.72442,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 2190.73038,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2191.19201,
+   "tipo": "off",
+   "nota": 57,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2191.20799,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 2191.71313,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 59,
+   "canal": 0
+  },
+  {
+   "t": 2191.72309,
+   "tipo": "off",
+   "nota": 59,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2192.21016,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 2192.21213,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2192.73627,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2192.73921,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 2193.25157,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 2193.25733,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2193.73843,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 2193.75138,
+   "tipo": "off",
+   "nota": 59,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2194.15849,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 2194.18946,
+   "tipo": "off",
+   "nota": 57,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 2197.85406,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Pentacorde (5 dedos) de Sol maior — mão esquerda — ♩=60 em colcheias",
+  "tipo": "tecnica",
+  "habilidade": "TEC-01",
+  "notas": {
+   "esperadas": 9,
+   "corretas": 9,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 9,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 60.1,
+   "bpm_dif_pct": 0.1,
+   "desvio_medio_ms": 67.8,
+   "desvio_max_ms": 103.0,
+   "regularidade_dp_ms": 25.6,
+   "interno": {
+    "n": 9,
+    "medio_abs": 19.5,
+    "max_abs": 52.3,
+    "dp": 25.6,
+    "media_com_sinal": 3.7,
+    "pct_ate_40ms": 88.9,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 9,
+    "medio_abs": 67.8,
+    "max_abs": 103.0,
+    "dp": 25.7,
+    "media_com_sinal": 67.8,
+    "pct_ate_40ms": 11.1,
+    "pct_ate_80ms": 66.7,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": 67.8,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": {
+    "bpm_inicio": 59.9,
+    "bpm_fim": 61.3,
+    "variacao_pct": 2.3
+   },
+   "referencia": "metronomo"
+  },
+  "dinamica": {
+   "vel_media": 59.6,
+   "vel_min": 55,
+   "vel_max": 61,
+   "vel_dp": 1.9,
+   "cv_pct": 3.2,
+   "vel_media_ME": 59.6,
+   "checagens": []
+  },
+  "articulacao": {
+   "legato": {
+    "n": 9,
+    "razao_media": 0.99,
+    "pct_ok": 100.0,
+    "pct_encavaladas": 0.0
+   },
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 9,
+   "ok": 9,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": 5,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 55,
+    "t": 2190.2042,
+    "desvio_ms": -10.3,
+    "vs_metronomo_ms": 55.7,
+    "dur_razao": 1.05,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.53,
+    "duracao": "ok"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 1.5,
+    "mao": "ME",
+    "esperada": "Lá3",
+    "dedo": 4,
+    "status": "ok",
+    "tocada": "Lá3",
+    "vel": 60,
+    "t": 2190.7244,
+    "desvio_ms": 10.4,
+    "vs_metronomo_ms": 75.9,
+    "dur_razao": 0.94,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.47,
+    "duracao": "ok"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "ME",
+    "esperada": "Si3",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Si3",
+    "vel": 61,
+    "t": 2191.208,
+    "desvio_ms": -5.6,
+    "vs_metronomo_ms": 59.4,
+    "dur_razao": 1.03,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.52,
+    "duracao": "ok"
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 2.5,
+    "mao": "ME",
+    "esperada": "Dó4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 59,
+    "t": 2191.7131,
+    "desvio_ms": 0.0,
+    "vs_metronomo_ms": 64.6,
+    "dur_razao": 1.0,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.5,
+    "duracao": "ok"
+   },
+   {
+    "i": 4,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "ME",
+    "esperada": "Ré4",
+    "dedo": 1,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 61,
+    "t": 2192.2102,
+    "desvio_ms": -2.5,
+    "vs_metronomo_ms": 61.6,
+    "dur_razao": 1.05,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.53,
+    "duracao": "ok"
+   },
+   {
+    "i": 5,
+    "comp": 1,
+    "tempo": 3.5,
+    "mao": "ME",
+    "esperada": "Dó4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 58,
+    "t": 2192.7392,
+    "desvio_ms": 27.0,
+    "vs_metronomo_ms": 90.6,
+    "dur_razao": 1.04,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.52,
+    "duracao": "ok"
+   },
+   {
+    "i": 6,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "ME",
+    "esperada": "Si3",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Si3",
+    "vel": 61,
+    "t": 2193.2516,
+    "desvio_ms": 39.8,
+    "vs_metronomo_ms": 103.0,
+    "dur_razao": 1.0,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.5,
+    "duracao": "ok"
+   },
+   {
+    "i": 7,
+    "comp": 1,
+    "tempo": 4.5,
+    "mao": "ME",
+    "esperada": "Lá3",
+    "dedo": 4,
+    "status": "ok",
+    "tocada": "Lá3",
+    "vel": 60,
+    "t": 2193.7384,
+    "desvio_ms": 27.2,
+    "vs_metronomo_ms": 89.9,
+    "dur_razao": 0.9,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.45,
+    "duracao": "ok"
+   },
+   {
+    "i": 8,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": 5,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 61,
+    "t": 2194.1585,
+    "desvio_ms": -52.3,
+    "vs_metronomo_ms": 9.9,
+    "dur_razao": 0.92,
+    "pedal": false,
+    "valor_b": 4.0,
+    "dur_tocada_b": 3.7,
+    "duracao": "ok"
+   }
+  ],
+  "sequencia_esperada": {
+   "ME": "Sol3 Lá3 Si3 Dó4 Ré4 Dó4 Si3 Lá3 Sol3"
+  },
+  "pontuacao": 80,
+  "criterios": {
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "desvio_medio_max_ms": {
+    "valor": 67.8,
+    "alvo": 40,
+    "ok": false,
+    "desc": "desvio médio ≤ 40 ms"
+   },
+   "hesitacoes_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "hesitações ≤ 0"
+   },
+   "bpm_tolerancia_pct": {
+    "valor": 0.1,
+    "alvo": 6,
+    "ok": true,
+    "desc": "BPM real a ±6% do alvo"
+   },
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "legato_min_pct": {
+    "valor": 100.0,
+    "alvo": 80,
+    "ok": true,
+    "desc": "legato correto ≥ 80%"
+   },
+   "vel_cv_max_pct": {
+    "valor": 3.2,
+    "alvo": 20,
+    "ok": true,
+    "desc": "irregularidade de volume (CV) ≤ 20%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Em média 67.8 ms atrasado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`).",
+   "Nota mais fora do pulso: Sol3 em c.2 t.1 (ME) (-52.3 ms)."
+  ]
+ },
+ "aula": "aula 5 - 20261221"
+}

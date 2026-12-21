@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-21-pauta-dupla",
+  "titulo": "Pauta dupla: as pontas, depois o D2",
+  "habilidade": "LEI-03",
+  "comentario": "Ontem: 28, 28, 29, 28 em 30. Os erros estão nas pontas: Si2 e Sol2 embaixo, Fá5 e Sol5 em cima. Primeiro só as pontas, depois os 30 com saltos.",
+  "etapas": [
+    {
+      "titulo": "Ponta de baixo: Fá2 a Ré3",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "D3",
+        "n": 12
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "Sol2 = 1ª linha",
+        "Fá2 = logo abaixo dela",
+        "Si2 = 2ª linha",
+        "Ré3 = 3ª linha"
+      ],
+      "comentario": "Nota-guia: Sol2 na 1ª linha da clave de Fá. Conte a partir dela."
+    },
+    {
+      "titulo": "Ponta de cima: Ré5 a Sol5",
+      "exercicio": {
+        "modo": "notas",
+        "de": "D5",
+        "ate": "G5",
+        "n": 12
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "Ré5 = 4ª linha",
+        "Fá5 = 5ª linha",
+        "Sol5 = acima da 5ª"
+      ],
+      "comentario": "Nota-guia: Fá5 na última linha da clave de Sol."
+    },
+    {
+      "titulo": "Pauta dupla, saltos até a oitava",
+      "degrau": "D2",
+      "exercicio": {
+        "modo": "notas",
+        "de": "F2",
+        "ate": "G5",
+        "n": 30,
+        "saltos": 7
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 2,
+      "max_rodadas": 4,
+      "lembretes": [
+        "Clave primeiro, nota depois",
+        "Ache a nota-guia mais perto"
+      ],
+      "comentario": "Alvo: 29/30 e até 2,0 s por nota, duas vezes."
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

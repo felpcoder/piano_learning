@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-21-aquecimento",
+  "titulo": "Aquecimento: Dó maior mãos juntas",
+  "comentario": "Só para soltar as mãos. Devagar, sem pressa, ouvindo as duas mãos juntas.",
+  "etapas": [
+    {"titulo": "Dó maior, mãos juntas, colcheias (♩=56)", "conduta": "aquecimento",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MJ --figura e --bpm 56"},
+     "rodadas": 2, "min_aprovadas": 1,
+     "lembretes": ["Polegares juntos no Fá (MD) e no Sol (ME)"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

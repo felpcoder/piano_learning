@@ -1,0 +1,133 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T12:40:32",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-21-aquecimento",
+ "titulo": "Aquecimento: Dó maior mãos juntas",
+ "aula": "aula 5 - 20261221",
+ "habilidade": null,
+ "comentario": "Só para soltar as mãos. Devagar, sem pressa, ouvindo as duas mãos juntas.",
+ "aceite": [
+  "Dó maior, mãos juntas, colcheias (♩=56): 1 de 2 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-21T12:39:13",
+ "duracao_s": 44,
+ "estimado_s": 49,
+ "degrau": null,
+ "conduta": {
+  "tipo": "aquecimento",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Dó maior, mãos juntas, colcheias (♩=56)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MJ --figura e --bpm 56"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "aquecimento",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-21/124004_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 29,
+     "notas_total": 30,
+     "erros": 3,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 112.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 56",
+      "conduta": "aquecimento",
+      "lembretes": [
+       "Polegares juntos no Fá (MD) e no Sol (ME)"
+      ]
+     },
+     "conduta": {
+      "tipo": "aquecimento",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-21/124032_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 56.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 56",
+      "conduta": "aquecimento",
+      "lembretes": [
+       "Polegares juntos no Fá (MD) e no Sol (ME)"
+      ]
+     },
+     "conduta": {
+      "tipo": "aquecimento",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 44,
+   "estimado_s": 49,
+   "estimado_modelo_s": 38
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 0,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 0,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Dó maior, mãos juntas, colcheias (♩=56)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 0,
+  "pct_aprovadas": 0,
+  "pct_notas_certas": 98.3,
+  "desvio_medio_ms": 84.7,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

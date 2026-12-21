@@ -1,0 +1,424 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:07:24",
+ "comando": "web --aula --porta 8775",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": "LEI-PV1",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Iniciante - 07 When the Saints Go Marching In — c.9–10 — melodia (MD) — ♩=60",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 1.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 2.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 3.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 3.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 7.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 4.0
+   }
+  ],
+  "avisos": [],
+  "armadura": "C",
+  "nivel": null,
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "fonte": {
+   "musica": "iniciante-07-when-the-saints-go-marching-in",
+   "voz": "melodia",
+   "compassos": "9-10"
+  },
+  "bpm_original": 120.0,
+  "habilidade": "LEI-PV1",
+  "conduta": "primeira_vista",
+  "lembretes": [
+   "Olhe antes: nota mais grave, mais aguda, notas longas",
+   "Errou? Segue."
+  ],
+  "_plano_etapa": [
+   "2026-12-21-primeira-vista",
+   4
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1841.9406665000133,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1842.97347,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 67,
+   "canal": 0
+  },
+  {
+   "t": 1843.77,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1843.99767,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 62,
+   "canal": 0
+  },
+  {
+   "t": 1844.94683,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1844.97081,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1845.94898,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1845.95895,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 64,
+   "canal": 0
+  },
+  {
+   "t": 1848.61243,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1848.97667,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 1849.73159,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Iniciante - 07 When the Saints Go Marching In — c.9–10 — melodia (MD) — ♩=60",
+  "tipo": "leitura",
+  "habilidade": "LEI-PV1",
+  "notas": {
+   "esperadas": 5,
+   "corretas": 5,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 5,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 60.1,
+   "bpm_dif_pct": 0.1,
+   "desvio_medio_ms": 16.8,
+   "desvio_max_ms": 39.0,
+   "regularidade_dp_ms": 12.3,
+   "interno": {
+    "n": 5,
+    "medio_abs": 9.5,
+    "max_abs": 25.4,
+    "dp": 12.3,
+    "media_com_sinal": 5.3,
+    "pct_ate_40ms": 100.0,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 5,
+    "medio_abs": 16.8,
+    "max_abs": 39.0,
+    "dp": 12.6,
+    "media_com_sinal": 16.8,
+    "pct_ate_40ms": 100.0,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": 16.8,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 5,
+   "bom": 0,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 100.0
+  },
+  "dinamica": {
+   "vel_media": 59.4,
+   "vel_min": 49,
+   "vel_max": 67,
+   "vel_dp": 6.5,
+   "cv_pct": 11.0,
+   "vel_media_MD": 59.4,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 5,
+   "ok": 5,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 67,
+    "t": 1842.9735,
+    "desvio_ms": -0.2,
+    "vs_metronomo_ms": 14.8,
+    "dur_razao": 0.8,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.8,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 62,
+    "t": 1843.9977,
+    "desvio_ms": 25.4,
+    "vs_metronomo_ms": 39.0,
+    "dur_razao": 0.95,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.95,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 49,
+    "t": 1844.9708,
+    "desvio_ms": 0.0,
+    "vs_metronomo_ms": 12.1,
+    "dur_razao": 0.98,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.98,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 3,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 64,
+    "t": 1845.9589,
+    "desvio_ms": -10.4,
+    "vs_metronomo_ms": 0.3,
+    "dur_razao": 0.88,
+    "pedal": false,
+    "valor_b": 3.0,
+    "dur_tocada_b": 2.65,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 4,
+    "comp": 2,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 55,
+    "t": 1848.9767,
+    "desvio_ms": 11.5,
+    "vs_metronomo_ms": 18.0,
+    "dur_razao": 0.75,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.75,
+    "duracao": "ok",
+    "classe": "perfeito"
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Mi4 Mi4 Ré4 Dó4 Dó4"
+  },
+  "pontuacao": 95,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": true,
+  "observacoes": []
+ },
+ "aula": "aula 5 - 20261221"
+}

@@ -1,0 +1,487 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:07:52",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-21-primeira-vista",
+ "titulo": "Primeira vista: Frei Martinho e When the Saints",
+ "aula": "aula 5 - 20261221",
+ "habilidade": "LEI-PV1",
+ "comentario": "6 trechos de 2 compassos que você nunca tocou. Uma tentativa em cada, sem Ouvir e sem tocar antes. Antes do Espaço, olhe: pausas, mínimas, a nota mais aguda.",
+ "aceite": [
+  "Frei Martinho c.1–2: 1 de 1 rodadas aprovadas",
+  "Frei Martinho c.3–4: 1 de 1 rodadas aprovadas",
+  "When the Saints c.5–6: 1 de 1 rodadas aprovadas",
+  "When the Saints c.7–8: 1 de 1 rodadas aprovadas",
+  "When the Saints c.9–10: 1 de 1 rodadas aprovadas",
+  "When the Saints c.11–12: 1 de 1 rodadas aprovadas",
+  "Sessão: pelo menos 5 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-21T13:05:02",
+ "duracao_s": 155,
+ "estimado_s": 162,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "primeira_vista",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Frei Martinho c.1–2",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-10-frei-martinho-frere-jacques",
+     "voz": "melodia",
+     "compassos": "1-2"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130534_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 8,
+     "notas_total": 8,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 11.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-10-frei-martinho-frere-jacques",
+       "voz": "melodia",
+       "compassos": "1-2"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 17,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Frei Martinho c.3–4",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-10-frei-martinho-frere-jacques",
+     "voz": "melodia",
+     "compassos": "3-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130600_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 0,
+     "pct_bom": 50.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 72.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-10-frei-martinho-frere-jacques",
+       "voz": "melodia",
+       "compassos": "3-4"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 26,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "When the Saints c.5–6",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-07-when-the-saints-go-marching-in",
+     "voz": "melodia",
+     "compassos": "5-6"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130633_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 26.4,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-07-when-the-saints-go-marching-in",
+       "voz": "melodia",
+       "compassos": "5-6"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 33,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "When the Saints c.7–8",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-07-when-the-saints-go-marching-in",
+     "voz": "melodia",
+     "compassos": "7-8"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130658_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-07-when-the-saints-go-marching-in",
+       "voz": "melodia",
+       "compassos": "7-8"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 26,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "When the Saints c.9–10",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-07-when-the-saints-go-marching-in",
+     "voz": "melodia",
+     "compassos": "9-10"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130724_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 16.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-07-when-the-saints-go-marching-in",
+       "voz": "melodia",
+       "compassos": "9-10"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 26,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "When the Saints c.11–12",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-07-when-the-saints-go-marching-in",
+     "voz": "melodia",
+     "compassos": "11-12"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/130752_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 38.9,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-07-when-the-saints-go-marching-in",
+       "voz": "melodia",
+       "compassos": "11-12"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: nota mais grave, mais aguda, notas longas",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 27,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 5,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 5,
+  "pct_aprovadas": 83,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 34.0,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

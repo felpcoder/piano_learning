@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-21-lightly-row-1-8",
+  "titulo": "Lightly Row c.1–8, mãos juntas: 55 → 60",
+  "comentario": "Ontem: c.1–4 a 60, 17/17. Hoje a frase inteira. Os c.5–6 repetem o começo; o novo é c.7 e a semibreve do fim.",
+  "etapas": [
+    {
+      "titulo": "Frase c.1–8, mãos juntas (♩=55 → 60)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "1-8"
+        }
+      },
+      "andamento": {
+        "ini": 55,
+        "alvo": 60,
+        "passo": 5,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 50
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 8,
+      "lembretes": [
+        "c.7: Dó Mi Sol Sol",
+        "c.8: semibreve, 4 tempos",
+        "ME: Sol3 nos c.2 e 6"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

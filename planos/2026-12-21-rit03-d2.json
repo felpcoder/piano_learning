@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-21-rit03-d2",
+  "titulo": "Mínima pontuada em frases de 4 compassos (D2)",
+  "habilidade": "RIT-03",
+  "degrau": "D2",
+  "comentario": "Ontem o D1 passou: 6/6 a 72. Agora a frase dobra: 4 compassos em vez de 2. Mesma régua.",
+  "etapas": [
+    {"titulo": "Mínima pontuada, 4 compassos (♩=72)",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72, "compassos": 4}, "rodadas": 5, "min_aprovadas": 4,
+     "lembretes": ["Veja o compasso: 2, 3 ou 4 cliques", "Nota longa: solte no tempo seguinte"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

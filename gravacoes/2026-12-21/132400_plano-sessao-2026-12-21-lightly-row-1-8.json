@@ -1,0 +1,351 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:24:00",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-21-lightly-row-1-8",
+ "titulo": "Lightly Row c.1–8, mãos juntas: 55 → 60",
+ "aula": "aula 5 - 20261221",
+ "habilidade": null,
+ "comentario": "Ontem: c.1–4 a 60, 17/17. Hoje a frase inteira. Os c.5–6 repetem o começo; o novo é c.7 e a semibreve do fim.",
+ "aceite": [
+  "Frase c.1–8, mãos juntas (♩=55 → 60): 2 aprovadas no ♩=60 (começa em ♩=55; 1 limpas seguidas → +5, 2 falhas → −5; até 8 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-21T13:15:35",
+ "duracao_s": 316,
+ "estimado_s": 110,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Frase c.1–8, mãos juntas (♩=55 → 60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-8"
+    }
+   },
+   "veredito": {
+    "feitas": 7,
+    "aprovadas": 2,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      55.0,
+      50.0,
+      50.0,
+      55.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-21/131855_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 32,
+     "erros": 28,
+     "pct_bom": 6.2,
+     "duracao_pct": 25.0,
+     "desvio_medio_ms": 227.9,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-21/131944_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 32,
+     "notas_total": 32,
+     "erros": 0,
+     "pct_bom": 84.4,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 48.0,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-21/132041_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 29,
+     "notas_total": 32,
+     "erros": 3,
+     "pct_bom": 78.1,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 59.2,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 50.0,
+     "arquivo": "gravacoes/2026-12-21/132141_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 32,
+     "notas_total": 32,
+     "erros": 0,
+     "pct_bom": 87.5,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 46.9,
+     "params": {
+      "modo": "leitura",
+      "bpm": 50.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-21/132230_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 32,
+     "notas_total": 32,
+     "erros": 0,
+     "pct_bom": 93.8,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 35.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/132317_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 32,
+     "notas_total": 32,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 27.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/132400_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 32,
+     "notas_total": 32,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 93.8,
+     "desvio_medio_ms": 28.3,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-8"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "c.7: Dó Mi Sol Sol",
+       "c.8: semibreve, 4 tempos",
+       "ME: Sol3 nos c.2 e 6"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 316,
+   "estimado_s": 110,
+   "estimado_modelo_s": 86
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 7,
+    "aprovadas": 2,
+    "alvo": 8,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      55.0,
+      50.0,
+      50.0,
+      55.0,
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 7,
+  "aprovadas": 4,
+  "pct_aprovadas": 57,
+  "pct_notas_certas": 86.2,
+  "desvio_medio_ms": 67.5,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

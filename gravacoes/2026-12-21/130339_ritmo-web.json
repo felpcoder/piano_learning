@@ -1,0 +1,454 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:03:39",
+ "comando": "web --aula --porta 8775",
+ "tipo": "ritmo",
+ "modo": "ritmo",
+ "origem": "web",
+ "habilidade": "RIT-03",
+ "nivel": 3,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 3/4 — ♩=72",
+  "compasso": "3/4",
+  "bpm": 72.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 3.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 3.0,
+    "d": 2.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 5.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "b": 8.0,
+    "d": 1.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 3.0
+   },
+   {
+    "b": 9.0,
+    "d": 3.0,
+    "p": null,
+    "nome": null,
+    "mao": null,
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 1.0
+   }
+  ],
+  "padrao": "x/h. | x/h x/q | r/q x/q x/q | x/h.",
+  "avisos": [],
+  "nivel": 3,
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "criterios": {
+   "pct_bom_min": 85,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "duracao_min_pct": 85
+  },
+  "texto": [],
+  "modo": "ritmo",
+  "duracao_b": 12.0,
+  "habilidade": "RIT-03",
+  "conduta": "ensino",
+  "lembretes": [
+   "Veja o compasso: 2, 3 ou 4 cliques",
+   "Nota longa: solte no tempo seguinte"
+  ],
+  "_plano_etapa": [
+   "2026-12-21-rit03-d2",
+   0
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1615.3324812999927,
+  "spb": 0.8333333333333334,
+  "latencia_s": 0.018,
+  "contagem_b": 3.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1615.34125,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 68,
+   "canal": 0
+  },
+  {
+   "t": 1617.58551,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1617.8266,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1619.25088,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1619.44431,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 57,
+   "canal": 0
+  },
+  {
+   "t": 1620.06798,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1621.18811,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 65,
+   "canal": 0
+  },
+  {
+   "t": 1621.88636,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1622.0833,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 71,
+   "canal": 0
+  },
+  {
+   "t": 1622.6654,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1622.87939,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 63,
+   "canal": 0
+  },
+  {
+   "t": 1625.15778,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "ritmo",
+  "titulo": "Leitura rítmica — nível 3 — 3/4 — ♩=72",
+  "tipo": "ritmo",
+  "habilidade": "RIT-03",
+  "notas": {
+   "esperadas": 6,
+   "corretas": 6,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 6,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 72.0,
+   "bpm_real": 71.4,
+   "bpm_dif_pct": -0.9,
+   "desvio_medio_ms": 34.2,
+   "desvio_max_ms": 72.8,
+   "regularidade_dp_ms": 36.8,
+   "interno": {
+    "n": 6,
+    "medio_abs": 27.3,
+    "max_abs": 68.0,
+    "dp": 36.8,
+    "media_com_sinal": 1.3,
+    "pct_ate_40ms": 66.7,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 6,
+    "medio_abs": 34.2,
+    "max_abs": 72.8,
+    "dp": 43.2,
+    "media_com_sinal": -1.1,
+    "pct_ate_40ms": 66.7,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": -1.1,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 4,
+   "bom": 2,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 100.0
+  },
+  "dinamica": {
+   "vel_media": 64.2,
+   "vel_min": 57,
+   "vel_max": 71,
+   "vel_dp": 4.6,
+   "cv_pct": 7.1,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 6,
+   "ok": 6,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 68,
+    "t": 1615.3412,
+    "desvio_ms": 32.1,
+    "vs_metronomo_ms": -9.2,
+    "dur_razao": 0.9,
+    "pedal": false,
+    "valor_b": 3.0,
+    "dur_tocada_b": 2.69,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 1,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 61,
+    "t": 1617.8266,
+    "desvio_ms": -4.5,
+    "vs_metronomo_ms": -23.9,
+    "dur_razao": 0.85,
+    "pedal": false,
+    "valor_b": 2.0,
+    "dur_tocada_b": 1.71,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 57,
+    "t": 1619.4443,
+    "desvio_ms": -68.0,
+    "vs_metronomo_ms": -72.8,
+    "dur_razao": 0.75,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.75,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 3,
+    "comp": 3,
+    "tempo": 2.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 65,
+    "t": 1621.1881,
+    "desvio_ms": -5.5,
+    "vs_metronomo_ms": 4.3,
+    "dur_razao": 0.84,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.84,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 4,
+    "comp": 3,
+    "tempo": 3.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 71,
+    "t": 1622.0833,
+    "desvio_ms": 49.0,
+    "vs_metronomo_ms": 66.2,
+    "dur_razao": 0.7,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.7,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 5,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": null,
+    "esperada": "x",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 63,
+    "t": 1622.8794,
+    "desvio_ms": 4.5,
+    "vs_metronomo_ms": 28.9,
+    "dur_razao": 0.91,
+    "pedal": false,
+    "valor_b": 3.0,
+    "dur_tocada_b": 2.73,
+    "duracao": "ok",
+    "classe": "perfeito"
+   }
+  ],
+  "pontuacao": 89,
+  "criterios": {
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   },
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   }
+  },
+  "aprovado": true,
+  "observacoes": []
+ },
+ "aula": "aula 5 - 20261221"
+}

@@ -1,0 +1,558 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:13:32",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-21-pentacordes",
+ "titulo": "Pentacordes de Dó e Sol, legato (TEC-01)",
+ "aula": "aula 5 - 20261221",
+ "habilidade": "TEC-01",
+ "comentario": "Assunto novo da semana 1: 5 dedos, sem passagem de polegar. A régua é o legato (uma nota emenda na outra) e o volume igual.",
+ "aceite": [
+  "Dó, mão direita (♩=52 → 60): 1 aprovadas no ♩=60 (começa em ♩=52; 1 limpas seguidas → +4, 2 falhas → −4; até 4 rodadas)",
+  "Dó, mão esquerda (♩=52 → 60): 1 aprovadas no ♩=60 (começa em ♩=52; 1 limpas seguidas → +4, 2 falhas → −4; até 4 rodadas)",
+  "Sol, mão direita (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Sol, mão esquerda (♩=60): 1 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-21T13:08:09",
+ "duracao_s": 283,
+ "estimado_s": 286,
+ "degrau": "D1",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Dó, mão direita (♩=52 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 56.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      52.0,
+      48.0,
+      52.0,
+      56.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 52.0
+    }
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-21/130905_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 76.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Solte uma tecla só quando a próxima descer",
+       "Dedos curvos, peso igual"
+      ],
+      "bpm": 52.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-21/130938_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 68.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Solte uma tecla só quando a próxima descer",
+       "Dedos curvos, peso igual"
+      ],
+      "bpm": 52.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-21/131009_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Solte uma tecla só quando a próxima descer",
+       "Dedos curvos, peso igual"
+      ],
+      "bpm": 48.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-21/131030_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Solte uma tecla só quando a próxima descer",
+       "Dedos curvos, peso igual"
+      ],
+      "bpm": 52.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 102,
+   "estimado_s": 97,
+   "estimado_modelo_s": 75
+  },
+  {
+   "titulo": "Dó, mão esquerda (♩=52 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      56.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-21/131111_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 23.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Dó",
+       "Fale: 1 e 2 e"
+      ],
+      "bpm": 52.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-21/131133_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 15.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Dó",
+       "Fale: 1 e 2 e"
+      ],
+      "bpm": 56.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/131153_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 23.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Dó",
+       "Fale: 1 e 2 e"
+      ],
+      "bpm": 60.0,
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 82,
+   "estimado_s": 97,
+   "estimado_modelo_s": 75
+  },
+  {
+   "titulo": "Sol, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom G --maos MD --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/131224_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 38.2,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Sol-Lá-Si-Dó-Ré: sem Fá♯ aqui"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 31,
+   "estimado_s": 46,
+   "estimado_modelo_s": 36
+  },
+  {
+   "titulo": "Sol, mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D1",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/131251_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 60.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Sol"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/131313_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 67.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Sol"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/131332_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 27.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "ensino",
+      "lembretes": [
+       "5º dedo no Sol"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 68,
+   "estimado_s": 46,
+   "estimado_modelo_s": 36
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 3,
+  "etapas": [
+   {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 56.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      52.0,
+      48.0,
+      52.0,
+      56.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 52.0
+    }
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      56.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Dó, mão direita (♩=52 → 60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 11,
+  "aprovadas": 7,
+  "pct_aprovadas": 64,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 42.6,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "2026-12-21-primeira-vista",
+  "titulo": "Primeira vista: Frei Martinho e When the Saints",
+  "habilidade": "LEI-PV1",
+  "degrau": "D1",
+  "comentario": "6 trechos de 2 compassos que você nunca tocou. Uma tentativa em cada, sem Ouvir e sem tocar antes. Antes do Espaço, olhe: pausas, mínimas, a nota mais aguda.",
+  "etapas": [
+    {
+      "titulo": "Frei Martinho c.1–2",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-10-frei-martinho-frere-jacques",
+          "voz": "melodia",
+          "compassos": "1-2"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    },
+    {
+      "titulo": "Frei Martinho c.3–4",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-10-frei-martinho-frere-jacques",
+          "voz": "melodia",
+          "compassos": "3-4"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    },
+    {
+      "titulo": "When the Saints c.5–6",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-07-when-the-saints-go-marching-in",
+          "voz": "melodia",
+          "compassos": "5-6"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    },
+    {
+      "titulo": "When the Saints c.7–8",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-07-when-the-saints-go-marching-in",
+          "voz": "melodia",
+          "compassos": "7-8"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    },
+    {
+      "titulo": "When the Saints c.9–10",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-07-when-the-saints-go-marching-in",
+          "voz": "melodia",
+          "compassos": "9-10"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    },
+    {
+      "titulo": "When the Saints c.11–12",
+      "conduta": "primeira_vista",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-07-when-the-saints-go-marching-in",
+          "voz": "melodia",
+          "compassos": "11-12"
+        }
+      },
+      "rodadas": 1,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Olhe antes: nota mais grave, mais aguda, notas longas",
+        "Errou? Segue."
+      ]
+    }
+  ],
+  "aceite": {
+    "min_etapas": 5
+  }
+}

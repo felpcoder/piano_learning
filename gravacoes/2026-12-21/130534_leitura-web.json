@@ -1,0 +1,569 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T13:05:34",
+ "comando": "web --aula --porta 8775",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": "LEI-PV1",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Iniciante - 10 Frei Martinho (Frere Jacques) — c.1–2 — melodia (MD) — ♩=60",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 0.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 1.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 2.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 3.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 5.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 6.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 7.0,
+    "d": 1.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 4.0
+   }
+  ],
+  "avisos": [],
+  "armadura": "C",
+  "nivel": null,
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "fonte": {
+   "musica": "iniciante-10-frei-martinho-frere-jacques",
+   "voz": "melodia",
+   "compassos": "1-2"
+  },
+  "bpm_original": 100.0,
+  "habilidade": "LEI-PV1",
+  "conduta": "primeira_vista",
+  "lembretes": [
+   "Olhe antes: nota mais grave, mais aguda, notas longas",
+   "Errou? Segue."
+  ],
+  "_plano_etapa": [
+   "2026-12-21-primeira-vista",
+   0
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1731.126344599994,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1731.17671,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 49,
+   "canal": 0
+  },
+  {
+   "t": 1732.14824,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 57,
+   "canal": 0
+  },
+  {
+   "t": 1732.16022,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1733.161,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1733.16598,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 52,
+   "canal": 0
+  },
+  {
+   "t": 1734.11418,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1734.14917,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 51,
+   "canal": 0
+  },
+  {
+   "t": 1734.88427,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1735.16033,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 59,
+   "canal": 0
+  },
+  {
+   "t": 1736.13846,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 56,
+   "canal": 0
+  },
+  {
+   "t": 1736.14244,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1737.13203,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1737.14004,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 1738.10377,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1738.13877,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1738.85492,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Iniciante - 10 Frei Martinho (Frere Jacques) — c.1–2 — melodia (MD) — ♩=60",
+  "tipo": "leitura",
+  "habilidade": "LEI-PV1",
+  "notas": {
+   "esperadas": 8,
+   "corretas": 8,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 8,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 60.3,
+   "bpm_dif_pct": 0.5,
+   "desvio_medio_ms": 11.8,
+   "desvio_max_ms": 32.4,
+   "regularidade_dp_ms": 8.3,
+   "interno": {
+    "n": 8,
+    "medio_abs": 7.1,
+    "max_abs": 15.9,
+    "dp": 8.3,
+    "media_com_sinal": -0.7,
+    "pct_ate_40ms": 100.0,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 8,
+    "medio_abs": 11.8,
+    "max_abs": 32.4,
+    "dp": 13.2,
+    "media_com_sinal": 7.9,
+    "pct_ate_40ms": 100.0,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": 7.9,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": {
+    "bpm_inicio": 60.4,
+    "bpm_fim": 60.4,
+    "variacao_pct": -0.0
+   },
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 8,
+   "bom": 0,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 100.0
+  },
+  "dinamica": {
+   "vel_media": 54.6,
+   "vel_min": 49,
+   "vel_max": 59,
+   "vel_dp": 3.4,
+   "cv_pct": 6.1,
+   "vel_media_MD": 54.6,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 8,
+   "ok": 8,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 49,
+    "t": 1731.1767,
+    "desvio_ms": 8.1,
+    "vs_metronomo_ms": 32.4,
+    "dur_razao": 0.98,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.98,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 57,
+    "t": 1732.1482,
+    "desvio_ms": -15.9,
+    "vs_metronomo_ms": 3.9,
+    "dur_razao": 1.01,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 1.01,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 52,
+    "t": 1733.166,
+    "desvio_ms": 6.3,
+    "vs_metronomo_ms": 21.6,
+    "dur_razao": 0.95,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.95,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 51,
+    "t": 1734.1492,
+    "desvio_ms": -6.0,
+    "vs_metronomo_ms": 4.8,
+    "dur_razao": 0.74,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.74,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 4,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 59,
+    "t": 1735.1603,
+    "desvio_ms": 9.7,
+    "vs_metronomo_ms": 16.0,
+    "dur_razao": 0.98,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.98,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 5,
+    "comp": 2,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 56,
+    "t": 1736.1385,
+    "desvio_ms": -7.7,
+    "vs_metronomo_ms": -5.9,
+    "dur_razao": 0.99,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.99,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 6,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 55,
+    "t": 1737.14,
+    "desvio_ms": -1.6,
+    "vs_metronomo_ms": -4.3,
+    "dur_razao": 0.96,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.96,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 7,
+    "comp": 2,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 58,
+    "t": 1738.1388,
+    "desvio_ms": 1.6,
+    "vs_metronomo_ms": -5.6,
+    "dur_razao": 0.72,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.72,
+    "duracao": "ok",
+    "classe": "perfeito"
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Dó4 Ré4 Mi4 Dó4 Dó4 Ré4 Mi4 Dó4"
+  },
+  "pontuacao": 96,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": true,
+  "observacoes": []
+ },
+ "aula": "aula 5 - 20261221"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-21-pentacordes",
+  "titulo": "Pentacordes de Dó e Sol, legato (TEC-01)",
+  "habilidade": "TEC-01",
+  "degrau": "D1",
+  "comentario": "Assunto novo da semana 1: 5 dedos, sem passagem de polegar. A régua é o legato (uma nota emenda na outra) e o volume igual.",
+  "etapas": [
+    {"titulo": "Dó, mão direita (♩=52 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 52, "alvo": 60, "passo": 4, "limpas": 1, "falhas": 2, "piso": 48},
+     "min_aprovadas": 1, "max_rodadas": 4,
+     "lembretes": ["Solte uma tecla só quando a próxima descer", "Dedos curvos, peso igual"]},
+    {"titulo": "Dó, mão esquerda (♩=52 → 60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos ME --figura e --bpm 60 --articulacao legato"},
+     "andamento": {"ini": 52, "alvo": 60, "passo": 4, "limpas": 1, "falhas": 2, "piso": 48},
+     "min_aprovadas": 1, "max_rodadas": 4,
+     "lembretes": ["5º dedo no Dó", "Fale: 1 e 2 e"]},
+    {"titulo": "Sol, mão direita (♩=60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom G --maos MD --figura e --bpm 60 --articulacao legato"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 3,
+     "lembretes": ["Sol-Lá-Si-Dó-Ré: sem Fá♯ aqui"]},
+    {"titulo": "Sol, mão esquerda (♩=60)",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 3,
+     "lembretes": ["5º dedo no Sol"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

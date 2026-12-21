@@ -1,0 +1,304 @@
+{
+ "versao": 1,
+ "quando": "2026-12-21T12:38:29",
+ "comando": "web --aula --porta 8775",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-21-a-frio",
+ "titulo": "Testes a frio",
+ "aula": "aula 5 - 20261221",
+ "habilidade": null,
+ "comentario": "Uma tentativa em cada. Nada de tocar antes nem entre um e outro: mãos encostadas, sem apertar. Lá0 = Espaço.",
+ "aceite": [
+  "Ritmo com pausas (♩=70): 1 de 1 rodadas aprovadas",
+  "Semibreve, mínima, semínima (♩=70): 1 de 1 rodadas aprovadas",
+  "Mínima pontuada, 3/4 e 2/4 (♩=72): 1 de 1 rodadas aprovadas",
+  "Sol maior, mão esquerda, colcheias (♩=60): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-21T12:36:50",
+ "duracao_s": 79,
+ "estimado_s": 102,
+ "degrau": null,
+ "conduta": {
+  "tipo": "a_frio",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Ritmo com pausas (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 2,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "r/h x/h | x/q r/q x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-21/123722_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 19.0,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 2,
+      "bpm": 70,
+      "conduta": "a_frio",
+      "lembretes": [
+       "Conte as pausas",
+       "Nota longa: solte no tempo seguinte"
+      ],
+      "habilidade": "RIT-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 13,
+   "estimado_s": 26,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Semibreve, mínima, semínima (♩=70)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 1,
+    "bpm": 70
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "x/w | x/h x/h",
+     "compasso": "4/4",
+     "bpm": 70.0,
+     "arquivo": "gravacoes/2026-12-21/123741_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 3,
+     "notas_total": 3,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 14.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 1,
+      "bpm": 70,
+      "conduta": "a_frio",
+      "lembretes": [
+       "Semibreve: 1-2-3-4, solta no próximo 1"
+      ],
+      "habilidade": "RIT-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 18,
+   "estimado_s": 26,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Mínima pontuada, 3/4 e 2/4 (♩=72)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 3,
+    "bpm": 72
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-03",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "r/q x/q x/q x/q | x/h. r/q",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-21/123759_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 20.5,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "conduta": "a_frio",
+      "lembretes": [
+       "Veja o compasso: 2, 3 ou 4 cliques"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 18,
+   "estimado_s": 26,
+   "estimado_modelo_s": 19
+  },
+  {
+   "titulo": "Sol maior, mão esquerda, colcheias (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-21/123829_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 22.4,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60",
+      "conduta": "a_frio",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 29,
+   "estimado_s": 24,
+   "estimado_modelo_s": 18
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 4,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 4,
+  "aprovadas": 4,
+  "pct_aprovadas": 100,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 19.2,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-21-sol-staccato",
+  "titulo": "Sol maior em staccato (D2)",
+  "degrau": "D2",
+  "comentario": "Ontem o Sol passou a 60 nas duas mãos (legato). Hoje o mesmo Sol com material novo: staccato. Curto e no tempo, sem perder o Fá♯. (Régua da ESC-02, com staccato no lugar do legato.)",
+  "etapas": [
+    {
+      "titulo": "Mão direita, staccato, colcheias (♩=60)",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato"
+      },
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "desvio_max_ms": 100,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "vel_cv_max_pct": 20,
+        "staccato_min_pct": 80
+      },
+      "andamento": {
+        "ini": 52,
+        "alvo": 60,
+        "passo": 4,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 48
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 6,
+      "lembretes": [
+        "Solte logo: pulso do pulso, não do braço",
+        "Fá♯"
+      ]
+    },
+    {
+      "titulo": "Mão esquerda, staccato, colcheias (♩=60)",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato"
+      },
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "desvio_max_ms": 100,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "vel_cv_max_pct": 20,
+        "staccato_min_pct": 80
+      },
+      "andamento": {
+        "ini": 52,
+        "alvo": 60,
+        "passo": 4,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 48
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 6,
+      "lembretes": [
+        "Fale: 1 e 2 e",
+        "Fá♯",
+        "Começa no Sol2"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}
