@@ -55,6 +55,23 @@ TERMINAL_VIVO_S = 5.0  # sem long-poll por mais que isso = o comando de terminal
 ACORDE_S = 0.035       # ataques mais próximos que isso = um acorde (na leitura do trecho)
 
 
+AULA_MIN_MIN = 45        # pedido do aluno (2026-12-20): a aula só pode ser encerrada depois de 45 min
+
+
+def minimo_aula_s(cfg: dict | None) -> float:
+    """Duração mínima (s) para `aula encerrar`: `"aula_min_min"` do config.json (padrão 45; 0 ou null = sem trava)."""
+    m = (cfg or {}).get("aula_min_min", AULA_MIN_MIN)
+    return max(0.0, float(m or 0)) * 60
+
+
+def texto_trava(decorrido_s: float, minimo_s: float) -> str:
+    falta = minimo_s - decorrido_s
+    return (f"a aula tem {decorrido_s / 60:.1f} min; só pode ser encerrada a partir de {minimo_s / 60:.0f} min "
+            f"(faltam {falta / 60:.1f} min, às {(datetime.now() + timedelta(seconds=falta)).strftime('%H:%M')}). "
+            "Continue a aula. Só se o aluno pedir para parar antes: "
+            "./piano aula encerrar --forcar --motivo \"o que ele disse\"")
+
+
 def aula_vazia(d: dict) -> bool:
     """Aula interrompida sem nenhuma nota (ou descartada pelo professor): o arquivo fica, mas não conta como aula
     (./piano aulas, memória, resumo, "última aula", número da aula). Vale também para gravações antigas."""
@@ -733,6 +750,8 @@ def _formatar_status(s: dict) -> str:
     a = s["aula"]
     return (f"● {(a.get('id') or 'Aula').capitalize()} gravando desde {a['inicio'][11:16]} ({a['decorrido_s'] / 60:.1f} min) · {a['notas']} notas · "
             f"{a['exercicios']} exercício(s) salvo(s) · última nota {a['ultima_nota'] or '—'}\n  {a['arquivo']}"
+            + (f"\n  Encerrar: liberado a partir de {a['minimo_s'] / 60:.0f} min (faltam {a['faltam_s'] / 60:.1f})"
+               if a.get("faltam_s") else "")
             + (f"\n  Terminal usando o piano agora: {s['terminal']}" if s.get("terminal") else "")
             + (f"\n  Sessões que terminarem agora ficam na aula {s['data_aula']}" if s.get("data_aula") else "")
             + _linha_sinal(s))
@@ -755,12 +774,13 @@ def cmd_aula(args, cfg):
         print(("Já estava gravando: " if r.get("ja_estava") else "● Gravando a aula: ") + r["aula"]["arquivo"])
         return
     if args.acao == "encerrar":
-        r = _req(url + "/api/aula/encerrar", {})
+        corpo = {"forcar": True, "motivo": args.motivo} if getattr(args, "forcar", False) else {}
+        r = _req(url + "/api/aula/encerrar", corpo)
         if r.get("erro"):
-            sys.exit(f"✗ {r['erro']}")
+            sys.exit(f"✗ {'Trava de duração mínima: ' if r.get('trava') else ''}{r['erro']}")
         rs = r["resumo"]
         print(f"■ Aula {r['estado']}: {r['arquivo']} (+ .mid) · {r['duracao_s'] / 60:.1f} min · {rs['notas']} notas · "
-              f"{rs['exercicios']} exercício(s)")
+              f"{rs['exercicios']} exercício(s)" + (f"\n  ⚠ {r['motivo']}" if r.get("motivo") else ""))
         return
     if args.acao == "status":
         r = _req(url + "/api/aula")

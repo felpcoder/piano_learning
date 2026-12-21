@@ -70,6 +70,10 @@ O aluno abre o Claude Code em `tutor/` e diz **"estou pronto pra aula"** (ou "au
    rodando em segundo plano: ele acorda com qualquer mensagem do aluno (e com fim de rodada/sessão). O chat fica
    para começar a aula e para emergências (página caída etc.). Log: `gravacoes/AAAA-MM-DD/conversa-HHMM.jsonl`.
 6. Fechamento: `./piano aula encerrar` (estado **encerrada**), antes de fechar a página.
+   **Trava de 45 min** (pedido do aluno, 2026-12-20): `aula encerrar` antes de 45 min de aula é recusado
+   ("faltam X min"; `./piano aula status` mostra quanto falta) — continue a aula até lá. Só se o **aluno pedir**
+   para parar antes: `./piano aula encerrar --forcar --motivo "o que ele disse"` (o motivo fica gravado na
+   aula). Nunca feche a página para contornar a trava. `"aula_min_min"` no `config.json` muda o mínimo.
 7. **Uma página só**: `./piano web` com outra página viva não abre a segunda nem toca no piano; com `--aula`
    liga a gravação na página existente. **Sessões ligadas sozinhas**: enquanto a aula grava, tudo o que termina
    (planos, avulsos, sessões livres, rodadas, exercícios de terminal pela página) grava `"aula"` = id da aula gravando (`"aula N - AAAAMMDD"`: N = nº da aula, dado ao ligar a gravação; aula
@@ -208,7 +212,8 @@ O professor escolhe a peça (nesta fase). Um trecho de 2–4 compassos por vez; 
 2. Registro no progresso: resultado, **degrau atingido**, dificuldades abertas.
 3. `historico/AAAA-MM-DD.md` com os objetivos micro/macro, os testes a frio de amanhã e a gravação da aula
    (escreva **antes** de encerrar: o resumo automático cita o que estiver aí como "[dito na aula]").
-4. `./piano aula encerrar` (o arquivo `aula-HHMM.json` vai para o histórico). Logo depois, sozinho: memória
+4. `./piano aula encerrar` (o arquivo `aula-HHMM.json` vai para o histórico; só a partir de **45 min** de aula —
+   planeje os blocos para o fechamento cair depois disso). Logo depois, sozinho: memória
    atualizada, resumo em `historico/resumos/AAAA-MM-DD-HHMM.md` (≤ 15 linhas, tags) e índice da busca. Se algo
    disso falhar, a aula já está encerrada; o motivo fica em `logs/pos-aula.log`.
 

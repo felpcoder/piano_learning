@@ -2072,7 +2072,7 @@ def _raiz_com_gravacoes(porta):
         for _ in range(3):
             req("/api/novo", {})
             _rodada(req, {"jitter_ms": 6})
-        assert req("/api/aula/encerrar", {}).get("ok")
+        assert req("/api/aula/encerrar", {"forcar": True, "motivo": "teste"}).get("ok")
         # terminal (mesmo formato de ./piano escala)
         ex = construir_escala(tom="G", maos="MD", figura="q", bpm=80)
         evs, gr = simular(ex, jitter_ms=15, semente=2, faltando={4})
@@ -2394,6 +2394,36 @@ def t_atalho_encerrar_chama_pos_aula_depois():
         r = subprocess.run([str(d / "piano"), "aula", "status"], capture_output=True, text=True, timeout=60,
                            stdin=subprocess.DEVNULL)
         assert r.returncode == 0 and "Pós-aula" not in r.stdout
+
+
+@teste
+def t_aula_so_encerra_depois_de_45_min():
+    """Pedido do aluno (2026-12-20, aula 4 encerrada com 38 min): `aula encerrar` só a partir de 45 min;
+    antes, só com forcar + motivo (gravado na aula). A página fechando continua virando 'interrompida'."""
+    import web as W
+    with _pagina_simulada(18814) as (P, url, req):
+        assert req("/api/aula/iniciar", {})["ok"]
+        r = req("/api/aula/encerrar", {})
+        assert r.get("_http") == 409 and r["trava"] and "45 min" in r["erro"] and "--forcar" in r["erro"], r
+        assert 44.9 * 60 < r["faltam_s"] <= 45 * 60, r
+        st_ = req("/api/aula")["aula"]
+        assert st_["minimo_s"] == 2700 and st_["faltam_s"] > 0 and W.E.hub.aula.estado == "gravando"
+        r = req("/api/aula/encerrar", {"forcar": True, "motivo": "  "})
+        assert r.get("_http") == 400 and "--motivo" in r["erro"], r
+        W.E.hub.aula.perf0 -= 46 * 60                       # 46 min depois: liberado, sem forcar
+        assert req("/api/aula")["aula"]["faltam_s"] == 0
+        r = req("/api/aula/encerrar", {})
+        assert r["ok"] and r["estado"] == "encerrada" and not r["motivo"], r
+        # antes do mínimo, a pedido do aluno: encerra e grava o motivo
+        assert req("/api/aula/iniciar", {})["ok"]
+        r = req("/api/aula/encerrar", {"forcar": True, "motivo": "aluno precisou sair"})
+        assert r["ok"] and r["estado"] == "encerrada" and "aluno precisou sair" in r["motivo"], r
+        d = _json.loads((P.RAIZ / r["arquivo"]).read_text(encoding="utf-8"))
+        assert "antes do mínimo" in d["motivo"] and "aluno precisou sair" in d["motivo"]
+    with _pagina_simulada(18815, {"aula_min_min": 0}) as (P, url, req):  # config desliga a trava
+        assert req("/api/aula/iniciar", {})["ok"]
+        assert not req("/api/aula")["aula"]["faltam_s"]
+        assert req("/api/aula/encerrar", {})["ok"]
 
 
 @teste
@@ -3268,7 +3298,7 @@ def t_tecla_depois_do_plano_nao_inicia_avulsa():
         assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)
         # sem aula gravando (treino por conta própria): a tecla repete, como antes
         _terminar_plano_de_notas(req)
-        assert req("/api/aula/encerrar", {})["ok"]
+        assert req("/api/aula/encerrar", {"forcar": True, "motivo": "teste"})["ok"]
         assert req("/api/tocar", {"via": "tecla"})["ok"]
         req("/api/parar", {})
         assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 5)

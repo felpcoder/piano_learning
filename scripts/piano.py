@@ -1831,6 +1831,9 @@ def construir_parser():
     p.add_argument("--desde", help="recente: desde HH:MM[:SS]")
     p.add_argument("--ate", help="recente: até HH:MM[:SS] (com --desde)")
     p.add_argument("--arquivo", help="recente: lê uma aula gravada (gravacoes/AAAA-MM-DD/aula-HHMM.json)")
+    p.add_argument("--forcar", action="store_true",
+                   help="encerrar: antes do mínimo (45 min) — só se o aluno pedir; exige --motivo")
+    p.add_argument("--motivo", help="encerrar --forcar: o que o aluno pediu (fica gravado na aula)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_aula)
 

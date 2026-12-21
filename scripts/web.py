@@ -1993,7 +1993,20 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/aula/encerrar":
                 if E.hub.aula is None:
                     return self._json({"erro": "nenhuma aula gravando"}, 409)
-                r = E.hub.encerrar_aula("encerrada")
+                minimo = A.minimo_aula_s(E.cfg)
+                decorrido = E.hub.aula.t()
+                motivo = None
+                if decorrido < minimo:
+                    if not par.get("forcar"):
+                        return self._json({"erro": A.texto_trava(decorrido, minimo), "trava": True,
+                                           "decorrido_s": round(decorrido, 1), "minimo_s": minimo,
+                                           "faltam_s": round(minimo - decorrido, 1)}, 409)
+                    if not str(par.get("motivo") or "").strip():
+                        return self._json({"erro": "encerrar antes do mínimo exige --motivo (o que o aluno pediu)",
+                                           "trava": True}, 400)
+                    motivo = (f"encerrada antes do mínimo ({decorrido / 60:.1f} de {minimo / 60:.0f} min): "
+                              f"{par['motivo'].strip()}")
+                r = E.hub.encerrar_aula("encerrada", motivo)
                 print(f"■ Aula encerrada: {r['arquivo']}", flush=True)
                 return self._json(dict(r, ok=True))
             if u.path == "/api/professor/dizer":
@@ -2100,7 +2113,12 @@ def _aula_status():
     a = E.hub.aula
     t = E.hub.terminal_ativo()
     u = A.ultima_aula() if a is None else None
-    return {"ativa": a is not None, "aula": a.status() if a else None, "terminal": t["comando"] if t else None,
+    st_a = None
+    if a is not None:
+        st_a = a.status()
+        minimo = A.minimo_aula_s(E.cfg)
+        st_a.update(minimo_s=minimo, faltam_s=round(max(0.0, minimo - st_a["decorrido_s"]), 1))
+    return {"ativa": a is not None, "aula": st_a, "terminal": t["comando"] if t else None,
             "ultima": u.relative_to(P.RAIZ).as_posix() if u else None, "piano_sinal": sinal_piano(),
             "data_aula": aula_gravando()}
 

@@ -61,7 +61,7 @@ sozinho quando você termina (a página avisa "O professor já recebeu o resulta
 | Comando | O que faz |
 |---|---|
 | `./piano web` | Abre a página de leitura no navegador (partitura de verdade, resultado colorido, sessões salvas); `--aula` já começa gravando a aula. Com uma página já aberta, não abre outra: usa a existente |
-| `./piano aula iniciar\|encerrar\|status\|recente [--s 30] [--desde 14:32]` | Gravação da aula inteira (precisa da página aberta); `recente` mostra o que você tocou agora há pouco |
+| `./piano aula iniciar\|encerrar\|status\|recente [--s 30] [--desde 14:32]` | Gravação da aula inteira (precisa da página aberta; `encerrar` só a partir de 45 min, antes só com `--forcar --motivo`); `recente` mostra o que você tocou agora há pouco |
 | `./piano planos [--validar]` | Lista as sessões do professor (`planos/`) e como foi cada uma |
 | `./piano professor abrir <id>` | O professor abre um plano direto na sua tela (sem F5): você só aperta Espaço. `--exercicio '<etapa JSON>'` abre um exercício avulso; `--substituir` troca o plano em andamento |
 | `./piano professor aguardar [--ate fim_sessao\|fim_rodada] [--timeout 900] [--json]` | Espera você terminar a sessão (ou a rodada) e mostra o resultado, sem você precisar avisar |

@@ -106,6 +106,10 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   pedal e as marcas de exercício (arquivo + aprovado) — junte com `./piano ultimo --json` do exercício;
   encerrar — `./piano aula encerrar` no fechamento, **antes** de fechar a página (fechar a página com a aula
   gravando, ou o processo cair, deixa a aula **interrompida**; a próxima é aula nova).
+  **Trava de 45 min** (pedido do aluno, 2026-12-20): `aula encerrar` antes de 45 min de aula é recusado ("faltam
+  X min"; `./piano aula status` mostra quanto falta) — continue a aula até lá. Só se o **aluno pedir** para
+  parar antes: `./piano aula encerrar --forcar --motivo "o que ele disse"` (o motivo fica gravado na aula).
+  Nunca feche a página para contornar a trava. `"aula_min_min"` no `config.json` muda o mínimo.
   Arquivos: `gravacoes/AAAA-MM-DD/aula-HHMM.json` + `.mid` (e `.jsonl` enquanto grava). Sem a página aberta,
   `./piano aula recente` lê a última aula gravada (ou `--arquivo`).
 - **Canal professor → página** (use em vez de pedir F5 ou esperar o aluno dizer "pronto"):
