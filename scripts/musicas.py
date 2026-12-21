@@ -512,6 +512,21 @@ def _oitava_para(ns, centro_lo, centro_hi):
     return k
 
 
+def _ajustar_oitava(ns, ajustar=True) -> dict:
+    """Melodia/baixo na oitava confortável (a mesma regra da página). Devolve {mão: oitavas deslocadas}."""
+    feito = {}
+    if not ajustar:
+        return feito
+    for mao, lo, hi in (("MD", 62, 76), ("ME", 45, 57)):
+        grupo = [n for n in ns if n["mao"] == mao]
+        k = _oitava_para(grupo, lo, hi)
+        if k:
+            feito[mao] = k
+            for n in grupo:
+                n["p"] += 12 * k
+    return feito
+
+
 def trecho(fonte: dict) -> dict:
     """Notas (b relativo ao início do trecho), compasso, bpm original, título, armadura.
     fonte: musica, voz (melodia|baixo|melodia+baixo|MD|ME|MJ), compassos "a-b",
@@ -538,15 +553,7 @@ def trecho(fonte: dict) -> dict:
     else:
         ns = _linha(sel, voz)
     simples = voz in ("melodia", "baixo", "melodia+baixo")
-    deslocou = False
-    if fonte.get("oitava", simples):
-        for mao, lo, hi in (("MD", 62, 76), ("ME", 45, 57)):
-            grupo = [n for n in ns if n["mao"] == mao]
-            k = _oitava_para(grupo, lo, hi)
-            if k:
-                deslocou = True
-                for n in grupo:
-                    n["p"] += 12 * k
+    deslocou = bool(_ajustar_oitava(ns, fonte.get("oitava", simples)))
     for n in ns:
         n["nome"] = soletrar_na_tonalidade(n["p"], mus["tonalidade"]["armadura"])
     ns = _ajustar_duracoes(ns, bpc, ini, legato=simples or (grade or 0) >= 0.5)
@@ -558,3 +565,131 @@ def trecho(fonte: dict) -> dict:
             "bpm_original": mus["bpm"], "n_compassos": b - a + 1,
             "titulo": f"{mus['titulo']} — c.{a}–{b} — {nome_voz}" + (" (oitava ajustada)" if deslocou else ""),
             "armadura": mus["tonalidade"]["armadura"], "voz": voz, "musica": mus["id"]}
+
+
+# ----------------------------------------------------------------- notas de cada compasso (catalogo --mostrar --notas)
+FIG_SIMBOLO = {4.0: "𝅝", 3.0: "𝅗𝅥.", 2.0: "𝅗𝅥", 1.5: "♩.", 1.0: "♩", 0.75: "♪.", 2 / 3: "♩³", 0.5: "♪", 1 / 3: "♪³",
+               0.25: "𝅘𝅥𝅯"}
+LEGENDA_FIG = ("𝅝 semibreve · 𝅗𝅥 mínima · ♩ semínima · ♪ colcheia · 𝅘𝅥𝅯 semicolcheia · . pontuada · ³ tercina · "
+               "~ ligadura · 𝄽 pausa")
+VOZES_NOTAS = ("melodia", "baixo", "MD", "ME")
+
+
+def _figuras(d):
+    """Duração em figuras escrevíveis (a maior que cabe primeiro): 2,5 → [2, 0,5]."""
+    out, resto = [], d
+    while resto > 1e-3:
+        f = next((f for f in sorted(FIG_SIMBOLO, reverse=True) if f <= resto + 1e-3), None)
+        if f is None:
+            break
+        out.append(f)
+        resto -= f
+    return out
+
+
+def _vozes_pedidas(vozes):
+    out = []
+    for v in vozes:
+        for x in {"MJ": ("MD", "ME"), "melodia+baixo": ("melodia", "baixo")}.get(v, (v,)):
+            if x not in VOZES_NOTAS:
+                raise ValueError(f"voz '{x}' desconhecida (use {', '.join(VOZES_NOTAS)}, MJ ou melodia+baixo)")
+            if x not in out:
+                out.append(x)
+    return out
+
+
+def notas_por_compasso(ident: str, vozes=("MD", "ME"), compassos=None) -> dict:
+    """Notas de cada compasso por voz, como a página mostra o trecho: mesmas vozes do `"fonte"` e, em melodia/baixo,
+    a mesma oitava ajustada (calculada sobre os compassos pedidos). Duração = até o próximo ataque da mesma linha
+    (melodia/baixo seguram até a próxima nota, como na página); nota que passa da barra vira ligadura (~); os
+    buracos são pausas. `igual_a` = compasso anterior com as mesmas notas e o mesmo ritmo naquela voz."""
+    mus = carregar_musica(ident)
+    bpc = _bpc(mus["compasso"])
+    n_comp = mus["analise"]["n_compassos"]
+    a, b = _intervalo(compassos or f"1-{n_comp}", n_comp)
+    arm = mus["tonalidade"]["armadura"]
+    from teoria import ler_nota
+    out = {"id": mus["id"], "titulo": mus["titulo"], "compasso": mus["compasso"], "de": a, "ate": b, "vozes": []}
+    for voz in _vozes_pedidas(vozes):
+        ns = _linha(mus["notas"], voz)
+        simples = voz in ("melodia", "baixo")
+        no_trecho = [n for n in ns if (a - 1) * bpc - 1e-9 <= n["b"] < b * bpc - 1e-9]
+        k = _oitava_para(no_trecho, *((62, 76) if voz in ("melodia", "MD") else (45, 57))) if simples else 0
+        ataques = sorted({n["b"] for n in ns})
+        prox = {x: (ataques[i + 1] if i + 1 < len(ataques) else None) for i, x in enumerate(ataques)}
+        grupos = {}
+        for n in ns:
+            grupos.setdefault(n["b"], []).append(n["p"] + 12 * k)
+        eventos = []
+        for x in ataques:
+            d = min(n["d"] for n in ns if n["b"] == x)
+            gap = prox[x]
+            if gap is not None:
+                gap -= x
+                d = gap if (simples and gap <= max(2.0, d + 0.5)) else min(d, gap)
+            nomes = [ler_nota(soletrar_na_tonalidade(p, arm)).pt() for p in sorted(grupos[x])]
+            eventos.append((x, d, nomes))
+        # linha do tempo da voz, cortada nas barras (ligadura na nota que passa)
+        segs = {c: [] for c in range(1, n_comp + 1)}
+        cursor = 0.0
+        for x, d, nomes in eventos + [(n_comp * bpc, 0.0, None)]:
+            if x > cursor + 1e-6:
+                _cortar(segs, bpc, cursor, x - cursor, None)
+            if nomes:
+                _cortar(segs, bpc, x, d, nomes)
+            cursor = max(cursor, x + d)
+        linhas, vistos = [], {}
+        for c in range(1, b + 1):
+            chave = tuple((round(s_["t"], 3), round(s_["d"], 3), tuple(s_["notas"] or ()), s_["liga_antes"],
+                           s_["liga_depois"]) for s_ in segs.get(c, []))
+            so_pausa = all(s_["notas"] is None for s_ in segs.get(c, []))
+            igual = vistos.get(chave) if not so_pausa else None
+            if chave not in vistos and not so_pausa:
+                vistos[chave] = c
+            if c >= a:
+                linhas.append({"c": c, "itens": segs.get(c, []), "igual_a": igual,
+                               "texto": "  ".join(_texto_seg(s_) for s_ in segs.get(c, []))})
+        out["vozes"].append({"voz": voz, "oitava_ajustada": k or None, "compassos": linhas})
+    return out
+
+
+def _cortar(segs, bpc, b, d, nomes):
+    """Põe um evento (nota/acorde ou pausa) nos compassos, cortando na barra."""
+    fim, primeiro = b + d, True
+    while b < fim - 1e-6:
+        c = int(math.floor(b / bpc + 1e-9)) + 1
+        ate = min(fim, c * bpc)
+        if c in segs:
+            segs[c].append({"t": round(b - (c - 1) * bpc + 1, 4), "d": round(ate - b, 4), "notas": nomes,
+                            "liga_antes": bool(nomes) and not primeiro, "liga_depois": bool(nomes) and ate < fim - 1e-6})
+        b, primeiro = ate, False
+
+
+def _texto_seg(s_):
+    figs = _figuras(s_["d"]) or [s_["d"]]
+    if s_["notas"] is None:
+        return "  ".join(f"𝄽 {FIG_SIMBOLO.get(f, _fmt_t(f))}" for f in figs)
+    nome = s_["notas"][0] if len(s_["notas"]) == 1 else "[" + " ".join(s_["notas"]) + "]"
+    fig = "~".join(FIG_SIMBOLO.get(f, _fmt_t(f)) for f in figs)
+    return f"{'~' if s_['liga_antes'] else ''}{nome} {fig}{'~' if s_['liga_depois'] else ''}"
+
+
+def _fmt_t(x):
+    return f"{round(x, 2):g}t"
+
+
+def texto_notas_por_compasso(r: dict) -> str:
+    L = [f"{r['titulo']}  [{r['id']}] — notas por compasso, c.{r['de']}–{r['ate']} ({r['compasso']})",
+         f"  figuras: {LEGENDA_FIG}"]
+    for v in r["vozes"]:
+        if v["oitava_ajustada"]:
+            k = v["oitava_ajustada"]
+            L.append(f"  {v['voz']}: oitava ajustada {'+' if k > 0 else ''}{k} (como a página mostra estes compassos)")
+    largura = max(len(v["voz"]) for v in r["vozes"])
+    for i in range(r["ate"] - r["de"] + 1):
+        for v in r["vozes"]:
+            ln = v["compassos"][i]
+            txt = ln["texto"] or "—"
+            igual = f"   (= c.{ln['igual_a']})" if ln["igual_a"] else ""
+            L.append(f"  c.{ln['c']:<3} {v['voz']:<{largura}}  {txt}{igual}")
+    return "\n".join(L)

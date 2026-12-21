@@ -1193,6 +1193,71 @@ def t_escala_inicio_na_pagina_plano_e_avaliacao():
     assert len(erros) == 1 and "grave demais" in erros[0], erros
 
 
+# ---------------------------------------------------------------- catálogo: notas de cada compasso
+def _peca_sintetica(pasta):
+    """4/4, 4 compassos. MD: c.1 pausa + Dó Mi Fá; c.2 Ré mínima + Sol ligado ao c.3; c.3 Lá; c.4 = c.1.
+    ME: Dó2 semibreve em todos (baixo sobe uma oitava, como na página)."""
+    md = [(1, 1, 60), (2, 1, 64), (3, 1, 65), (4, 2, 62), (6, 4, 67), (10, 2, 69), (13, 1, 60), (14, 1, 64),
+          (15, 1, 65)]
+    notas = [{"b": b, "d": d, "p": p, "mao": "MD"} for b, d, p in md]
+    notas += [{"b": 4 * k, "d": 4, "p": 36, "mao": "ME"} for k in range(4)]
+    pasta.mkdir(parents=True, exist_ok=True)
+    (pasta / "teste-sintetica.json").write_text(_json.dumps({
+        "id": "teste-sintetica", "titulo": "Peça sintética", "compasso": "4/4", "bpm": 80,
+        "tonalidade": {"armadura": "C"}, "analise": {"n_compassos": 4}, "notas": sorted(notas, key=lambda n: n["b"])}),
+        encoding="utf-8")
+
+
+@teste
+def t_catalogo_notas_por_compasso():
+    import tempfile
+    from pathlib import Path
+    import musicas as MU
+    antigo = MU.MUS
+    with tempfile.TemporaryDirectory() as tmp:
+        MU.MUS = Path(tmp) / "pecas"
+        try:
+            _peca_sintetica(MU.MUS)
+            r = MU.notas_por_compasso("teste-sintetica", ("MD", "ME"))
+            md = {ln["c"]: ln for v in r["vozes"] if v["voz"] == "MD" for ln in v["compassos"]}
+            me = {ln["c"]: ln for v in r["vozes"] if v["voz"] == "ME" for ln in v["compassos"]}
+            assert md[1]["texto"] == "𝄽 ♩  Dó4 ♩  Mi4 ♩  Fá4 ♩", md[1]["texto"]            # pausa aparece
+            assert md[2]["texto"] == "Ré4 𝅗𝅥  Sol4 𝅗𝅥~", md[2]["texto"]                      # ligadura para o c.3
+            assert md[3]["texto"] == "~Sol4 𝅗𝅥  Lá4 𝅗𝅥", md[3]["texto"]
+            assert md[3]["itens"][0]["liga_antes"] and md[2]["itens"][1]["liga_depois"]
+            assert md[4]["igual_a"] == 1 and md[2]["igual_a"] is None and md[3]["igual_a"] is None
+            assert me[1]["texto"] == "Dó2 𝅝" and [me[c]["igual_a"] for c in (1, 2, 3, 4)] == [None, 1, 1, 1]
+            txt = MU.texto_notas_por_compasso(r)
+            assert "  c.4   MD  𝄽 ♩  Dó4 ♩  Mi4 ♩  Fá4 ♩   (= c.1)" in txt, txt
+            assert txt.index("c.1   MD") < txt.index("c.1   ME") < txt.index("c.2   MD")       # por compasso
+            # trecho: só os compassos pedidos, mas a repetição olha os anteriores
+            r = MU.notas_por_compasso("teste-sintetica", ("MD",), "3-4")
+            assert [ln["c"] for ln in r["vozes"][0]["compassos"]] == [3, 4]
+            assert r["vozes"][0]["compassos"][1]["igual_a"] == 1
+            # baixo: a oitava que a página usa (Dó2 → Dó3), e o texto avisa; MJ = MD + ME
+            r = MU.notas_por_compasso("teste-sintetica", ("baixo",))
+            assert r["vozes"][0]["oitava_ajustada"] == 1 and r["vozes"][0]["compassos"][0]["texto"] == "Dó3 𝅝"
+            assert "baixo: oitava ajustada +1" in MU.texto_notas_por_compasso(r)
+            ex = MU.trecho({"musica": "teste-sintetica", "voz": "baixo", "compassos": "1-4"})
+            assert {n["p"] for n in ex["notas"]} == {48} and "oitava ajustada" in ex["titulo"]
+            assert [v["voz"] for v in MU.notas_por_compasso("teste-sintetica", ("MJ",))["vozes"]] == ["MD", "ME"]
+            for vozes, comp, trecho_erro in ((("xyz",), None, "desconhecida"), (("MD",), "3-9", "fora da música")):
+                try:
+                    MU.notas_por_compasso("teste-sintetica", vozes, comp)
+                    raise AssertionError((vozes, comp))
+                except ValueError as e:
+                    assert trecho_erro in str(e), e
+            # CLI
+            import piano as P
+            args = P.construir_parser().parse_args(["catalogo", "--mostrar", "teste-sintetica", "--notas",
+                                                    "--compassos", "1-2"])
+            with _ctx.redirect_stdout(io.StringIO()) as out:
+                args.func(args, {})
+            assert "c.2   MD  Ré4 𝅗𝅥  Sol4 𝅗𝅥~" in out.getvalue() and "c.3" not in out.getvalue(), out.getvalue()
+        finally:
+            MU.MUS = antigo
+
+
 # ---------------------------------------------------------------- regra de andamento nos planos (item 1b)
 def _rods(seq, bpms=None):
     return [{"aprovado": c == "o", "bpm": (bpms[i] if bpms else None)} for i, c in enumerate(seq)]

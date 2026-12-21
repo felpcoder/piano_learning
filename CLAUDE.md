@@ -187,6 +187,11 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   aquecimento/diagnóstico). O aluno vai acrescentando peças: **no começo de cada aula rode `./piano catalogo`**
   (relê a pasta, só lê) e veja `./piano catalogo --nivel iniciante`. `./piano catalogo --mostrar <id>` lista os
   trechos de 4 compassos por voz (extensão, teclas pretas, polifonia, notas/tempo, figuras, dificuldade 1–5).
+  **As notas de cada compasso**: `./piano catalogo --mostrar <id> --notas [--voz MD,ME|MJ|melodia,baixo] [--compassos
+  a-b]` — uma linha por compasso e voz (`c.7  MD  Dó4 ♩  Mi4 ♩  Sol4 ♩  Sol4 ♩`), com pausas (𝄽), ligaduras (~) e
+  `(= c.1)` nos compassos repetidos (mesmas notas e ritmo naquela voz: o que **não** tem marca é material novo).
+  Melodia/baixo saem na oitava que a página usa para aqueles compassos (a linha avisa). Use para escrever lembretes e
+  escolher primeira vista sem repetir material (padrão `MD,ME`; só texto).
   Num exercício da página ou etapa de plano: `"fonte": {"musica": "<id>", "voz": "...", "compassos": "a-b"}`:
   vozes `melodia` (nota mais aguda da MD), `baixo` (mais grave da ME), `melodia+baixo` (mãos juntas simples,
   pauta dupla), `MD`, `ME`, `MJ` (a partitura completa, com acordes). Melodia/baixo vão para a oitava

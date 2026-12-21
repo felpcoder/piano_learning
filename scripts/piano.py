@@ -1007,6 +1007,15 @@ def cmd_sessao(args, cfg):
 # ----------------------------------------------------------------- catálogo de músicas
 def cmd_catalogo(args, cfg):
     import musicas as MU
+    if getattr(args, "notas", False) or getattr(args, "compassos", None):
+        if not args.mostrar:
+            raise SystemExit("--notas/--compassos vão com --mostrar <id>")
+        try:
+            r = MU.notas_por_compasso(args.mostrar, args.voz.split(",") if args.voz else ("MD", "ME"), args.compassos)
+        except ValueError as e:
+            raise SystemExit(f"catalogo: {e}")
+        print(MU.texto_notas_por_compasso(r))
+        return
     if args.mostrar:
         m = MU.carregar_musica(args.mostrar)
         t = m["tonalidade"]
@@ -1768,7 +1777,12 @@ def construir_parser():
     p.add_argument("--pasta", help="outra pasta de MIDIs (padrão: ../musicas ou pasta_musicas no config.json)")
     p.add_argument("--nivel", help="só lista um nível (iniciante, facil, medio, dificil, especialista)")
     p.add_argument("--mostrar", help="detalha os trechos de uma peça (id)")
-    p.add_argument("--voz", help="com --mostrar: vozes a listar, ex.: melodia,baixo")
+    p.add_argument("--voz", help="com --mostrar: vozes a listar, ex.: melodia,baixo (com --notas: MD,ME, MJ, "
+                                 "melodia, baixo, melodia+baixo; padrão MD,ME)")
+    p.add_argument("--notas", action="store_true",
+                   help="com --mostrar: as notas de cada compasso por voz (nomes, figuras, pausas, ligaduras; "
+                        "'= c.1' marca compasso repetido; melodia/baixo na oitava que a página usa)")
+    p.add_argument("--compassos", help="com --mostrar --notas: só estes compassos, ex.: 1-8")
     p.set_defaults(func=cmd_catalogo)
 
     p = sp.add_parser("planos", help="lista os planos de sessão do professor (planos/*.json) e seus resultados")
