@@ -26,6 +26,10 @@ Arquivo `planos/<id>.json`:
      "rodadas": 2, "min_aprovadas": 1},
     {"titulo": "Leitura", "exercicio": {"modo": "leitura", "de": "C4", "ate": "G4", "nivel": 2, "bpm": 60},
      "rodadas": 5, "min_aprovadas": 4, "criterios": {"pct_bom_min": 85}},
+                                              ("criterios" da etapa vencem os do exercício e os da habilidade;
+                                               `null` tira um critério herdado da habilidade (ou o padrão), ex.:
+                                               {"legato_min_pct": null, "staccato_min_pct": 80} num staccato de
+                                               habilidade de legato; critério desconhecido = plano inválido)
     {"titulo": "Até passar 3", "exercicio": {...}, "ate_aprovar": true, "min_aprovadas": 3, "max_rodadas": 12},
     {"titulo": "Escala subindo o ♩", "exercicio": {"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e"},
      "andamento": {"ini": 44, "alvo": 60, "passo": 4, "limpas": 3, "falhas": 2}, "min_aprovadas": 2}
@@ -189,6 +193,15 @@ def erros_conduta(e: dict, k: int) -> list[str]:
     return erros
 
 
+def criterios_na_etapa(par: dict, e: dict) -> dict:
+    """Põe os `criterios` da etapa nos do exercício (`par`), ainda crus: o `null` segue até a montagem, que tira o
+    critério herdado ANTES de checar articulação e de chegar ao avaliador. Página e validação usam esta mesma
+    função, para o que valida ser o que roda."""
+    if e.get("criterios"):
+        par["criterios"] = {**(par.get("criterios") or {}), **e["criterios"]}
+    return par
+
+
 def habilidade_da_etapa(p: dict, e: dict) -> str | None:
     """A habilidade que vale numa etapa: a do exercício (avulso), senão a da etapa, senão a do plano."""
     return e["exercicio"].get("habilidade") or e.get("habilidade") or p.get("habilidade")
@@ -230,6 +243,7 @@ def validar(p: dict, construir) -> list[str]:
                 if hab not in _habilidades():
                     erros.append(f"etapa {k + 1} ({e['titulo']}): habilidade '{hab}' não existe em "
                                  "exercicios/habilidades.json")
+            criterios_na_etapa(par, e)                  # como a página monta a rodada
             construir(par)
         except Exception as x:
             erros.append(f"etapa {k + 1} ({e['titulo']}): {x}")

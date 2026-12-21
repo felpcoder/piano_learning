@@ -274,6 +274,24 @@ def mostrar_exercicio(ex, curto=False):
             print(teclado(lo - 2, hi + 2, marcas))
 
 
+def criterios_do_terminal(base, texto, ex=None, tirados=None):
+    """`--criterios '{"…": …}'`: vence os do exercício; `null` tira um critério (também o padrão do avaliador)."""
+    from avaliador import mesclar_criterios
+    try:
+        extra = json.loads(texto)
+    except ValueError as e:
+        raise SystemExit(f"--criterios não é JSON válido: {e}")
+    if tirados is None:
+        tirados = list((ex or {}).get("criterios_tirados") or [])
+    try:
+        crit = mesclar_criterios(base, extra, tirados=tirados)
+    except ValueError as e:
+        raise SystemExit(f"--criterios: {e}")
+    if ex is not None and tirados:
+        ex["criterios_tirados"] = tirados
+    return crit
+
+
 def resolver_click(args, cfg):
     return args.click or cfg.get("click_padrao", "som")
 
@@ -282,7 +300,7 @@ def rodar_exercicio(ex, args, cfg, rotulo=None):
     """Loop de tentativas de um exercício com notas definidas."""
     from midi_io import Clique, ler_linha
     if getattr(args, "criterios", None):
-        ex["criterios"] = dict(ex.get("criterios") or {}, **json.loads(args.criterios))
+        ex["criterios"] = criterios_do_terminal(ex.get("criterios"), args.criterios, ex)
     if getattr(args, "habilidade", None):
         ex["habilidade"] = args.habilidade
     mostrar_exercicio(ex, curto=getattr(args, "curto", False))
@@ -508,7 +526,7 @@ def cmd_notas(args, cfg):
     rng = random.Random(args.semente)
     crit = {"acerto_min_pct": 90, "tempo_medio_max_s": 3.0}
     if args.criterios:
-        crit.update(json.loads(args.criterios))
+        crit = criterios_do_terminal(crit, args.criterios)
     ent = abrir_entrada(cfg)
     modo = args.modo
     titulo = {"pauta": "Leitura de notas na pauta", "nome": "Achar a tecla pelo nome", "tecla": "Achar a tecla marcada",
@@ -663,8 +681,9 @@ def cmd_teoria(args, cfg):
     if args.habilidade:
         item = carregar_habilidades().get(args.habilidade) or {}
         crit.update({k: v for k, v in (item.get("criterios") or {}).items() if k in crit})
+    tirados = []
     if args.criterios:
-        crit.update(json.loads(args.criterios))
+        crit = criterios_do_terminal(crit, args.criterios, tirados=tirados)
     ent = abrir_entrada(cfg)
     print(cor(f"\n══ Teoria no piano — {args.n} perguntas ══", "negrito"))
     print("  Leia a pergunta e responda TOCANDO. Errou: a pergunta fica até acertar. [Enter] encerra.")
@@ -674,7 +693,7 @@ def cmd_teoria(args, cfg):
             ent.fechar()
             return
     ent.limpar_fila()
-    s = Q.Sessao(perguntas, crit, inicio=ent.agora())
+    s = Q.Sessao(perguntas, crit, inicio=ent.agora(), tirados=tirados)
     eventos, mostrada, t_ini = [], -1, time.perf_counter()
     while not s.fim:
         if mostrada != s.idx:
@@ -733,8 +752,9 @@ def cmd_ritmo(args, cfg):
     ent = abrir_entrada(cfg)
     clique = Clique(modo_click, cfg.get("porta_saida"))
     crit = {"faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}
+    tirados = []
     if args.criterios:
-        crit.update(json.loads(args.criterios))
+        crit = criterios_do_terminal(crit, args.criterios, tirados=tirados)
     contagem = args.contagem if args.contagem is not None else cfg.get("contagem_padrao", 1)
     nome_nivel = NIVEIS_RITMO.get(args.nivel, ("", []))[0]
     print(cor(f"\n══ Leitura rítmica — nível {args.nivel}: {nome_nivel} — ♩={args.bpm:g} — modo {args.modo} ══", "negrito"))
@@ -757,6 +777,8 @@ def cmd_ritmo(args, cfg):
             if args.habilidade:
                 ex["habilidade"] = args.habilidade
             ex["criterios"] = crit
+            if tirados:
+                ex["criterios_tirados"] = tirados
             print(cor(f"\n── Rodada {r}/{args.rodadas} · {comp} ──", "negrito"))
             if args.modo == "ler" or args.mostrar:
                 print(grade_ritmo(ex["notas"], comp))
@@ -842,8 +864,9 @@ def cmd_leitura(args, cfg):
         modo_click = "visual"
     rng = random.Random(args.semente)
     crit = {"erros_max": 0, "faltas_max": 0, "extras_max": 0, "pct_bom_min": 85, "duracao_min_pct": 85}
+    tirados = []
     if args.criterios:
-        crit.update(json.loads(args.criterios))
+        crit = criterios_do_terminal(crit, args.criterios, tirados=tirados)
     ent = abrir_entrada(cfg)
     clique = Clique(modo_click, cfg.get("porta_saida"))
     contagem = args.contagem if args.contagem is not None else cfg.get("contagem_padrao", 1)
@@ -866,6 +889,8 @@ def cmd_leitura(args, cfg):
             ex = construir_leitura(linha, comp, args.bpm, mao="MD" if de >= 57 else "ME", nivel=args.nivel,
                                    armadura=gerar_leitura.ultima_armadura if not args.partitura else "C")
             ex["criterios"] = dict(crit)
+            if tirados:
+                ex["criterios_tirados"] = tirados
             if args.habilidade:
                 ex["habilidade"] = args.habilidade
             if not args.sem_limpar:

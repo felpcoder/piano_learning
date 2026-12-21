@@ -964,6 +964,138 @@ def t_pagina_todos_os_treinos_da_ementa_montam():
         assert "legato" in str(e)
 
 
+# ---------------------------------------------------------------- `null` tira um critério herdado (aula 5)
+_STACCATO_SOL = "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato"
+_TIRA_LEGATO = {"legato_min_pct": None, "staccato_min_pct": 80}
+
+
+@teste
+def t_criterio_null_validacao_do_plano():
+    """Aula 5: D2 da ESC-02 (legato 80) em staccato. Com `null` na etapa o plano COM a habilidade valida; sem o
+    `null` continua recusado; critério desconhecido continua dando erro; `null` sem efeito é aceito."""
+    import random
+    import planos as PL
+    import web as W
+    construir = lambda par: W.novo_exercicio(par, random.Random(0))       # noqa: E731
+
+    def plano(criterios, hab="ESC-02", exercicio=None):
+        return PL.normalizar({"titulo": "t", "habilidade": hab, "etapas": [
+            {"exercicio": exercicio or {"modo": "tecnica", "comando": _STACCATO_SOL}, "criterios": criterios}]}, "t")
+    assert PL.validar(plano(_TIRA_LEGATO), construir) == []
+    erros = PL.validar(plano({"staccato_min_pct": 80}), construir)
+    assert len(erros) == 1 and "legato_min_pct não tem como ser medido" in erros[0], erros
+    erros = PL.validar(plano({"legato_min_pct": None, "nao_existe_pct": 3}), construir)
+    assert len(erros) == 1 and "critério desconhecido: nao_existe_pct" in erros[0], erros
+    assert PL.validar(plano({"legato_min_pct": None, "espalhamento_max_ms": None}), construir) == []
+    # também dentro do `exercicio`, e a etapa vence o exercício (null na etapa tira o que o exercício pôs)
+    ex = {"modo": "tecnica", "comando": _STACCATO_SOL, "criterios": {"legato_min_pct": None}}
+    assert PL.validar(plano({"staccato_min_pct": 80}, exercicio=ex), construir) == []
+    ex = {"modo": "tecnica", "comando": _STACCATO_SOL, "criterios": {"desvio_max_ms": 90}}
+    par = PL.criterios_na_etapa(dict(ex), {"criterios": {"desvio_max_ms": None}})
+    _, mont = construir(dict(par, habilidade="ESC-02", criterios=dict(par["criterios"], legato_min_pct=None)))
+    assert "desvio_max_ms" not in mont["criterios"] and "legato_min_pct" not in mont["criterios"], mont["criterios"]
+    # leitura (modo sem articulação): null tira o critério da habilidade também
+    d = plano({"pct_bom_min": None}, hab="LEI-03", exercicio={"modo": "leitura", "de": "C4", "ate": "G4"})
+    assert PL.validar(d, construir) == []
+    _, mont = construir(PL.criterios_na_etapa({"modo": "leitura", "de": "C4", "ate": "G4", "habilidade": "LEI-03"},
+                                              d["etapas"][0]))
+    assert "pct_bom_min" not in mont["criterios"] and mont["criterios_tirados"] == ["pct_bom_min"], mont
+
+
+@teste
+def t_criterio_null_no_avaliador():
+    """O avaliador não recebe a chave tirada, nem pelo padrão do tipo (duracao_min_pct da escala), e alvo None
+    (gravação estranha) não quebra nem reprova."""
+    import web as W
+    from avaliador import mesclar_criterios
+    _, ex = W.novo_exercicio({"modo": "tecnica", "comando": "escala --tom C --maos MD --figura e --bpm 60",
+                              "habilidade": "ESC-01", "criterios": {"duracao_min_pct": None, "legato_min_pct": None}})
+    assert "duracao_min_pct" not in ex["criterios"] and "legato_min_pct" not in ex["criterios"], ex["criterios"]
+    evs, gr = simular(ex, jitter_ms=5, semente=1)
+    av = avaliar(ex, evs, gr)
+    assert "duracao_min_pct" not in av["criterios"] and "legato_min_pct" not in av["criterios"], av["criterios"]
+    assert "desvio_medio_max_ms" in av["criterios"] and av["aprovado"], av["criterios"]
+    assert "duracao_min_pct" in avaliar(dict(ex, criterios_tirados=[]), evs, gr)["criterios"]   # sem a marca: volta
+    estranho = dict(ex, criterios=dict(ex["criterios"], staccato_min_pct=None))       # sem padrão: não aparece
+    assert "staccato_min_pct" not in avaliar(estranho, evs, gr)["criterios"]
+    from avaliador import _checar
+    assert _checar({"erros_max": None}, av) == {}                                     # alvo None: não cobra
+    # a regra em si
+    t = []
+    assert mesclar_criterios({"erros_max": 0}, {"erros_max": None}, tirados=t) == {}
+    assert t == ["erros_max"]
+    assert mesclar_criterios({}, {"erros_max": None}, {"erros_max": 2}, tirados=t) == {"erros_max": 2} and t == []
+    try:
+        mesclar_criterios({}, {"desvio_medo_max_ms": 40})
+        raise AssertionError("critério com nome errado deveria dar erro")
+    except ValueError as e:
+        assert "desvio_medo_max_ms" in str(e)
+
+
+@teste
+def t_criterio_null_no_terminal():
+    """`--criterios '{"legato_min_pct": null}'` no terminal: tira (também o padrão do avaliador); nome errado = erro."""
+    import piano as P
+    from exercicios import construir_escala
+    ex = construir_escala("C", maos="MD", figura="e", bpm=60)
+    ex["criterios"] = dict(ex["criterios"], legato_min_pct=80)
+    ex["criterios"] = P.criterios_do_terminal(ex["criterios"], '{"legato_min_pct": null, "duracao_min_pct": null}', ex)
+    assert "legato_min_pct" not in ex["criterios"] and set(ex["criterios_tirados"]) == {"legato_min_pct",
+                                                                                         "duracao_min_pct"}
+    evs, gr = simular(ex, jitter_ms=5, semente=1)
+    assert "duracao_min_pct" not in avaliar(ex, evs, gr)["criterios"]
+    tirados = []
+    crit = P.criterios_do_terminal({"faltas_max": 0, "duracao_min_pct": 85}, '{"duracao_min_pct": null}',
+                                   tirados=tirados)
+    assert crit == {"faltas_max": 0} and tirados == ["duracao_min_pct"]
+    for ruim in ('{"xyz": 1}', "{nao é json"):
+        try:
+            P.criterios_do_terminal({}, ruim)
+            raise AssertionError(ruim)
+        except SystemExit as e:
+            assert "--criterios" in str(e), e
+    # teoria: o padrão da sessão também respeita o tirado
+    import teoria_quiz as Q
+    s = Q.Sessao([], {"acerto_min_pct": 90, "tempo_medio_max_s": 4.0}, tirados=["tempo_medio_max_s"])
+    assert s.crit == {"acerto_min_pct": 90}, s.crit
+
+
+@teste
+def t_criterio_null_pagina_plano_e_avulso():
+    """O plano da aula 5 roda na página com a habilidade: a sessão grava ESC-02 e a régua não tem legato; o
+    avulso (`professor abrir --exercicio`) faz o mesmo."""
+    with _pagina_com_planos(18816) as (P, url, req, PL):
+        (PL.PLANOS / "t-staccato.json").write_text(_json.dumps({
+            "titulo": "Sol staccato", "habilidade": "ESC-02", "degrau": "D2",
+            "etapas": [{"titulo": "Staccato", "rodadas": 1, "min_aprovadas": 1,
+                        "exercicio": {"modo": "tecnica", "comando": _STACCATO_SOL.replace("60", "200")},
+                        "criterios": _TIRA_LEGATO}]}), encoding="utf-8")
+        r = req("/api/professor/abrir", {"plano": "t-staccato"})
+        assert r.get("ok"), r
+        res = _rodada(req, {"jitter_ms": 5})
+        nomes = [c["nome"] for c in res["tecnica"]["criterios"]]
+        assert "legato_min_pct" not in nomes and "staccato_min_pct" in nomes, nomes
+        rod = _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))
+        assert rod["habilidade"] == "ESC-02", rod.get("habilidade")
+        assert "legato_min_pct" not in rod["exercicio"]["criterios"]
+        assert "legato_min_pct" not in rod["avaliacao"]["criterios"]
+        sess = _json.loads((P.RAIZ / res["plano_fim"]["arquivo"]).read_text(encoding="utf-8"))
+        assert sess["etapas"][0]["habilidade"] == "ESC-02", sess["etapas"][0]
+        # avulso, com o null no JSON da etapa
+        r = req("/api/professor/abrir", {"etapa": {"titulo": "Staccato avulso", "rodadas": 1, "habilidade": "ESC-02",
+                                                   "exercicio": {"modo": "tecnica",
+                                                                 "comando": _STACCATO_SOL.replace("60", "200")},
+                                                   "criterios": _TIRA_LEGATO}})
+        assert r.get("ok"), r
+        res = _rodada(req, {"jitter_ms": 5})
+        assert "legato_min_pct" not in [c["nome"] for c in res["tecnica"]["criterios"]]
+        assert _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))["habilidade"] == "ESC-02"
+        # sem o null: recusado antes de abrir
+        r = req("/api/professor/abrir", {"etapa": {"titulo": "x", "rodadas": 1, "habilidade": "ESC-02",
+                                                   "exercicio": {"modo": "tecnica", "comando": _STACCATO_SOL}}})
+        assert not r.get("ok") and "legato_min_pct" in _json.dumps(r, ensure_ascii=False), r
+
+
 # ---------------------------------------------------------------- regra de andamento nos planos (item 1b)
 def _rods(seq, bpms=None):
     return [{"aprovado": c == "o", "bpm": (bpms[i] if bpms else None)} for i, c in enumerate(seq)]

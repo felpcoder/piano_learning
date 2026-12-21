@@ -195,9 +195,10 @@ class Sessao:
     a mesma pergunta fica (como em `notas`). Tempo de cada pergunta = do momento em que ela apareceu até a
     1ª nota da resposta certa (o tempo de pensar, não o de tocar a escala inteira)."""
 
-    def __init__(self, perguntas: list[dict], criterios: dict | None = None, inicio: float = 0.0):
+    def __init__(self, perguntas: list[dict], criterios: dict | None = None, inicio: float = 0.0, tirados=()):
         self.perguntas = perguntas
-        self.crit = dict(CRITERIOS_PADRAO, **(criterios or {}))
+        self.crit = {k: v for k, v in dict(CRITERIOS_PADRAO, **(criterios or {})).items()
+                     if v is not None and k not in tirados}      # `null` no plano tira até o padrão
         self.idx = 0
         self.marcas = [{"status": "pendente", "tentativas": [], "tempo_s": None, "tocado": None} for _ in perguntas]
         self.buf: list[dict] = []

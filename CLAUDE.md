@@ -159,6 +159,9 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   **Habilidade** (`"habilidade": "LEI-03"`) na etapa — ou no plano, para as etapas sem a sua: os critérios dela no
   catálogo são a **régua de cada rodada**, em todos os modos (só os que o modo mede; `criterios` da etapa ainda
   vencem). A sessão grava a habilidade de cada etapa, e a memória usa essa. ID que não existe = plano inválido.
+  **`null` tira um critério herdado da habilidade** (ou o padrão do avaliador): ex.: D2 em staccato de uma
+  habilidade de legato — `"criterios": {"legato_min_pct": null, "staccato_min_pct": 80}`, mantendo a `habilidade`
+  (vale na etapa, no `exercicio`, no avulso e no `--criterios` do terminal). Critério com nome desconhecido = erro.
   **Conduta** de cada etapa (guia do aluno: `conduta-exercicios.md`): `"conduta": "ensino"` (padrão: assunto do
   dia, escadinha, dificuldades — ensaia à vontade) · `"primeira_vista"` (material nunca visto em `leitura`/`notas`/
   `ritmo`: só olhar, sem Ouvir, 1 tentativa por partitura nova) · `"a_frio"` (D5, começo da aula, antes do
@@ -201,7 +204,7 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   (ex.: os comandos de `treino` em `habilidades.json`) e `{"modo": "peca", "nome": "<exercicios/pecas>",
   "compassos": "5-8", "so_mao": "MD", "bpm": 60}`. É o mesmo exercício e a mesma avaliação do terminal; com
   `"habilidade"` na etapa (ou no plano), os critérios da habilidade valem. Critério de articulação sem notas para medir
-  (ex.: `legato_min_pct` num pentacorde sem `--articulacao legato`) é recusado na validação.
+  (ex.: `legato_min_pct` num pentacorde sem `--articulacao legato`) é recusado na validação — tire-o com `null`.
   Resultado: notas, desvio, ♩ real, mãos juntas (qual atrasa), acordes, legato/staccato, volume, polegar e a
   lista de critérios. Gravações com o tipo do terminal (`escala`/`acordes`/`peca`) e `origem: web`; a sessão
   (`leitura-sessao`, `modo: tecnica|peca`) é o que aparece no `resumo`.

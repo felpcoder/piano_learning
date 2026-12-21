@@ -45,6 +45,38 @@ CRITERIOS_PADRAO = {
     "leitura": {"duracao_min_pct": 85},
 }
 
+# Todos os critérios que algum avaliador sabe medir (os de leitura de notas e teoria no fim).
+CRITERIOS_CONHECIDOS = (
+    "precisao_min_pct", "erros_max", "faltas_max", "extras_max", "desvio_medio_max_ms", "desvio_max_ms",
+    "metronomo_desvio_medio_max_ms", "bpm_tolerancia_pct", "bpm_min", "hesitacoes_max", "vel_cv_max_pct",
+    "assincronia_media_max_ms", "espalhamento_max_ms", "pct_bom_min", "legato_min_pct", "staccato_min_pct",
+    "duracao_min_pct", "dinamica_ok", "equilibrio_ok", "acerto_min_pct", "tempo_medio_max_s")
+
+
+def mesclar_criterios(base, *extras, tirados=None):
+    """Junta critérios: cada dicionário de `extras` vence os anteriores. `null` (None) TIRA o critério — o herdado
+    da habilidade, o do exercício ou o padrão — e o resultado não tem a chave; `null` numa chave que não estava lá
+    não faz nada. Critério desconhecido = ValueError. `tirados` (lista) recebe as chaves tiradas, para quem
+    completa com os padrões depois (avaliador, teoria) não as pôr de volta."""
+    out = dict(base or {})
+    for extra in extras:
+        if not extra:
+            continue
+        if not isinstance(extra, dict):
+            raise ValueError(f"critérios precisam ser um objeto {{nome: valor}} (veio: {extra!r})")
+        for k, v in extra.items():
+            if k not in CRITERIOS_CONHECIDOS:
+                raise ValueError(f"critério desconhecido: {k} (use {', '.join(CRITERIOS_CONHECIDOS)})")
+            if v is None:
+                out.pop(k, None)
+                if tirados is not None and k not in tirados:
+                    tirados.append(k)
+            else:
+                out[k] = v
+                if tirados is not None and k in tirados:
+                    tirados.remove(k)
+    return out
+
 # Duração de cada nota (em tempos, no ♩ real do aluno). Pode soltar até min(40% do valor, ½ tempo) antes
 # (mínima ≥ 1,5 tempo; semibreve ≥ 3,5; semínima ≥ 0,6) e segurar até min(35% do valor, ¼ de tempo) depois.
 # Staccato e notas com pedal ficam fora; legato só é cobrado do lado "curta" (encavalar é da articulação);
@@ -753,7 +785,9 @@ def avaliar(ex, eventos, grade=None, so_criterios=None):
     # --- pontuação, critérios, observações
     res["pontuacao"] = _pontuacao(res)
     crit = dict(CRITERIOS_PADRAO.get(ex.get("tipo"), {}))
-    crit.update(ex.get("criterios") or {})
+    crit.update({k: v for k, v in (ex.get("criterios") or {}).items() if v is not None})
+    for k in ex.get("criterios_tirados") or ():          # `null` no plano/exercício: o padrão também sai
+        crit.pop(k, None)
     if so_criterios is not None:
         crit = {k: v for k, v in crit.items() if k in so_criterios}
     res["criterios"] = _checar(crit, res)
@@ -855,6 +889,8 @@ def _checar(crit, r):
         out[k] = {"valor": valor, "alvo": alvo, "ok": bool(ok) if valor is not None else False, "desc": desc}
 
     for k, alvo in crit.items():
+        if alvo is None:                                  # critério tirado (`null`): não se cobra
+            continue
         if k == "precisao_min_pct":
             add(k, n["precisao_pct"], alvo, (n["precisao_pct"] or 0) >= alvo, f"notas certas ≥ {alvo}%")
         elif k == "erros_max":

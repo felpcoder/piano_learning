@@ -28,7 +28,7 @@ import conversa as C
 import piano as P
 import planos as PL
 from arquivos import gravar_json
-from avaliador import avaliar
+from avaliador import avaliar, mesclar_criterios
 from midi_io import BaseEntrada
 from exercicios import (NIVEIS_RITMO, NOME_ARMADURA, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo,
                         JUNTAS, juntar_notas, sortear_nomes)
@@ -309,7 +309,8 @@ def exercicio_de_tocar(par):
 
     tecnica: {"comando": "escala --tom C --maos MD --figura e --bpm 60"} (o texto dos treinos em habilidades.json)
     peca:    {"nome": "ode-alegria-mj", "compassos": "1-4", "so_mao": "MD"}
-    `bpm` (opcional) troca o andamento; critérios = os do exercício + os da habilidade + `criterios` extras.
+    `bpm` (opcional) troca o andamento; critérios = os do exercício + os da habilidade + `criterios` extras
+    (`null` num critério extra tira o herdado; a checagem de articulação já vê o resultado).
     """
     import argparse
     import shlex
@@ -358,19 +359,18 @@ def exercicio_de_tocar(par):
         ex["peca"] = {"nome": nome, "compassos": comp, "so_mao": so}
     else:
         raise ValueError(f"modo de tocar desconhecido: {modo}")
-    crit = dict(ex.get("criterios") or {})
     hab = par.get("habilidade")
-    if hab:
-        item = carregar_habilidades().get(hab)
-        if item and item.get("criterios"):
-            crit.update(item["criterios"])
-    crit.update(par.get("criterios") or {})
+    item = (carregar_habilidades().get(hab) or {}) if hab else {}
+    tirados = []                                       # `null` em `criterios` tira o herdado (antes da checagem)
+    crit = mesclar_criterios(ex.get("criterios"), item.get("criterios"), par.get("criterios"), tirados=tirados)
     ex["criterios"] = crit
+    if tirados:
+        ex["criterios_tirados"] = tirados
     arts = {n.get("art") or ex.get("art_padrao") for n in ex["notas"]}
     for chave, art, nome in (("legato_min_pct", "leg", "legato"), ("staccato_min_pct", "st", "staccato")):
         if crit.get(chave) is not None and art not in arts:
             raise ValueError(f"o critério {chave} não tem como ser medido: o exercício não tem notas em {nome} "
-                             f"(use --articulacao {nome} no comando, ou tire o critério)")
+                             f"(use --articulacao {nome} no comando, ou tire o critério: \"{chave}\": null)")
     return ex
 
 
@@ -453,8 +453,7 @@ def _novo_exercicio(par, rng=None):
         if par.get("habilidade"):
             ex["habilidade"] = par["habilidade"]
             ex["criterios"].update(criterios_da_habilidade(par["habilidade"], modo))
-        ex["criterios"].update(par.get("criterios") or {})
-        return modo, ex
+        return modo, _criterios_extras(ex, par)
     if modo in MODOS_TOCAR:
         ex = exercicio_de_tocar(par)
         if par.get("habilidade"):
@@ -498,7 +497,16 @@ def _novo_exercicio(par, rng=None):
     if par.get("habilidade"):                          # a régua é a da habilidade (aula 2: LEI-03 pede 95%, não 90)
         ex["habilidade"] = par["habilidade"]
         ex["criterios"].update(criterios_da_habilidade(par["habilidade"], modo))
-    return modo, ex
+    return modo, _criterios_extras(ex, par)
+
+
+def _criterios_extras(ex, par):
+    """`criterios` do exercício (já com os da etapa do plano): vencem os herdados; `null` tira o critério."""
+    tirados = list(ex.get("criterios_tirados") or [])
+    ex["criterios"] = mesclar_criterios(ex["criterios"], par.get("criterios"), tirados=tirados)
+    if tirados:
+        ex["criterios_tirados"] = tirados
+    return ex
 
 
 # critérios do catálogo que cada modo sabe medir (o resto é de outro exercício da mesma habilidade)
@@ -823,7 +831,7 @@ def _rodada_teoria(ex):
     plano_sim = (roteiro or {}).get("teoria")
     pausa = float((roteiro or {}).get("pausa_s", 0.8))
     E.ent.limpar_fila()
-    s = Q.Sessao(ex["perguntas"], ex["criterios"], inicio=E.ent.agora())
+    s = Q.Sessao(ex["perguntas"], ex["criterios"], inicio=E.ent.agora(), tirados=ex.get("criterios_tirados") or ())
     prog = {"idx": 0, "marcas": s.marcas, "ultimo": None}
     with E.lock:
         E.prog, E.fase, E.grade = prog, "tocando", None
@@ -1600,9 +1608,9 @@ def _exercicio_do_plano():
     hab = PL.habilidade_da_etapa(E.plano["def"], et)    # a da etapa, senão a do plano: a régua é a dela
     if hab:
         par["habilidade"] = hab
+    PL.criterios_na_etapa(par, et)                      # os da etapa entram ANTES de montar (como no validar)
     modo, ex = novo_exercicio(par)
     ex["conduta"] = et.get("conduta") or PL.conduta_de(et)
-    ex["criterios"].update(et.get("criterios") or {})
     ex["_plano_etapa"] = [E.plano["def"]["id"], E.plano["i"]]     # a rodada só conta para a etapa desta partitura
     return modo, ex, par
 
