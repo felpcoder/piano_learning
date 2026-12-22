@@ -8,7 +8,8 @@ a partir deles (não edite à mão).
 
 Estados: novo → em_estudo → revisao → dominado
   - aprovado (cumpriu TODOS os critérios): sobe uma caixa (no máx. 1 vez por dia)
-  - parcial (perto, ou cumpriu só parte): desce uma caixa (mín. 1)
+  - parcial (perto, ou cumpriu só parte): desce uma caixa (mín. 1). Num degrau acima do que já passou (--degrau D2 com
+    o D1 aprovado) a caixa fica: tropeçar no degrau novo não é desaprender o anterior; volta no dia seguinte
   - reprovado: volta para a caixa 1, "em estudo" (também o dominado)
 Intervalo até a próxima revisão pela caixa: 1→1 dia, 2→2, 3→4, 4→7, 5→14, 6→30.
 dominado = caixa ≥ 4, aprovações em ≥ 4 dias diferentes ao longo de uma semana ou mais, D4 aprovado e D5 (a frio)
@@ -136,6 +137,14 @@ def falta_para_dominado(it: dict) -> list[str]:
     return falta
 
 
+def degrau_novo(it: dict, degrau: str | None) -> bool:
+    """`degrau` está acima do que o aluno já passou? D5 não é degrau novo: é o teste a frio do que já passou, e falhar
+    nele é regressão. Aprovação registrada sem degrau vale como D1 (o critério do catálogo)."""
+    if not it["aprovacoes"] or degrau in (None, "D5"):
+        return False
+    return degrau > max([g for g in it.get("degraus") or {} if g != "D5"], default="D1")
+
+
 def _recalcular_estado(it: dict):
     if it.get("forcado") == "dominado" and it["caixa"] >= 4:
         it["estado"] = "dominado"
@@ -155,6 +164,7 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None, degrau=None):
         sys.exit(f"'{hid}' não existe em exercicios/habilidades.json (use 'adicionar' primeiro).")
     d = hoje_str(d)
     it = item(st, hid)
+    dias_ate = None                      # None = o intervalo da caixa
     if resultado == "aprovado":
         if d not in it["aprovacoes"]:
             it["aprovacoes"].append(d)
@@ -164,7 +174,10 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None, degrau=None):
             if d not in dias:
                 dias.append(d)
     elif resultado == "parcial":
-        it["caixa"] = max(1, it["caixa"] - 1)
+        if degrau_novo(it, degrau):
+            dias_ate = 1                 # a caixa fica, mas o degrau em aberto volta na próxima aula
+        else:
+            it["caixa"] = max(1, it["caixa"] - 1)
     elif resultado == "reprovado":
         it["caixa"] = 1                  # regressão (dominado/revisão que falhou) volta para "em estudo" (processo-aula.md)
         it.pop("forcado", None)
@@ -175,7 +188,7 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None, degrau=None):
     it["historico"] = it["historico"][-25:]
     if not it["ultima_pratica"] or d >= it["ultima_pratica"]:
         it["ultima_pratica"] = d
-    it["proxima_revisao"] = (date.fromisoformat(d) + timedelta(days=INTERVALO[it["caixa"]])).isoformat()
+    it["proxima_revisao"] = (date.fromisoformat(d) + timedelta(days=dias_ate or INTERVALO[it["caixa"]])).isoformat()
     if valor and resultado == "aprovado":
         it["ultimo_aprovado"] = {"data": d, "valor": valor}
     _recalcular_estado(it)

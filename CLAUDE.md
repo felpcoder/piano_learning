@@ -380,7 +380,8 @@ diferença de 8–10 de velocity já é audível; se todos os exercícios mostra
   - **reprovado**: o resto.
 - `--degrau` = degrau em que foi (D1–D5; D5 = a frio com a conduta respeitada). **Dominado** só sai com D4 aprovado e
   D5 aprovado num dia depois (mais 4 dias de aprovação em uma semana ou mais): sem `--degrau`, a aprovação sobe a caixa
-  mas não conta para isso. Dificuldades abertas vão no histórico.
+  mas não conta para isso. **Parcial** num degrau acima do que ele já passou (D2 com o D1 aprovado) não rebaixa a caixa
+  e volta no dia seguinte; sem `--degrau`, no mesmo degrau ou no D5, rebaixa. Dificuldades abertas vão no histórico.
 - Na 1ª aula: `./piano progresso iniciar`; itens que o diagnóstico mostrar já dominados:
   `./piano progresso estado <ID> dominado`.
 - Peça nova no repertório: crie o JSON em `exercicios/pecas/` (ver DSL), confira com `./piano ver`, e registre a

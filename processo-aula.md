@@ -177,7 +177,8 @@ Uma linha sobre ontem (o que ficou aberto) e a agenda de hoje com os objetivos m
 3. **Revisões espaçadas** vencidas (1, 2, 4, 7, 14, 30 dias).
 
 **Regressão** (algo dominado falhou a frio, ou a revisão piorou): volta para "em estudo" e **a aula inteira vira
-revisão** do básico — nada novo naquele dia.
+revisão** do básico — nada novo naquele dia. Um **parcial** num degrau novo (D2 com o D1 já aprovado) não é
+regressão: o que ele já passou continua valendo e o degrau volta na aula seguinte.
 
 ### 4. Assunto do dia — escada de saturação
 Cada objetivo micro sobe por 5 degraus. A velocidade é do aluno; a régua não muda.

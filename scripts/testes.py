@@ -1955,6 +1955,32 @@ def t_progresso_hoje_mostra_a_proxima_aula():
 
 
 @teste
+def t_parcial_num_degrau_novo_nao_rebaixa():
+    """ESC-02 passou o D1 e o teste a frio, tropeçou no D2 (staccato) e voltou para "em estudo, caixa 1". Decisão do
+    aluno em 2026-12-22: tropeçar num degrau novo não rebaixa o que já passou."""
+    import progresso as PR
+    def passa(*regs):
+        st = {"aulas": [], "habilidades": {}}
+        for dia, res, degrau in regs:
+            it = PR.registrar(st, "ESC-02", res, d=f"2026-12-{dia:02d}", degrau=degrau)
+        return it["estado"], it["caixa"], it["proxima_revisao"][-2:]
+    d1 = [(1, "aprovado", "D1"), (2, "aprovado", "D1")]
+    assert passa(*d1) == ("revisao", 2, "04")
+    assert passa(*d1, (3, "parcial", "D2")) == ("revisao", 2, "04")                         # fica; volta no dia seguinte
+    assert passa(*d1, (3, "parcial", "D2"), (4, "parcial", "D2")) == ("revisao", 2, "05")
+    assert passa(*d1, (3, "parcial", "D2"), (4, "aprovado", "D2")) == ("revisao", 3, "08")  # segue de onde estava
+    assert passa((1, "aprovado", None), (2, "aprovado", None), (3, "parcial", "D2"))[1] == 2   # registro antigo = D1
+    # aqui é regressão (ou não há degrau para saber): continua rebaixando
+    assert passa(*d1, (3, "parcial", "D1"))[:2] == ("em_estudo", 1)
+    assert passa(*d1, (3, "parcial", None))[:2] == ("em_estudo", 1)
+    assert passa(*d1, (3, "parcial", "D5"))[:2] == ("em_estudo", 1)                         # falhou a frio
+    assert passa(*d1, (3, "aprovado", "D2"), (4, "parcial", "D2"))[1] == 2                  # o D2 já tinha passado
+    assert passa(*d1, (3, "aprovado", "D5"), (4, "parcial", "D2"))[1] == 3                  # D5 não é "passou o D2"
+    assert passa(*d1, (3, "reprovado", "D2"))[:2] == ("em_estudo", 1)
+    assert passa((1, "parcial", "D1"), (2, "parcial", "D2"))[:2] == ("em_estudo", 1)        # nunca passou nada
+
+
+@teste
 def t_dominado_exige_d4_e_d5_a_frio():
     """O código marcava dominado com 4 aprovações, todas no D1 (RIT-01 estava a uma disso depois da aula 6); o
     processo pede D4 e, noutro dia, D5 a frio."""
