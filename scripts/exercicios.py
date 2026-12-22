@@ -64,6 +64,21 @@ def _dinamica_spans(dinamica: str | None, fim_b: float, meio_b: float, maos: lis
     return [{"de_b": 0, "ate_b": fim_b, "tipo": dinamica, "mao": None}], None
 
 
+def articulacao_diferente(ex: dict | None) -> str | None:
+    """"staccato" ou "MD staccato, ME legato" quando uma mão inteira é em staccato; None no resto (legato é o normal
+    da escala). O título não diz a articulação: sem isto, a escala em legato e a em staccato parecem o mesmo exercício."""
+    maos = {}
+    for n in (ex or {}).get("notas") or []:
+        if n.get("p") is not None:
+            maos.setdefault(n.get("mao") or "", set()).add(n.get("art") or ex.get("art_padrao"))
+    st = [m for m, arts in maos.items() if arts == {"st"}]
+    if not st:
+        return None
+    if len(st) == len(maos):
+        return "staccato"
+    return ", ".join(f"{m} {'staccato' if m in st else 'legato'}" for m in sorted(maos))
+
+
 # extensão do piano e limites de cada mão para --oitava/--inicio (fora disso é engano de digitação, não exercício)
 PIANO_MIN, PIANO_MAX = 21, 108            # Lá0–Dó8
 MAO_MD_MIN, MAO_ME_MAX = 48, 84           # MD não abaixo de Dó3; ME não acima de Dó6

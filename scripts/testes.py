@@ -1759,6 +1759,39 @@ def t_calibrar_com_a_pagina_aberta_vale_na_rodada_seguinte():
 
 
 @teste
+def t_staccato_e_legato_nao_sao_o_mesmo_exercicio():
+    """O título da escala não diz a articulação: a memória juntava o legato e o staccato da mesma escala e dizia
+    "piorou" (aula 5: "desvio 25.3 → 175 ms, ♩ 60 → 52" — legato de 17/12 × primeira vez em staccato)."""
+    import comparar as CP
+    import consultas as C
+    import memoria as M
+    from avaliador import avaliar
+    esc = lambda **kw: construir_escala(tom="G", maos="MD", figura="e", **kw)     # noqa: E731
+    assert M.nome_exercicio(esc(bpm=60)) == M.nome_exercicio(esc(bpm=48)) == "Escala de Sol maior — mão direita — 1 oitava — em colcheias"
+    assert M.nome_exercicio(esc(bpm=60, articulacao="staccato")).endswith("em colcheias — staccato")
+    mj = construir_escala(tom="G", maos="MJ", figura="e", bpm=60, art_md="staccato", art_me="legato")
+    assert M.nome_exercicio(mj).endswith("— MD staccato, ME legato"), M.nome_exercicio(mj)
+    with _raiz_temporaria() as P:
+        gravs = []
+        for k, (art, bpm, jit) in enumerate([(None, 60, 5), (None, 60, 5), ("staccato", 48, 60), ("staccato", 48, 60)]):
+            ex = esc(bpm=bpm, articulacao=art)
+            evs, gr = simular(ex, jitter_ms=jit, semente=k)
+            dados = {"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs, "avaliacao": avaliar(ex, evs, gr)}
+            _gravar_em(P, f"2026-12-{17 + k // 2}T10:0{k}:00", "escala", dados)
+            gravs.append(dados)
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        st = C.historico(con, exercicio="em colcheias — staccato")
+        assert {x["bpm"] for x in st["tentativas"]} == {48}, st                      # só as em staccato
+        leg = C.historico(con, exercicio="Escala de Sol maior — mão direita — 1 oitava — em colcheias")
+        assert {x["bpm"] for x in leg["tentativas"]} == {60}, leg
+        con.close()
+    c = CP.comparar(gravs[0], gravs[2])
+    assert not c["mesmo_exercicio"] and "staccato" in c["avisos"][0], c["avisos"]
+    assert CP.comparar(gravs[0], gravs[1])["mesmo_exercicio"]
+
+
+@teste
 def t_progresso_hoje_mostra_a_proxima_aula():
     """`progresso hoje` procurava "Dever de casa" (não existe no processo) e não mostrava os testes a frio
     previstos na "Próxima aula" do último histórico — o 1º item da preparação."""

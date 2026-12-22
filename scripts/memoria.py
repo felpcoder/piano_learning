@@ -100,6 +100,8 @@ MIGRACOES = [
     ALTER TABLE nota ADD COLUMN dur_tocada_b REAL;
     UPDATE execucao SET hash = '';
     """),
+    # 6 = a articulação entra no nome do exercício (staccato ≠ legato da mesma escala): relê as gravações.
+    (6, "UPDATE execucao SET hash = '';"),
 ]
 
 
@@ -166,6 +168,14 @@ def chave_exercicio(titulo: str | None) -> str | None:
     return re.sub(r"\s{2,}", " ", t).strip(" —")
 
 
+def nome_exercicio(ex: dict | None) -> str | None:
+    """Nome do exercício na memória: o título sem o ♩ e, se for em staccato, com a articulação (que o título não diz)."""
+    from exercicios import articulacao_diferente
+    chave = chave_exercicio((ex or {}).get("titulo"))
+    art = articulacao_diferente(ex) if chave else None
+    return f"{chave} — {art}" if art else chave
+
+
 def _conteudo(ex) -> str | None:
     ns = (ex or {}).get("notas")
     if not ns:
@@ -209,7 +219,7 @@ def extrair(dados: dict) -> dict:
     tipo = dados.get("tipo")
     e = {"quando": dados.get("quando"), "data": (dados.get("quando") or "")[:10] or None, "tipo": tipo,
          "modo": dados.get("modo") or av.get("modo"), "origem": dados.get("origem") or "terminal",
-         "exercicio": chave_exercicio(ex.get("titulo")), "exercicio_titulo": ex.get("titulo"),
+         "exercicio": nome_exercicio(ex), "exercicio_titulo": ex.get("titulo"),
          "exercicio_conteudo": _conteudo(ex), "habilidade": dados.get("habilidade") or ex.get("habilidade"),
          "degrau": dados.get("degrau"), "valida": 1, "motivo_invalida": None}
     motivo = None

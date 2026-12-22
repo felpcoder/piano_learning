@@ -10,6 +10,7 @@ import hashlib
 import json
 
 from avaliador import analise_livre
+from exercicios import articulacao_diferente
 
 # (caminho, rótulo, direção: +1 maior é melhor, −1 menor é melhor, 0 neutro, unidade, diferença mínima)
 AVALIADO = [
@@ -61,7 +62,7 @@ def _id_exercicio(d):
     if not ex:
         return None
     if ex.get("notas"):
-        chave = [(n.get("b"), n.get("p"), n.get("mao")) for n in ex["notas"]]
+        chave = [(n.get("b"), n.get("p"), n.get("mao")) for n in ex["notas"]] + [articulacao_diferente(ex)]
         return hashlib.sha1(json.dumps(chave).encode()).hexdigest()[:12]
     return ex.get("titulo")
 
@@ -93,7 +94,8 @@ def _medidas(d, familia):
 
 def _titulo(d):
     ex = d.get("exercicio") or {}
-    return ex.get("titulo") or d.get("rotulo") or d.get("tipo") or "gravação"
+    art = articulacao_diferente(ex)                      # o título da escala não diz que é em staccato
+    return (ex.get("titulo") or d.get("rotulo") or d.get("tipo") or "gravação") + (f" — {art}" if art else "")
 
 
 def comparar(a: dict, b: dict, nome_a="A", nome_b="B") -> dict:
