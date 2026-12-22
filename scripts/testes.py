@@ -1738,6 +1738,21 @@ def t_criterio_tirado_em_so_notas_nao_derruba_a_rodada():
 
 
 @teste
+def t_resultado_leva_a_meta_que_valeu():
+    """A tela dizia sempre "alvo ≤ 2 s" e "alvo ≥ 85%", mesmo com outro critério na etapa: o resultado (na hora e
+    reaberto em Sessões salvas) leva a meta com que a rodada foi julgada."""
+    with _pagina_simulada(18818) as (P, url, req):
+        assert req("/api/novo", {"modo": "notas", "faixa": "sol-basica", "n": 2, "criterios": {"tempo_medio_max_s": 1.3}}).get("ex")
+        res = _rodada(req, {"pausa_s": 0.05, "notas": [["certa"], ["certa"]]})
+        assert res["criterios"] == {"acerto_min_pct": 90, "tempo_medio_max_s": 1.3}, res
+        assert req("/api/gravacao?arquivo=" + res["arquivo"])["resultado"]["criterios"] == res["criterios"]
+        assert req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1, "criterios": {"pct_bom_min": 95}}).get("ex")
+        res = _rodada(req, {"jitter_ms": 5})
+        assert (res["criterios"]["pct_bom_min"], res["criterios"]["duracao_min_pct"]) == (95, 85), res["criterios"]
+        assert req("/api/gravacao?arquivo=" + res["arquivo"])["resultado"]["criterios"] == res["criterios"]
+
+
+@teste
 def t_calibrar_com_a_pagina_aberta_vale_na_rodada_seguinte():
     """O `./piano calibrar` grava no config.json em outro processo; a página guardava a config de quando abriu e
     continuava medindo com a latência antiga."""

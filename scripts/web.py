@@ -566,6 +566,7 @@ def resultado_de(av, ex, arquivo):
             "desvio_medio_ms": av["tempo"].get("desvio_medio_ms"),
             "bpm_real": av["tempo"].get("bpm_real"),
             "observacoes": av["observacoes"], "marcas": marcas, "extras": extras, "arquivo": arquivo,
+            "criterios": {k: c.get("alvo") for k, c in (av.get("criterios") or {}).items()},     # a meta que a tela mostra
             "tecnica": metricas_tecnica(av)}
 
 
@@ -828,7 +829,7 @@ def _rodada_notas(ex):
                                 "notas-web")
     rel = caminho.relative_to(P.RAIZ).as_posix()
     res = {"aprovado": aprovado, "acerto_pct": acerto, "tempo_medio_s": tmed, "observacoes": obs,
-           "marcas": prog["marcas"], "arquivo": rel,
+           "marcas": prog["marcas"], "arquivo": rel, "criterios": crit,
            "notas": {"certas": certas, "total": len(grupos), "erradas": len(errou),
                      "faltando": len(grupos) - len(feitas), "extras": 0}}
     rodada = {"partitura": ex.get("partitura"), "compasso": ex["compasso"], "bpm": None, "arquivo": rel,
@@ -1722,7 +1723,8 @@ def abrir_gravacao(rel):
     if modo == "notas":
         av = d["avaliacao"]
         res = {"aprovado": av["aprovado"], "acerto_pct": av["acerto_pct"], "tempo_medio_s": av["tempo_medio_s"],
-               "observacoes": av.get("observacoes", []), "marcas": d.get("respostas", []), "arquivo": rel}
+               "observacoes": av.get("observacoes", []), "marcas": d.get("respostas", []), "arquivo": rel,
+               "criterios": av.get("criterios")}
     else:
         res = resultado_de(d["avaliacao"], ex, rel)
         res["tocadas"] = _tocadas(d.get("eventos", []), d.get("grade"))

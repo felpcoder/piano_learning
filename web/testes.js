@@ -357,6 +357,24 @@ teste("página: rodada descartada pelo professor (fase volta a 'pronto') solta a
   igual([a.eval("st.poll"), a.eval("emRodada()"), a.$("#tocar").disabled, a.$("#parar").disabled], [null, false, false, true]);
 });
 
+teste("página: o resultado mostra a meta que valeu na rodada, não um número fixo", () => {
+  const a = carregarApp({});
+  const html = (r, modo) => { a.eval(`mostrarResultado($("#resultado"), ${JSON.stringify({ aprovado: false, arquivo: "x", ...r })}, "${modo}")`); return a.$("#resultado").innerHTML; };
+  const tem = (h, s) => ok(h.includes(s), `faltou "${s}" em ${h}`);
+  // LEI-03 no D3: 1.6 s com alvo de 1.3 s reprovava ao lado de "alvo ≤ 2 s"
+  let h = html({ acerto_pct: 100, tempo_medio_s: 1.6, criterios: { acerto_min_pct: 95, tempo_medio_max_s: 1.3 } }, "notas");
+  tem(h, "por nota (alvo ≤ 1.3 s)"); tem(h, "de primeira (alvo ≥ 95%)");
+  // critério tirado com null, ou gravação antiga sem critérios: nenhuma meta inventada
+  h = html({ acerto_pct: 100, tempo_medio_s: 1.6, criterios: { acerto_min_pct: 95 } }, "notas");
+  tem(h, "<small>por nota</small>");
+  ok(!html({ acerto_pct: 100, tempo_medio_s: 1.6 }, "notas").includes("alvo"));
+  const notas = { certas: 4, total: 4, erradas: 0, faltando: 0, extras: 0 }, duracao = { pct_ok: 80, curtas: 1, longas: 0 };
+  h = html({ notas, pct_bom: 90, duracao, criterios: { pct_bom_min: 95, duracao_min_pct: 70 } }, "leitura");
+  tem(h, "(±80 ms, alvo ≥ 95%)"); tem(h, "durações certas (alvo ≥ 70%)");
+  tem(html({ notas, pct_bom: 90, criterios: {} }, "ritmo"), "no tempo (±80 ms)");
+  tem(html({ acerto_pct: 80, tempo_medio_s: 3, criterios: { tempo_medio_max_s: { alvo: 4 } } }, "teoria"), "para responder (alvo ≤ 4 s)");
+});
+
 // Roda uma rodada de mentira no app.js de verdade: guarda cada desenho, cada movimento do cursor e cada bolinha acesa.
 async function rodadaDeMentira(nome, { click = "som", beats, resultado }) {
   const reg = { desenhos: [], cursor: [], batidas: [], contagem: [] }, rotas = { "/api/tocar": { ok: true }, "/api/ouvir": { ok: true } };

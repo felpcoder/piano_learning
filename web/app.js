@@ -544,21 +544,27 @@ function animar() {
 // ----------------------------------------------------------------- resultado
 function limparResultado() { const r = $("#resultado"); r.className = "resultado vazio"; r.textContent = "O resultado aparece aqui."; }
 function esc(t) { return String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+// a meta que valeu nesta rodada ("alvo ≤ 1.3 s"), do critério que o servidor julgou; critério tirado = sem meta
+function meta(r, nome, sinal, un) {
+  const c = (r.criterios || {})[nome], v = c && typeof c === "object" ? c.alvo : c;
+  return v === null || v === undefined ? "" : `alvo ${sinal} ${v}${un}`;
+}
+const entre = t => (t ? ` (${t})` : "");
 function mostrarResultado(alvo, r, modo) {
   alvo.className = "resultado";
   let nums;
   if (modo === "teoria") {
-    const c = r.criterios || {}, n = r.notas || {};
-    nums = `<div><b>${r.acerto_pct}%</b><small>certas de primeira (alvo ≥ ${c.acerto_min_pct ? c.acerto_min_pct.alvo : 90}%)</small></div>
-            <div><b>${r.tempo_medio_s ?? "–"} s</b><small>para responder (alvo ≤ ${c.tempo_medio_max_s ? c.tempo_medio_max_s.alvo : 4} s)</small></div>
+    const n = r.notas || {};
+    nums = `<div><b>${r.acerto_pct}%</b><small>certas de primeira${entre(meta(r, "acerto_min_pct", "≥", "%"))}</small></div>
+            <div><b>${r.tempo_medio_s ?? "–"} s</b><small>para responder${entre(meta(r, "tempo_medio_max_s", "≤", " s"))}</small></div>
             ${n.total != null ? `<div><b>${n.erradas}</b><small>pergunta(s) com erro</small></div>` : ""}`;
   } else if (modo === "notas") {
-    nums = `<div><b>${r.acerto_pct}%</b><small>acertou de primeira</small></div>
-            <div><b>${r.tempo_medio_s ?? "–"} s</b><small>por nota (alvo ≤ 2 s)</small></div>`;
+    nums = `<div><b>${r.acerto_pct}%</b><small>acertou de primeira${entre(meta(r, "acerto_min_pct", "≥", "%"))}</small></div>
+            <div><b>${r.tempo_medio_s ?? "–"} s</b><small>por nota${entre(meta(r, "tempo_medio_max_s", "≤", " s"))}</small></div>`;
   } else {
     const n = r.notas;
     nums = `<div><b>${n.certas}/${n.total}</b><small>notas certas</small></div>
-            <div><b>${r.pct_bom ?? "–"}%</b><small>no tempo (±80 ms, alvo ≥ 85%)</small></div>
+            <div><b>${r.pct_bom ?? "–"}%</b><small>no tempo${entre(["±80 ms", meta(r, "pct_bom_min", "≥", "%")].filter(Boolean).join(", "))}</small></div>
             <div><b>${r.desvio_medio_ms ?? "–"} ms</b><small>desvio médio do clique</small></div>
             <div><b>${n.erradas + n.faltando + n.extras}</b><small>erradas · faltando · a mais</small></div>
             ${durBox(r)}`;
@@ -582,7 +588,7 @@ function durBox(r) {
   const d = r.duracao;
   if (!d) return "";
   const ruins = [d.curtas ? `${d.curtas} curta(s)` : "", d.longas ? `${d.longas} longa(s)` : ""].filter(Boolean).join(" · ");
-  return `<div><b>${d.pct_ok}%</b><small>durações certas (alvo ≥ 85%)${ruins ? " · " + ruins : ""}</small></div>`;
+  return `<div><b>${d.pct_ok}%</b><small>durações certas${entre(meta(r, "duracao_min_pct", "≥", "%"))}${ruins ? " · " + ruins : ""}</small></div>`;
 }
 function blocoTecnica(t) {
   const itens = [];
