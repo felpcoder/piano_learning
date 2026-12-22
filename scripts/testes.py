@@ -1753,6 +1753,86 @@ def t_resultado_leva_a_meta_que_valeu():
 
 
 @teste
+def t_dois_pedidos_de_tocar_comecam_uma_rodada_so():
+    """A conferência da conduta rodava antes de a rodada ser marcada: enquanto ela durava (segundos, no Windows), um
+    2º pedido (outra aba, Lá0 + Espaço) começava outra rodada por cima. E se ela falhar, a página não pode travar."""
+    import web as W
+    with _pagina_simulada(18819) as (P, url, req):
+        assert req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1}).get("ex")
+        assert req("/api/simular/proxima", {"jitter_ms": 5})["ok"]
+        original = W.verificar_conduta
+        try:
+            def quebra():
+                raise RuntimeError("falha de propósito")
+            W.verificar_conduta = quebra
+            assert req("/api/tocar", {}).get("erro") and req("/api/status")["fase"] == "pronto"
+            W.verificar_conduta = lambda: (_time.sleep(0.4), original())[1]
+            saidas = []
+            pedidos = [_th.Thread(target=lambda: saidas.append(req("/api/tocar", {}))) for _ in range(3)]
+            for x in pedidos:
+                x.start()
+            _time.sleep(0.2)
+            assert "espere" in req("/api/novo", {"modo": "ritmo", "nivel": 1}).get("erro", "")     # nem troca a partitura
+            for x in pedidos:
+                x.join()
+        finally:
+            W.verificar_conduta = original
+        assert sorted(bool(s.get("ok")) for s in saidas) == [False, False, True], saidas
+        assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 20)
+        assert len(list(P.GRAV.glob("*/*ritmo-web*.json"))) == 1
+
+
+@teste
+def t_tocar_durante_o_ouvir_e_recusado():
+    """Espaço ou Lá0 com o exemplo tocando começava a rodada por cima; quando o exemplo acabava, a fase voltava para
+    "pronto" no meio da rodada e a tela a largava."""
+    with _pagina_simulada(18820) as (P, url, req):
+        assert req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1}).get("ex")
+        assert req("/api/ouvir", {}).get("ok")
+        r = req("/api/tocar", {"via": "tecla"})
+        assert r.get("aguarde") and "exemplo" in r["erro"], r
+        assert _esperar(lambda: req("/api/status")["fase"] == "pronto", 20)
+        assert _rodada(req, {"jitter_ms": 5})["aprovado"]
+
+
+@teste
+def t_indice_de_gravacoes_le_cada_arquivo_uma_vez():
+    """O índice (trecho já visto na primeira vista, lista de planos) só abre arquivo novo ou alterado."""
+    from arquivos import IndiceJson, gravar_json
+    with _tmp.TemporaryDirectory() as d:
+        dia = Path(d) / "2026-12-20"
+        dia.mkdir()
+        lidos = []
+        ind = IndiceJson(lambda x: (lidos.append(x["v"]), x["v"])[1], lambda pasta, nome: not nome.startswith("aula-"))
+        ver = lambda: [(f.name, v) for f, v in ind.ler(d)]  # noqa: E731
+        assert ver() == []
+        gravar_json(dia / "b.json", {"v": 2})
+        gravar_json(dia / "a.json", {"v": 1})
+        gravar_json(dia / "aula-1000.json", {"v": 99})
+        (dia / "ruim.json").write_text('{"v": 5', encoding="utf-8")
+        assert ver() == [("a.json", 1), ("b.json", 2)] and ver() == ver() and sorted(lidos) == [1, 2], lidos
+        gravar_json(dia / "a.json", {"v": 10})                                  # alterado
+        gravar_json(dia / "ruim.json", {"v": 5})                                # agora legível
+        (dia / "b.json").unlink()                                               # apagado
+        assert ver() == [("a.json", 10), ("ruim.json", 5)] and sorted(lidos) == [1, 2, 5, 10], lidos
+        assert ind.ler(Path(d) / "nao-existe") == []
+
+
+@teste
+def t_primeira_vista_acha_trecho_tocado_nesta_mesma_pagina():
+    """O índice é lido quando a página abre: o que for gravado depois também conta como já visto."""
+    from arquivos import gravar_json
+    import web as W
+    with _pagina_simulada(18821) as (P, url, req):
+        fonte = {"musica": "Prova", "voz": "MD", "compassos": [1, 2]}
+        assert W._fonte_ja_tocada(fonte) is None
+        (P.GRAV / "2026-12-20").mkdir()
+        gravar_json(P.GRAV / "2026-12-20" / "101500_leitura-web.json", {"exercicio": {"fonte": dict(fonte, bpm=60)}})
+        assert W._fonte_ja_tocada(fonte) == "gravacoes/2026-12-20/101500_leitura-web.json"
+        assert W._fonte_ja_tocada(dict(fonte, compassos=[3, 4])) is None
+
+
+@teste
 def t_calibrar_com_a_pagina_aberta_vale_na_rodada_seguinte():
     """O `./piano calibrar` grava no config.json em outro processo; a página guardava a config de quando abriu e
     continuava medindo com a latência antiga."""

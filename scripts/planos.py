@@ -57,6 +57,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+from arquivos import IndiceJson
+
 RAIZ = Path(__file__).resolve().parent.parent
 PLANOS = RAIZ / "planos"
 GRAV = RAIZ / "gravacoes"
@@ -349,18 +351,28 @@ def rodadas_previstas(e: dict) -> float:
     return min(e["max_rodadas"], math.ceil(e["min_aprovadas"] / chance))
 
 
+def _resumo_execucao(d: dict) -> dict:
+    """O que a lista de planos usa de uma sessão de plano gravada (o resto não fica na memória)."""
+    razoes = []                                         # real ÷ estimado de cada etapa concluída
+    for e in d.get("etapas", []):
+        real, est = e.get("duracao_s"), e.get("estimado_modelo_s")
+        if real and est and (e.get("veredito") or {}).get("concluida"):
+            razoes.append(real / est)
+    return {"tipo": d.get("tipo"), "plano": d.get("plano"), "razoes": razoes,
+            "execucao": {"quando": d.get("quando"), "aprovado": (d.get("veredito") or {}).get("aprovado"),
+                         "status": d.get("status"), "duracao_s": d.get("duracao_s"),
+                         "comentario_professor": d.get("comentario_professor")}}
+
+
+EXECUCOES = IndiceJson(_resumo_execucao, lambda pasta, nome: "plano" in nome)
+
+
 def fator_aluno() -> dict:
     """Mediana de (real ÷ estimado pelo modelo) nas etapas já feitas; 1.0 até haver 2 amostras."""
     amostras = []
-    for f in GRAV.glob("*/*plano-sessao*.json"):
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        for e in d.get("etapas", []):
-            real, est = e.get("duracao_s"), e.get("estimado_modelo_s")
-            if real and est and (e.get("veredito") or {}).get("concluida"):
-                amostras.append(real / est)
+    for f, d in EXECUCOES.ler(GRAV):
+        if "plano-sessao" in f.name:
+            amostras += d["razoes"]
     if len(amostras) < 2:
         return {"fator": 1.0, "amostras": len(amostras)}
     amostras.sort()
@@ -467,17 +479,9 @@ def descrever_aceite(p: dict) -> list[str]:
 # ----------------------------------------------------------------- listas
 def execucoes() -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
-    for f in sorted(GRAV.glob("*/*plano*.json")):
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if d.get("tipo") != "plano-sessao":
-            continue
-        out.setdefault(d.get("plano"), []).append({"arquivo": f.relative_to(RAIZ).as_posix(), "quando": d.get("quando"),
-                                                   "aprovado": (d.get("veredito") or {}).get("aprovado"),
-                                                   "status": d.get("status"), "duracao_s": d.get("duracao_s"),
-                                                   "comentario_professor": d.get("comentario_professor")})
+    for f, d in EXECUCOES.ler(GRAV):
+        if d["tipo"] == "plano-sessao":
+            out.setdefault(d["plano"], []).append({"arquivo": f.relative_to(RAIZ).as_posix(), **d["execucao"]})
     return out
 
 

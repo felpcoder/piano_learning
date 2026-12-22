@@ -40,6 +40,47 @@ def gravar_json(caminho, dados, indent: int | None = 1, final: str = "") -> Path
     return gravar_texto(caminho, json.dumps(dados, ensure_ascii=False, indent=indent) + final)
 
 
+class IndiceJson:
+    """Lê cada `pasta/*/*.json` uma vez só: guarda o que `extrair(dados)` devolve enquanto o arquivo não mudar (data
+    e tamanho). Ler as gravações todas de novo custa segundos no Python do Windows (e cresce a cada aula); listar a
+    pasta custa milissegundos. `serve(pasta, nome)` escolhe os arquivos pelo nome, sem abrir.
+    Serve para várias threads: quem chega no meio da primeira leitura espera por ela."""
+
+    def __init__(self, extrair, serve=lambda pasta, nome: True):
+        self._extrair, self._serve = extrair, serve
+        self._lidos: dict[str, dict] = {}                 # pasta → {arquivo: ((data, tamanho), valor)}
+        self._lock = threading.Lock()
+
+    def ler(self, pasta) -> list[tuple[Path, object]]:
+        """[(arquivo, valor)] em ordem de nome. Arquivo ilegível fica de fora (e é tentado de novo na próxima)."""
+        with self._lock:
+            antes, agora = self._lidos.get(str(pasta), {}), {}
+            for caminho, marca in self._listar(pasta):
+                item = antes.get(caminho)
+                if item is None or item[0] != marca:
+                    try:
+                        item = (marca, self._extrair(json.loads(Path(caminho).read_text(encoding="utf-8"))))
+                    except (OSError, ValueError, TypeError, AttributeError, KeyError):
+                        continue
+                agora[caminho] = item
+            self._lidos[str(pasta)] = agora
+            return [(Path(c), agora[c][1]) for c in sorted(agora)]
+
+    def _listar(self, pasta):
+        try:
+            dias = [d for d in os.scandir(pasta) if d.is_dir()]
+        except OSError:
+            return
+        for d in dias:
+            try:
+                for f in os.scandir(d.path):
+                    if f.name.endswith(".json") and self._serve(d.name, f.name):
+                        st = f.stat()                     # no Windows já vem na listagem (não abre o arquivo)
+                        yield f.path, (st.st_mtime_ns, st.st_size)
+            except OSError:
+                continue
+
+
 def _trocar(tmp: Path, caminho: Path, tentativas: int = 5):
     # No Windows, os.replace falha (PermissionError) se outro processo está com o destino aberto naquele
     # instante (ex.: a página lendo enquanto o terminal grava): tenta de novo por alguns ms antes de desistir.

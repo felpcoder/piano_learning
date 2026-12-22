@@ -28,7 +28,7 @@ import aula as A
 import conversa as C
 import piano as P
 import planos as PL
-from arquivos import gravar_json
+from arquivos import IndiceJson, gravar_json
 from avaliador import avaliar, mesclar_criterios
 from midi_io import BaseEntrada
 from exercicios import (NIVEIS_RITMO, NOME_ARMADURA, construir_leitura, construir_ritmo, gerar_leitura, gerar_ritmo,
@@ -181,6 +181,7 @@ CONDUTA_SELO = {"primeira_vista": "👁 Primeira vista: só olhe; sem Ouvir",
                 "a_frio": "🧊 A frio: 1 tentativa, não toque antes",
                 "aquecimento": "🔥 Aquecimento: livre, não conta para avanço"}
 CONDUTA_SEM_OUVIR = ("primeira_vista", "a_frio")
+FASES_RODADA = ("contagem", "tocando", "avaliando")         # tem uma rodada em andamento
 CONDUTA_PASSOS = {
     "primeira_vista": ["Só olhe a partitura alguns segundos: clave, compasso, armadura, nota mais grave e mais "
                        "aguda, ritmos diferentes. Não toque nada.",
@@ -1152,24 +1153,33 @@ def _chave_fonte(f):
     return json.dumps({k: f.get(k) for k in ("musica", "voz", "compassos")}, sort_keys=True)
 
 
+def _fontes_da_gravacao(d):
+    """Os trechos de música de uma gravação (exercício, etapas do plano ou parâmetros das rodadas)."""
+    cands = [(d.get("exercicio") or {}).get("fonte") if isinstance(d.get("exercicio"), dict) else None]
+    for et in d.get("etapas") or []:
+        cands.append((et.get("exercicio") or {}).get("fonte"))
+    for r in d.get("rodadas") or []:
+        cands.append((r.get("params") or {}).get("fonte"))
+    return {_chave_fonte(c) for c in cands if c}
+
+
+FONTES = IndiceJson(_fontes_da_gravacao, lambda pasta, nome: not (nome.startswith("aula-") or pasta.startswith("_")))
+
+
 def _fonte_ja_tocada(fonte):
-    """Arquivo de uma gravação anterior com o mesmo trecho de música (exercício ou parâmetros da rodada), ou None."""
+    """Arquivo de uma gravação anterior com o mesmo trecho de música (exercício ou parâmetros da rodada), ou None.
+    Roda no Espaço: por isso o índice, já lido quando a página abre (`_ler_indices`)."""
     alvo = _chave_fonte(fonte)
-    for f in sorted(P.GRAV.glob("*/*.json"), reverse=True):
-        if f.name.startswith("aula-") or f.parent.name.startswith("_"):
-            continue
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        cands = [(d.get("exercicio") or {}).get("fonte") if isinstance(d.get("exercicio"), dict) else None]
-        for et in d.get("etapas") or []:
-            cands.append((et.get("exercicio") or {}).get("fonte"))
-        for r in d.get("rodadas") or []:
-            cands.append((r.get("params") or {}).get("fonte"))
-        if any(c and _chave_fonte(c) == alvo for c in cands):
+    for f, fontes in reversed(FONTES.ler(P.GRAV)):
+        if alvo in fontes:
             return f.relative_to(P.RAIZ).as_posix()
     return None
+
+
+def _ler_indices():
+    """Primeira leitura das gravações, ao abrir a página: sem isso, quem espera é o aluno, no Espaço."""
+    FONTES.ler(P.GRAV)
+    PL.EXECUCOES.ler(PL.GRAV)
 
 
 def _minutos_tocando(ts, pausa_max=5.0):
@@ -1343,7 +1353,7 @@ def carimbo_planos():
 
 
 def _ocupado_para_professor():
-    if E.fase in ("contagem", "tocando", "avaliando"):
+    if E.fase in FASES_RODADA:
         return "o aluno está no meio de uma rodada; espere ela terminar (./piano professor aguardar --ate fim_rodada)"
     if E.fase == "ouvindo":
         return "a página está tocando o exemplo (Ouvir); tente de novo em alguns segundos"
@@ -1367,9 +1377,9 @@ def _descartar_avulsa(espera=5.0):
     with E.lock:
         E.descartar = E.parar = True
     fim = time.monotonic() + espera
-    while E.fase in ("contagem", "tocando", "avaliando") and time.monotonic() < fim:
+    while E.fase in FASES_RODADA and time.monotonic() < fim:
         time.sleep(0.02)
-    return E.fase not in ("contagem", "tocando", "avaliando")
+    return E.fase not in FASES_RODADA
 
 
 def professor_abrir(par):
@@ -1883,7 +1893,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         try:
             if u.path == "/api/novo":
-                if E.fase in ("tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "espere a rodada terminar (ou pare)"}, 409)
                 fechou = None
                 if E.plano:
@@ -1915,8 +1925,11 @@ class Handler(BaseHTTPRequestHandler):
                                                "termine-o primeiro"}, 409)
                 if E.ex is None:
                     return self._json({"erro": "gere uma partitura primeiro"}, 409)
-                if E.fase in ("tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "já está tocando"}, 409)
+                if E.fase == "ouvindo":
+                    return self._json({"erro": "O exemplo ainda está tocando: espere acabar (ou clique em Parar).",
+                                       "aguarde": True}, 409)
                 if par.get("via") == "tecla" and aula_gravando() and not E.plano and E.ex.get("_plano_etapa"):
                     # na tela, o último exercício de um plano que já terminou: um Lá0 a mais não recomeça sozinho
                     return self._json({"erro": "Aguarde o próximo exercício do professor. (Para repetir este por "
@@ -1930,16 +1943,24 @@ class Handler(BaseHTTPRequestHandler):
                 click = par.get("click") or E.cfg.get("click_padrao", "som")
                 if click == "nenhum":
                     click = "visual"
+                with E.lock:                      # daqui em diante a rodada é deste pedido: um 2º pedido é recusado
+                    if E.fase in FASES_RODADA:
+                        return self._json({"erro": "já está tocando"}, 409)
+                    antes = E.fase, E.resultado
+                    E.parar, E.resultado, E.prog, E.grade = False, None, None, None
+                    E.descartar, E.rodada_perf0, E.rodada_seq0 = False, time.perf_counter(), E.hub.seq
+                    E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
+                try:
+                    E.conduta_rodada = verificar_conduta()
+                except BaseException:                   # não começou: a página volta a aceitar o Espaço
+                    with E.lock:
+                        E.fase, E.resultado = antes
+                    raise
+                E.ex["_tocada"] = True
                 if E.plano and E.plano.pop("espera_aluno", False):     # aberto pelo professor: conta daqui
                     agora = time.time()
                     E.plano["t0"] = agora
                     E.plano["t_etapa"][E.plano["i"]] = agora
-                with E.lock:
-                    E.conduta_rodada = verificar_conduta()
-                    E.ex["_tocada"] = True
-                    E.parar, E.resultado, E.prog, E.grade = False, None, None, None
-                    E.descartar, E.rodada_perf0, E.rodada_seq0 = False, time.perf_counter(), E.hub.seq
-                    E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
                 threading.Thread(target=_executar, args=(click,), daemon=True).start()
                 return self._json({"ok": True})
             if u.path == "/api/professor/abrir":
@@ -1948,7 +1969,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"erro": ocupado}, 409)
                 return self._json(out)
             if u.path == "/api/plano/iniciar":
-                if E.fase in ("tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "espere a rodada terminar"}, 409)
                 if E.plano:
                     return self._json({"erro": "já há um plano em andamento (termine ou abandone)"}, 409)
@@ -1956,7 +1977,7 @@ class Handler(BaseHTTPRequestHandler):
                 E.ex, E.fase, E.resultado = None, "ocioso", None
                 return self._json({"plano": plano_publico()})
             if u.path == "/api/plano/abandonar":
-                if E.fase in ("tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "espere a rodada terminar"}, 409)
                 if not E.plano:
                     return self._json({"erro": "nenhum plano em andamento"}, 409)
@@ -2062,7 +2083,7 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/terminal/abrir":
                 if not E.conectar():
                     return self._json({"erro": E.erro_piano}, 503)
-                if E.fase in ("contagem", "tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "a página está no meio de uma rodada; espere terminar (ou clique Parar)"},
                                       409)
                 t = E.hub.terminal_ativo()
@@ -2093,12 +2114,12 @@ class Handler(BaseHTTPRequestHandler):
                                  if k in par}
                 return self._json({"ok": True})
             if u.path == "/api/sessao/fim":
-                if E.fase in ("tocando", "avaliando"):
+                if E.fase in FASES_RODADA:
                     return self._json({"erro": "espere a rodada terminar"}, 409)
                 return self._json(fechar_sessao())
             if u.path == "/api/sair":
-                out = fechar_sessao() if E.fase not in ("tocando", "avaliando") else {}
-                if E.plano and E.fase not in ("tocando", "avaliando"):
+                out = fechar_sessao() if E.fase not in FASES_RODADA else {}
+                if E.plano and E.fase not in FASES_RODADA:
                     out["plano_fim"] = salvar_plano(completa=False)
                     _evento_fim_plano(out["plano_fim"])
                 if E.hub.aula is not None:
@@ -2205,6 +2226,7 @@ def criar_servidor(cfg, porta=8765, simular=False):
     if aula_gravando not in P.AULA_DE:          # rodadas/terminal: só com aula gravando (sem ela, como antes)
         P.AULA_DE.append(aula_gravando)
     srv = _abrir_porta(porta)
+    threading.Thread(target=_ler_indices, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
     gravar_json(A.estado_servidor(), {"porta": srv.server_address[1], "pid": os.getpid(), "simulado": simular},
                 indent=None, final="\n")
