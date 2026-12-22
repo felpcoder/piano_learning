@@ -18,9 +18,10 @@ a fronteira é o primeiro nível em que falha duas vezes.
 - **Nível** é a ordem pedagógica *dentro da área* (1 = mais básico). Itens com o mesmo nível podem ser feitos
   em paralelo. O nível não diz quando: isso é da ementa.
 - **Estados:** novo → em estudo → revisão → **dominado**. *Dominado* = critério cumprido em 4 dias diferentes
-  ao longo de pelo menos uma semana (repetição espaçada: revisões em 1, 2, 4, 7, 14 e 30 dias). Quem a
-  investigação mostrar que já sabe fica "dominado provisório" até passar a frio numa aula seguinte. A
-  habilidade só conta como **fechada** para avançar quando também cumpre D4 + D5 a frio (`processo-aula.md`).
+  ao longo de pelo menos uma semana (repetição espaçada: revisões em 1, 2, 4, 7, 14 e 30 dias) **e** D4 aprovado
+  **e** D5 aprovado a frio num dia depois do D4. O que a investigação mostrar que já se sabe fica "dominado
+  provisório" até passar a frio numa aula seguinte. A habilidade conta como **fechada** para avançar com D4 + D5
+  a frio (`processo-aula.md`), mesmo antes de completar os 4 dias.
 - **Medições** (feitas pelo `./piano`, a partir do MIDI):
   - *notas*: certas, erradas (com compasso/tempo), faltando, extras;
   - *tempo*: BPM real × alvo, desvio de cada nota em relação ao pulso (ms), desvio máximo, regularidade,

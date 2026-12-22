@@ -374,11 +374,13 @@ diferença de 8–10 de velocity já é audível; se todos os exercícios mostra
 
 ## Registro do progresso
 - Uma entrada **por habilidade por dia**, com a melhor tentativa:
-  `./piano progresso registrar <ID> aprovado|parcial|reprovado --valor "MD 61 BPM 0 erros 28 ms; ME 59 BPM 1 erro" --obs "polegar atrasa no Fá"`
+  `./piano progresso registrar <ID> aprovado|parcial|reprovado --degrau D1 --valor "MD 61 BPM 0 erros 28 ms; ME 59 BPM 1 erro" --obs "polegar atrasa no Fá"`
   - **aprovado**: TODOS os critérios do item cumpridos **no BPM alvo** (todas as partes do treino);
   - **parcial**: falhou em 1 critério por pouco, ou cumpriu tudo a ≥ 85% do BPM alvo;
   - **reprovado**: o resto.
-- Anote no `--obs` o **degrau** atingido (D1–D5) e se foi teste a frio; dificuldades abertas vão no histórico.
+- `--degrau` = degrau em que foi (D1–D5; D5 = a frio com a conduta respeitada). **Dominado** só sai com D4 aprovado e
+  D5 aprovado num dia depois (mais 4 dias de aprovação em uma semana ou mais): sem `--degrau`, a aprovação sobe a caixa
+  mas não conta para isso. Dificuldades abertas vão no histórico.
 - Na 1ª aula: `./piano progresso iniciar`; itens que o diagnóstico mostrar já dominados:
   `./piano progresso estado <ID> dominado`.
 - Peça nova no repertório: crie o JSON em `exercicios/pecas/` (ver DSL), confira com `./piano ver`, e registre a

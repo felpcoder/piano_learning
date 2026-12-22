@@ -215,7 +215,8 @@ O professor escolhe a peça (nesta fase). Um trecho de 2–4 compassos por vez; 
 
 ### 7. Fechamento
 1. **Feedback por objetivo** (formato abaixo).
-2. Registro no progresso: resultado, **degrau atingido**, dificuldades abertas.
+2. Registro no progresso: resultado, **degrau atingido** (`--degrau`; sem ele o D4 e o D5 não contam para
+   "dominado"), dificuldades abertas.
 3. `historico/AAAA-MM-DD.md` com os objetivos micro/macro, os testes a frio de amanhã e a gravação da aula
    (escreva **antes** de encerrar: o resumo automático cita o que estiver aí como "[dito na aula]").
 4. `./piano aula encerrar` (o arquivo `aula-HHMM.json` vai para o histórico; só a partir de **45 min** de aula —

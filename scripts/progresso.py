@@ -9,13 +9,15 @@ a partir deles (não edite à mão).
 Estados: novo → em_estudo → revisao → dominado
   - aprovado (cumpriu TODOS os critérios): sobe uma caixa (no máx. 1 vez por dia)
   - parcial (perto, ou cumpriu só parte): desce uma caixa (mín. 1)
-  - reprovado: volta para a caixa 1 (dominado volta para a 2)
+  - reprovado: volta para a caixa 1, "em estudo" (também o dominado)
 Intervalo até a próxima revisão pela caixa: 1→1 dia, 2→2, 3→4, 4→7, 5→14, 6→30.
-dominado = caixa ≥ 4 com aprovações em ≥ 4 dias diferentes (ou marcado no diagnóstico).
+dominado = caixa ≥ 4, aprovações em ≥ 4 dias diferentes ao longo de uma semana ou mais, D4 aprovado e D5 (a frio)
+aprovado num dia depois do D4 (processo-aula.md, "habilidade fechada") — ou marcado no diagnóstico. O degrau vem do
+--degrau: aprovação sem ele sobe a caixa, mas não prova D4 nem D5.
 
 Uso:
   python3 progresso.py hoje                      # o que revisar/estudar hoje
-  python3 progresso.py registrar ESC-01 aprovado --valor "MD 61 BPM, 0 erros, 28 ms" [--obs ...] [--data AAAA-MM-DD]
+  python3 progresso.py registrar ESC-01 aprovado --degrau D1 --valor "MD 61 BPM, 0 erros, 28 ms" [--obs ...] [--data AAAA-MM-DD]
   python3 progresso.py estado ESC-01 dominado    # força estado (ex.: diagnóstico)
   python3 progresso.py iniciar [--data AAAA-MM-DD]
   python3 progresso.py aula --minutos 50 --arquivo historico/2026-12-13.md
@@ -50,6 +52,7 @@ EMENTA = RAIZ / "ementa.json"
 CAT_MD = RAIZ / "catalogo-habilidades.md"
 MARCA_TABELA = "<!-- tabela gerada por progresso.py: não edite abaixo desta linha -->"
 HIST = RAIZ / "historico"
+DEGRAUS = ("D1", "D2", "D3", "D4", "D5")
 INTERVALO = {0: 0, 1: 1, 2: 2, 3: 4, 4: 7, 5: 14, 6: 30}
 AREAS = ["leitura", "ritmo", "teoria", "tecnica", "escalas", "acordes", "independencia", "repertorio"]
 NOME_AREA = {"leitura": "Leitura de notas", "ritmo": "Ritmo", "teoria": "Teoria no piano", "tecnica": "Técnica (5 dedos)",
@@ -117,10 +120,26 @@ def semana_da(hid: str) -> int | None:
     return (e.get("semanas") or {}).get(hid) if e else None
 
 
+def falta_para_dominado(it: dict) -> list[str]:
+    """O que ainda falta para a habilidade contar como dominada (vazio = nada). Não olha o "dominado" do diagnóstico."""
+    falta, dias = [], sorted(it["aprovacoes"])
+    if it["caixa"] < 4 or len(dias) < 4:
+        falta.append(f"aprovações em 4 dias diferentes (tem {len(dias)}; caixa {it['caixa']} de 4)")
+    elif (date.fromisoformat(dias[-1]) - date.fromisoformat(dias[0])).days < 7:
+        falta.append(f"uma semana entre a 1ª e a última aprovação (a 1ª foi em {dias[0]})")
+    degraus = it.get("degraus") or {}
+    d4 = degraus.get("D4") or []
+    if not d4:
+        falta.append("D4 aprovado")
+    if not d4 or not any(d > min(d4) for d in degraus.get("D5") or []):
+        falta.append("D5 (a frio) aprovado num dia depois do D4")
+    return falta
+
+
 def _recalcular_estado(it: dict):
     if it.get("forcado") == "dominado" and it["caixa"] >= 4:
         it["estado"] = "dominado"
-    elif it["caixa"] >= 4 and len(it["aprovacoes"]) >= 4:
+    elif not falta_para_dominado(it):
         it["estado"] = "dominado"
     elif it["aprovacoes"] and it["caixa"] >= 2:
         it["estado"] = "revisao"
@@ -130,7 +149,7 @@ def _recalcular_estado(it: dict):
         it["estado"] = "novo"
 
 
-def registrar(st, hid, resultado, valor=None, obs=None, d=None):
+def registrar(st, hid, resultado, valor=None, obs=None, d=None, degrau=None):
     cat = catalogo()
     if hid not in cat:
         sys.exit(f"'{hid}' não existe em exercicios/habilidades.json (use 'adicionar' primeiro).")
@@ -140,6 +159,10 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None):
         if d not in it["aprovacoes"]:
             it["aprovacoes"].append(d)
             it["caixa"] = min(6, it["caixa"] + 1)
+        if degrau:                       # fora do histórico, que só guarda os 25 últimos registros
+            dias = it.setdefault("degraus", {}).setdefault(degrau, [])
+            if d not in dias:
+                dias.append(d)
     elif resultado == "parcial":
         it["caixa"] = max(1, it["caixa"] - 1)
     elif resultado == "reprovado":
@@ -147,7 +170,8 @@ def registrar(st, hid, resultado, valor=None, obs=None, d=None):
         it.pop("forcado", None)
     else:
         sys.exit("resultado deve ser: aprovado | parcial | reprovado")
-    it["historico"].append({"data": d, "resultado": resultado, "valor": valor, "obs": obs})
+    it["historico"].append({"data": d, "resultado": resultado, "valor": valor, "obs": obs,
+                            **({"degrau": degrau} if degrau else {})})
     it["historico"] = it["historico"][-25:]
     if not it["ultima_pratica"] or d >= it["ultima_pratica"]:
         it["ultima_pratica"] = d
@@ -267,7 +291,8 @@ def gerar_md(st: dict):
         for hid, c in sorted(itens, key=lambda x: (x[1].get("nivel", 99), x[0])):
             it = st["habilidades"].get(hid, {})
             ult = it.get("historico", [])[-1] if it.get("historico") else None
-            res = f"{ult['resultado']} — {ult.get('valor') or ''}".strip(" —") if ult else ""
+            res = (f"{ult['resultado']}{' ' + ult['degrau'] if ult.get('degrau') else ''} — "
+                   f"{ult.get('valor') or ''}").strip(" —") if ult else ""
             L.append(f"| {hid} | {c['nome']} | {c.get('nivel', '')} | {semana_da(hid) or ''} | {NOME_ESTADO[it.get('estado', 'novo')]} | "
                      f"{it.get('caixa', 0)} | {it.get('ultima_pratica') or ''} | {it.get('proxima_revisao') or ''} | {res} |")
         L.append("")
@@ -307,6 +332,8 @@ def construir_parser():
     p = sp.add_parser("registrar")
     p.add_argument("id")
     p.add_argument("resultado", choices=["aprovado", "parcial", "reprovado"])
+    p.add_argument("--degrau", choices=DEGRAUS, help="degrau da escada em que foi (D5 = a frio, com a conduta respeitada); "
+                                                     "dominado só com D4 e, noutro dia, D5")
     p.add_argument("--valor", help="resumo objetivo, ex.: 'MD 61 BPM, 0 erros, desvio 28 ms'")
     p.add_argument("--obs")
     p.add_argument("--data")
@@ -342,9 +369,11 @@ def main():
     if args.cmd == "hoje":
         cmd_hoje(st, args)
     elif args.cmd == "registrar":
-        it = registrar(st, args.id, args.resultado, args.valor, args.obs, args.data)
+        it = registrar(st, args.id, args.resultado, args.valor, args.obs, args.data, args.degrau)
         salvar(st)
         print(f"{args.id}: {NOME_ESTADO[it['estado']]} · caixa {it['caixa']} · próxima revisão {it['proxima_revisao']}")
+        if it["estado"] != "dominado" and it["caixa"] >= 4:
+            print("  Falta para dominado: " + "; ".join(falta_para_dominado(it)))
     elif args.cmd == "estado":
         d = hoje_str(args.data)
         it = item(st, args.id)
@@ -354,6 +383,7 @@ def main():
             it.update(caixa=max(it["caixa"], 2))
         elif args.estado == "novo":
             it.update(caixa=0, aprovacoes=[], historico=[], proxima_revisao=None, ultima_pratica=None)
+            it.pop("degraus", None)
         else:
             it.update(caixa=min(it["caixa"], 1))
         it["historico"].append({"data": d, "resultado": f"estado→{args.estado}", "valor": None, "obs": "ajuste manual"}) \

@@ -1765,7 +1765,8 @@ def t_dois_pedidos_de_tocar_comecam_uma_rodada_so():
             def quebra():
                 raise RuntimeError("falha de propósito")
             W.verificar_conduta = quebra
-            assert req("/api/tocar", {}).get("erro") and req("/api/status")["fase"] == "pronto"
+            with _ctx.redirect_stderr(io.StringIO()):
+                assert req("/api/tocar", {}).get("erro") and req("/api/status")["fase"] == "pronto"
             W.verificar_conduta = lambda: (_time.sleep(0.4), original())[1]
             saidas = []
             pedidos = [_th.Thread(target=lambda: saidas.append(req("/api/tocar", {}))) for _ in range(3)]
@@ -1951,6 +1952,33 @@ def t_progresso_hoje_mostra_a_proxima_aula():
     finally:
         PR.HIST, PR.ARQ, PR.MD = velhos
         shutil.rmtree(d, ignore_errors=True)
+
+
+@teste
+def t_dominado_exige_d4_e_d5_a_frio():
+    """O código marcava dominado com 4 aprovações, todas no D1 (RIT-01 estava a uma disso depois da aula 6); o
+    processo pede D4 e, noutro dia, D5 a frio."""
+    import progresso as PR
+    def passa(*regs):
+        st = {"aulas": [], "habilidades": {}}
+        for dia, degrau, *res in regs:
+            it = PR.registrar(st, "RIT-01", res[0] if res else "aprovado", d=f"2026-12-{dia:02d}", degrau=degrau)
+        return it
+    it = passa((1, None), (2, None), (4, None), (8, None), (15, None))                 # só caixas: não prova o degrau
+    assert it["estado"] == "revisao" and it["caixa"] == 5, it
+    assert PR.falta_para_dominado(it) == ["D4 aprovado", "D5 (a frio) aprovado num dia depois do D4"], PR.falta_para_dominado(it)
+    it = passa((1, "D1"), (2, "D5"), (4, "D2"), (8, "D4"))                             # D5 era do D1, antes do D4
+    assert it["estado"] == "revisao" and PR.falta_para_dominado(it) == ["D5 (a frio) aprovado num dia depois do D4"]
+    assert passa((1, "D1"), (4, "D2"), (8, "D4"), (8, "D5"))["estado"] == "revisao"    # mesmo dia não é retenção
+    assert passa((1, "D1"), (4, "D2"), (8, "D4"), (9, "D5", "reprovado"))["estado"] == "em_estudo"
+    it = passa((1, "D1"), (2, "D2"), (3, "D4"), (4, "D5"))                             # 4 dias seguidos: falta a semana
+    assert it["estado"] == "revisao" and "uma semana" in PR.falta_para_dominado(it)[0], it
+    it = passa((1, "D1"), (4, "D2"), (8, "D4"), (9, "D5"))
+    assert it["estado"] == "dominado" and not PR.falta_para_dominado(it), it
+    assert it["historico"][-1]["degrau"] == "D5" and it["degraus"]["D4"] == ["2026-12-08"]
+    # o histórico só guarda 25 registros: o D4 antigo não se perde com ele
+    it = passa((1, "D1"), (4, "D2"), (8, "D4"), (9, "D5"), *[(9, "D5")] * 30)
+    assert it["estado"] == "dominado" and len(it["historico"]) == 25
 
 
 @teste
