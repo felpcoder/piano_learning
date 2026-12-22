@@ -1738,6 +1738,27 @@ def t_criterio_tirado_em_so_notas_nao_derruba_a_rodada():
 
 
 @teste
+def t_calibrar_com_a_pagina_aberta_vale_na_rodada_seguinte():
+    """O `./piano calibrar` grava no config.json em outro processo; a página guardava a config de quando abriu e
+    continuava medindo com a latência antiga."""
+    import web as W
+    with _pagina_simulada(18817, {"latencia_ms": {"som": 0}}) as (P, url, req):
+        antiga, P.CONFIG = P.CONFIG, P.RAIZ / "config.json"
+        try:
+            assert req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1}).get("ex")
+            _rodada(req, {"jitter_ms": 5})                               # sem config.json: segue com a que tinha
+            assert P.latencia_s(W.E.cfg, "som") == 0
+            P.CONFIG.write_text(_json.dumps({"latencia_ms": {"som": 18}}), encoding="utf-8")       # o calibrar
+            _rodada(req, {"jitter_ms": 5})
+            assert P.latencia_s(W.E.cfg, "som") == 0.018, W.E.cfg
+            P.CONFIG.write_text("{ pela metade", encoding="utf-8")       # ilegível: não derruba a rodada
+            _rodada(req, {"jitter_ms": 5})
+            assert P.latencia_s(W.E.cfg, "som") == 0.018, W.E.cfg
+        finally:
+            P.CONFIG = antiga
+
+
+@teste
 def t_progresso_hoje_mostra_a_proxima_aula():
     """`progresso hoje` procurava "Dever de casa" (não existe no processo) e não mostrava os testes a frio
     previstos na "Próxima aula" do último histórico — o 1º item da preparação."""

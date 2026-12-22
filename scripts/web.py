@@ -619,9 +619,21 @@ def _ver_descarte(eventos):
 CONTAGEM_COMPASSOS = 1        # na página a contagem de entrada é sempre de 1 compasso (pedido do aluno, 2026-12-19)
 
 
+def _reler_latencia():
+    """`./piano calibrar` roda noutro processo e grava no config.json: a página já aberta passa a usar o valor novo na
+    rodada seguinte (na aula 1 as 35 rodadas depois da calibração foram medidas com latência 0, não 18 ms)."""
+    try:
+        lat = json.loads(P.CONFIG.read_text(encoding="utf-8")).get("latencia_ms")
+    except (OSError, ValueError):
+        return                                       # sem config ou ilegível: fica a que já valia
+    if isinstance(lat, dict):
+        E.cfg["latencia_ms"] = lat
+
+
 def _rodada_tempo(ex, modo, click):
     from midi_io import Clique
     bpm = ex["bpm"]
+    _reler_latencia()
     if E.simular:
         eventos, grade = _simular_tempo(ex)
     else:
