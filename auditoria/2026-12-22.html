@@ -1,0 +1,152 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Auditoria do tutor — 2026-12-22</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1150px;margin:2em auto;padding:0 1em;line-height:1.45}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5em;font-size:.9em}td,th{border:1px solid #bbb;padding:.4em;vertical-align:top;text-align:left}
+th{background:#eee}code{background:#f3f3f3;padding:0 .2em}.r{color:#b00}.o{color:#a50}.g{color:#070}.b{color:#05a}
+.brief{border-left:4px solid #05a;padding:.2em 1em;margin:.8em 0;background:#f7fbff}</style></head><body>
+<h1>Auditoria do tutor — 2026-12-22</h1>
+<p>Feita com <code>prompts/auditoria.md</code>. Escopo: código, página, avaliador, as 6 aulas (gravações, históricos, resumos, progresso, logs),
+documentação e memórias. Foco no que mudou desde 17/12 (aulas 3 a 6 e as melhorias da aula 5).</p>
+<p><b>Resumo:</b> <span class="r">🔴 Urgente: 5 (todos corrigidos)</span> · <span class="o">🟠 Importante: 7</span> ·
+<span class="g">🟢 Melhoria: 10</span> · <span class="b">💡 Perspectivas: 8</span> (Top 3 com mini-brief).</p>
+<p><b>Testes antes:</b> 127/127 + 33/33 da página + planos válidos. <b>Depois:</b> 131/131 + 33/33 + planos válidos, e uma conferência nova no
+Python do Windows (porta ocupada é pulada).</p>
+<div class="brief"><b>O que está bem</b>
+<ul>
+<li><b>Avaliador:</b> 860 exercícios (gravados, sorteados, técnica, acordes e trechos das 65 músicas), cada um tocado perfeito e com erros
+de propósito (nota errada, faltando, a mais, 1 tempo depois, 150 ms atrasado, picado, com pedal, acorde arpejado). Nenhum veredito errado.</li>
+<li><b>Gravações:</b> nenhum arquivo corrompido, nenhuma referência quebrada. Nas aulas 2 a 6 o avaliador atual repete todos os vereditos gravados.</li>
+<li><b>Progresso:</b> os registros batem com as gravações. <code>progresso.md</code> e o catálogo regenerados numa cópia saíram iguais.</li>
+<li><b>Nada sai da máquina:</b> servidor só em 127.0.0.1; nenhum endereço externo no código.</li>
+</ul></div>
+
+<h2>1. Status das auditorias de 17/12</h2>
+<table><tr><th>Item</th><th>Status</th><th>Evidência</th></tr>
+<tr><td>U1 a U8 (17/12)</td><td><b>corrigidos</b></td><td>testes passam; U2/U3 (resumo) tinham outro defeito no mesmo lugar → U5 de hoje</td></tr>
+<tr><td>I1 teste instável · M2 · M6 · P9 · P10</td><td><b>resolvidos</b></td><td>rodada de engenharia (<code>a8db876</code>, <code>f1bcec1</code>, <code>5d33407</code>, <code>f8df788</code>)</td></tr>
+<tr><td>I2 estado da LEI-02</td><td><b>resolvido</b></td><td>passou a frio em 19/12; hoje em revisão, caixa 3</td></tr>
+<tr><td>I3 revisões acima da fronteira</td><td>continua → I4</td><td><code>progresso hoje</code> ainda lista ESC-06, ESC-08, RIT-04 e LEI-08</td></tr>
+<tr><td>I4 sessão livre sem modo</td><td>continua, sem caso novo</td><td>só <code>gravacoes/2026-12-17/170328_none-sessao-web.json</code></td></tr>
+<tr><td>I5 prompts já executados</td><td>continua, cresceu → M2</td><td>4 antigos + os 6 de <code>prompts/melhorias-aula-5/</code></td></tr>
+<tr><td>I6 resumo de 17/12 errado</td><td>continua → I6 de hoje</td><td>registro de aula: decisão sua</td></tr>
+<tr><td>I7 plano com ESC-09 no lugar de ESC-08</td><td>continua, sem efeito</td><td><code>planos/2026-12-13-inv-escala-sol-2oit.json</code></td></tr>
+<tr><td>I8 repertório sem critério numérico</td><td>continua → I7 de hoje</td><td>REP-01, REP-03, REP-04, REP-06</td></tr>
+<tr><td>I9 / P11 / E3 divergências</td><td>continua → I5 de hoje</td><td>106 divergências, todas de 13/12</td></tr>
+<tr><td>M1, M3, M4, M5 (documentação)</td><td>continuam → M1</td><td><code>CLAUDE.md:62</code>, mapa da pasta, <code>ementa.md:3</code></td></tr>
+<tr><td>P1 clique só na contagem</td><td>continua, agora com data → <b>Top 1</b></td><td>previsto para a próxima aula (RIT-03 D3)</td></tr>
+<tr><td>P3 nota longa</td><td>parcial</td><td>barra de duração na correção (<code>35b7afa</code>); durante a rodada não há</td></tr>
+<tr><td>P2, P4, P5, P6, P7, P8 · E1 a E10</td><td>abertos</td><td>nenhum commit desde então; P5 a P7 voltam abaixo</td></tr>
+</table>
+
+<h2 class="r">2. 🔴 Urgente (corrigidos)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo</th><th>Correção</th></tr>
+<tr><td>U1</td><td><b>A página abria numa porta que já era de outro programa.</b> Ela parecia aberta, mas quem respondia era o outro, e os comandos do
+professor diziam "não está aberta".</td>
+<td>Anotado na aula 3 e contornado à mão (porta 8775) até a aula 5. Causa: no Windows o servidor Python aceita dividir a porta. Reproduzido:
+com um programa do WSL na porta, a página "abre" e a resposta vem do outro.</td>
+<td><code>scripts/web.py</code> (<code>ServidorPagina</code>, <code>_abrir_porta</code>)</td>
+<td>✅ <code>ac3db7e</code>. Porta ocupada → usa a seguinte. Conferido no Windows a cada <code>./verificar.sh</code>. Teste real: 8765 ocupada, a
+página abriu na 8766 e os comandos a acharam. <code>--porta 8775</code> não é mais necessário.</td></tr>
+<tr><td>U2</td><td><b>Tirar um critério (<code>null</code>) em "Só notas" derrubava a rodada.</b> Erro no fim, e a rodada se perdia sem gravação.</td>
+<td>Reproduzido com os dois critérios: <code>KeyError: 'tempo_medio_max_s'</code> e <code>'acerto_min_pct'</code>. Veio com a melhoria de 21/12; nenhuma aula usou ainda.</td>
+<td><code>scripts/web.py</code> (<code>_rodada_notas</code>)</td><td>✅ <code>0d6dcf7</code> · teste <code>t_criterio_tirado_em_so_notas_nao_derruba_a_rodada</code></td></tr>
+<tr><td>U3</td><td><b>Calibrar com a página aberta não valia para a página.</b> Ela guardava a configuração de quando abriu.</td>
+<td>Aula 1: calibração de +18 ms às 15:48 e as 35 rodadas seguintes da página medidas com 0 ms. Refazendo a conta com 18 ms, 3 vereditos mudariam
+(<code>160933</code> ritmo ✗→✓, <code>161447</code> Dó MD ✗→✓, <code>162741</code> Mary ✓→✗, pela régua atual). Da aula 2 em diante está certo.</td>
+<td><code>scripts/web.py</code> (<code>_reler_latencia</code>)</td><td>✅ <code>89f5299</code> · teste <code>t_calibrar_com_a_pagina_aberta_vale_na_rodada_seguinte</code>.
+Registros da aula 1 não foram mexidos.</td></tr>
+<tr><td>U4</td><td><b>Legato e staccato da mesma escala contavam como o mesmo exercício.</b> O histórico dizia que você piorou, quando só tinha começado algo novo.</td>
+<td>Sol MD: "desvio 26,9 → 62,8 (piorou)" e "♩ 60 → 48 (piorou)". Resumo da aula 5: "desvio 25.3 → 175 ms". O professor consulta isso antes do feedback.
+Misturava 3 exercícios.</td>
+<td><code>scripts/memoria.py</code>, <code>exercicios.py</code>, <code>comparar.py</code></td>
+<td>✅ <code>3ab751b</code> · teste <code>t_staccato_e_legato_nao_sao_o_mesmo_exercicio</code>. A memória já foi refeita (cópia da antiga em <code>backups/</code>).</td></tr>
+<tr><td>U5</td><td><b>O resumo da aula cortava o que o professor escreveu.</b></td>
+<td>Aula 4: "Fechar #macro". Aula 5: "mas o #micro". Aula 6: nenhuma linha "[dito na aula]".</td>
+<td><code>scripts/resumo_aula.py</code></td><td>✅ <code>457f953</code> · teste <code>t_resumo_aula_traz_inteiro_o_que_foi_dito</code>. Testado com as aulas 3 a 6. Os já gravados: ver I6.</td></tr>
+</table>
+<p>Fora do repositório: a memória <code>tutor-piano-gotchas</code> estava velha (porta 8765 fixa, tempo do verificar) e foi corrigida.</p>
+
+<h2 class="o">3. 🟠 Importante (só reportado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Evidência</th><th>Arquivo:linha</th><th>Correção proposta</th></tr>
+<tr><td>I1</td><td><b>A página mostra a meta errada.</b> "alvo ≤ 2 s" e "alvo ≥ 85%" são textos fixos; o veredito usa o critério de verdade.</td>
+<td>A próxima aula pede LEI-03 a ≤ 1,3 s: 1,6 s vai sair "✗ De novo" ao lado de "alvo ≤ 2 s". LEI-NOMES (1,8 s) e LEI-08 (3 s) também.</td>
+<td><code>web/app.js:557, 561, 585</code></td><td>Mandar os critérios no resultado e mostrar o número deles, como a teoria já faz.</td></tr>
+<tr><td>I2</td><td><b>Na primeira vista, o Espaço demora cerca de 3 s para responder, e piora a cada aula.</b> A página relê todas as gravações para saber se o trecho já foi visto.
+Nesse intervalo, um segundo pedido também é aceito.</td>
+<td>Medido no Windows: 2,7 a 2,9 s com 385 arquivos. Dois pedidos seguidos na cópia: 2 rodadas e 2 gravações. A página segura a tecla repetida; com duas abas abertas isso poderia acontecer (não testei com abas).
+A lista de planos leva 1,2 s pelo mesmo motivo.</td>
+<td><code>scripts/web.py:1154, 1936, 1832</code></td><td>Procurar quando a partitura aparece (não no Espaço), guardar o que já foi lido e marcar a rodada como iniciada antes da procura.</td></tr>
+<tr><td>I3</td><td><b>"Dominado" no código não é o do processo.</b> O código conta 4 aprovações em dias diferentes; o processo pede D4 + D5 a frio.
+E um "parcial" no D2 rebaixa quem já passou o D1.</td>
+<td>RIT-01 tem 3 aprovações, todas no D1 ou a frio dele: mais uma e vira dominado sem D2 a D4. ESC-02 passou o D1 e o teste a frio e está "em estudo, caixa 1".</td>
+<td><code>scripts/progresso.py:120-126</code></td><td>Guardar o degrau em cada registro e só marcar dominado com D4 + D5. Precisa da sua decisão (ver Top 2).</td></tr>
+<tr><td>I4</td><td><b>Seis revisões vencidas desde 14/12 e nunca refeitas.</b> Duas são da semana 1: LEI-01 (clave de Sol) e RIT-00 (pulso interno). As outras quatro estão acima da fronteira e poluem a lista.</td>
+<td><code>progresso hoje</code>: ESC-06, ESC-08, LEI-01, LEI-08, RIT-00, RIT-04. A "pressa" é a dificuldade aberta nº 3 da ementa e RIT-00 não foi tocada desde a aula 1.
+Semana 1: 0 de 3 centrais fechados depois de 6 aulas.</td>
+<td><code>scripts/progresso.py:208-221</code></td><td>Na aula: uma rodada de LEI-01 e uma de RIT-00. No código: separar "acima da fronteira" das revisões.</td></tr>
+<tr><td>I5</td><td><b>O histórico mistura a régua antiga da aula 1 com a atual.</b></td>
+<td>Sol MD: "melhor: 13/12, desvio 24,2 ms". Pela régua de hoje são 102,5 ms, reprovada. São 106 divergências, todas de 13/12, e 4 vereditos mudariam.</td>
+<td><code>scripts/memoria.py</code>, <code>consultas.py</code></td><td>Gravar a versão do avaliador e deixar as medidas antigas fora de "melhor" e "tendência".</td></tr>
+<tr><td>I6</td><td>Os resumos já gravados das aulas 2, 4, 5 e 6 têm a comparação errada ou o texto cortado.</td>
+<td><code>historico/resumos/</code> 17/12, 20/12, 21/12, 22/12</td><td><code>historico/resumos/</code></td>
+<td>Com o seu ok: <code>./piano resumo-aula --data AAAA-MM-DD --salvar</code> para cada uma. É registro de aula, por isso não mexi.</td></tr>
+<tr><td>I7</td><td>Quatro itens de repertório sem critério numérico.</td><td>REP-01 entra na semana 4 e REP-04 na semana 5; também REP-03 e REP-06.</td>
+<td><code>exercicios/habilidades.json</code></td><td>Preencher antes da semana 4 (REP-04 já tem os números no texto: ≥ 97%, ≤ 60 ms, ♩ 90).</td></tr>
+</table>
+
+<h2 class="g">4. 🟢 Melhoria (só reportado)</h2>
+<table><tr><th>#</th><th>Achado</th><th>Onde</th><th>Sugestão</th></tr>
+<tr><td>M1</td><td>Documentação: falta <code>professor</code> na lista de comandos do Windows; o mapa da pasta não tem <code>verificar.sh</code> nem <code>web/</code>; a ementa ainda diz "só vale depois que o aluno aprovar" (aprovada em 13/12); critérios em texto não citam todos os números.</td><td><code>CLAUDE.md:62</code>, <code>ementa.md:3</code>, <code>catalogo-habilidades.md</code></td><td>Atualizar.</td></tr>
+<tr><td>M2</td><td>10 prompts já executados parecem tarefas abertas.</td><td><code>prompts/</code></td><td>Cabeçalho "✅ executado (commit)" ou pasta <code>feitos/</code>.</td></tr>
+<tr><td>M3</td><td>O log do pós-aula diz "0 divergência(s)" em toda aula: conta só as novas. O total é 106.</td><td><code>scripts/pos_aula.py:49</code></td><td>"0 novas (106 antigas)".</td></tr>
+<tr><td>M4</td><td><code>perfil-erros</code> aponta "erra Sol4, Ré4, Mi4, Fá4", que são só as notas mais tocadas (Sol4: 30 erros em 258 = 12%). A pior taxa é Fá♯5, 16%.</td><td><code>scripts/consultas.py:478</code></td><td>Ordenar por taxa, com mínimo de vezes tocada.</td></tr>
+<tr><td>M5</td><td><code>comparar</code> não mostra "% no tempo" nem "% de duração", que são os critérios que aprovam.</td><td><code>scripts/comparar.py</code> (<code>AVALIADO</code>)</td><td>Acrescentar as duas linhas.</td></tr>
+<tr><td>M6</td><td>"Material já visto" só reconhece o trecho exato: c.1–4 já tocado não acusa c.1–8. Nos 14 trechos usados não houve sobreposição.</td><td><code>scripts/web.py:1149</code></td><td>Comparar por sobreposição de compassos.</td></tr>
+<tr><td>M7</td><td><code>progresso.py</code>: o comentário diz que dominado volta para a caixa 2; o código volta para a 1 (certo pelo processo). <code>progresso.json</code>: aula 4 com 40 min (foram 38) e "preferências a definir na 1ª aula", já decididas.</td><td><code>scripts/progresso.py:12</code>, <code>progresso.json</code></td><td>Corrigir o texto e os dois dados pelo comando.</td></tr>
+<tr><td>M8</td><td>"aula aula 7 - …" (palavra repetida) ao abrir um exercício. Plano aberto na aula e abandonado depois de encerrá-la fica sem aula.</td><td><code>scripts/web.py:2268</code></td><td>Tirar a repetição; guardar a aula em que o plano começou.</td></tr>
+<tr><td>M9</td><td>Num acorde, uma nota trocada às vezes sai como "faltou + a mais" e não "errada". O veredito é o mesmo.</td><td><code>scripts/avaliador.py</code></td><td>Só se atrapalhar o feedback.</td></tr>
+<tr><td>M10</td><td>O ponto do staccato não é explicado na tela: há só uma linha pequena "articulação: MD staccato". Você perguntou na aula 5: "tem uma marcação extra em cima das notas, o que significa?".</td><td><code>scripts/web.py</code> (<code>explicacao</code>), <code>web/app.js</code> (legenda)</td><td>Pôr "staccato" no título e na legenda: "ponto na nota = curta, solte logo".</td></tr>
+</table>
+
+<h2 class="b">5. 💡 Perspectivas (só proposta)</h2>
+<p>Conferidas as ideias já recusadas: som do piano pelo PC não volta.</p>
+<table><tr><th>#</th><th>Problema (evidência)</th><th>Proposta</th><th>Valor</th><th>Esforço</th><th>Riscos</th><th>Próximo passo</th></tr>
+<tr><th colspan="7">Aula e aluno</th></tr>
+<tr><td>P1</td><td>A próxima aula prevê RIT-03 com "clique só na contagem", RIT-00 está parada desde 13/12 e a pressa é dificuldade aberta. A página não tem esse modo.</td><td>Etapa com clique só na contagem (ou que some depois de N compassos).</td><td>alto</td><td>M</td><td>A régua continua sendo o clique, em silêncio.</td><td><b>Top 1</b></td></tr>
+<tr><td>P2</td><td>Na pauta dupla (aulas 3 a 6) os erros se concentram: Sol2 25%, Mi3, Fá3 e Fá2 17%, Fá5 e Sol5 14%. Dó3, Dó4, Ré4, Sol4 e Dó5: 0%. O sorteio trata todas iguais.</td><td>"Só notas" que sorteia mais as notas fracas. O terminal já tem <code>--foco</code>.</td><td>alto</td><td>P</td><td>Só no ensino: teste a frio e D2 continuam com sorteio neutro.</td><td><b>Top 3</b></td></tr>
+<tr><td>P3</td><td>Segurar a nota longa demais e perder a seguinte: 3 das 6 aulas (<code>perfil-erros</code>). Mínimas curtas também voltam.</td><td>Barra que enche enquanto você segura a nota, só no ensino.</td><td>médio</td><td>M</td><td>Você pediu a tela parada durante a rodada (19/12): só se quiser.</td><td>Conversar</td></tr>
+<tr><th colspan="7">Professor</th></tr>
+<tr><td>P4</td><td>Registro feito à mão, sem degrau. Causa I3 e erros nas aulas 1 e 2.</td><td>Registrar a partir da sessão gravada, com degrau e conduta.</td><td>alto</td><td>M</td><td>O professor confirma antes de gravar.</td><td><b>Top 2</b></td></tr>
+<tr><td>P5</td><td>Aula 6: lembrete dizia que a escala começa no Sol2; era Sol3, copiado do plano anterior.</td><td><code>planos --validar</code> avisa quando o lembrete cita nota que não está no exercício, ou critério mais frouxo que o da habilidade.</td><td>médio</td><td>P</td><td>Aviso, não erro.</td><td>Prompt curto</td></tr>
+<tr><td>P6</td><td>I4: revisões esquecidas por 8 dias.</td><td><code>aula preparar</code>: testes a frio devidos, revisões da fronteira e dificuldades abertas numa lista só.</td><td>médio</td><td>M</td><td>Não decide avanço.</td><td>Junto com P4</td></tr>
+<tr><td>P7</td><td>Estimativa dos planos: boa na mediana (0,96× em 36 planos), ruim nas peças (Lightly Row 1,5 a 2,9×) e no staccato (1,7×).</td><td>Fator de tempo por tipo de exercício.</td><td>baixo</td><td>P</td><td>Poucas medidas por tipo.</td><td>Depois</td></tr>
+<tr><th colspan="7">Manutenção</th></tr>
+<tr><td>P8</td><td>I2 e I5: consultas que crescem a cada aula e régua antiga misturada.</td><td>Índice das gravações na memória da página, com a versão do avaliador.</td><td>médio</td><td>M</td><td>Muda o formato da gravação (só acrescenta um campo).</td><td>Prompt</td></tr>
+</table>
+<h3>Top 3 — mini-briefs</h3>
+<div class="brief"><p><b>1. Clique só na contagem, na página (P1).</b> Objetivo: treinar o pulso sem apoio, sem ir ao terminal. Onde: <code>scripts/web.py</code> (<code>_rodada_tempo</code> passa
+<code>so_contagem</code>, que <code>capturar_exercicio</code> já aceita), <code>scripts/planos.py</code> (campo na etapa), <code>web/app.js</code> (selo "o clique para depois da contagem").
+Não pode quebrar: medida contra a grade do clique e latência calibrada. Pronto quando: uma etapa <code>"so_contagem": true</code> mede igual a <code>./piano treino RIT-00</code>, com teste.</p></div>
+<div class="brief"><p><b>2. Registro pela sessão, com degrau (P4 + I3).</b> Objetivo: progresso sem transcrição à mão e "dominado" igual ao processo. Onde: <code>scripts/progresso.py</code>
+(<code>registrar --sessao</code>, campo <code>degrau</code>, regra de dominado). Não pode quebrar: registros antigos (sem degrau continuam valendo), a frio com conduta violada não conta.
+Pronto quando: rodar nas sessões da aula 6 propõe os mesmos registros que estão lá. <b>Você decide:</b> um "parcial" no D2 deve ou não rebaixar o D1 aprovado?</p></div>
+<div class="brief"><p><b>3. "Só notas" com peso nas notas fracas (P2).</b> Objetivo: gastar o tempo de leitura onde há erro. Onde: gerador de notas em <code>scripts/exercicios.py</code> e parâmetro na etapa;
+as taxas saem da memória. Não pode quebrar: sorteio neutro em primeira vista, a frio e nos testes de degrau. Pronto quando: em 300 sorteios as notas com erro ≥ 14% saem pelo menos 2× mais, com teste.</p></div>
+
+<h2>6. Não verificado</h2>
+<ul>
+<li>Piano de verdade: não havia aula. Tudo rodou com o piano simulado, inclusive no Python do Windows.</li>
+<li>Partitura e resultado desenhados num navegador de verdade: tentei foto com o Edge sem tela, mas ela saía antes de a partitura aparecer. O desenho está coberto só pelos testes do node (33/33).</li>
+<li>I1 e M10 (texto na tela): achados pela leitura do código e do que o servidor manda, não vistos na tela.</li>
+<li>Demora do Espaço dentro de uma aula real: medi a procura isolada; as gravações não guardam a hora da tecla.</li>
+<li>Porta ocupada durante a aula 6: o registro não diz qual porta foi usada.</li>
+</ul>
+
+<h2>7. Como foi feito</h2>
+<ul>
+<li><code>./verificar.sh</code> antes e depois de cada correção; cada teste novo falha no código antigo e passa no novo.</li>
+<li>Tudo o que grava rodou numa cópia fora do projeto: gerados, memória, página simulada no Windows (abrir com a 8765 ocupada, exercício, encerrar a aula, pós-aula, sair).</li>
+<li>No projeto só mudaram os arquivos dos commits, este relatório e a <code>memoria.db</code>, refeita pelo comando dela. Gravações, históricos, planos, resumos e progresso intocados.</li>
+<li>Avaliador: 860 exercícios × 11 situações, com semente fixa. Os 33 "Só notas" ficaram de fora porque são julgados por outra função.</li>
+<li>Vereditos com e sem os 18 ms: 35 rodadas da aula 1 reavaliadas em memória, sem gravar.</li>
+</ul>
+</body></html>
