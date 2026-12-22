@@ -1,0 +1,310 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T13:47:16",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": "RIT-03",
+ "nivel": 1,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Leitura à primeira vista — nível 1 — 4/4 — ♩=72",
+  "compasso": "4/4",
+  "bpm": 72.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 3.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 3.0,
+    "d": 1.0,
+    "p": 69,
+    "nome": "A4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 4.0,
+    "d": 3.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": 69,
+    "nome": "A4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 2,
+    "tempo": 4.0
+   },
+   {
+    "b": 8.0,
+    "d": 3.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "b": 11.0,
+    "d": 1.0,
+    "p": 69,
+    "nome": "A4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 3,
+    "tempo": 4.0
+   },
+   {
+    "b": 12.0,
+    "d": 4.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "comp": 4,
+    "tempo": 1.0
+   }
+  ],
+  "dinamicas": [],
+  "avisos": [],
+  "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w",
+  "nivel": 1,
+  "armadura": "C",
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 100
+  },
+  "anacruse": 0.0,
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 16.0,
+  "habilidade": "RIT-03",
+  "explicacao": "Mínima pontuada (3 tempos) e semínima (1 tempo), em duas teclas. Assim você não precisa soltar o Lá cedo: o Sol é outra tecla.",
+  "instrucoes": [
+   "Dedo 1 no Sol, dedo 2 no Lá.",
+   "Diga em voz alta: 1, 2, 3, quaaatro.",
+   "O Lá só sai quando o próximo Sol entra."
+  ],
+  "conduta": "ensino",
+  "lembretes": [
+   "O 4 dura até o próximo 1",
+   "Diga: 1 2 3 quaaatro"
+  ],
+  "_plano_etapa": [
+   "2026-12-22-semiminima-tempo-4",
+   0
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 478.2361314333393,
+  "spb": 0.8333333333333334,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Leitura à primeira vista — nível 1 — 4/4 — ♩=72",
+  "tipo": "leitura",
+  "habilidade": "RIT-03",
+  "notas": {
+   "esperadas": 7,
+   "corretas": 0,
+   "erradas": 0,
+   "faltando": 7,
+   "extras": 0,
+   "tocadas": 0,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 0.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 72.0,
+   "bpm_real": null,
+   "bpm_dif_pct": null,
+   "desvio_medio_ms": null,
+   "desvio_max_ms": null,
+   "regularidade_dp_ms": null,
+   "interno": null,
+   "metronomo": null,
+   "tendencia_vs_metronomo_ms": null,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "pulso_proprio"
+  },
+  "ritmo": {
+   "perfeito": 0,
+   "bom": 0,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 0.0
+  },
+  "dinamica": {},
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Sol4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Lá4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 2,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Sol4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 3,
+    "comp": 2,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Lá4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 4,
+    "comp": 3,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Sol4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 5,
+    "comp": 3,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Lá4",
+    "dedo": null,
+    "status": "faltou"
+   },
+   {
+    "i": 6,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Sol4",
+    "dedo": null,
+    "status": "faltou"
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Sol4 Lá4 Sol4 Lá4 Sol4 Lá4 Sol4"
+  },
+  "pontuacao": 0,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": null,
+    "alvo": 100,
+    "ok": true,
+    "desc": "duração: nada para medir (só staccato ou nenhuma nota certa)"
+   },
+   "erros_max": {
+    "valor": 7,
+    "alvo": 0,
+    "ok": false,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 7,
+    "alvo": 0,
+    "ok": false,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 0.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Faltaram 7 nota(s): Sol4 c.1 t.1 (MD), Lá4 c.1 t.4 (MD), Sol4 c.2 t.1 (MD), Lá4 c.2 t.4 (MD), Sol4 c.3 t.1 (MD)…"
+  ]
+ },
+ "aula": "aula 6 - 20261222"
+}

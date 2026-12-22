@@ -1,0 +1,919 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:05:11",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "escala",
+ "modo": "tecnica",
+ "origem": "web",
+ "habilidade": "ESC-02",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "escala",
+  "titulo": "Escala de Sol maior — mão esquerda — 1 oitava — ♩=60 em colcheias",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "b": 0.0,
+    "d": 0.5,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "dedo": 5,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "b": 0.5,
+    "d": 0.5,
+    "p": 57,
+    "nome": "A3",
+    "mao": "ME",
+    "dedo": 4,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 1.5
+   },
+   {
+    "b": 1.0,
+    "d": 0.5,
+    "p": 59,
+    "nome": "B3",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "b": 1.5,
+    "d": 0.5,
+    "p": 60,
+    "nome": "C4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 2.5
+   },
+   {
+    "b": 2.0,
+    "d": 0.5,
+    "p": 62,
+    "nome": "D4",
+    "mao": "ME",
+    "dedo": 1,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "b": 2.5,
+    "d": 0.5,
+    "p": 64,
+    "nome": "E4",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 3.5
+   },
+   {
+    "b": 3.0,
+    "d": 0.5,
+    "p": 66,
+    "nome": "F#4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "b": 3.5,
+    "d": 0.5,
+    "p": 67,
+    "nome": "G4",
+    "mao": "ME",
+    "dedo": 1,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 1,
+    "tempo": 4.5
+   },
+   {
+    "b": 4.0,
+    "d": 0.5,
+    "p": 66,
+    "nome": "F#4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "b": 4.5,
+    "d": 0.5,
+    "p": 64,
+    "nome": "E4",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 1.5
+   },
+   {
+    "b": 5.0,
+    "d": 0.5,
+    "p": 62,
+    "nome": "D4",
+    "mao": "ME",
+    "dedo": 1,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "b": 5.5,
+    "d": 0.5,
+    "p": 60,
+    "nome": "C4",
+    "mao": "ME",
+    "dedo": 2,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 2.5
+   },
+   {
+    "b": 6.0,
+    "d": 0.5,
+    "p": 59,
+    "nome": "B3",
+    "mao": "ME",
+    "dedo": 3,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 3.0
+   },
+   {
+    "b": 6.5,
+    "d": 0.5,
+    "p": 57,
+    "nome": "A3",
+    "mao": "ME",
+    "dedo": 4,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 3.5
+   },
+   {
+    "b": 7.0,
+    "d": 1.0,
+    "p": 55,
+    "nome": "G3",
+    "mao": "ME",
+    "dedo": 5,
+    "art": "st",
+    "din": null,
+    "acento": false,
+    "comp": 2,
+    "tempo": 4.0
+   }
+  ],
+  "dinamicas": [],
+  "texto": [
+   "  ME notas: Sol  Lá   Si   Dó   Ré   Mi   Fá#  Sol  Fá#  Mi   Ré   Dó   Si   Lá   Sol ",
+   "  ME dedos: 5    4    3    2    1    3    2    1    2    3    1    2    3    4    5   ",
+   "  articulação: ME staccato"
+  ],
+  "art_padrao": null,
+  "params": {
+   "tom": "G",
+   "modo": "maior",
+   "tipo": "escala",
+   "oitavas": 1,
+   "maos": "ME",
+   "figura": "e",
+   "direcao": "sobe-desce",
+   "movimento": "paralelo"
+  },
+  "criterios": {
+   "erros_max": 0,
+   "desvio_medio_max_ms": 40,
+   "desvio_max_ms": 100,
+   "hesitacoes_max": 0,
+   "bpm_tolerancia_pct": 6,
+   "vel_cv_max_pct": 20,
+   "staccato_min_pct": 80
+  },
+  "anacruse": 0.0,
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+  "criterios_tirados": [
+   "legato_min_pct"
+  ],
+  "habilidade": "ESC-02",
+  "conduta": "ensino",
+  "lembretes": [
+   "Fale: 1 e 2 e",
+   "Fá♯",
+   "Começa no Sol2"
+  ],
+  "_plano_etapa": [
+   "2026-12-22-sol-staccato",
+   2
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1548.6607732000411,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1548.69176,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1548.95185,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1549.23993,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1549.54698,
+   "tipo": "off",
+   "nota": 57,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1549.74295,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1550.048,
+   "tipo": "off",
+   "nota": 59,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1550.27807,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 1550.54507,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1550.76553,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1551.08164,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1551.32565,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1551.58227,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1551.78626,
+   "tipo": "on",
+   "nota": 66,
+   "vel": 63,
+   "canal": 0
+  },
+  {
+   "t": 1552.08534,
+   "tipo": "off",
+   "nota": 66,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1552.25336,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1552.52839,
+   "tipo": "off",
+   "nota": 67,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1552.71343,
+   "tipo": "on",
+   "nota": 66,
+   "vel": 57,
+   "canal": 0
+  },
+  {
+   "t": 1552.95945,
+   "tipo": "off",
+   "nota": 66,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1553.25152,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1553.45455,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1553.7136,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1554.00465,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1554.21667,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 1554.51075,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1554.68875,
+   "tipo": "on",
+   "nota": 59,
+   "vel": 59,
+   "canal": 0
+  },
+  {
+   "t": 1554.93376,
+   "tipo": "off",
+   "nota": 59,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1555.18282,
+   "tipo": "on",
+   "nota": 57,
+   "vel": 55,
+   "canal": 0
+  },
+  {
+   "t": 1555.43784,
+   "tipo": "off",
+   "nota": 57,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1555.6673,
+   "tipo": "on",
+   "nota": 55,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1556.22994,
+   "tipo": "off",
+   "nota": 55,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Escala de Sol maior — mão esquerda — 1 oitava — ♩=60 em colcheias",
+  "tipo": "escala",
+  "habilidade": "ESC-02",
+  "notas": {
+   "esperadas": 15,
+   "corretas": 15,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 15,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 60.6,
+   "bpm_dif_pct": 1.0,
+   "desvio_medio_ms": 57.3,
+   "desvio_max_ms": 146.9,
+   "regularidade_dp_ms": 36.4,
+   "interno": {
+    "n": 15,
+    "medio_abs": 28.3,
+    "max_abs": 86.9,
+    "dp": 36.4,
+    "media_com_sinal": 5.8,
+    "pct_ate_40ms": 80.0,
+    "pct_ate_80ms": 93.3,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 15,
+    "medio_abs": 57.3,
+    "max_abs": 146.9,
+    "dp": 42.3,
+    "media_com_sinal": 55.7,
+    "pct_ate_40ms": 46.7,
+    "pct_ate_80ms": 73.3,
+    "pct_ate_120ms": 93.3
+   },
+   "tendencia_vs_metronomo_ms": 55.7,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": {
+    "bpm_inicio": 58.0,
+    "bpm_fim": 61.4,
+    "variacao_pct": 5.8
+   },
+   "referencia": "metronomo"
+  },
+  "dinamica": {
+   "vel_media": 58.7,
+   "vel_min": 55,
+   "vel_max": 63,
+   "vel_dp": 2.1,
+   "cv_pct": 3.7,
+   "vel_media_ME": 58.7,
+   "polegar_vs_outros": -0.8,
+   "checagens": []
+  },
+  "articulacao": {
+   "staccato": {
+    "n": 15,
+    "razao_media": 0.55,
+    "pct_ok": 80.0
+   },
+   "pedal_usado": false
+  },
+  "dedilhado": {
+   "passagens": [
+    {
+     "mao": "ME",
+     "nota": "Mi4",
+     "comp": 1,
+     "tempo": 3.5,
+     "direcao": "sobe",
+     "dedos": "1→3",
+     "atraso_ms": 65.1,
+     "salto_vel": 0,
+     "suspeita": true
+    },
+    {
+     "mao": "ME",
+     "nota": "Ré4",
+     "comp": 2,
+     "tempo": 2.0,
+     "direcao": "desce",
+     "dedos": "3→1",
+     "atraso_ms": -32.9,
+     "salto_vel": -3,
+     "suspeita": false
+    }
+   ],
+   "obs": "O MIDI não registra qual dedo foi usado; as passagens com atraso ou salto de volume indicam possível dedilhado errado ou passagem do polegar mal preparada."
+  },
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": 5,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 58,
+    "t": 1548.6918,
+    "desvio_ms": -72.1,
+    "vs_metronomo_ms": 13.0,
+    "dur_razao": 0.52,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.26
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 1.5,
+    "mao": "ME",
+    "esperada": "Lá3",
+    "dedo": 4,
+    "status": "ok",
+    "tocada": "Lá3",
+    "vel": 61,
+    "t": 1549.2399,
+    "desvio_ms": -18.9,
+    "vs_metronomo_ms": 61.2,
+    "dur_razao": 0.61,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.31
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "ME",
+    "esperada": "Si3",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Si3",
+    "vel": 58,
+    "t": 1549.743,
+    "desvio_ms": -10.9,
+    "vs_metronomo_ms": 64.2,
+    "dur_razao": 0.61,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.31
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 2.5,
+    "mao": "ME",
+    "esperada": "Dó4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 55,
+    "t": 1550.2781,
+    "desvio_ms": 29.3,
+    "vs_metronomo_ms": 99.3,
+    "dur_razao": 0.53,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.27
+   },
+   {
+    "i": 4,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "ME",
+    "esperada": "Ré4",
+    "dedo": 1,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 58,
+    "t": 1550.7655,
+    "desvio_ms": 21.8,
+    "vs_metronomo_ms": 86.8,
+    "dur_razao": 0.63,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.32
+   },
+   {
+    "i": 5,
+    "comp": 1,
+    "tempo": 3.5,
+    "mao": "ME",
+    "esperada": "Mi4",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 58,
+    "t": 1551.3256,
+    "desvio_ms": 86.9,
+    "vs_metronomo_ms": 146.9,
+    "dur_razao": 0.51,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.26
+   },
+   {
+    "i": 6,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "ME",
+    "esperada": "Fá#4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Fá#4",
+    "vel": 63,
+    "t": 1551.7863,
+    "desvio_ms": 52.6,
+    "vs_metronomo_ms": 107.5,
+    "dur_razao": 0.6,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.3
+   },
+   {
+    "i": 7,
+    "comp": 1,
+    "tempo": 4.5,
+    "mao": "ME",
+    "esperada": "Sol4",
+    "dedo": 1,
+    "status": "ok",
+    "tocada": "Sol4",
+    "vel": 58,
+    "t": 1552.2534,
+    "desvio_ms": 24.7,
+    "vs_metronomo_ms": 74.6,
+    "dur_razao": 0.55,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.28
+   },
+   {
+    "i": 8,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "ME",
+    "esperada": "Fá#4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Fá#4",
+    "vel": 57,
+    "t": 1552.7134,
+    "desvio_ms": -10.2,
+    "vs_metronomo_ms": 34.7,
+    "dur_razao": 0.49,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.25
+   },
+   {
+    "i": 9,
+    "comp": 2,
+    "tempo": 1.5,
+    "mao": "ME",
+    "esperada": "Mi4",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 61,
+    "t": 1553.2515,
+    "desvio_ms": 32.9,
+    "vs_metronomo_ms": 72.7,
+    "dur_razao": 0.41,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.2
+   },
+   {
+    "i": 10,
+    "comp": 2,
+    "tempo": 2.0,
+    "mao": "ME",
+    "esperada": "Ré4",
+    "dedo": 1,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 58,
+    "t": 1553.7136,
+    "desvio_ms": 0.0,
+    "vs_metronomo_ms": 34.8,
+    "dur_razao": 0.58,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.29
+   },
+   {
+    "i": 11,
+    "comp": 2,
+    "tempo": 2.5,
+    "mao": "ME",
+    "esperada": "Dó4",
+    "dedo": 2,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 60,
+    "t": 1554.2167,
+    "desvio_ms": 8.1,
+    "vs_metronomo_ms": 37.9,
+    "dur_razao": 0.59,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.29
+   },
+   {
+    "i": 12,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": "ME",
+    "esperada": "Si3",
+    "dedo": 3,
+    "status": "ok",
+    "tocada": "Si3",
+    "vel": 59,
+    "t": 1554.6888,
+    "desvio_ms": -14.8,
+    "vs_metronomo_ms": 10.0,
+    "dur_razao": 0.49,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.25
+   },
+   {
+    "i": 13,
+    "comp": 2,
+    "tempo": 3.5,
+    "mao": "ME",
+    "esperada": "Lá3",
+    "dedo": 4,
+    "status": "ok",
+    "tocada": "Lá3",
+    "vel": 55,
+    "t": 1555.1828,
+    "desvio_ms": -15.7,
+    "vs_metronomo_ms": 4.0,
+    "dur_razao": 0.51,
+    "pedal": false,
+    "valor_b": 0.5,
+    "dur_tocada_b": 0.26
+   },
+   {
+    "i": 14,
+    "comp": 2,
+    "tempo": 4.0,
+    "mao": "ME",
+    "esperada": "Sol3",
+    "dedo": 5,
+    "status": "ok",
+    "tocada": "Sol3",
+    "vel": 61,
+    "t": 1555.6673,
+    "desvio_ms": -26.2,
+    "vs_metronomo_ms": -11.5,
+    "dur_razao": 0.56,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.56
+   }
+  ],
+  "sequencia_esperada": {
+   "ME": "Sol3 Lá3 Si3 Dó4 Ré4 Mi4 Fá#4 Sol4 Fá#4 Mi4 Ré4 Dó4 Si3 Lá3 Sol3"
+  },
+  "pontuacao": 82,
+  "criterios": {
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "desvio_medio_max_ms": {
+    "valor": 57.3,
+    "alvo": 40,
+    "ok": false,
+    "desc": "desvio médio ≤ 40 ms"
+   },
+   "desvio_max_ms": {
+    "valor": 146.9,
+    "alvo": 100,
+    "ok": false,
+    "desc": "desvio máximo ≤ 100 ms"
+   },
+   "hesitacoes_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "hesitações ≤ 0"
+   },
+   "bpm_tolerancia_pct": {
+    "valor": 1.0,
+    "alvo": 6,
+    "ok": true,
+    "desc": "BPM real a ±6% do alvo"
+   },
+   "duracao_min_pct": {
+    "valor": null,
+    "alvo": 85,
+    "ok": true,
+    "desc": "duração: nada para medir (só staccato ou nenhuma nota certa)"
+   },
+   "vel_cv_max_pct": {
+    "valor": 3.7,
+    "alvo": 20,
+    "ok": true,
+    "desc": "irregularidade de volume (CV) ≤ 20%"
+   },
+   "staccato_min_pct": {
+    "valor": 80.0,
+    "alvo": 80,
+    "ok": true,
+    "desc": "staccato correto ≥ 80%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "Em média 55.7 ms atrasado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`).",
+   "Nota mais fora do pulso: Mi4 em c.1 t.3.5 (ME) (+86.9 ms).",
+   "Passagem 1→3 em Mi4 (ME, sobe): +65.1 ms. Prepare o polegar antes (ele já viaja por baixo enquanto os outros dedos tocam)."
+  ]
+ },
+ "aula": "aula 6 - 20261222"
+}

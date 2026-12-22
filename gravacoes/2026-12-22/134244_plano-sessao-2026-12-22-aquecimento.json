@@ -1,0 +1,133 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T13:42:44",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-aquecimento",
+ "titulo": "Aquecimento: Dó maior, mãos juntas",
+ "aula": "aula 6 - 20261222",
+ "habilidade": null,
+ "comentario": "Para soltar as mãos. Não conta para avanço. Só uma coisa importa: conte a contagem inteira e entre no 1.",
+ "aceite": [
+  "Dó maior, mãos juntas, colcheias (♩=56): 1 de 2 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T13:41:09",
+ "duracao_s": 41,
+ "estimado_s": 49,
+ "degrau": null,
+ "conduta": {
+  "tipo": "aquecimento",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Dó maior, mãos juntas, colcheias (♩=56)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom C --maos MJ --figura e --bpm 56"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "aquecimento",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/134219_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 24.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 56",
+      "conduta": "aquecimento",
+      "lembretes": [
+       "Ouça a contagem inteira, entre no 1",
+       "Fale: 1 e 2 e"
+      ]
+     },
+     "conduta": {
+      "tipo": "aquecimento",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/134244_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 19.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom C --maos MJ --figura e --bpm 56",
+      "conduta": "aquecimento",
+      "lembretes": [
+       "Ouça a contagem inteira, entre no 1",
+       "Fale: 1 e 2 e"
+      ]
+     },
+     "conduta": {
+      "tipo": "aquecimento",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 41,
+   "estimado_s": 49,
+   "estimado_modelo_s": 38
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 2,
+    "alvo": 2,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 2,
+  "pct_aprovadas": 100,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": 21.5,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

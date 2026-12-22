@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-22-final",
+  "titulo": "Lightly Row inteira + tom e semitom",
+  "comentario": "Último bloco. A peça inteira uma vez, sem parar. Depois 20 perguntas de tom e semitom, a revisão que venceu hoje.",
+  "etapas": [
+    {"titulo": "Lightly Row inteira, c.1–16, mãos juntas (♩=60)",
+     "exercicio": {"modo": "leitura", "bpm": 60, "fonte": {"musica": "iniciante-04-lightly-row", "voz": "melodia+baixo", "compassos": "1-16"}},
+     "rodadas": 1, "min_aprovadas": 1,
+     "comentario": "Uma passada, como se fosse para alguém ouvir. Errou, segue.",
+     "lembretes": ["Errou? Segue.", "ME segura os 4 tempos"]},
+    {"titulo": "Tom e semitom: 20 perguntas", "habilidade": "TEO-01",
+     "exercicio": {"modo": "teoria", "tipos": "passo", "n": 20}, "rodadas": 1, "min_aprovadas": 1,
+     "comentario": "Alvo: 90% certas de primeira e até 4 s por resposta. Leia 'tom' ou 'semitom' antes de olhar a nota.",
+     "lembretes": ["Semitom = vizinha", "Tom = pula uma", "Mi–Fá e Si–Dó são semitom"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

@@ -1,0 +1,63 @@
+{
+  "id": "2026-12-22-lightly-row-9-16",
+  "titulo": "Lightly Row c.9–16, mãos juntas",
+  "comentario": "Ontem: c.1–8 a 60, 32/32 duas vezes. Hoje a segunda metade. O novo é c.9–12; c.13–16 você já conhece.",
+  "etapas": [
+    {
+      "titulo": "Só o novo: c.9–12 (♩=55 → 60)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "9-12"
+        }
+      },
+      "andamento": {
+        "ini": 55,
+        "alvo": 60,
+        "passo": 5,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 50
+      },
+      "min_aprovadas": 1,
+      "max_rodadas": 5,
+      "lembretes": [
+        "ME: Sol3 nos c.9–10, Dó3 nos c.11–12",
+        "ME segura 4 tempos enquanto a MD repete"
+      ]
+    },
+    {
+      "titulo": "Frase c.9–16 (♩=55 → 60)",
+      "exercicio": {
+        "modo": "leitura",
+        "bpm": 60,
+        "fonte": {
+          "musica": "iniciante-04-lightly-row",
+          "voz": "melodia+baixo",
+          "compassos": "9-16"
+        }
+      },
+      "andamento": {
+        "ini": 55,
+        "alvo": 60,
+        "passo": 5,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 50
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 6,
+      "lembretes": [
+        "ME: Sol3 nos c.9, 10 e 14",
+        "c.15: Dó Mi Sol Sol",
+        "c.16: semibreve, 4 tempos"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

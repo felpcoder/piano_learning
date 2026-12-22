@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-22-semiminima-tempo-4",
+  "titulo": "A semínima do tempo 4",
+  "habilidade": "RIT-03",
+  "comentario": "O ritmo você lê certo. O que reprova é uma nota só: a semínima do tempo 4, solta antes da hora. Primeiro com duas teclas, depois com uma, depois a frase nova.",
+  "etapas": [
+    {"titulo": "Duas teclas: Sol (3 tempos) e Lá (1 tempo), ♩=72",
+     "exercicio": {"modo": "leitura", "bpm": 72, "compasso": "4/4", "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w"},
+     "criterios": {"erros_max": 0, "pct_bom_min": 85, "duracao_min_pct": 100},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 4,
+     "explicacao": "Mínima pontuada (3 tempos) e semínima (1 tempo), em duas teclas. Assim você não precisa soltar o Lá cedo: o Sol é outra tecla.",
+     "instrucoes": ["Dedo 1 no Sol, dedo 2 no Lá.", "Diga em voz alta: 1, 2, 3, quaaatro.", "O Lá só sai quando o próximo Sol entra."],
+     "lembretes": ["O 4 dura até o próximo 1", "Diga: 1 2 3 quaaatro"]},
+    {"titulo": "Uma tecla só: o mesmo ritmo, ♩=72",
+     "exercicio": {"modo": "leitura", "bpm": 72, "compasso": "4/4", "partitura": "G4/h. G4/q | G4/h. G4/q | G4/h. G4/q | G4/w"},
+     "criterios": {"erros_max": 0, "pct_bom_min": 85, "duracao_min_pct": 100},
+     "ate_aprovar": true, "min_aprovadas": 1, "max_rodadas": 4,
+     "explicacao": "O mesmo ritmo, agora repetindo a tecla. O dedo tem de sair para tocar de novo, mas só no último instante.",
+     "instrucoes": ["Diga: 1, 2, 3, quaaatro.", "Solte no fim do 'quatro', quase em cima do 1."],
+     "lembretes": ["Solta no último instante", "Dedo no meio da tecla"]},
+    {"titulo": "Frases novas de 4 compassos (♩=72)", "degrau": "D2",
+     "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72, "compassos": 4}, "rodadas": 5, "min_aprovadas": 4,
+     "comentario": "Alvo: 4 de 5. Procure as semínimas do último tempo do compasso: são elas que você solta cedo.",
+     "lembretes": ["O último tempo dura até o próximo 1", "Dedo no meio da tecla"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

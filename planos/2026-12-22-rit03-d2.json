@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-22-rit03-d2",
+  "titulo": "Mínima pontuada em frases de 4 compassos (D2)",
+  "habilidade": "RIT-03",
+  "comentario": "Ontem: 2 de 5. O que derrubou foi semínima solta pela metade e nota longa que engoliu a seguinte. Primeiro 2 compassos devagar, só cuidando de quando soltar. Depois a frase de 4.",
+  "etapas": [
+    {
+      "titulo": "Só a duração: 2 compassos (♩=60)",
+      "exercicio": {
+        "modo": "ritmo",
+        "nivel": 3,
+        "bpm": 60,
+        "compassos": 2
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "lembretes": [
+        "Toca no clique, solta no clique seguinte",
+        "Mínima pontuada: 1-2-3, solta no próximo"
+      ]
+    },
+    {
+      "titulo": "Mínima pontuada, 4 compassos (♩=72)",
+      "degrau": "D2",
+      "exercicio": {
+        "modo": "ritmo",
+        "nivel": 3,
+        "bpm": 72,
+        "compassos": 4
+      },
+      "rodadas": 5,
+      "min_aprovadas": 4,
+      "comentario": "Alvo: 4 de 5. Antes do Espaço, veja o compasso (2, 3 ou 4 cliques) e ache as notas longas.",
+      "lembretes": [
+        "Veja o compasso: 2, 3 ou 4 cliques",
+        "Solta no clique seguinte"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

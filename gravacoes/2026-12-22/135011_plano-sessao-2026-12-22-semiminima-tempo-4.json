@@ -1,0 +1,429 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T13:50:11",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-semiminima-tempo-4",
+ "titulo": "A semínima do tempo 4",
+ "aula": "aula 6 - 20261222",
+ "habilidade": "RIT-03",
+ "comentario": "O ritmo você lê certo. O que reprova é uma nota só: a semínima do tempo 4, solta antes da hora. Primeiro com duas teclas, depois com uma, depois a frase nova.",
+ "aceite": [
+  "Duas teclas: Sol (3 tempos) e Lá (1 tempo), ♩=72: 1 aprovadas (até 4 rodadas)",
+  "Uma tecla só: o mesmo ritmo, ♩=72: 1 aprovadas (até 4 rodadas)",
+  "Frases novas de 4 compassos (♩=72): 4 de 5 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T13:46:41",
+ "duracao_s": 184,
+ "estimado_s": 282,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Duas teclas: Sol (3 tempos) e Lá (1 tempo), ♩=72",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 72,
+    "compasso": "4/4",
+    "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w"
+   },
+   "veredito": {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-03",
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134716_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 0,
+     "notas_total": 7,
+     "erros": 7,
+     "pct_bom": 0.0,
+     "duracao_pct": null,
+     "desvio_medio_ms": null,
+     "params": {
+      "modo": "leitura",
+      "bpm": 72,
+      "compasso": "4/4",
+      "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w",
+      "explicacao": "Mínima pontuada (3 tempos) e semínima (1 tempo), em duas teclas. Assim você não precisa soltar o Lá cedo: o Sol é outra tecla.",
+      "instrucoes": [
+       "Dedo 1 no Sol, dedo 2 no Lá.",
+       "Diga em voz alta: 1, 2, 3, quaaatro.",
+       "O Lá só sai quando o próximo Sol entra."
+      ],
+      "conduta": "ensino",
+      "lembretes": [
+       "O 4 dura até o próximo 1",
+       "Diga: 1 2 3 quaaatro"
+      ],
+      "habilidade": "RIT-03",
+      "criterios": {
+       "erros_max": 0,
+       "pct_bom_min": 85,
+       "duracao_min_pct": 100
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134738_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 29.3,
+     "params": {
+      "modo": "leitura",
+      "bpm": 72,
+      "compasso": "4/4",
+      "partitura": "G4/h. A4/q | G4/h. A4/q | G4/h. A4/q | G4/w",
+      "explicacao": "Mínima pontuada (3 tempos) e semínima (1 tempo), em duas teclas. Assim você não precisa soltar o Lá cedo: o Sol é outra tecla.",
+      "instrucoes": [
+       "Dedo 1 no Sol, dedo 2 no Lá.",
+       "Diga em voz alta: 1, 2, 3, quaaatro.",
+       "O Lá só sai quando o próximo Sol entra."
+      ],
+      "conduta": "ensino",
+      "lembretes": [
+       "O 4 dura até o próximo 1",
+       "Diga: 1 2 3 quaaatro"
+      ],
+      "habilidade": "RIT-03",
+      "criterios": {
+       "erros_max": 0,
+       "pct_bom_min": 85,
+       "duracao_min_pct": 100
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 31,
+   "estimado_s": 48,
+   "estimado_modelo_s": 38
+  },
+  {
+   "titulo": "Uma tecla só: o mesmo ritmo, ♩=72",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 72,
+    "compasso": "4/4",
+    "partitura": "G4/h. G4/q | G4/h. G4/q | G4/h. G4/q | G4/w"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-03",
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "G4/h. G4/q | G4/h. G4/q | G4/h. G4/q | G4/w",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134805_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 14.0,
+     "params": {
+      "modo": "leitura",
+      "bpm": 72,
+      "compasso": "4/4",
+      "partitura": "G4/h. G4/q | G4/h. G4/q | G4/h. G4/q | G4/w",
+      "explicacao": "O mesmo ritmo, agora repetindo a tecla. O dedo tem de sair para tocar de novo, mas só no último instante.",
+      "instrucoes": [
+       "Diga: 1, 2, 3, quaaatro.",
+       "Solte no fim do 'quatro', quase em cima do 1."
+      ],
+      "conduta": "ensino",
+      "lembretes": [
+       "Solta no último instante",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03",
+      "criterios": {
+       "erros_max": 0,
+       "pct_bom_min": 85,
+       "duracao_min_pct": 100
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 27,
+   "estimado_s": 48,
+   "estimado_modelo_s": 38
+  },
+  {
+   "titulo": "Frases novas de 4 compassos (♩=72)",
+   "exercicio": {
+    "modo": "ritmo",
+    "nivel": 3,
+    "bpm": 72,
+    "compassos": 4
+   },
+   "veredito": {
+    "feitas": 5,
+    "aprovadas": 4,
+    "alvo": 5,
+    "min_aprovadas": 4,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "RIT-03",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "x/h. x/q | x/h. x/q | x/h x/q r/q | x/h. r/q",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134834_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 85.7,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 33.8,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "compassos": 4,
+      "conduta": "ensino",
+      "lembretes": [
+       "O último tempo dura até o próximo 1",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "r/h r/q x/q | x/w | x/h r/q x/q | x/h. r/q",
+     "compasso": "4/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134901_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 5,
+     "notas_total": 5,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 31.4,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "compassos": 4,
+      "conduta": "ensino",
+      "lembretes": [
+       "O último tempo dura até o próximo 1",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "r/q x/q | x/q r/q | x/h | x/h",
+     "compasso": "2/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134919_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 30.1,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "compassos": 4,
+      "conduta": "ensino",
+      "lembretes": [
+       "O último tempo dura até o próximo 1",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "r/q x/q r/q | x/q x/q r/q | x/q x/q x/q | x/h.",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/134938_ritmo-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 46.6,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "compassos": 4,
+      "conduta": "ensino",
+      "lembretes": [
+       "O último tempo dura até o próximo 1",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "x/q x/q x/q | x/h. | x/h. | x/h.",
+     "compasso": "3/4",
+     "bpm": 72.0,
+     "arquivo": "gravacoes/2026-12-22/135011_ritmo-web.json",
+     "aprovado": false,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 0,
+     "pct_bom": 83.3,
+     "duracao_pct": 83.3,
+     "desvio_medio_ms": 59.9,
+     "params": {
+      "modo": "ritmo",
+      "nivel": 3,
+      "bpm": 72,
+      "compassos": 4,
+      "conduta": "ensino",
+      "lembretes": [
+       "O último tempo dura até o próximo 1",
+       "Dedo no meio da tecla"
+      ],
+      "habilidade": "RIT-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 127,
+   "estimado_s": 186,
+   "estimado_modelo_s": 146
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 3,
+  "etapas": [
+   {
+    "feitas": 2,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 5,
+    "aprovadas": 4,
+    "alvo": 5,
+    "min_aprovadas": 4,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 8,
+  "aprovadas": 6,
+  "pct_aprovadas": 75,
+  "pct_notas_certas": 86.0,
+  "desvio_medio_ms": 35.0,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

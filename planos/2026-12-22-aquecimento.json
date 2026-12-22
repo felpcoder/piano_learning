@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-22-aquecimento",
+  "titulo": "Aquecimento: Dó maior, mãos juntas",
+  "comentario": "Para soltar as mãos. Não conta para avanço. Só uma coisa importa: conte a contagem inteira e entre no 1.",
+  "etapas": [
+    {
+      "titulo": "Dó maior, mãos juntas, colcheias (♩=56)",
+      "conduta": "aquecimento",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom C --maos MJ --figura e --bpm 56"
+      },
+      "rodadas": 2,
+      "min_aprovadas": 1,
+      "lembretes": [
+        "Ouça a contagem inteira, entre no 1",
+        "Fale: 1 e 2 e"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

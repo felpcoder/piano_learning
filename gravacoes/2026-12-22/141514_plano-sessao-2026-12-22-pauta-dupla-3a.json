@@ -1,0 +1,113 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:15:14",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-pauta-dupla-3a",
+ "titulo": "Pauta dupla: a 3ª limpa seguida",
+ "aula": "aula 6 - 20261222",
+ "habilidade": "LEI-03",
+ "comentario": "Você fez 29/30 e 30/30. Mais uma limpa, depois de um intervalo, fecha o degrau.",
+ "aceite": [
+  "30 notas, Fá2 a Sol5, saltos até a oitava: 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T14:13:15",
+ "duracao_s": 41,
+ "estimado_s": 101,
+ "degrau": "D2",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "30 notas, Fá2 a Sol5, saltos até a oitava",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30,
+    "saltos": 7
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-03",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "E4/q F4/q E4/q C5/q | B4/q B4/q A4/q F4/q | F4/q E5/q G5/q F5/q | G5/q A4/q G5/q G4/q | A4/q E4/q D4/q A4/q | G4/q F4/q B3/q D4/q | C5/q B4/q B3/q C4/q | B3/q A3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-22/141514_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.38,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois",
+       "Linha ou espaço?"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 41,
+   "estimado_s": 101,
+   "estimado_modelo_s": 78
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 1,
+  "aprovadas": 1,
+  "pct_aprovadas": 100,
+  "pct_notas_certas": 100.0,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.38,
+  "aprovado": true
+ }
+}

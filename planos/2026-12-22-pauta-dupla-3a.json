@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-pauta-dupla-3a",
+  "titulo": "Pauta dupla: a 3ª limpa seguida",
+  "habilidade": "LEI-03",
+  "degrau": "D2",
+  "comentario": "Você fez 29/30 e 30/30. Mais uma limpa, depois de um intervalo, fecha o degrau.",
+  "etapas": [
+    {"titulo": "30 notas, Fá2 a Sol5, saltos até a oitava", "exercicio": {"modo": "notas", "de": "F2", "ate": "G5", "n": 30, "saltos": 7},
+     "rodadas": 1, "min_aprovadas": 1, "lembretes": ["Clave primeiro, nota depois", "Linha ou espaço?"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

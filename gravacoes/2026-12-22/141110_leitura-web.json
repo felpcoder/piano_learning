@@ -1,0 +1,472 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:11:10",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": "LEI-PV1",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Iniciante - 06 Jingle Bells (refrao) — c.7–8 — melodia (MD) — ♩=60",
+  "compasso": "4/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 0.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 1.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 2.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 3.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 3.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 4.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 2.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 6.0,
+    "d": 2.0,
+    "p": 67,
+    "nome": "G4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 3.0
+   }
+  ],
+  "avisos": [],
+  "armadura": "C",
+  "nivel": null,
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "fonte": {
+   "musica": "iniciante-06-jingle-bells-refrao",
+   "voz": "melodia",
+   "compassos": "7-8"
+  },
+  "bpm_original": 110.0,
+  "habilidade": "LEI-PV1",
+  "conduta": "primeira_vista",
+  "lembretes": [
+   "Olhe antes: compasso, notas longas, saltos",
+   "Errou? Segue."
+  ],
+  "_plano_etapa": [
+   "2026-12-22-primeira-vista",
+   1
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1907.3072021999978,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 4.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1907.37686,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1908.33006,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1908.336,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1909.33059,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1909.44721,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 39,
+   "canal": 0
+  },
+  {
+   "t": 1910.41233,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1910.44937,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 59,
+   "canal": 0
+  },
+  {
+   "t": 1911.2595,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1911.39851,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 44,
+   "canal": 0
+  },
+  {
+   "t": 1912.20758,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1912.42069,
+   "tipo": "on",
+   "nota": 67,
+   "vel": 57,
+   "canal": 0
+  },
+  {
+   "t": 1914.91512,
+   "tipo": "off",
+   "nota": 67,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Iniciante - 06 Jingle Bells (refrao) — c.7–8 — melodia (MD) — ♩=60",
+  "tipo": "leitura",
+  "habilidade": "LEI-PV1",
+  "notas": {
+   "esperadas": 6,
+   "corretas": 5,
+   "erradas": 0,
+   "faltando": 1,
+   "extras": 0,
+   "tocadas": 6,
+   "fora_do_lugar": 1,
+   "nao_parou": 0,
+   "precisao_pct": 83.3
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 69.2,
+   "bpm_dif_pct": 15.4,
+   "desvio_medio_ms": 76.4,
+   "desvio_max_ms": 124.2,
+   "regularidade_dp_ms": 214.0,
+   "interno": {
+    "n": 5,
+    "medio_abs": 211.6,
+    "max_abs": 340.4,
+    "dp": 214.0,
+    "media_com_sinal": 76.7,
+    "pct_ate_40ms": 0.0,
+    "pct_ate_80ms": 0.0,
+    "pct_ate_120ms": 0.0
+   },
+   "metronomo": {
+    "n": 5,
+    "medio_abs": 76.4,
+    "max_abs": 124.2,
+    "dp": 43.1,
+    "media_com_sinal": 76.4,
+    "pct_ate_40ms": 20.0,
+    "pct_ate_80ms": 60.0,
+    "pct_ate_120ms": 60.0
+   },
+   "tendencia_vs_metronomo_ms": 76.4,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 1,
+   "bom": 2,
+   "ok": 0,
+   "fora": 2,
+   "pct_bom": 50.0
+  },
+  "dinamica": {
+   "vel_media": 52.2,
+   "vel_min": 39,
+   "vel_max": 61,
+   "vel_dp": 8.9,
+   "cv_pct": 17.1,
+   "vel_media_MD": 52.2,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 5,
+   "ok": 4,
+   "curtas": 1,
+   "longas": 0,
+   "pct_ok": 80.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 61,
+    "t": 1907.3769,
+    "desvio_ms": -214.9,
+    "vs_metronomo_ms": 51.7,
+    "dur_razao": 0.95,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.95,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 58,
+    "t": 1908.336,
+    "desvio_ms": -122.3,
+    "vs_metronomo_ms": 10.8,
+    "dur_razao": 0.99,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.99,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 1,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 39,
+    "t": 1909.4472,
+    "desvio_ms": 122.3,
+    "vs_metronomo_ms": 122.0,
+    "dur_razao": 0.97,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.97,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 3,
+    "comp": 1,
+    "tempo": 4.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 59,
+    "t": 1910.4494,
+    "desvio_ms": 257.9,
+    "vs_metronomo_ms": 124.2,
+    "dur_razao": 0.81,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.81,
+    "duracao": "ok",
+    "classe": "fora"
+   },
+   {
+    "i": 4,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 44,
+    "t": 1911.3985,
+    "desvio_ms": 340.4,
+    "vs_metronomo_ms": 73.3,
+    "dur_razao": 0.4,
+    "pedal": false,
+    "valor_b": 2.0,
+    "dur_tocada_b": 0.81,
+    "duracao": "curta",
+    "classe": "bom"
+   },
+   {
+    "i": 5,
+    "comp": 2,
+    "tempo": 3.0,
+    "mao": "MD",
+    "esperada": "Sol4",
+    "dedo": null,
+    "status": "faltou",
+    "fora_do_lugar": {
+     "tocada": "Sol4",
+     "desloc_b": -0.9,
+     "ms": -905,
+     "t": 1912.4207
+    }
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Mi4 Ré4 Ré4 Mi4 Ré4 Sol4"
+  },
+  "pontuacao": 59,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": 80.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "erros_max": {
+    "valor": 1,
+    "alvo": 0,
+    "ok": false,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 1,
+    "alvo": 0,
+    "ok": false,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 50.0,
+    "alvo": 85,
+    "ok": false,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": false,
+  "observacoes": [
+   "1 nota(s) certa(s) FORA DO LUGAR (conta como erro): c.2 t.3 (MD) Sol4 entrou 0,9 tempo antes. Conte em voz alta e espere o tempo dela.",
+   "Andamento 69.2 BPM, 15.4% acima (correndo) do alvo 60.",
+   "Em média 76.4 ms atrasado em relação ao clique (se for sempre igual em tudo, rode `./piano calibrar`).",
+   "Nota mais fora do pulso: Ré4 em c.2 t.1 (MD) (+340.4 ms).",
+   "Duração: 80% das notas no valor certo; 1 curta(s) (soltou antes): c.2 t.1 (MD) Ré4 mínima (2 t) segurada 0.8 t. Conte o valor inteiro e solte no tempo seguinte."
+  ]
+ },
+ "aula": "aula 6 - 20261222"
+}

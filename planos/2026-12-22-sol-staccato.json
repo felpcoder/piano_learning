@@ -1,0 +1,111 @@
+{
+  "id": "2026-12-22-sol-staccato",
+  "titulo": "Sol maior em staccato (D2)",
+  "comentario": "Ontem saiu curto ou saiu no tempo, mas não os dois juntos. Hoje por partes: 5 notas no clique, 5 notas em colcheias, e só então a escala.",
+  "etapas": [
+    {
+      "titulo": "5 notas de Sol, ME, uma por clique (♩=60)",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tipo pentacorde --tom G --maos ME --figura q --bpm 60 --articulacao staccato"
+      },
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "vel_cv_max_pct": 20,
+        "staccato_min_pct": 80
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 3,
+      "comentario": "Toca no número, solta no 'e'. O dedo sai, a mão fica.",
+      "lembretes": [
+        "Toca no 1, solta no 'e'",
+        "Entre só no 1"
+      ]
+    },
+    {
+      "titulo": "5 notas de Sol, ME, colcheias (♩=56)",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato"
+      },
+      "criterios": {
+        "erros_max": 0,
+        "desvio_medio_max_ms": 40,
+        "hesitacoes_max": 0,
+        "bpm_tolerancia_pct": 6,
+        "vel_cv_max_pct": 20,
+        "staccato_min_pct": 80
+      },
+      "ate_aprovar": true,
+      "min_aprovadas": 1,
+      "max_rodadas": 4,
+      "lembretes": [
+        "Fale: 1 e 2 e",
+        "Curto, mas sem pressa para a próxima"
+      ]
+    },
+    {
+      "titulo": "Escala de Sol, mão esquerda (♩=52 → 60)",
+      "habilidade": "ESC-02",
+      "degrau": "D2",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato"
+      },
+      "criterios": {
+        "legato_min_pct": null,
+        "staccato_min_pct": 80
+      },
+      "andamento": {
+        "ini": 52,
+        "alvo": 60,
+        "passo": 4,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 48
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 7,
+      "lembretes": [
+        "Fale: 1 e 2 e",
+        "Fá♯",
+        "Começa no Sol2"
+      ]
+    },
+    {
+      "titulo": "Escala de Sol, mão direita (♩=52 → 60)",
+      "habilidade": "ESC-02",
+      "degrau": "D2",
+      "exercicio": {
+        "modo": "tecnica",
+        "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato"
+      },
+      "criterios": {
+        "legato_min_pct": null,
+        "staccato_min_pct": 80
+      },
+      "andamento": {
+        "ini": 52,
+        "alvo": 60,
+        "passo": 4,
+        "limpas": 1,
+        "falhas": 2,
+        "piso": 48
+      },
+      "min_aprovadas": 2,
+      "max_rodadas": 7,
+      "lembretes": [
+        "Fale: 1 e 2 e",
+        "Fá♯",
+        "Curto e no clique"
+      ]
+    }
+  ],
+  "aceite": {
+    "todas_etapas": true
+  }
+}

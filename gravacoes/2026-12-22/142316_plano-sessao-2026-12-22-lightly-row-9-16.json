@@ -1,0 +1,376 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:23:16",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-lightly-row-9-16",
+ "titulo": "Lightly Row c.9–16, mãos juntas",
+ "aula": "aula 6 - 20261222",
+ "habilidade": null,
+ "comentario": "Ontem: c.1–8 a 60, 32/32 duas vezes. Hoje a segunda metade. O novo é c.9–12; c.13–16 você já conhece.",
+ "aceite": [
+  "Só o novo: c.9–12 (♩=55 → 60): 1 aprovadas no ♩=60 (começa em ♩=55; 1 limpas seguidas → +5, 2 falhas → −5; até 5 rodadas)",
+  "Frase c.9–16 (♩=55 → 60): 2 aprovadas no ♩=60 (começa em ♩=55; 1 limpas seguidas → +5, 2 falhas → −5; até 6 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T14:15:28",
+ "duracao_s": 343,
+ "estimado_s": 191,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Só o novo: c.9–12 (♩=55 → 60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "9-12"
+    }
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 5,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      55.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-22/141758_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 13,
+     "notas_total": 18,
+     "erros": 6,
+     "pct_bom": 77.8,
+     "duracao_pct": 83.3,
+     "desvio_medio_ms": 62.8,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-12"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9–10, Dó3 nos c.11–12",
+       "ME segura 4 tempos enquanto a MD repete"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-22/141828_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 18,
+     "notas_total": 18,
+     "erros": 0,
+     "pct_bom": 94.4,
+     "duracao_pct": 88.9,
+     "desvio_medio_ms": 37.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-12"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9–10, Dó3 nos c.11–12",
+       "ME segura 4 tempos enquanto a MD repete"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141901_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 18,
+     "notas_total": 18,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 94.4,
+     "desvio_medio_ms": 33.3,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-12"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9–10, Dó3 nos c.11–12",
+       "ME segura 4 tempos enquanto a MD repete"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 87,
+   "estimado_s": 82,
+   "estimado_modelo_s": 64
+  },
+  {
+   "titulo": "Frase c.9–16 (♩=55 → 60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "9-16"
+    }
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 6,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 55.0,
+     "arquivo": "gravacoes/2026-12-22/142136_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 33,
+     "notas_total": 33,
+     "erros": 0,
+     "pct_bom": 97.0,
+     "duracao_pct": 97.0,
+     "desvio_medio_ms": 26.2,
+     "params": {
+      "modo": "leitura",
+      "bpm": 55.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-16"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9, 10 e 14",
+       "c.15: Dó Mi Sol Sol",
+       "c.16: semibreve, 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/142223_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 33,
+     "notas_total": 33,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 22.5,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-16"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9, 10 e 14",
+       "c.15: Dó Mi Sol Sol",
+       "c.16: semibreve, 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/142316_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 33,
+     "notas_total": 33,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 23.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60.0,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "9-16"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "ME: Sol3 nos c.9, 10 e 14",
+       "c.15: Dó Mi Sol Sol",
+       "c.16: semibreve, 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 256,
+   "estimado_s": 109,
+   "estimado_modelo_s": 86
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 1,
+    "alvo": 5,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 1,
+     "falhas_seguidas": 0,
+     "trilha": [
+      55.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 6,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 55.0,
+     "limpas_seguidas": 2,
+     "falhas_seguidas": 0,
+     "trilha": [
+      60.0,
+      60.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 2,
+     "bpm_max_aprovado": 60.0
+    }
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 5,
+  "pct_aprovadas": 83,
+  "pct_notas_certas": 96.7,
+  "desvio_medio_ms": 34.2,
+  "tempo_medio_s": null,
+  "aprovado": true
+ }
+}

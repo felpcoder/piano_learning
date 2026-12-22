@@ -1,0 +1,238 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T13:40:51",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-a-frio",
+ "titulo": "Testes a frio",
+ "aula": "aula 6 - 20261222",
+ "habilidade": null,
+ "comentario": "Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "aceite": [
+  "Pentacorde de Dó, mão direita (♩=60): 1 de 1 rodadas aprovadas",
+  "Pentacorde de Sol, mão esquerda (♩=60): 1 de 1 rodadas aprovadas",
+  "Sol maior, mão direita, colcheias (♩=60): 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T13:39:13",
+ "duracao_s": 77,
+ "estimado_s": 69,
+ "degrau": null,
+ "conduta": {
+  "tipo": "a_frio",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Pentacorde de Dó, mão direita (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/133949_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 5,
+     "notas_total": 9,
+     "erros": 4,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 16.1,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato",
+      "conduta": "a_frio",
+      "lembretes": [
+       "Conte 1 compasso inteiro, entre no 1",
+       "Fale: 1 e 2 e"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 15,
+   "estimado_s": 23,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Pentacorde de Sol, mão esquerda (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "TEC-01",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/134017_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 21.7,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato",
+      "conduta": "a_frio",
+      "lembretes": [
+       "Conte 1 compasso inteiro, entre no 1",
+       "Ligue uma nota na outra"
+      ],
+      "habilidade": "TEC-01"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 29,
+   "estimado_s": 23,
+   "estimado_modelo_s": 18
+  },
+  {
+   "titulo": "Sol maior, mão direita, colcheias (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MD --figura e --bpm 60"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D5",
+   "conduta": {
+    "tipo": "a_frio",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/134051_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 36.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60",
+      "conduta": "a_frio",
+      "lembretes": [
+       "Conte 1 compasso inteiro, entre no 1",
+       "Fá♯",
+       "Travou? Próxima nota no próximo clique"
+      ],
+      "habilidade": "ESC-02"
+     },
+     "conduta": {
+      "tipo": "a_frio",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 34,
+   "estimado_s": 23,
+   "estimado_modelo_s": 18
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 2,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Pentacorde de Dó, mão direita (♩=60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 2,
+  "pct_aprovadas": 67,
+  "pct_notas_certas": 87.9,
+  "desvio_medio_ms": 24.7,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T13:58:13",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-pauta-dupla",
+ "titulo": "Pauta dupla com saltos (D2)",
+ "aula": "aula 6 - 20261222",
+ "habilidade": "LEI-03",
+ "comentario": "Ontem: 28, 26, 30 e 27 em 30. Os erros foram no meio, quase sempre a nota vizinha. Alvo: 29/30 e até 2,0 s por nota, duas vezes.",
+ "aceite": [
+  "30 notas, Fá2 a Sol5, saltos até a oitava: 2 aprovadas (até 3 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T13:50:33",
+ "duracao_s": 404,
+ "estimado_s": 290,
+ "degrau": "D2",
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "30 notas, Fá2 a Sol5, saltos até a oitava",
+   "exercicio": {
+    "modo": "notas",
+    "de": "F2",
+    "ate": "G5",
+    "n": 30,
+    "saltos": 7
+   },
+   "veredito": {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 3,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-03",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": "D3/q E3/q D3/q C3/q | B2/q F2/q F3/q E3/q | D3/q F3/q E4/q D4/q | E4/q G4/q F4/q D4/q | G4/q B4/q C5/q B4/q | C5/q D4/q B3/q D4/q | D3/q E3/q A2/q A2/q | G2/q E3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-22/135240_notas-web.json",
+     "aprovado": false,
+     "notas_certas": 27,
+     "notas_total": 30,
+     "erros": 3,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 2.36,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois",
+       "Linha ou espaço? Confira antes de tocar"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "F3/q A3/q B3/q A3/q | F3/q F4/q C5/q A4/q | B4/q A4/q G4/q A4/q | B4/q G5/q E5/q E5/q | E5/q D5/q F5/q G5/q | A4/q B4/q B4/q C4/q | C3/q G3/q B2/q C3/q | G3/q A3/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-22/135623_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 29,
+     "notas_total": 30,
+     "erros": 1,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.76,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois",
+       "Linha ou espaço? Confira antes de tocar"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": "D3/q E3/q C3/q D3/q | A2/q F2/q G2/q A2/q | G2/q D3/q C3/q B2/q | D3/q E3/q E3/q F3/q | G3/q A3/q G3/q F4/q | A4/q C5/q B4/q C5/q | B4/q D5/q C5/q B4/q | D4/q E4/q",
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-22/135813_notas-web.json",
+     "aprovado": true,
+     "notas_certas": 30,
+     "notas_total": 30,
+     "erros": 0,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 1.58,
+     "params": {
+      "modo": "notas",
+      "de": "F2",
+      "ate": "G5",
+      "n": 30,
+      "saltos": 7,
+      "conduta": "ensino",
+      "lembretes": [
+       "Clave primeiro, nota depois",
+       "Linha ou espaço? Confira antes de tocar"
+      ],
+      "habilidade": "LEI-03"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 404,
+   "estimado_s": 290,
+   "estimado_modelo_s": 234
+  }
+ ],
+ "veredito": {
+  "aprovado": true,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 3,
+    "aprovadas": 2,
+    "alvo": 3,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": []
+ },
+ "resumo": {
+  "rodadas": 3,
+  "aprovadas": 2,
+  "pct_aprovadas": 67,
+  "pct_notas_certas": 95.6,
+  "desvio_medio_ms": null,
+  "tempo_medio_s": 1.9,
+  "aprovado": true
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:12:31",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "leitura",
+ "modo": "leitura",
+ "origem": "web",
+ "habilidade": "LEI-PV1",
+ "nivel": null,
+ "porta": "Digital Piano 0",
+ "exercicio": {
+  "tipo": "leitura",
+  "titulo": "Iniciante - 08 Brilha brilha estrelinha — c.5–8 — melodia (MD) — ♩=60",
+  "compasso": "2/4",
+  "bpm": 60.0,
+  "notas": [
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 0.0,
+    "d": 1.0,
+    "p": 65,
+    "nome": "F4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 1.0,
+    "d": 1.0,
+    "p": 65,
+    "nome": "F4",
+    "mao": "MD",
+    "comp": 1,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 2.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 3.0,
+    "d": 1.0,
+    "p": 64,
+    "nome": "E4",
+    "mao": "MD",
+    "comp": 2,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 4.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 1.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 5.0,
+    "d": 1.0,
+    "p": 62,
+    "nome": "D4",
+    "mao": "MD",
+    "comp": 3,
+    "tempo": 2.0
+   },
+   {
+    "dedo": null,
+    "art": null,
+    "acento": false,
+    "din": null,
+    "b": 6.0,
+    "d": 2.0,
+    "p": 60,
+    "nome": "C4",
+    "mao": "MD",
+    "comp": 4,
+    "tempo": 1.0
+   }
+  ],
+  "avisos": [],
+  "armadura": "C",
+  "nivel": null,
+  "criterios": {
+   "erros_max": 0,
+   "faltas_max": 0,
+   "extras_max": 0,
+   "pct_bom_min": 85,
+   "duracao_min_pct": 85
+  },
+  "anacruse": 0.0,
+  "dinamicas": [],
+  "texto": [],
+  "modo": "altura",
+  "duracao_b": 8.0,
+  "fonte": {
+   "musica": "iniciante-08-brilha-brilha-estrelinha",
+   "voz": "melodia",
+   "compassos": "5-8"
+  },
+  "bpm_original": 100.0,
+  "habilidade": "LEI-PV1",
+  "conduta": "primeira_vista",
+  "lembretes": [
+   "2/4: conta até 2",
+   "Errou? Segue."
+  ],
+  "_plano_etapa": [
+   "2026-12-22-primeira-vista",
+   4
+  ],
+  "_tocada": true
+ },
+ "grade": {
+  "t0": 1988.9896171000437,
+  "spb": 1.0,
+  "latencia_s": 0.018,
+  "contagem_b": 2.0,
+  "clique": "som",
+  "so_contagem": false
+ },
+ "eventos": [
+  {
+   "t": 1989.07184,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 60,
+   "canal": 0
+  },
+  {
+   "t": 1989.76897,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1990.007,
+   "tipo": "on",
+   "nota": 65,
+   "vel": 63,
+   "canal": 0
+  },
+  {
+   "t": 1990.77714,
+   "tipo": "off",
+   "nota": 65,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1990.98519,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1991.62126,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1991.95735,
+   "tipo": "on",
+   "nota": 64,
+   "vel": 62,
+   "canal": 0
+  },
+  {
+   "t": 1992.72947,
+   "tipo": "off",
+   "nota": 64,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1992.96351,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1993.60656,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1993.93665,
+   "tipo": "on",
+   "nota": 62,
+   "vel": 61,
+   "canal": 0
+  },
+  {
+   "t": 1994.66219,
+   "tipo": "off",
+   "nota": 62,
+   "vel": 0,
+   "canal": 0
+  },
+  {
+   "t": 1995.02882,
+   "tipo": "on",
+   "nota": 60,
+   "vel": 58,
+   "canal": 0
+  },
+  {
+   "t": 1996.80306,
+   "tipo": "off",
+   "nota": 60,
+   "vel": 0,
+   "canal": 0
+  }
+ ],
+ "avaliacao": {
+  "modo": "altura",
+  "titulo": "Iniciante - 08 Brilha brilha estrelinha — c.5–8 — melodia (MD) — ♩=60",
+  "tipo": "leitura",
+  "habilidade": "LEI-PV1",
+  "notas": {
+   "esperadas": 7,
+   "corretas": 7,
+   "erradas": 0,
+   "faltando": 0,
+   "extras": 0,
+   "tocadas": 7,
+   "fora_do_lugar": 0,
+   "nao_parou": 0,
+   "precisao_pct": 100.0
+  },
+  "fora_da_musica": {
+   "contagem": 0,
+   "depois_do_fim": 0,
+   "notas_depois": []
+  },
+  "tempo": {
+   "bpm_alvo": 60.0,
+   "bpm_real": 60.6,
+   "bpm_dif_pct": 1.1,
+   "desvio_medio_ms": 39.1,
+   "desvio_max_ms": 71.0,
+   "regularidade_dp_ms": 37.9,
+   "interno": {
+    "n": 7,
+    "medio_abs": 28.3,
+    "max_abs": 85.3,
+    "dp": 37.9,
+    "media_com_sinal": 18.1,
+    "pct_ate_40ms": 71.4,
+    "pct_ate_80ms": 85.7,
+    "pct_ate_120ms": 100.0
+   },
+   "metronomo": {
+    "n": 7,
+    "medio_abs": 39.1,
+    "max_abs": 71.0,
+    "dp": 43.2,
+    "media_com_sinal": -14.7,
+    "pct_ate_40ms": 42.9,
+    "pct_ate_80ms": 100.0,
+    "pct_ate_120ms": 100.0
+   },
+   "tendencia_vs_metronomo_ms": -14.7,
+   "hesitacoes": 0,
+   "hesitacoes_onde": [],
+   "insercoes": 0,
+   "insercoes_onde": [],
+   "deriva": null,
+   "referencia": "metronomo"
+  },
+  "ritmo": {
+   "perfeito": 3,
+   "bom": 4,
+   "ok": 0,
+   "fora": 0,
+   "pct_bom": 100.0
+  },
+  "dinamica": {
+   "vel_media": 60.4,
+   "vel_min": 58,
+   "vel_max": 63,
+   "vel_dp": 1.8,
+   "cv_pct": 2.9,
+   "vel_media_MD": 60.4,
+   "checagens": []
+  },
+  "articulacao": {
+   "pedal_usado": false
+  },
+  "duracao": {
+   "n": 7,
+   "ok": 7,
+   "curtas": 0,
+   "longas": 0,
+   "pct_ok": 100.0,
+   "com_pedal": 0,
+   "nao_medidas_pedal": 0
+  },
+  "dedilhado": {},
+  "extras": [],
+  "detalhe": [
+   {
+    "i": 0,
+    "comp": 1,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Fá4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 60,
+    "t": 1989.0718,
+    "desvio_ms": 65.8,
+    "vs_metronomo_ms": 64.2,
+    "dur_razao": 0.7,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.7,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 1,
+    "comp": 1,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Fá4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Fá4",
+    "vel": 63,
+    "t": 1990.007,
+    "desvio_ms": 11.4,
+    "vs_metronomo_ms": -0.6,
+    "dur_razao": 0.77,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.77,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 2,
+    "comp": 2,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 61,
+    "t": 1990.9852,
+    "desvio_ms": 0.0,
+    "vs_metronomo_ms": -22.4,
+    "dur_razao": 0.64,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.64,
+    "duracao": "ok",
+    "classe": "perfeito"
+   },
+   {
+    "i": 3,
+    "comp": 2,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Mi4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Mi4",
+    "vel": 62,
+    "t": 1991.9573,
+    "desvio_ms": -17.4,
+    "vs_metronomo_ms": -50.3,
+    "dur_razao": 0.77,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.77,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 4,
+    "comp": 3,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 58,
+    "t": 1992.9635,
+    "desvio_ms": -0.9,
+    "vs_metronomo_ms": -44.1,
+    "dur_razao": 0.64,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.64,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 5,
+    "comp": 3,
+    "tempo": 2.0,
+    "mao": "MD",
+    "esperada": "Ré4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Ré4",
+    "vel": 61,
+    "t": 1993.9367,
+    "desvio_ms": -17.3,
+    "vs_metronomo_ms": -71.0,
+    "dur_razao": 0.73,
+    "pedal": false,
+    "valor_b": 1.0,
+    "dur_tocada_b": 0.73,
+    "duracao": "ok",
+    "classe": "bom"
+   },
+   {
+    "i": 6,
+    "comp": 4,
+    "tempo": 1.0,
+    "mao": "MD",
+    "esperada": "Dó4",
+    "dedo": null,
+    "status": "ok",
+    "tocada": "Dó4",
+    "vel": 58,
+    "t": 1995.0288,
+    "desvio_ms": 85.3,
+    "vs_metronomo_ms": 21.2,
+    "dur_razao": 0.89,
+    "pedal": false,
+    "valor_b": 2.0,
+    "dur_tocada_b": 1.77,
+    "duracao": "ok",
+    "classe": "perfeito"
+   }
+  ],
+  "sequencia_esperada": {
+   "MD": "Fá4 Fá4 Mi4 Mi4 Ré4 Ré4 Dó4"
+  },
+  "pontuacao": 88,
+  "criterios": {
+   "duracao_min_pct": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "durações certas (segurou o valor da nota) ≥ 85%"
+   },
+   "erros_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "erros (erradas+faltando/fora do lugar+extras) ≤ 0"
+   },
+   "faltas_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas faltando ou fora do lugar ≤ 0"
+   },
+   "extras_max": {
+    "valor": 0,
+    "alvo": 0,
+    "ok": true,
+    "desc": "notas extras ≤ 0"
+   },
+   "pct_bom_min": {
+    "valor": 100.0,
+    "alvo": 85,
+    "ok": true,
+    "desc": "ataques no tempo (±80 ms; menos nas notas rápidas) ≥ 85%"
+   }
+  },
+  "aprovado": true,
+  "observacoes": []
+ },
+ "aula": "aula 6 - 20261222"
+}

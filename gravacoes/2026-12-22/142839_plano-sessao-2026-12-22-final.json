@@ -1,0 +1,186 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:28:39",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-final",
+ "titulo": "Lightly Row inteira + tom e semitom",
+ "aula": "aula 6 - 20261222",
+ "habilidade": null,
+ "comentario": "Último bloco. A peça inteira uma vez, sem parar. Depois 20 perguntas de tom e semitom, a revisão que venceu hoje.",
+ "aceite": [
+  "Lightly Row inteira, c.1–16, mãos juntas (♩=60): 1 de 1 rodadas aprovadas",
+  "Tom e semitom: 20 perguntas: 1 de 1 rodadas aprovadas",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T14:23:39",
+ "duracao_s": 165,
+ "estimado_s": 138,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "Lightly Row inteira, c.1–16, mãos juntas (♩=60)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-04-lightly-row",
+     "voz": "melodia+baixo",
+     "compassos": "1-16"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/142704_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 58,
+     "notas_total": 65,
+     "erros": 8,
+     "pct_bom": 93.8,
+     "duracao_pct": 96.9,
+     "desvio_medio_ms": 31.3,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-04-lightly-row",
+       "voz": "melodia+baixo",
+       "compassos": "1-16"
+      },
+      "conduta": "ensino",
+      "lembretes": [
+       "Errou? Segue.",
+       "ME segura os 4 tempos"
+      ]
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 70,
+   "estimado_s": 27,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Tom e semitom: 20 perguntas",
+   "exercicio": {
+    "modo": "teoria",
+    "tipos": "passo",
+    "n": 20
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "TEO-01",
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": null,
+     "arquivo": "gravacoes/2026-12-22/142839_teoria-web.json",
+     "aprovado": true,
+     "notas_certas": 18,
+     "notas_total": 20,
+     "erros": 2,
+     "pct_bom": null,
+     "desvio_medio_ms": null,
+     "tempo_medio_s": 3.69,
+     "acerto_pct": 90.0,
+     "params": {
+      "modo": "teoria",
+      "tipos": "passo",
+      "n": 20,
+      "conduta": "ensino",
+      "lembretes": [
+       "Semitom = vizinha",
+       "Tom = pula uma",
+       "Mi–Fá e Si–Dó são semitom"
+      ],
+      "habilidade": "TEO-01"
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 95,
+   "estimado_s": 111,
+   "estimado_modelo_s": 86
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: Lightly Row inteira, c.1–16, mãos juntas (♩=60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 2,
+  "aprovadas": 1,
+  "pct_aprovadas": 50,
+  "pct_notas_certas": 89.4,
+  "desvio_medio_ms": 31.3,
+  "tempo_medio_s": 3.69,
+  "aprovado": false
+ }
+}

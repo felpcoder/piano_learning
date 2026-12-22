@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-22-a-frio",
+  "titulo": "Testes a frio",
+  "comentario": "Uma tentativa em cada. Nada de tocar antes nem entre um e outro: mãos encostadas, sem apertar. Lá0 = Espaço. Na contagem: conte o compasso inteiro baixinho e entre só no 1.",
+  "etapas": [
+    {"titulo": "Pentacorde de Dó, mão direita (♩=60)", "habilidade": "TEC-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom C --maos MD --figura e --bpm 60 --articulacao legato"},
+     "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Conte 1 compasso inteiro, entre no 1", "Fale: 1 e 2 e"]},
+    {"titulo": "Pentacorde de Sol, mão esquerda (♩=60)", "habilidade": "TEC-01", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 60 --articulacao legato"},
+     "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Conte 1 compasso inteiro, entre no 1", "Ligue uma nota na outra"]},
+    {"titulo": "Sol maior, mão direita, colcheias (♩=60)", "habilidade": "ESC-02", "degrau": "D5", "conduta": "a_frio",
+     "exercicio": {"modo": "tecnica", "comando": "escala --tom G --maos MD --figura e --bpm 60"},
+     "rodadas": 1, "min_aprovadas": 1,
+     "lembretes": ["Conte 1 compasso inteiro, entre no 1", "Fá♯", "Travou? Próxima nota no próximo clique"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

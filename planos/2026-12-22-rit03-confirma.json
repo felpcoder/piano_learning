@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-rit03-confirma",
+  "titulo": "Confirmar o ritmo em 4 compassos",
+  "habilidade": "RIT-03",
+  "degrau": "D2",
+  "comentario": "Antes: 4 de 5, com a última reprovada. Duas certas agora fecham o degrau. Logo depois do staccato de propósito: aqui a nota volta a durar inteira.",
+  "etapas": [
+    {"titulo": "Frases novas de 4 compassos (♩=72)", "exercicio": {"modo": "ritmo", "nivel": 3, "bpm": 72, "compassos": 4},
+     "rodadas": 2, "min_aprovadas": 2, "lembretes": ["O último tempo dura até o próximo 1", "Toque junto do clique"]}
+  ],
+  "aceite": {"todas_etapas": true}
+}

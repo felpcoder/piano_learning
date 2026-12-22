@@ -1,0 +1,490 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:13:01",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-primeira-vista",
+ "titulo": "Primeira vista: 6 trechos novos (D2)",
+ "aula": "aula 6 - 20261222",
+ "habilidade": "LEI-PV1",
+ "comentario": "Trechos que você nunca tocou, agora com frase de 4 compassos, 2/4 e uma nota acima da posição. Uma tentativa em cada, sem tocar antes. Alvo: 5 de 6.",
+ "aceite": [
+  "London Bridge c.3–4: 1 de 1 rodadas aprovadas",
+  "Jingle Bells c.7–8: 1 de 1 rodadas aprovadas",
+  "London Bridge c.7–8: 1 de 1 rodadas aprovadas",
+  "Brilha, brilha c.1–4 (2/4): 1 de 1 rodadas aprovadas",
+  "Brilha, brilha c.5–8 (2/4): 1 de 1 rodadas aprovadas",
+  "When the Saints c.13–16: 1 de 1 rodadas aprovadas",
+  "Sessão: pelo menos 5 etapa(s) aprovada(s)"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T14:09:54",
+ "duracao_s": 156,
+ "estimado_s": 156,
+ "degrau": "D2",
+ "conduta": {
+  "tipo": "primeira_vista",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "London Bridge c.3–4",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-09-london-bridge",
+     "voz": "melodia",
+     "compassos": "3-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141042_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 6,
+     "notas_total": 6,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 51.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-09-london-bridge",
+       "voz": "melodia",
+       "compassos": "3-4"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: compasso, notas longas, saltos",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 17,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Jingle Bells c.7–8",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-06-jingle-bells-refrao",
+     "voz": "melodia",
+     "compassos": "7-8"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141110_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 5,
+     "notas_total": 6,
+     "erros": 1,
+     "pct_bom": 50.0,
+     "duracao_pct": 80.0,
+     "desvio_medio_ms": 76.4,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-06-jingle-bells-refrao",
+       "voz": "melodia",
+       "compassos": "7-8"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: compasso, notas longas, saltos",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 28,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "London Bridge c.7–8",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-09-london-bridge",
+     "voz": "melodia",
+     "compassos": "7-8"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141140_leitura-web.json",
+     "aprovado": false,
+     "notas_certas": 4,
+     "notas_total": 4,
+     "erros": 0,
+     "pct_bom": 75.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 37.0,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-09-london-bridge",
+       "voz": "melodia",
+       "compassos": "7-8"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Olhe antes: compasso, notas longas, saltos",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 30,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Brilha, brilha c.1–4 (2/4)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-08-brilha-brilha-estrelinha",
+     "voz": "melodia",
+     "compassos": "1-4"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "2/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141208_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 48.7,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-08-brilha-brilha-estrelinha",
+       "voz": "melodia",
+       "compassos": "1-4"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "2/4: conta até 2",
+       "Há uma nota acima do Sol4",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 28,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "Brilha, brilha c.5–8 (2/4)",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-08-brilha-brilha-estrelinha",
+     "voz": "melodia",
+     "compassos": "5-8"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "2/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141231_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 100.0,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 39.1,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-08-brilha-brilha-estrelinha",
+       "voz": "melodia",
+       "compassos": "5-8"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "2/4: conta até 2",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 23,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  },
+  {
+   "titulo": "When the Saints c.13–16",
+   "exercicio": {
+    "modo": "leitura",
+    "bpm": 60,
+    "fonte": {
+     "musica": "iniciante-07-when-the-saints-go-marching-in",
+     "voz": "melodia",
+     "compassos": "13-16"
+    }
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": "LEI-PV1",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "primeira_vista",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/141301_leitura-web.json",
+     "aprovado": true,
+     "notas_certas": 7,
+     "notas_total": 7,
+     "erros": 0,
+     "pct_bom": 85.7,
+     "duracao_pct": 100.0,
+     "desvio_medio_ms": 41.3,
+     "params": {
+      "modo": "leitura",
+      "bpm": 60,
+      "fonte": {
+       "musica": "iniciante-07-when-the-saints-go-marching-in",
+       "voz": "melodia",
+       "compassos": "13-16"
+      },
+      "conduta": "primeira_vista",
+      "lembretes": [
+       "Mínima 2, semibreve 4",
+       "Errou? Segue."
+      ],
+      "habilidade": "LEI-PV1"
+     },
+     "conduta": {
+      "tipo": "primeira_vista",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 30,
+   "estimado_s": 26,
+   "estimado_modelo_s": 21
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 4,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 0,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 1,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   }
+  ],
+  "motivos": [
+   "só 4 etapa(s) aprovada(s); mínimo 5"
+  ]
+ },
+ "resumo": {
+  "rodadas": 6,
+  "aprovadas": 4,
+  "pct_aprovadas": 67,
+  "pct_notas_certas": 97.3,
+  "desvio_medio_ms": 49.0,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}

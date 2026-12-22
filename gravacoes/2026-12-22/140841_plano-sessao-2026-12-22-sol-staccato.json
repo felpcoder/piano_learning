@@ -1,0 +1,912 @@
+{
+ "versao": 1,
+ "quando": "2026-12-22T14:08:41",
+ "comando": "web --aula --plano 2026-12-22-a-frio --comentario Aula 6. Ontem ficou aberto: a 1ª rodada de cada bloco entra adiantada, o staccato e o ritmo em 4 compassos. Hoje: 1) três testes a frio; 2) Sol maior em staccato; 3) ritmo; 4) pauta dupla; 5) primeira vista; 6) Lightly Row c.9–16. Prioridade do dia: ouvir a contagem inteira e entrar no 1.",
+ "tipo": "plano-sessao",
+ "origem": "web",
+ "plano": "2026-12-22-sol-staccato",
+ "titulo": "Sol maior em staccato (D2)",
+ "aula": "aula 6 - 20261222",
+ "habilidade": null,
+ "comentario": "Ontem saiu curto ou saiu no tempo, mas não os dois juntos. Hoje por partes: 5 notas no clique, 5 notas em colcheias, e só então a escala.",
+ "aceite": [
+  "5 notas de Sol, ME, uma por clique (♩=60): 1 aprovadas (até 3 rodadas)",
+  "5 notas de Sol, ME, colcheias (♩=56): 1 aprovadas (até 4 rodadas)",
+  "Escala de Sol, mão esquerda (♩=52 → 60): 2 aprovadas no ♩=60 (começa em ♩=52; 1 limpas seguidas → +4, 2 falhas → −4; até 7 rodadas)",
+  "Escala de Sol, mão direita (♩=52 → 60): 2 aprovadas no ♩=60 (começa em ♩=52; 1 limpas seguidas → +4, 2 falhas → −4; até 7 rodadas)",
+  "Sessão: todas as etapas aprovadas"
+ ],
+ "status": "concluida",
+ "inicio": "2026-12-22T13:58:35",
+ "duracao_s": 584,
+ "estimado_s": 338,
+ "degrau": null,
+ "conduta": {
+  "tipo": "ensino",
+  "respeitada": true,
+  "violacoes": []
+ },
+ "etapas": [
+  {
+   "titulo": "5 notas de Sol, ME, uma por clique (♩=60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom G --maos ME --figura q --bpm 60 --articulacao staccato"
+   },
+   "veredito": {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/135915_tecnica-web.json",
+     "aprovado": true,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 34.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura q --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Toca no 1, solta no 'e'",
+       "Entre só no 1"
+      ],
+      "criterios": {
+       "erros_max": 0,
+       "desvio_medio_max_ms": 40,
+       "hesitacoes_max": 0,
+       "bpm_tolerancia_pct": 6,
+       "vel_cv_max_pct": 20,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 18,
+   "estimado_s": 55,
+   "estimado_modelo_s": 44
+  },
+  {
+   "titulo": "5 notas de Sol, ME, colcheias (♩=56)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato"
+   },
+   "veredito": {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   "habilidade": null,
+   "degrau": null,
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/135954_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 3,
+     "notas_total": 9,
+     "erros": 6,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 131.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Curto, mas sem pressa para a próxima"
+      ],
+      "criterios": {
+       "erros_max": 0,
+       "desvio_medio_max_ms": 40,
+       "hesitacoes_max": 0,
+       "bpm_tolerancia_pct": 6,
+       "vel_cv_max_pct": 20,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140017_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 2,
+     "notas_total": 9,
+     "erros": 7,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 166.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Curto, mas sem pressa para a próxima"
+      ],
+      "criterios": {
+       "erros_max": 0,
+       "desvio_medio_max_ms": 40,
+       "hesitacoes_max": 0,
+       "bpm_tolerancia_pct": 6,
+       "vel_cv_max_pct": 20,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140041_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 7,
+     "notas_total": 9,
+     "erros": 2,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 130.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Curto, mas sem pressa para a próxima"
+      ],
+      "criterios": {
+       "erros_max": 0,
+       "desvio_medio_max_ms": 40,
+       "hesitacoes_max": 0,
+       "bpm_tolerancia_pct": 6,
+       "vel_cv_max_pct": 20,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140210_tecnica-web.json",
+     "aprovado": false,
+     "notas_certas": 9,
+     "notas_total": 9,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 39.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tipo pentacorde --tom G --maos ME --figura e --bpm 56 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Curto, mas sem pressa para a próxima"
+      ],
+      "criterios": {
+       "erros_max": 0,
+       "desvio_medio_max_ms": 40,
+       "hesitacoes_max": 0,
+       "bpm_tolerancia_pct": 6,
+       "vel_cv_max_pct": 20,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 175,
+   "estimado_s": 47,
+   "estimado_modelo_s": 38
+  },
+  {
+   "titulo": "Escala de Sol, mão esquerda (♩=52 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato"
+   },
+   "veredito": {
+    "feitas": 7,
+    "aprovadas": 1,
+    "alvo": 7,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      56.0,
+      56.0,
+      60.0,
+      60.0,
+      60.0,
+      56.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-22/140316_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 34.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140342_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 41.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 56.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140406_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 39.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 56.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/140440_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 25.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/140511_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 57.3,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 60.0,
+     "arquivo": "gravacoes/2026-12-22/140533_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 34.0,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 60.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 56.0,
+     "arquivo": "gravacoes/2026-12-22/140558_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 36.1,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos ME --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Começa no Sol2"
+      ],
+      "bpm": 56.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 228,
+   "estimado_s": 118,
+   "estimado_modelo_s": 94
+  },
+  {
+   "titulo": "Escala de Sol, mão direita (♩=52 → 60)",
+   "exercicio": {
+    "modo": "tecnica",
+    "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato"
+   },
+   "veredito": {
+    "feitas": 7,
+    "aprovadas": 0,
+    "alvo": 7,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 48.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 1,
+     "trilha": [
+      52.0,
+      48.0,
+      48.0,
+      52.0,
+      52.0,
+      48.0,
+      48.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 48.0
+    }
+   },
+   "habilidade": "ESC-02",
+   "degrau": "D2",
+   "conduta": {
+    "tipo": "ensino",
+    "respeitada": true,
+    "violacoes": []
+   },
+   "rodadas": [
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-22/140623_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 113.5,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-22/140644_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 76.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-22/140712_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 1,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 74.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-22/140733_escala-web.json",
+     "aprovado": true,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 29.9,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-22/140753_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 62.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 52.0,
+     "arquivo": "gravacoes/2026-12-22/140816_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 0,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 49.6,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 52.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    },
+    {
+     "partitura": null,
+     "compasso": "4/4",
+     "bpm": 48.0,
+     "arquivo": "gravacoes/2026-12-22/140841_escala-web.json",
+     "aprovado": false,
+     "notas_certas": 15,
+     "notas_total": 15,
+     "erros": 1,
+     "pct_bom": null,
+     "duracao_pct": null,
+     "desvio_medio_ms": 87.8,
+     "params": {
+      "modo": "tecnica",
+      "comando": "escala --tom G --maos MD --figura e --bpm 60 --articulacao staccato",
+      "conduta": "ensino",
+      "lembretes": [
+       "Fale: 1 e 2 e",
+       "Fá♯",
+       "Curto e no clique"
+      ],
+      "bpm": 48.0,
+      "habilidade": "ESC-02",
+      "criterios": {
+       "legato_min_pct": null,
+       "staccato_min_pct": 80
+      }
+     },
+     "conduta": {
+      "tipo": "ensino",
+      "respeitada": true,
+      "violacoes": []
+     }
+    }
+   ],
+   "duracao_s": 163,
+   "estimado_s": 118,
+   "estimado_modelo_s": 94
+  }
+ ],
+ "veredito": {
+  "aprovado": false,
+  "etapas_aprovadas": 1,
+  "etapas": [
+   {
+    "feitas": 1,
+    "aprovadas": 1,
+    "alvo": 3,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": true
+   },
+   {
+    "feitas": 4,
+    "aprovadas": 0,
+    "alvo": 4,
+    "min_aprovadas": 1,
+    "concluida": true,
+    "passou": false
+   },
+   {
+    "feitas": 7,
+    "aprovadas": 1,
+    "alvo": 7,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 60.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 0,
+     "trilha": [
+      56.0,
+      56.0,
+      60.0,
+      60.0,
+      60.0,
+      56.0,
+      60.0
+     ],
+     "aprovadas_no_alvo": 1,
+     "bpm_max_aprovado": 60.0
+    }
+   },
+   {
+    "feitas": 7,
+    "aprovadas": 0,
+    "alvo": 7,
+    "min_aprovadas": 2,
+    "concluida": true,
+    "passou": false,
+    "andamento": {
+     "bpm": 48.0,
+     "alvo": 60.0,
+     "ini": 52.0,
+     "limpas_seguidas": 0,
+     "falhas_seguidas": 1,
+     "trilha": [
+      52.0,
+      48.0,
+      48.0,
+      52.0,
+      52.0,
+      48.0,
+      48.0
+     ],
+     "aprovadas_no_alvo": 0,
+     "bpm_max_aprovado": 48.0
+    }
+   }
+  ],
+  "motivos": [
+   "etapas sem o mínimo de aprovadas: 5 notas de Sol, ME, colcheias (♩=56), Escala de Sol, mão esquerda (♩=52 → 60), Escala de Sol, mão direita (♩=52 → 60)"
+  ]
+ },
+ "resumo": {
+  "rodadas": 19,
+  "aprovadas": 6,
+  "pct_aprovadas": 32,
+  "pct_notas_certas": 94.1,
+  "desvio_medio_ms": 66.6,
+  "tempo_medio_s": null,
+  "aprovado": false
+ }
+}
