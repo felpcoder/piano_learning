@@ -15,6 +15,7 @@ import json
 import os
 import random
 import re
+import socket
 import statistics as st
 import threading
 import time
@@ -2150,6 +2151,28 @@ class PaginaJaAberta(RuntimeError):
         self.url = url
 
 
+class ServidorPagina(ThreadingHTTPServer):
+    """No Windows, o SO_REUSEADDR que o HTTPServer liga deixa abrir uma porta que JÁ é de outro programa (aulas 3 a
+    5: um do WSL na 8765): a página abria, mas quem respondia no endereço era o outro, e os comandos diziam "não está
+    aberta". Lá a porta é pedida com exclusividade: ocupada = erro, e `_abrir_porta` tenta a seguinte."""
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def _abrir_porta(porta, tentativas=10):
+    """Servidor na 1ª porta livre a partir de `porta` (o .servidor.json diz qual foi)."""
+    for p in range(porta, porta + tentativas):
+        try:
+            return ServidorPagina(("127.0.0.1", p), Handler)
+        except OSError:
+            continue
+    raise SystemExit(f"Não achei porta livre ({porta}–{porta + tentativas - 1}).")
+
+
 def criar_servidor(cfg, porta=8765, simular=False):
     """Cria o estado e o servidor (sem servir). Devolve (srv, url).
     Com outra página viva (a do .servidor.json responde), não cria nada e não toca no piano: PaginaJaAberta.
@@ -2166,15 +2189,7 @@ def criar_servidor(cfg, porta=8765, simular=False):
         P.AO_SALVAR.append(_salvou)
     if aula_gravando not in P.AULA_DE:          # rodadas/terminal: só com aula gravando (sem ela, como antes)
         P.AULA_DE.append(aula_gravando)
-    srv = None
-    for p in range(porta, porta + 10):
-        try:
-            srv = ThreadingHTTPServer(("127.0.0.1", p), Handler)
-            break
-        except OSError:
-            continue
-    if srv is None:
-        raise SystemExit("Não achei porta livre (8765–8774).")
+    srv = _abrir_porta(porta)
     url = f"http://127.0.0.1:{srv.server_address[1]}/"
     gravar_json(A.estado_servidor(), {"porta": srv.server_address[1], "pid": os.getpid(), "simulado": simular},
                 indent=None, final="\n")
