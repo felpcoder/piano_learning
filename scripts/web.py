@@ -792,8 +792,9 @@ def _rodada_notas(ex):
     acerto = round(100 * certas / len(grupos), 1) if grupos else 0
     tmed = round(st.mean(tempos), 2) if tempos else None
     crit = ex["criterios"]
-    aprovado = (len(feitas) == len(grupos) and acerto >= crit["acerto_min_pct"]
-                and tmed is not None and tmed <= crit["tempo_medio_max_s"])
+    acerto_min, tempo_max = crit.get("acerto_min_pct"), crit.get("tempo_medio_max_s")     # sem = tirado com `null`
+    aprovado = (len(feitas) == len(grupos) and tmed is not None
+                and (acerto_min is None or acerto >= acerto_min) and (tempo_max is None or tmed <= tempo_max))
     nome_g = lambda g: "+".join(nome_pt(alvo[i]["p"]) for i in g)  # noqa: E731
     nome_t = lambda t: "+".join(nome_pt(ler_nota(x).midi) for x in t.split("+"))  # noqa: E731
     obs = []
@@ -802,7 +803,7 @@ def _rodada_notas(ex):
         obs.append("Errou: " + "; ".join(f"{nome_g(g)} (tocou {', '.join(nome_t(t) for t in m['tentativas'])})"
                                         for g, m in errou))
     lentas = [nome_g(g) for g in grupos
-              if marcas[g[0]]["tempo_s"] and marcas[g[0]]["tempo_s"] > crit["tempo_medio_max_s"] * 1.5]
+              if tempo_max is not None and marcas[g[0]]["tempo_s"] and marcas[g[0]]["tempo_s"] > tempo_max * 1.5]
     if lentas:
         obs.append("Demorou em: " + ", ".join(lentas))
     if len(feitas) < len(grupos):

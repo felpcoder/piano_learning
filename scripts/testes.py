@@ -1718,6 +1718,26 @@ def t_resumo_aula_ignora_texto_do_modelo():
 
 
 @teste
+def t_criterio_tirado_em_so_notas_nao_derruba_a_rodada():
+    """`null` tira o critério (planos.py), mas a rodada de "Só notas" lia os dois direto: KeyError no fim e a rodada
+    inteira se perdia, sem gravação."""
+    with _pagina_simulada(18816) as (P, url, req):
+        def rodada(crit, **roteiro):
+            r = req("/api/novo", {"modo": "notas", "faixa": "sol-basica", "n": 2, "criterios": crit})
+            assert r.get("ex"), r
+            return _rodada(req, dict({"notas": [["certa"], ["certa"]]}, **roteiro))
+        # sem o tempo: devagar passa, e não reclama de demora
+        res = rodada({"tempo_medio_max_s": None}, pausa_s=0.3)
+        assert res["aprovado"] and not res["observacoes"], res
+        assert "tempo_medio_max_s" not in _json.loads((P.RAIZ / res["arquivo"]).read_text(encoding="utf-8"))["avaliacao"]["criterios"]
+        # sem o acerto: errar não reprova, o tempo continua valendo
+        assert rodada({"acerto_min_pct": None}, pausa_s=0.05, notas=[[[40], "certa"], ["certa"]])["aprovado"]
+        assert not rodada({"acerto_min_pct": None, "tempo_medio_max_s": 0.1}, pausa_s=0.3)["aprovado"]
+        # os dois critérios de sempre não mudaram
+        assert not rodada({}, pausa_s=0.05, notas=[[[40], "certa"], ["certa"]])["aprovado"]
+
+
+@teste
 def t_progresso_hoje_mostra_a_proxima_aula():
     """`progresso hoje` procurava "Dever de casa" (não existe no processo) e não mostrava os testes a frio
     previstos na "Próxima aula" do último histórico — o 1º item da preparação."""
