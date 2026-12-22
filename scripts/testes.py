@@ -1792,6 +1792,36 @@ def t_staccato_e_legato_nao_sao_o_mesmo_exercicio():
 
 
 @teste
+def t_resumo_aula_traz_inteiro_o_que_foi_dito():
+    """O histórico quebra as linhas: o resumo gravava só a 1ª ("Fechar #macro", aula 4) e, com muitas métricas, cortava
+    as linhas do professor (aula 6: nenhuma "[dito na aula]")."""
+    import memoria as M
+    import resumo_aula as R
+    from avaliador import avaliar
+    with _raiz_temporaria() as P:
+        for dia in (21, 22):
+            for k, tom in enumerate("CGDAEF"):
+                ex = construir_escala(tom=tom, maos="MD", figura="q", bpm=60)
+                evs, gr = simular(ex, jitter_ms=10, semente=k)
+                dados = {"tipo": "escala", "exercicio": ex, "grade": gr, "eventos": evs, "avaliacao": avaliar(ex, evs, gr)}
+                _gravar_em(P, f"2026-12-{dia}T10:0{k}:00", "escala", dados)
+        (P.RAIZ / "historico").mkdir()
+        (P.RAIZ / "historico" / "2026-12-22.md").write_text(
+            "## Objetivos\n- **Micro:** RIT-03 passou, mas o\n  D2 não.\n- **Macro:** `0/3 fechados`. Fechar\n  exige D5.\n"
+            "## Observações do professor\n- **Prioridade 1: ler antes de tocar.** Três erros foram de\n  piloto automático.\n"
+            "  - detalhe à parte\n- Prioridade 2: outra\n", encoding="utf-8")
+        con = M.conectar(P.RAIZ / "memoria.db")
+        M.sincronizar(con, P.RAIZ)
+        r = R.gerar(con, P.RAIZ, data="2026-12-22")
+        con.close()
+    for certo in ("micro: RIT-03 passou, mas o D2 não. #micro", "macro: `0/3 fechados`. Fechar exige D5. #macro",
+                  "prioridade: ler antes de tocar. Três erros foram de piloto automático. #dificuldade"):
+        assert "[dito na aula] " + certo in r["texto"], (certo, r["texto"])
+    assert len(r["linhas"]) <= R.MAX_LINHAS, r["linhas"]
+    assert sum("vs 2026-12-21" in ln for ln in r["linhas"]) >= 2, r["linhas"]        # as métricas continuam lá
+
+
+@teste
 def t_progresso_hoje_mostra_a_proxima_aula():
     """`progresso hoje` procurava "Dever de casa" (não existe no processo) e não mostrava os testes a frio
     previstos na "Próxima aula" do último histórico — o 1º item da preparação."""

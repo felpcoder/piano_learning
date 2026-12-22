@@ -33,6 +33,19 @@ def secoes_md(texto: str) -> dict[str, str]:
     return out
 
 
+def linhas_logicas(texto: str) -> list[str]:
+    """Um item por linha: o texto quebrado em várias linhas (recuadas) volta para o "- " dele; citações (>) saem."""
+    out = []
+    for ln in texto.splitlines():
+        if ln.lstrip().startswith(">"):
+            continue
+        if out and re.match(r"^\s+[^\s\-*]", ln) and re.match(r"^\s*[-*]\s", out[-1]):
+            out[-1] += " " + ln.strip()
+        else:
+            out.append(ln)
+    return out
+
+
 def _do_historico(raiz: Path, data: str) -> dict:
     """O que foi dito na aula (historico/AAAA-MM-DD.md), sem interpretar: linhas preenchidas das seções."""
     f = raiz / "historico" / f"{data}.md"
@@ -47,10 +60,10 @@ def _do_historico(raiz: Path, data: str) -> dict:
 
     def valor(secoes, secao, rotulo):
         # "- **Rótulo** (dica, pode ter ':'): valor" · "- **Rótulo:** valor" · "- Rótulo: valor"
-        for ln in (secoes.get(secao) or "").splitlines():
+        for ln in linhas_logicas(secoes.get(secao) or ""):
             m = re.match(rf"^\s*-\s*\**\s*{re.escape(rotulo)}(?:\([^)]*\)|[^:(])*:\s*(.*)$", ln, re.I)
             if m:
-                return m.group(1).strip().strip("*").strip()
+                return m.group(1).replace("**", "").strip()
         return None
 
     def bullet(secao, rotulo):
@@ -64,12 +77,10 @@ def _do_historico(raiz: Path, data: str) -> dict:
     achado["ritmo"] = bullet("Objetivos", "Ritmo na ementa")
     achado["prioridade"] = bullet("Observações do professor", "Prioridade 1")
     achado["decisoes"] = bullet("Observações do professor", "Decisões")
-    todo = f.read_text(encoding="utf-8")
-    achado["saturou"] = next((ln.strip(" -*") for ln in todo.splitlines()
-                              if re.search(r"\bsatur", ln, re.I) and not ln.lstrip().startswith(">")
+    todas = [ln.strip(" -*").replace("**", "") for ln in linhas_logicas(f.read_text(encoding="utf-8"))]
+    achado["saturou"] = next((ln for ln in todas if re.search(r"\bsatur", ln, re.I)
                               and "escada de saturação" not in ln.lower()), None)
-    achado["avancou"] = next((ln.strip(" -*") for ln in todo.splitlines()
-                              if re.search(r"\bavan[cç]", ln, re.I) and not ln.lstrip().startswith(">")
+    achado["avancou"] = next((ln for ln in todas if re.search(r"\bavan[cç]", ln, re.I)
                               and "avançar antes do calendário" not in ln.lower()), None)
     achado["arquivo"] = f"historico/{data}.md"
     return achado
@@ -120,6 +131,7 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
     por_ex = defaultdict(list)
     for r in validas:
         por_ex[(r["exercicio"] or r["exercicio_titulo"], r["habilidade"], r["degrau"])].append(r)
+    blocos = []                                      # linhas de cada exercício, do mais praticado ao menos
     for (ex, hab, deg), rs in sorted(por_ex.items(), key=lambda kv: -len(kv[1]))[:5]:
         ap = [r for r in rs if r["aprovado"]]
         partes = [f"{len(rs)} tentativa(s), {len(ap)} aprovada(s)"]
@@ -135,14 +147,16 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
         rot = f" ({hab}{' · ' + deg if deg else ''})" if hab else (f" ({deg})" if deg else "")
         tag = " #micro" if hab else ""
         tags |= {"micro"} if hab else set()
-        L.append(f"- [métrica] {ex}{rot}: " + ", ".join(partes) + tag)
+        blocos.append([f"- [métrica] {ex}{rot}: " + ", ".join(partes) + tag])
         # comparação com a aula anterior (fato, não juízo): melhor × melhor, mesmo exercício e mesma habilidade
         ant = _melhor_anterior(con, ex, hab, data)
         if ant and ant["desvio_medio_ms"] is not None and melhor["desvio_medio_ms"] is not None:
-            L.append(f"  - [métrica] vs {ant['data']} (melhor de cada aula): desvio {ant['desvio_medio_ms']:g} → "
-                     f"{melhor['desvio_medio_ms']:g} ms"
-                     + (f", ♩ {ant['bpm_alvo']:g} → {melhor['bpm_alvo']:g}" if ant["bpm_alvo"] and melhor["bpm_alvo"] else ""))
+            blocos[-1].append(
+                f"  - [métrica] vs {ant['data']} (melhor de cada aula): desvio {ant['desvio_medio_ms']:g} → "
+                f"{melhor['desvio_medio_ms']:g} ms"
+                + (f", ♩ {ant['bpm_alvo']:g} → {melhor['bpm_alvo']:g}" if ant["bpm_alvo"] and melhor["bpm_alvo"] else ""))
     # 2b. conduta (conduta-exercicios.md): a frio / primeira vista respeitados? (selo à parte do veredito)
+    medidas = []                                     # conduta e dificuldades
     ids_c = [r["id"] for r in validas]
     try:
         cond = con.execute("SELECT DISTINCT s.titulo, s.plano, s.conduta, s.conduta_ok, s.conduta_motivo FROM sessao s "
@@ -152,7 +166,7 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
         cond = []
     for c in cond[:3]:
         nome = c["conduta"].replace("_", " ")
-        L.append(f"- [métrica] conduta {nome} — {c['titulo'] or c['plano']}: "
+        medidas.append(f"- [métrica] conduta {nome} — {c['titulo'] or c['plano']}: "
                  + ("respeitada ✓" if c["conduta_ok"] else f"✗ {c['conduta_motivo']}"
                     + (" → não conta como D5" if c["conduta"] == "a_frio" else "")))
     # 3. dificuldades (onde os erros se repetem nesta aula)
@@ -171,39 +185,44 @@ def gerar(con, raiz: Path, aula_arquivo: str | None = None, data: str | None = N
             if n < 2:
                 break
             lugar = f"c.{comp} " if comp else ""
-            L.append(f"- [métrica] {NOME_ERRO.get(tipo, tipo)}: {lugar}{mao or ''} em {ex} ({n}×) #dificuldade".replace("  ", " "))
+            medidas.append(f"- [métrica] {NOME_ERRO.get(tipo, tipo)}: {lugar}{mao or ''} em {ex} ({n}×) #dificuldade".replace("  ", " "))
             tags.add("dificuldade")
-    # 4. o que foi dito na aula
+    # 4. o que foi dito na aula (tem lugar garantido: quem sai quando não cabe são as métricas)
+    dito = []
     if hist.get("micro"):
-        L.append(f"- [dito na aula] micro: {hist['micro']} #micro")
+        dito.append(f"- [dito na aula] micro: {hist['micro']} #micro")
         tags.add("micro")
     if hist.get("macro"):
-        L.append(f"- [dito na aula] macro: {hist['macro']} #macro")
+        dito.append(f"- [dito na aula] macro: {hist['macro']} #macro")
         tags.add("macro")
     else:
-        L.append("- macro: não registrado no histórico da aula")
+        dito.append("- macro: não registrado no histórico da aula")
     if hist.get("prioridade"):
-        L.append(f"- [dito na aula] prioridade: {hist['prioridade']} #dificuldade")
+        dito.append(f"- [dito na aula] prioridade: {hist['prioridade']} #dificuldade")
         tags.add("dificuldade")
     if hist.get("saturou"):
-        L.append(f"- [dito na aula] {hist['saturou']} #saturou")
+        dito.append(f"- [dito na aula] {hist['saturou']} #saturou")
         tags.add("saturou")
     if hist.get("avancou"):
-        L.append(f"- [dito na aula] {hist['avancou']} #avancou")
+        dito.append(f"- [dito na aula] {hist['avancou']} #avancou")
         tags.add("avancou")
-    if hist.get("decisoes") and len(L) < MAX_LINHAS - 1:
-        L.append(f"- [dito na aula] decisões: {hist['decisoes']}")
+    if hist.get("decisoes"):
+        dito.append(f"- [dito na aula] decisões: {hist['decisoes']}")
     # 5. inferências (marcadas): plano aprovado em D4 é candidato a teste a frio — quem decide é o professor
     for s in con.execute("SELECT DISTINCT s.plano, s.degrau, s.aprovado, s.habilidade FROM sessao s JOIN execucao x "
                          f"ON x.sessao_id = s.id WHERE x.id IN ({','.join('?' * len(ids)) or 'NULL'})", ids):
-        if s["aprovado"] and s["degrau"] == "D4" and len(L) < MAX_LINHAS:
-            L.append(f"- (inferência) {s['habilidade'] or s['plano']}: D4 aprovado hoje → candidato a teste a frio (D5) "
+        if s["aprovado"] and s["degrau"] == "D4":
+            dito.append(f"- (inferência) {s['habilidade'] or s['plano']}: D4 aprovado hoje → candidato a teste a frio (D5) "
                      "na próxima aula; decisão do professor")
     if not hist:
-        L.append("- histórico da aula ainda não escrito: o resumo traz só métricas")
+        dito.append("- histórico da aula ainda não escrito: o resumo traz só métricas")
     if len(validas) < MIN_AMOSTRAS:
-        L.append(f"- dados insuficientes para tendência (menos de {MIN_AMOSTRAS} execuções válidas)")
-    L = L[:MAX_LINHAS]
+        dito.append(f"- dados insuficientes para tendência (menos de {MIN_AMOSTRAS} execuções válidas)")
+    # cabe em MAX_LINHAS: saem primeiro os exercícios menos praticados, depois as últimas medidas
+    while len(blocos) > 2 and len(L) + sum(map(len, blocos)) + len(medidas) + len(dito) > MAX_LINHAS:
+        blocos.pop()
+    L += [ln for b in blocos for ln in b]
+    L += medidas[:max(0, MAX_LINHAS - len(L) - len(dito))] + dito
     hora = (aula["inicio"] or "")[11:16].replace(":", "") if aula else datetime.now().strftime("%H%M")
     cab = [f"# Resumo da aula de {data}" + (f" ({Path(aula['arquivo']).stem})" if aula else ""),
            "",
