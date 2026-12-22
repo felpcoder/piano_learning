@@ -1218,6 +1218,7 @@ def _texto_status(s: dict) -> str:
     else:
         linhas.append("Nenhum plano em andamento.")
     fase = {"ocioso": "parada", "pronto": "partitura na tela, esperando o aluno", "contagem": "contagem",
+            "preparo": "cronômetro do Lá0 (a rodada começa em até 3 s)",
             "tocando": "o aluno está tocando", "avaliando": "avaliando", "resultado": "mostrando o resultado",
             "ouvindo": "tocando o exemplo (Ouvir)", "erro": "erro na última rodada"}.get(s.get("fase"), s.get("fase"))
     linhas.append(f"Página: {fase}" + (f" — {s['exercicio']}" if s.get("exercicio") else "")
@@ -1326,7 +1327,7 @@ def cmd_professor(args, cfg):
             m = r["mensagem"]
             print(f"✓ Na página ({m['tipo']}{', pergunta' if m.get('pergunta') else ''}) · mensagem {m['id']}"
                   + (" · o aluno está tocando: aparece sem som e ele lê ao terminar a rodada"
-                     if r.get("fase") in ("contagem", "tocando") else ""))
+                     if r.get("fase") in ("preparo", "contagem", "tocando") else ""))
             if m.get("pergunta"):
                 print("  Resposta: ./piano professor aguardar --ate resposta (em segundo plano)")
         else:

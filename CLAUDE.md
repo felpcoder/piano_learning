@@ -271,6 +271,9 @@ onde este arquivo divergir dele, vale `processo-aula.md`). Aula é diária, ~1 h
   voltou deslocado = "de c.X em diante você seguiu 1 tempo depois do clique". "No tempo" encolhe com o
   andamento: bom ≤ min(80 ms, 15% do intervalo até a nota vizinha), perfeito ≤ min(40 ms, 8%), pisos 25/35/50 ms.
   Notas na contagem não contam (aparecem à parte); continuar tocando depois do fim = 1 erro ("não parou").
+- **Cronômetro do Lá0** (página, todos os modos): começar pelo Lá0 dá **3 s** ("repouse a mão no lugar… 3, 2, 1")
+  antes da contagem, da 1ª nota ou da pergunta; Espaço e o botão Tocar começam na hora. Parar durante o cronômetro =
+  a rodada não aconteceu. Nota tocada nele conta como `tocou_antes` (primeira vista e a frio).
 - **Tecla de comando**: a tecla mais grave do piano (Lá0, MIDI 21) vale **Espaço** na página e **Enter** nos
   comandos de terminal (com a página aberta, o terminal que está usando o piano recebe o Enter; a página não age).
   Não entra no exercício, na gravação da aula nem no "tocou antes" da conduta. Com a aula gravando e o plano já

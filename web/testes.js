@@ -331,7 +331,7 @@ function carregarApp(rotas, op = {}) {
 }
 const EX_TELA = '{ titulo: "t", modo: "teoria", bpm: 60, compasso: "4/4", notas: [], perguntas: [] }';
 
-teste("página: Espaço e Lá0 se identificam como tecla; clique no botão, como botão; recusa vira 'Aguarde'", async () => {
+teste("página: Espaço se identifica como tecla e Lá0 como piano; clique no botão, como botão; recusa vira 'Aguarde'", async () => {
   const recusa = { erro: "Aguarde o próximo exercício do professor.", aguarde: true };
   const a = carregarApp({ "/api/tocar": recusa });
   const vias = () => a.pedidos.filter(p => p.rota === "/api/tocar").map(p => p.corpo.via);
@@ -347,7 +347,7 @@ teste("página: Espaço e Lá0 se identificam como tecla; clique no botão, como
     api = async (c, corpo) => { if (c.startsWith("/api/tecla")) { if (n > 1) return new Promise(() => {}); return { seq: n++ }; } pedidosLa0.push(corpo); return {}; };
     var pedidosLa0 = []; ouvirTeclaDoPiano();`);
   await b.espera();
-  igual(b.eval("pedidosLa0.map(p => p && p.via)"), ["tecla"], "Lá0");
+  igual(b.eval("pedidosLa0.map(p => p && p.via)"), ["piano"], "Lá0");
 });
 
 teste("página: rodada descartada pelo professor (fase volta a 'pronto') solta a tela para o próximo exercício", async () => {
@@ -398,6 +398,34 @@ async function rodadaDeMentira(nome, { click = "som", beats, resultado }) {
       return durante;
     } };
 }
+teste("Lá0: cronômetro de 3 s para repousar a mão antes de começar, também em 'Só notas' e teoria", async () => {
+  for (const modo of ["leitura", "notas", "teoria"]) {
+    const status = {}, desenhos = [];
+    const a = carregarApp({ "/api/tocar": { ok: true, preparo_s: 3 }, "/api/status": status }, { Partitura: { ...P,
+      desenharPartitura: (alvo, ex, op) => (desenhos.push(op.atual), { moverCursor() {} }),
+      desenharTeoria: (alvo, ex, op) => (desenhos.push(op.atual), { moverCursor() {} }) } });
+    a.eval(`st.ex = ${JSON.stringify({ ...EX.leitura, modo, perguntas: [] })}; st.fase = "pronto";`);
+    a.$("#preparo").hidden = a.$("#contagem-grande").hidden = true;
+    const passo = async s => { for (const k in status) delete status[k]; Object.assign(status, s); await a.eval("consultar()"); a.eval("animar()"); };
+    const num = () => (a.$("#preparo").hidden ? null : +/>(\d)</.exec(a.$("#preparo").innerHTML)[1]);
+    await a.eval('tocar("piano")');
+    igual([num(), a.$("#contagem-grande").hidden, a.$(".faixa-tempo").hidden, a.eval("emRodada()")], [3, true, false, true], modo);
+    const vistos = [];
+    for (const s of [2.96, 2.4, 1.99, 1.01, 0.6, 0]) { await passo({ fase: "preparo", preparo_s: s }); vistos.push(num()); }
+    igual(vistos, [3, 3, 2, 2, 1, 1], modo + ": 3, 2, 1");
+    igual(desenhos, [undefined], modo + ": nada marcado na partitura antes da hora");
+    a.eval('tocar("piano")');                                                     // Lá0 de novo no cronômetro: nada
+    igual(a.pedidos.filter(p => p.rota === "/api/tocar").length, 1, modo + ": um pedido só");
+    await passo({ fase: modo === "leitura" ? "contagem" : "tocando" });
+    igual([num(), a.$("#contagem-grande").hidden], [null, modo !== "leitura"], modo + ": acabou o cronômetro");
+    igual(desenhos, modo === "leitura" ? [undefined] : [undefined, 0], modo + ": 1ª nota/pergunta só agora");
+    ok(!/Repouse/.test(a.$("#resultado").textContent), modo + ": a instrução da rodada voltou");
+    // Parar no cronômetro: volta a "pronto" e solta os botões
+    a.eval('st.fase = "pronto"'); await a.eval('tocar("piano")'); await passo({ fase: "pronto" });
+    igual([num(), a.$("#tocar").disabled, a.eval("emRodada()")], [null, false, false], modo + ": Parar cancela");
+  }
+});
+
 const CORES = Object.entries(P.COR).filter(([k]) => k !== "normal").map(([, v]) => v);
 const pintada = svg => CORES.some(c => svg.includes(c)) || /class="(tocada|rotulo[^"]*|extra)"/.test(svg);
 

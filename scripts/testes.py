@@ -1784,6 +1784,81 @@ def t_dois_pedidos_de_tocar_comecam_uma_rodada_so():
 
 
 @teste
+def t_la0_da_tempo_de_repousar_a_mao():
+    """Lá0 é a tecla mais grave: a mão precisa voltar para o lugar (pedido do aluno, 2026-12-22). A rodada só começa
+    depois do cronômetro, em todos os modos; Parar ou o professor abrir outra coisa durante ele = não aconteceu."""
+    import web as W
+    assert W.PREPARO_S == 3.0
+    ritmo = {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1}
+    gravadas = lambda P: [f for f in P.GRAV.glob("*/*.json") if "sessao" not in f.name]  # noqa: E731
+    fase = lambda req: req("/api/status")["fase"]  # noqa: E731
+    antes, W.PREPARO_S = W.PREPARO_S, 0.6
+    try:
+        with _pagina_simulada(18822) as (P, url, req):
+            for k, (ex, sim) in enumerate([(ritmo, {"jitter_ms": 5}),
+                                           ({"modo": "notas", "faixa": "sol-basica", "n": 1}, {"pausa_s": 0.05, "notas": [["certa"]]}),
+                                           ({"modo": "teoria", "tipo": "tons", "n": 1}, {"pausa_s": 0.05})]):
+                r = req("/api/novo", ex)
+                assert r.get("ex"), r
+                assert req("/api/simular/proxima", sim)["ok"]
+                t0 = _time.monotonic()
+                assert req("/api/tocar", {"via": "piano"}).get("preparo_s") == 0.6
+                st = req("/api/status")
+                assert st["fase"] == "preparo" and 0 < st["preparo_s"] <= 0.6, st
+                assert req("/api/tocar", {"via": "piano"}).get("erro") and req("/api/novo", ex).get("erro")
+                assert _esperar(lambda: fase(req) != "preparo") and _time.monotonic() - t0 >= 0.6, ex
+                assert _esperar(lambda: fase(req) in ("resultado", "erro"), 20) and fase(req) == "resultado"
+                assert len(gravadas(P)) == k + 1
+            # Espaço e o botão começam na hora
+            assert req("/api/novo", ritmo).get("ex")
+            assert "preparo_s" not in req("/api/tocar", {"via": "tecla"}) and fase(req) != "preparo"
+            assert _esperar(lambda: fase(req) == "resultado", 20)
+            # Parar no cronômetro: volta a "pronto", nada gravado, e a partitura ainda pode ser tocada
+            n = len(gravadas(P))
+            assert req("/api/tocar", {"via": "piano"}).get("ok") and req("/api/parar", {}).get("ok")
+            assert _esperar(lambda: fase(req) == "pronto", 2)
+            _time.sleep(0.7)
+            assert fase(req) == "pronto" and len(gravadas(P)) == n
+            # o professor abre outra coisa no meio do cronômetro: ela entra, e a rodada antiga não começa
+            assert req("/api/tocar", {"via": "piano"}).get("ok")
+            r = req("/api/professor/abrir", {"etapa": {"titulo": "Prova", "exercicio": ritmo}})
+            assert not r.get("erro"), r
+            _time.sleep(0.7)
+            assert fase(req) == "pronto" and len(gravadas(P)) == n, fase(req)
+    finally:
+        W.PREPARO_S = antes
+
+
+@teste
+def t_nota_no_cronometro_do_la0_conta_como_tocou_antes():
+    """Primeira vista e a frio: ensaiar durante o cronômetro também é ensaiar. No ensino, não conta nada."""
+    import web as W
+    antes, W.PREPARO_S = W.PREPARO_S, 0.4
+    try:
+        with _pagina_simulada(18823) as (P, url, req):
+            for conduta, viola in (("primeira_vista", True), ("ensino", False)):
+                assert req("/api/novo", {"modo": "ritmo", "nivel": 1, "bpm": 240, "compassos": 1, "conduta": conduta}).get("ex")
+                W.E.ex["conduta"] = conduta
+                assert req("/api/simular/proxima", {"jitter_ms": 5})["ok"]
+                assert req("/api/tocar", {"via": "piano"}).get("ok")
+                W.E.ent.injetar({"tipo": "on", "nota": 60, "vel": 50, "canal": 0})
+                assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 20)
+                res = req("/api/status")["resultado"]
+                assert res["aprovado"] and res["notas"]["extras"] == 0, res                # não entra na rodada
+                assert [v["tipo"] for v in res["conduta"]["violacoes"]] == (["tocou_antes"] if viola else []), res["conduta"]
+            # em "Só notas", tecla esbarrada ao repousar a mão não vira tentativa errada
+            assert req("/api/novo", {"modo": "notas", "faixa": "sol-basica", "n": 2}).get("ex")
+            assert req("/api/simular/proxima", {"pausa_s": 0.05, "notas": [["certa"], ["certa"]]})["ok"]
+            assert req("/api/tocar", {"via": "piano"}).get("ok")
+            W.E.ent.injetar({"tipo": "on", "nota": 40, "vel": 50, "canal": 0})
+            assert _esperar(lambda: req("/api/status")["fase"] == "resultado", 20)
+            res = req("/api/status")["resultado"]
+            assert res["aprovado"] and not any(m["tentativas"] for m in res["marcas"]), res["marcas"]
+    finally:
+        W.PREPARO_S = antes
+
+
+@teste
 def t_tocar_durante_o_ouvir_e_recusado():
     """Espaço ou Lá0 com o exemplo tocando começava a rodada por cima; quando o exemplo acabava, a fase voltava para
     "pronto" no meio da rodada e a tela a largava."""

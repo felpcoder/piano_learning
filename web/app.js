@@ -122,7 +122,7 @@ function mostrarInfoPlano() {
 }
 async function comecarPlano() {
   const id = $("#plano-sel").value; if (!id) return;
-  if (["contagem", "tocando", "avaliando"].includes(st.fase)) return;
+  if (tocandoAgora()) return;
   try {
     const r = await api("/api/plano/iniciar", { id });
     mostrarPlano(r.plano);
@@ -231,7 +231,8 @@ function mostrarEstado(info) {
 }
 
 // ----------------------------------------------------------------- professor → página (sem F5)
-const emRodada = () => st.ocupado || st.ouvindo || ["contagem", "tocando", "avaliando", "ouvindo"].includes(st.fase);
+const tocandoAgora = () => ["preparo", "contagem", "tocando", "avaliando"].includes(st.fase);
+const emRodada = () => st.ocupado || st.ouvindo || st.fase === "ouvindo" || tocandoAgora();
 async function sinaisDoProfessor(a) {
   if (emRodada()) return;                      // nunca mexe na tela no meio de uma rodada: fica para o próximo ciclo
   if (a.professor_pedido !== undefined && st.profPedido !== undefined && a.professor_pedido !== st.profPedido) {
@@ -314,7 +315,7 @@ async function carregarPecas() {
   } catch (e) { /* sem peças */ }
 }
 async function nova() {
-  if (st.ocupado || ["contagem", "tocando", "avaliando"].includes(st.fase)) return;
+  if (st.ocupado || tocandoAgora()) return;
   st.ocupado = true;
   salvarPrefs();
   try {
@@ -424,45 +425,64 @@ function mostrarContagem(beat, contando = beat === null || beat < 0) {
   [...$("#contagem-grande").children].forEach((s, i) => s.classList.toggle("ligada", i === k));
 }
 
+// Cronômetro do Lá0: a mão sai da tecla mais grave e repousa no lugar antes de a rodada começar. Fica no lugar da
+// contagem (a partitura não se mexe nem é coberta), também em "Só notas" e teoria, que não têm contagem.
+function mostrarPreparo(s) {
+  $("#preparo").hidden = s === null;
+  $(".faixa-tempo").classList.toggle("contando", s !== null);
+  if (s === null) return;
+  $(".faixa-tempo").hidden = false;
+  $("#preparo").innerHTML = `<span class="ligada">${Math.max(1, Math.ceil(s))}</span><small>repouse a mão no lugar…</small>`;
+}
+
 // ----------------------------------------------------------------- tocar
-// via: "botao" (clique em Tocar) ou "tecla" (Espaço, Enter ou Lá0). Com a aula gravando e o plano já terminado, o
-// servidor recusa a tecla ("Aguarde o próximo exercício do professor"); o botão continua valendo.
+// via: "botao" (clique em Tocar), "tecla" (Espaço ou Enter) ou "piano" (Lá0: começa com o cronômetro). Com a aula
+// gravando e o plano já terminado, o servidor recusa tecla e Lá0 ("Aguarde o próximo exercício do professor"); o
+// botão continua valendo.
 async function tocar(via) {
   if (st.plano && st.fase === "resultado") return nova();     // no plano, cada rodada é uma partitura nova
-  if (st.ocupado || !st.ex || ["contagem", "tocando", "avaliando"].includes(st.fase)) return;
+  if (st.ocupado || !st.ex || tocandoAgora()) return;
   st.ocupado = true;
   salvarPrefs();
+  let preparo;
   try {
-    await api("/api/tocar", { click: $("#click").value, via });
+    preparo = (await api("/api/tocar", { click: $("#click").value, via })).preparo_s;
     if (st.plano && st.plano.esperando_aluno) {      // aberto pelo professor: o relógio começa agora
       st.plano.esperando_aluno = false; st.plano.decorrido_s = 0; st.planoT = performance.now();
     }
   } catch (e) { const espere = !!(e.dados && e.dados.aguarde); aviso(e.message, !espere, espere ? 7000 : 4000); return; }
   finally { st.ocupado = false; }
-  const semTempo = st.ex.modo === "notas" || st.ex.modo === "teoria";
-  st.fase = semTempo ? "tocando" : "contagem";
-  st.prog = ""; st.ultimoBeat = null;
-  st.visual = !semTempo && $("#click").value === "visual";
+  const semTempo = !comTempo(st.ex);
+  st.fase = preparo ? "preparo" : semTempo ? "tocando" : "contagem";
+  st.ultimoBeat = null;
   limparResultado();
   montarBatidas();
-  st.contagemB = Infinity;
-  if (!semTempo) { montarContagem(); mostrarContagem(null); }
+  if (preparo) { mostrarPreparo(preparo); $("#resultado").textContent = "Repouse a mão no lugar. Já vai começar."; }
+  else comecarNaTela();
   marcarRodada();
-  redesenhar({ atual: semTempo ? 0 : undefined });
+  redesenhar({ atual: semTempo && !preparo ? 0 : undefined });
   centralizar();
   $("#tocar").disabled = true; $("#nova").disabled = true; $("#ouvir").disabled = true; $("#parar").disabled = false;
   $("#tocar").innerHTML = 'Tocar <kbd>Espaço</kbd>';
-  $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar."
-    : st.ex.modo === "teoria" ? "Leia a pergunta e responda tocando. Errou? A pergunta fica até acertar."
-    : "Ouça a contagem e toque no tempo.";
-  st.spb = 60 / st.ex.bpm;
   clearInterval(st.poll);
   st.poll = setInterval(consultar, 45);
   requestAnimationFrame(animar);
 }
+// a rodada começou (na hora ou no fim do cronômetro): contagem de entrada ou 1ª nota/pergunta
+function comecarNaTela() {
+  const semTempo = !comTempo(st.ex);
+  st.prog = "";
+  st.visual = !semTempo && $("#click").value === "visual";
+  st.contagemB = Infinity;
+  st.spb = 60 / st.ex.bpm;
+  if (!semTempo) { montarContagem(); mostrarContagem(null); }
+  $("#resultado").textContent = st.ex.modo === "notas" ? "Toque a nota azul. Errou? Tente de novo até acertar."
+    : st.ex.modo === "teoria" ? "Leia a pergunta e responda tocando. Errou? A pergunta fica até acertar."
+    : "Ouça a contagem e toque no tempo.";
+}
 async function ouvir() {
   if (st.ex && st.ex.modo === "teoria") { aviso("Na teoria não tem Ouvir: seria ouvir a resposta."); return; }
-  if (st.ocupado || !st.ex || ["contagem", "tocando", "avaliando", "ouvindo"].includes(st.fase)) return;
+  if (st.ocupado || !st.ex || st.fase === "ouvindo" || tocandoAgora()) return;
   st.ocupado = true;
   try { await api("/api/ouvir", { click: $("#click").value }); }
   catch (e) { aviso(e.message, true); return; }
@@ -488,7 +508,13 @@ async function consultar() {
     $("#tocar").disabled = false; $("#nova").disabled = false; travarOuvir(); $("#parar").disabled = true;
     return;
   }
+  const antes = st.fase;
   st.fase = s.fase;
+  if (s.fase === "preparo") { mostrarPreparo(s.preparo_s); return; }
+  if (antes === "preparo") {
+    mostrarPreparo(null);
+    if (tocandoAgora()) { comecarNaTela(); if (!comTempo(st.ex)) redesenhar({ atual: 0 }); }
+  }
   if (s.contagem_b != null) st.contagemB = s.contagem_b;
   if (s.beat !== undefined) { st.ultimoBeat = s.beat; st.ultimoT = performance.now(); }
   if (s.prog) {
@@ -992,7 +1018,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "Escape") parar();
   else if (e.key === "o" || e.key === "O") ouvir();
 });
-// tecla de comando do piano (padrão: a mais grave, Lá0) = Espaço, para não precisar tirar a mão do teclado
+// tecla de comando do piano (padrão: a mais grave, Lá0) = Espaço com 3 s para repousar a mão antes de começar
 async function ouvirTeclaDoPiano() {
   let seq = null;
   for (;;) {
@@ -1002,7 +1028,7 @@ async function ouvirTeclaDoPiano() {
     // pergunta do professor esperando resposta (ou nada para tocar): Lá0 = ✅ Pronto; senão = Espaço
     if (seq !== null && r.seq > seq) {
       if (cv.pendente || (!st.ex && !st.plano)) responder("pronto", null, "tecla");
-      else if (!$("#aba-praticar").hidden) tocar("tecla");
+      else if (!$("#aba-praticar").hidden) tocar("piano");
     }
     seq = r.seq;
   }
@@ -1048,7 +1074,6 @@ atualizarAula();
 // ou digitando. Tudo fica no log gravacoes/AAAA-MM-DD/conversa-HHMM.jsonl (servidor).
 const RESPOSTAS = [["pronto", "✅ Pronto"], ["nao_entendi", "❓ Não entendi"], ["de_novo", "🔁 Repete / explica"], ["pausa", "⏸ Pausa"]];
 const ROTULO_TIPO = { fala: "", teoria: "teoria", dica: "dica", lembrete: "lembrete", feedback: "feedback" };
-const tocandoAgora = () => ["contagem", "tocando", "avaliando"].includes(st.fase);
 
 // texto do professor: escapa e aceita o mínimo — **negrito**, linhas "- item" e quebras de linha
 function textoRico(t) {

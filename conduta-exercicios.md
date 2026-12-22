@@ -24,7 +24,7 @@ som): fica registrado, e o resultado ganha o selo "✗" com o motivo. O veredito
 ## O que a página registra
 | Registro | Quando | Efeito |
 |---|---|---|
-| `tocou_antes` | notas tocadas entre o exercício aparecer na tela e o Espaço (primeira vista e a frio) | conduta ✗ |
+| `tocou_antes` | notas tocadas entre o exercício aparecer na tela e o começo da rodada — o Espaço ou o fim do cronômetro de 3 s do Lá0 (primeira vista e a frio) | conduta ✗ |
 | `aquecido_antes` | a frio: notas tocadas na aula antes de o exercício aparecer (desde o início da gravação da aula), **menos** as tocadas dentro das rodadas `a_frio` anteriores do mesmo plano | conduta ✗ (só registra) |
 | `material_ja_visto` | primeira vista: o mesmo trecho de música já foi tocado numa gravação anterior ou ouvido (Ouvir) | conduta ✗ |
 

@@ -101,7 +101,8 @@ class Estado:
         self.ex = None
         self.modo = None
         self.params = {}
-        self.fase = "ocioso"         # ocioso · pronto · tocando · avaliando · resultado · erro
+        self.fase = "ocioso"         # ocioso · pronto · preparo · contagem · tocando · avaliando · resultado · erro
+        self.preparo_ate = 0.0       # time.monotonic() em que acaba o cronômetro do Lá0 (fase "preparo")
         self.grade = None
         self.resultado = None
         self.parar = False
@@ -181,7 +182,8 @@ CONDUTA_SELO = {"primeira_vista": "👁 Primeira vista: só olhe; sem Ouvir",
                 "a_frio": "🧊 A frio: 1 tentativa, não toque antes",
                 "aquecimento": "🔥 Aquecimento: livre, não conta para avanço"}
 CONDUTA_SEM_OUVIR = ("primeira_vista", "a_frio")
-FASES_RODADA = ("contagem", "tocando", "avaliando")         # tem uma rodada em andamento
+FASES_RODADA = ("preparo", "contagem", "tocando", "avaliando")         # tem uma rodada em andamento
+PREPARO_S = 3.0      # Lá0: tempo de voltar da tecla mais grave e repousar a mão no lugar (pedido do aluno, 2026-12-22)
 CONDUTA_PASSOS = {
     "primeira_vista": ["Só olhe a partitura alguns segundos: clave, compasso, armadura, nota mais grave e mais "
                        "aguda, ritmos diferentes. Não toque nada.",
@@ -743,8 +745,7 @@ def _rodada_notas(ex):
     eventos = []
     roteiro, E.sim_proxima = (E.sim_proxima or {}), None   # teste: {"notas": [[tentativa, ...] por grupo]}
     tent_sim = [list(t) for t in roteiro.get("notas") or []]
-    if not E.simular:
-        E.ent.limpar_fila()
+    E.ent.limpar_fila()                      # o que foi tocado antes de começar (inclusive no cronômetro) não conta
 
     def simular_grupo(g):
         ps = [alvo[i]["p"] for i in g]
@@ -1083,6 +1084,41 @@ def _ouvir(click):
         E.fase = E.fase_antes or "pronto"
 
 
+def _fase_inicial():
+    return "tocando" if E.modo in ("notas", "teoria") else "contagem"
+
+
+def _comecar_rodada():
+    """Daqui em diante a rodada vale: confere a conduta e começa o relógio do plano."""
+    E.conduta_rodada = verificar_conduta()
+    E.ex["_tocada"] = True
+    if E.plano and E.plano.pop("espera_aluno", False):     # aberto pelo professor: conta daqui
+        agora = time.time()
+        E.plano["t0"] = agora
+        E.plano["t_etapa"][E.plano["i"]] = agora
+
+
+def _preparar_e_executar(click):
+    """Lá0: espera o cronômetro (PREPARO_S) e começa a rodada. Parar, ou o professor abrir outra coisa, durante ele =
+    a rodada não aconteceu: a partitura continua na tela e nada é gravado."""
+    while not E.parar and (falta := E.preparo_ate - time.monotonic()) > 0:
+        time.sleep(min(0.02, falta))
+    try:
+        with E.lock:
+            if E.parar:
+                E.fase = "pronto"
+                return
+            E.rodada_perf0, E.rodada_seq0 = time.perf_counter(), E.hub.seq
+            E.fase = _fase_inicial()
+        _comecar_rodada()
+    except Exception as e:
+        traceback.print_exc()
+        with E.lock:
+            E.resultado, E.fase = {"erro": f"{type(e).__name__}: {e}"}, "erro"
+        return
+    _executar(click)
+
+
 def _executar(click):
     ex, modo = E.ex, E.modo
     E.hub.marcar("exercicio_inicio", rotulo=ex.get("titulo"), origem="página", modo=modo,
@@ -1365,7 +1401,7 @@ def _ocupado_para_professor():
 
 def _avulsa_sem_notas():
     """Rodada fora de plano em andamento que ainda não recebeu nenhuma nota (Lá0 e teclas de resposta não são notas)."""
-    if E.plano or E.fase not in ("contagem", "tocando"):
+    if E.plano or E.fase not in ("preparo", "contagem", "tocando"):
         return False
     with E.hub.cond:
         return not any(x["seq"] > E.rodada_seq0 and x.get("tipo") == "on" and x.get("canal") != 9
@@ -1817,6 +1853,8 @@ class Handler(BaseHTTPRequestHandler):
                     t = E.hub.terminal_ativo()
                     if t:
                         out["terminal"] = t["comando"]
+                    if E.fase == "preparo":
+                        out["preparo_s"] = round(max(0.0, E.preparo_ate - time.monotonic()), 2)
                     if E.fase == "ouvindo" and E.grade:
                         out["beat"] = round((_agora() - E.grade["t0"]) / E.grade["spb"], 3)
                     if E.fase in ("tocando", "avaliando") and E.ent is not None:
@@ -1930,7 +1968,7 @@ class Handler(BaseHTTPRequestHandler):
                 if E.fase == "ouvindo":
                     return self._json({"erro": "O exemplo ainda está tocando: espere acabar (ou clique em Parar).",
                                        "aguarde": True}, 409)
-                if par.get("via") == "tecla" and aula_gravando() and not E.plano and E.ex.get("_plano_etapa"):
+                if par.get("via") in ("tecla", "piano") and aula_gravando() and not E.plano and E.ex.get("_plano_etapa"):
                     # na tela, o último exercício de um plano que já terminou: um Lá0 a mais não recomeça sozinho
                     return self._json({"erro": "Aguarde o próximo exercício do professor. (Para repetir este por "
                                                "conta própria, clique em Tocar.)", "aguarde": True}, 409)
@@ -1949,18 +1987,18 @@ class Handler(BaseHTTPRequestHandler):
                     antes = E.fase, E.resultado
                     E.parar, E.resultado, E.prog, E.grade = False, None, None, None
                     E.descartar, E.rodada_perf0, E.rodada_seq0 = False, time.perf_counter(), E.hub.seq
-                    E.fase = "tocando" if E.modo in ("notas", "teoria") else "contagem"
+                    preparo = PREPARO_S if par.get("via") == "piano" else 0      # Lá0: a mão está na ponta do teclado
+                    E.preparo_ate = time.monotonic() + preparo
+                    E.fase = "preparo" if preparo else _fase_inicial()
+                if preparo:
+                    threading.Thread(target=_preparar_e_executar, args=(click,), daemon=True).start()
+                    return self._json({"ok": True, "preparo_s": preparo})
                 try:
-                    E.conduta_rodada = verificar_conduta()
+                    _comecar_rodada()
                 except BaseException:                   # não começou: a página volta a aceitar o Espaço
                     with E.lock:
                         E.fase, E.resultado = antes
                     raise
-                E.ex["_tocada"] = True
-                if E.plano and E.plano.pop("espera_aluno", False):     # aberto pelo professor: conta daqui
-                    agora = time.time()
-                    E.plano["t0"] = agora
-                    E.plano["t_etapa"][E.plano["i"]] = agora
                 threading.Thread(target=_executar, args=(click,), daemon=True).start()
                 return self._json({"ok": True})
             if u.path == "/api/professor/abrir":
@@ -1998,7 +2036,7 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/ouvir":
                 if E.ex is None:
                     return self._json({"erro": "gere uma partitura primeiro"}, 409)
-                if E.fase in ("contagem", "tocando", "avaliando", "ouvindo"):
+                if E.fase in FASES_RODADA or E.fase == "ouvindo":
                     return self._json({"erro": "espere terminar"}, 409)
                 if E.modo == "teoria":
                     return self._json({"erro": "na teoria não tem Ouvir (seria ouvir a resposta)"}, 409)
@@ -2015,7 +2053,7 @@ class Handler(BaseHTTPRequestHandler):
                                  daemon=True).start()
                 return self._json({"ok": True})
             if u.path == "/api/ouvir_gravacao":
-                if E.fase in ("contagem", "tocando", "avaliando", "ouvindo"):
+                if E.fase in FASES_RODADA or E.fase == "ouvindo":
                     return self._json({"erro": "espere a rodada (ou o Ouvir) terminar"}, 409)
                 t = E.hub.terminal_ativo()
                 if t:
