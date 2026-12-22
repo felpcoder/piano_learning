@@ -78,7 +78,7 @@ A lista de planos leva 1,2 s pelo mesmo motivo.</td>
 <tr><td>I3</td><td><b>"Dominado" no código não é o do processo.</b> O código conta 4 aprovações em dias diferentes; o processo pede D4 + D5 a frio.
 E um "parcial" no D2 rebaixa quem já passou o D1.</td>
 <td>RIT-01 tem 3 aprovações, todas no D1 ou a frio dele: mais uma e vira dominado sem D2 a D4. ESC-02 passou o D1 e o teste a frio e está "em estudo, caixa 1".</td>
-<td><code>scripts/progresso.py:120-126</code></td><td>✅ <code>4d0c4cd</code>. <code>registrar --degrau</code>; dominado pede 4 dias de aprovação ao longo de uma semana, D4 e, num dia depois, D5 a frio. O comando diz o que falta. Nenhum estado atual mudou. <b>Continua em aberto:</b> um "parcial" no D2 ainda rebaixa a caixa de quem passou o D1 (decisão sua). Teste <code>t_dominado_exige_d4_e_d5_a_frio</code>.</td></tr>
+<td><code>scripts/progresso.py:120-126</code></td><td>✅ <code>4d0c4cd</code>. <code>registrar --degrau</code>; dominado pede 4 dias de aprovação ao longo de uma semana, D4 e, num dia depois, D5 a frio. O comando diz o que falta. Nenhum estado atual mudou. Depois, por decisão sua (<code>0ccdd46</code>): "parcial" num degrau novo não rebaixa mais a caixa. <b>Em aberto:</b> ESC-02, LEI-03, LEI-PV1 e RIT-03 perderam uma caixa cada pela regra antiga; os registros não foram mexidos. Testes <code>t_dominado_exige_d4_e_d5_a_frio</code> e <code>t_parcial_num_degrau_novo_nao_rebaixa</code>.</td></tr>
 <tr><td>I4</td><td><b>Seis revisões vencidas desde 14/12 e nunca refeitas.</b> Duas são da semana 1: LEI-01 (clave de Sol) e RIT-00 (pulso interno). As outras quatro estão acima da fronteira e poluem a lista.</td>
 <td><code>progresso hoje</code>: ESC-06, ESC-08, LEI-01, LEI-08, RIT-00, RIT-04. A "pressa" é a dificuldade aberta nº 3 da ementa e RIT-00 não foi tocada desde a aula 1.
 Semana 1: 0 de 3 centrais fechados depois de 6 aulas.</td>
@@ -128,7 +128,7 @@ Semana 1: 0 de 3 centrais fechados depois de 6 aulas.</td>
 Não pode quebrar: medida contra a grade do clique e latência calibrada. Pronto quando: uma etapa <code>"so_contagem": true</code> mede igual a <code>./piano treino RIT-00</code>, com teste.</p></div>
 <div class="brief"><p><b>2. Registro pela sessão, com degrau (P4 + I3).</b> (O degrau e a regra de "dominado" já foram feitos: <code>4d0c4cd</code>.) Objetivo: progresso sem transcrição à mão. Onde: <code>scripts/progresso.py</code>
 (<code>registrar --sessao</code>). Não pode quebrar: registros antigos (sem degrau continuam valendo), a frio com conduta violada não conta.
-Pronto quando: rodar nas sessões da aula 6 propõe os mesmos registros que estão lá. <b>Você decide:</b> um "parcial" no D2 deve ou não rebaixar o D1 aprovado?</p></div>
+Pronto quando: rodar nas sessões da aula 6 propõe os mesmos registros que estão lá.</p></div>
 <div class="brief"><p><b>3. "Só notas" com peso nas notas fracas (P2).</b> Objetivo: gastar o tempo de leitura onde há erro. Onde: gerador de notas em <code>scripts/exercicios.py</code> e parâmetro na etapa;
 as taxas saem da memória. Não pode quebrar: sorteio neutro em primeira vista, a frio e nos testes de degrau. Pronto quando: em 300 sorteios as notas com erro ≥ 14% saem pelo menos 2× mais, com teste.</p></div>
 
