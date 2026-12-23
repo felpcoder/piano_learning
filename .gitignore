@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
-gravacoes/**/*.mid
-gravacoes/**/*.jsonl
+# temporário da aula em andamento (vira aula-HHMM.json ao encerrar); .mid e conversa-*.jsonl são versionados
+gravacoes/**/aula-*.jsonl
+gravacoes/_testes/**/*.mid
 .servidor.json
 memoria.db
 memoria.db-*
